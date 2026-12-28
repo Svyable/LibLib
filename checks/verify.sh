@@ -4,7 +4,7 @@ set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$HERE"
 lake build LibLib LibLibTest
-for file in LibLib/Registry.lean LibLibTest/Registry.lean LibLib.lean LibLibTest.lean; do
+for file in LibLib/Registry.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
   lake env lean -DwarningAsError=true "$file"
 done
 out="$(mktemp)"
@@ -22,3 +22,5 @@ print(f"Standard-only named audits: {expected}")
 PY
 lake env leanchecker --verbose LibLib.Registry
 lake env leanchecker --verbose LibLibTest.Registry
+
+lake env leanchecker --verbose LibLibTest.Irrigation

@@ -1,3 +1,4 @@
+import LibLibTest.Irrigation
 import LibLibTest.Registry
 #print axioms LibLib.LibraryId
 #print axioms LibLib.ArtifactId
@@ -62,3 +63,7 @@ import LibLibTest.Registry
 #print axioms LibLibTest.Registry.powerClaims
 #print axioms LibLibTest.Registry.complete_cross_repository_bundle
 #print axioms LibLibTest.Registry.internal_not_cross_repository
+
+#print axioms LibLibTest.Irrigation.irrigation_bundle
+#print axioms LibLibTest.Irrigation.counted_once
+#print axioms LibLibTest.Irrigation.missing_storage_replay
