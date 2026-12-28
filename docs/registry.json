@@ -1993,6 +1993,158 @@
       "head": "f056aa77bfb9d33973444dc50bde42e58afbdc39",
       "toolchain": "leanprover/lean4:v4.38.0-rc2",
       "links": []
+    },
+    {
+      "id": "formal-quantum",
+      "name": "Formal Quantum Computation",
+      "domain": "Quantum computing",
+      "repo": "google-deepmind/formal-quantum-computation",
+      "branch": "main",
+      "site": null,
+      "description": "Public upstream formal quantum computation project.",
+      "head": "489edc7039aa4cdded53724b39ea90e33d2c88b4",
+      "status": "observed",
+      "role": "primary",
+      "scope": "Public native merged pull requests, all base branches",
+      "links": []
+    },
+    {
+      "id": "fork--svyable--physlib",
+      "name": "physlib · Svyable fork",
+      "domain": "Fork research",
+      "repo": "Svyable/physlib",
+      "branch": "master",
+      "site": null,
+      "description": "Public research fork; local work is separate from upstream acceptance.",
+      "head": "c998a537b81322e35af78a2465f0e9de2b4d6252",
+      "status": "observed",
+      "role": "fork",
+      "parentRepo": "leanprover-community/physlib",
+      "sourceRepo": "leanprover-community/physlib",
+      "sourceId": "R_kgDOWhy5Aw",
+      "scope": "Svyable public fork, all native merged PR events; default-branch vs other branch counted separately.",
+      "links": [
+        {
+          "target": "physlib",
+          "kind": "fork lineage",
+          "source": "https://github.com/Svyable/physlib"
+        }
+      ]
+    },
+    {
+      "id": "fork--svyable--matheconlib",
+      "name": "matheconlib · Svyable fork",
+      "domain": "Fork research",
+      "repo": "Svyable/matheconlib",
+      "branch": "main",
+      "site": null,
+      "description": "Public research fork; local work is separate from upstream acceptance.",
+      "head": "1ee874551d0cc1ef62903a16630e4cd9d5ee5296",
+      "status": "observed",
+      "role": "fork",
+      "parentRepo": "matheconlib/matheconlib",
+      "sourceRepo": "matheconlib/matheconlib",
+      "sourceId": "R_kgDOWA2KCA",
+      "scope": "Svyable public fork, all native merged PR events; default-branch vs other branch counted separately.",
+      "links": [
+        {
+          "target": "mel",
+          "kind": "fork lineage",
+          "source": "https://github.com/Svyable/matheconlib"
+        }
+      ]
+    },
+    {
+      "id": "fork--svyable--formal-conjectures",
+      "name": "formal-conjectures · Svyable fork",
+      "domain": "Fork research",
+      "repo": "Svyable/formal-conjectures",
+      "branch": "main",
+      "site": null,
+      "description": "Public research fork; local work is separate from upstream acceptance.",
+      "head": "2e7c6cc0918856d8a10e6961526a867cb53dbe47",
+      "status": "observed",
+      "role": "fork",
+      "parentRepo": "google-deepmind/formal-conjectures",
+      "sourceRepo": "google-deepmind/formal-conjectures",
+      "sourceId": "R_kgDOV-n14A",
+      "scope": "Svyable public fork, all native merged PR events; default-branch vs other branch counted separately.",
+      "links": [
+        {
+          "target": "fc",
+          "kind": "fork lineage",
+          "source": "https://github.com/Svyable/formal-conjectures"
+        }
+      ]
+    },
+    {
+      "id": "fork--svyable--formal-quantum-computation",
+      "name": "formal-quantum-computation · Svyable fork",
+      "domain": "Fork research",
+      "repo": "Svyable/formal-quantum-computation",
+      "branch": "main",
+      "site": null,
+      "description": "Public research fork; local work is separate from upstream acceptance.",
+      "head": "94d84b59a560545ca1ac472620d31ba0d6d6c8d6",
+      "status": "observed",
+      "role": "fork",
+      "parentRepo": "google-deepmind/formal-quantum-computation",
+      "sourceRepo": "google-deepmind/formal-quantum-computation",
+      "sourceId": "R_kgDOWh-TQw",
+      "scope": "Svyable public fork, all native merged PR events; default-branch vs other branch counted separately.",
+      "links": [
+        {
+          "target": "formal-quantum",
+          "kind": "fork lineage",
+          "source": "https://github.com/Svyable/formal-quantum-computation"
+        }
+      ]
+    },
+    {
+      "id": "fork--svyable--mathlib4",
+      "name": "mathlib4 · Svyable fork",
+      "domain": "Fork research",
+      "repo": "Svyable/mathlib4",
+      "branch": "master",
+      "site": null,
+      "description": "Public research fork; local work is separate from upstream acceptance.",
+      "head": "daf38dc2e75627d77419ee635b040247f17d8f89",
+      "status": "observed",
+      "role": "fork",
+      "parentRepo": "leanprover-community/mathlib4",
+      "sourceRepo": "leanprover-community/mathlib4",
+      "sourceId": "R_kgDOWiDiFw",
+      "scope": "Svyable public fork, all native merged PR events; default-branch vs other branch counted separately.",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "fork lineage",
+          "source": "https://github.com/Svyable/mathlib4"
+        }
+      ]
+    },
+    {
+      "id": "fork--svyable--formalchem",
+      "name": "FormalChem · Svyable fork",
+      "domain": "Fork research",
+      "repo": "Svyable/FormalChem",
+      "branch": "main",
+      "site": null,
+      "description": "Public research fork; local work is separate from upstream acceptance.",
+      "head": "3c3e60299b12af005aab0eb51773dff7f870401e",
+      "status": "observed",
+      "role": "fork",
+      "parentRepo": "FormalChem/FormalChem",
+      "sourceRepo": "FormalChem/FormalChem",
+      "sourceId": "R_kgDOWkDq6A",
+      "scope": "Svyable public fork, all native merged PR events; default-branch vs other branch counted separately.",
+      "links": [
+        {
+          "target": "formalchem",
+          "kind": "fork lineage",
+          "source": "https://github.com/Svyable/FormalChem"
+        }
+      ]
     }
   ]
 }
