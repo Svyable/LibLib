@@ -25,9 +25,9 @@ function counts(d,period="all",metric="merge"){
   if(r.kind!=="merge"||period==="all")return true;
   const date=Date.parse(r.mergedAt);return Number.isFinite(date)&&date>=start;
  });
- const byLib=new Map([...d.libs].map(([id,l])=>[id,{id,name:l.name,merge:0,proof:0,review:0,reuse:0}]));
+ const byLib=new Map([...d.libs].map(([id,l])=>[id,{id,name:l.name,merge:0,native:0,canonical:0,proof:0,review:0,reuse:0}]));
  const byUser=new Map();
- for(const r of matched){const l=byLib.get(r.library);l[r.kind]++;
+ for(const r of matched){const l=byLib.get(r.library);l[r.kind]++;if(r.kind==="merge"){if(r.mergeEvidence==="bors-canonical-history")l.canonical++;else l.native++}
   if(r.actor==="[deleted]")continue;
   const id=Number.isSafeInteger(r.actorId)?"id:"+r.actorId:r.actor.toLowerCase();if(!byUser.has(id))byUser.set(id,{id,name:r.actor,merge:0,proof:0,review:0,reuse:0,latest:""});
   const user=byUser.get(id);user[r.kind]++;if((r.mergedAt||"")>user.latest){user.name=r.actor;user.latest=r.mergedAt}
@@ -50,7 +50,7 @@ function details(id){
  const ds=[el("p",l.domain||"Library","eyebrow"),el("h3",l.name),el("span",l.status||"Status not recorded","badge"),el("p",l.description||"No description recorded."),el("p",l.scope||"No scope supplied."),el("p","Source pin: "+(l.head||"not recorded"))];
  const ext=el("p");ext.append(link("Repository ↗",l.repo)," · ",link("Website ↗",l.site));ds.push(ext);
  const related=edges().filter(e=>e.from===id||e.target===id);
- ds.push(el("h4","Recorded links ("+related.length+")"));const ul=el("ul");for(const e of related){const other=data.libs.get(e.from===id?e.target:e.from);const li=el("li");li.append(link(other.name,other.repo)," · ",str(e.kind)||"link"," · ",link("source",e.source));ul.append(li)}if(!related.length)ul.append(el("li","No matching recorded links."));ds.push(ul);
+ ds.push(el("h4","Recorded links ("+related.length+")"));const ul=el("ul");for(const e of related){const other=data.libs.get(e.from===id?e.target:e.from);const li=el("li");li.append(link(other.name,other.repo)," · ",str(e.kind)||"link"," · ",e.targetRevision?link("consumed "+e.targetRevision.slice(0,8),"https://github.com/"+data.libs.get(e.target).repo+"/tree/"+e.targetRevision):el("span","consumed pin unknown")," · ",link("manifest",e.source));ul.append(li)}if(!related.length)ul.append(el("li","No matching recorded links."));ds.push(ul);
  const close=el("button","Clear selection");close.addEventListener("click",()=>select(null));ds.push(close);replace("detail",...ds);
 }
 function drawGalaxy(){
@@ -70,24 +70,24 @@ function drawGalaxy(){
 }
 function drawBoards(){
  const metric=$("metric").value,period=$("period").value,q=$("evidenceSearch").value.toLowerCase();let result=counts(data,period,metric);
- if(summary&&!rawLoaded&&metric==="merge"&&period==="all"){const row=(id,name,count)=>({id,name,merge:count,proof:null,review:null,reuse:null});const m=new Map(arr(summary.libraries).map(x=>[x.library,x.count]));result={libraries:[...data.libs.values()].map(l=>row(l.id,l.name,m.get(l.id)||0)).sort((a,b)=>b.merge-a.merge||a.name.localeCompare(b.name)),users:arr(summary.users).map(u=>row(u.actor,u.actor,u.count)).sort((a,b)=>b.merge-a.merge||a.name.localeCompare(b.name)),matched:[]};}
+ if(summary&&!rawLoaded&&metric==="merge"&&period==="all"){const row=(id,name,count)=>({id,name,merge:count});const m=new Map(arr(summary.libraries).map(x=>[x.library,x]));result={libraries:[...data.libs.values()].map(l=>({...row(l.id,l.name,m.get(l.id)?.count||0),native:m.get(l.id)?.nativeCount??null,canonical:m.get(l.id)?.canonicalCount??null})).sort((a,b)=>b.merge-a.merge||a.name.localeCompare(b.name)),users:arr(summary.users).map(u=>row(u.actor,u.actor,u.count)).sort((a,b)=>b.merge-a.merge||a.name.localeCompare(b.name)),matched:[]};}
  if(!rawLoaded&&(metric!=="merge"||period!=="all"||!summary)){replace("libraryBoard",el("p","Load full receipts for this filter.","empty"));replace("userBoard",el("p","Load full receipts for this filter.","empty"));const b=el("button",rawBusy?"Loading…":"Load full receipts");b.disabled=rawBusy;b.addEventListener("click",loadRaw);replace("ledger",b);return;}
- const cols=["merge","proof","review","reuse"];
+ const cols=["merge"];
  const labels={merge:"Merges",proof:"Proofs",review:"Reviews",reuse:"Reuse"};
  const covers=[...data.libs.keys()].map(id=>data.coverage.get(id)?.status||"unknown");
  const complete=covers.length&&covers.every(x=>x==="complete");
  function table(rows,library){
   const w=el("div",null,"tablewrap"),t=el("table"),head=el("thead"),hr=el("tr"),body=el("tbody");
-  for(const c of [library?"Library":"Author",...cols,...(library?["Coverage"]:[])])hr.append(el("th",labels[c]||c));head.append(hr);
+  for(const c of [library?"Library":"Author",...cols,...(library?["Native","Canonical history","Coverage"]:[])])hr.append(el("th",labels[c]||c));head.append(hr);
   const filtered=rows.filter(r=>r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q));
-  for(const row of filtered){const tr=el("tr");tr.append(el("td",row.name));for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",data.coverage.get(row.id)?.status||"unknown"));body.append(tr)}
+  for(const row of filtered){const tr=el("tr");tr.append(el("td",row.name));for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",row.native==null?"—":String(row.native)),el("td",row.canonical==null?"—":String(row.canonical)),el("td",data.coverage.get(row.id)?.status||"unknown"));body.append(tr)}
   t.append(head,body);w.append(t);return filtered.length?w:el("p","No matching confirmed evidence.","empty");
  }
  replace("libraryBoard",table(result.libraries,true));replace("userBoard",table(result.users,false),el("p",complete?"All indexed libraries report complete merge coverage.":"Partial coverage: contributor totals are observed counts only.","status"));
  const confirmed=new Set(result.matched.map(r=>r.kind+":"+r.id));
  if(!rawLoaded){const loadButton=el("button",rawBusy?"Loading full receipt ledger…":"Load full receipt ledger");loadButton.disabled=rawBusy;loadButton.addEventListener("click",loadRaw);replace("ledger",el("p","The compact all-time leaderboard is loaded separately to save bandwidth. Load individual evidence on demand."),loadButton);return;}
  const rows=data.records.filter(r=>(confirmed.has(r.kind+":"+r.id)||($("pending").checked&&r.status==="pending"))&&[r.actor,r.library,r.artifact,r.kind].join(" ").toLowerCase().includes(q));
- const nodes=rows.slice(0,100).map(r=>{let a=el("article",null,"receipt"),s=el("div");s.append(link(r.artifact||r.id,r.url),el("small",r.library+" · "+r.actor+" · "+r.kind+(r.mergedAt?" · "+r.mergedAt.slice(0,10):"")));a.append(s,el("span",r.status,"badge"));return a});replace("ledger",el("p",rows.length+" matching receipt(s) · showing at most 100; full data in receipts JSON."),...(nodes.length?nodes:[el("p","No matching evidence.","empty")]));
+ const nodes=rows.slice(0,100).map(r=>{let a=el("article",null,"receipt"),s=el("div");s.append(link(r.artifact||r.id,r.url),el("small",r.library+" · "+r.actor+" · "+r.kind+(r.mergeEvidence?" · "+r.mergeEvidence:"")+(r.mergedAt?" · "+r.mergedAt.slice(0,10):"")));if(r.commitUrl)s.append(link("Canonical commit ↗",r.commitUrl));a.append(s,el("span",r.status,"badge"));return a});replace("ledger",el("p",rows.length+" matching receipt(s) · showing at most 100; full data in receipts JSON."),...(nodes.length?nodes:[el("p","No matching evidence.","empty")]));
 }
 async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
  async function boot(){
@@ -98,7 +98,7 @@ async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();
  text("libCount",good[0]?data.libs.size:"—");text("reuseCount",good[0]&&good[1]?(summary?.totals?.records??"—"):"—");text("peopleCount",good[0]&&good[1]?(summary?.totals?.users??"—"):"—");
  text("dataStatus",good.every(Boolean)?"Observed "+(data.observedAt||"date unavailable")+" · indexed public evidence":"Some public data could not be loaded. Missing data is not zero activity; open JSON links or retry online.");
  text("scope",(data.scope||"Coverage is limited to indexed records.")+" Absence of a receipt does not establish absence of activity.");
- options("domain",[...data.libs.values()].map(l=>l.domain));options("kind",edges().map(e=>e.kind));drawGalaxy();drawBoards();
+ options("domain",[...data.libs.values()].map(l=>l.domain));options("kind",edges().map(e=>e.kind));if([...$("kind").options].some(o=>o.value==="direct Lake dependency"))$("kind").value="direct Lake dependency";drawGalaxy();drawBoards();
 }
 for(const id of ["search","domain","kind"])$(id).addEventListener("input",drawGalaxy);
 for(const id of ["metric","period","evidenceSearch","pending"])$(id).addEventListener("input",()=>{if(!rawLoaded&&($("metric").value!=="merge"||$("period").value!=="all"||$("pending").checked))loadRaw();else drawBoards()});

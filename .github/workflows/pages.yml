@@ -29,7 +29,7 @@ jobs:
           node-version: '22'
       - name: Test merge ingestion and interface
         run: |
-          node --test scripts/ingest.test.mjs docs/tests/evidence.cjs
+          node --test scripts/ingest.test.mjs scripts/bors.test.mjs docs/tests/evidence.cjs
           node --check docs/galaxy.js
           node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
       - name: Generate public Pages artifact
@@ -38,10 +38,21 @@ jobs:
           mkdir -p _site
           cp -R docs/. _site/
           rm -rf _site/tests
+      - name: Capture canonical Mathlib commit history (no working tree)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          if timeout 180 git clone --quiet --filter=tree:0 --no-checkout --single-branch --branch master --no-tags https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib-history"; then
+            git -C "$RUNNER_TEMP/mathlib-history" log --first-parent --format='%H%x09%ct%x09%s' > "$RUNNER_TEMP/mathlib-history.tsv"
+            echo "MATHLIB_HISTORY_HEAD=$(git -C "$RUNNER_TEMP/mathlib-history" rev-parse HEAD)" >> "$GITHUB_ENV"
+          else
+            echo "Mathlib canonical history unavailable; coverage will remain partial."
+          fi
       - name: Ingest public merged PRs
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
+          MATHLIB_HISTORY: ${{ runner.temp }}/mathlib-history.tsv
           PREVIOUS_RECEIPTS_URL: https://svyable.github.io/LibLib/receipts.json
         run: node scripts/ingest.mjs docs/registry.json _site
       - uses: actions/configure-pages@v5
