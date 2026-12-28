@@ -1,0 +1,107 @@
+/* LibLib public evidence explorer. No network calls except same-site JSON. */
+(function(root){
+"use strict";
+const kinds=["merge","proof","review","reuse"];
+const arr=x=>Array.isArray(x)?x:[];
+const str=x=>typeof x==="string"?x:"";
+function safeURL(x){try{let u=new URL(x);return u.protocol==="https:"?u.href:null}catch{return null}}
+function normalize(reg,rec){
+ const libs=new Map();
+ for(const l of arr(reg?.libraries))if(str(l?.id)&&!libs.has(l.id))libs.set(l.id,{...l,name:str(l.name)||l.id,links:arr(l.links)});
+ const records=[],seen=new Set();
+ for(const r of arr(rec?.records)){
+  if(!libs.has(r?.library)||!str(r.id)||!kinds.includes(r.kind)||!["confirmed","pending"].includes(r.status)||!safeURL(r.url))continue;
+  const m=r.kind==="merge"&&new URL(r.url).pathname.match(/^\/([^/]+)\/([^/]+)\/pull\/(\d+)\/?$/);
+  const id=m?("merge:"+m[1]+"/"+m[2]+"/"+m[3]).toLowerCase():r.kind+":"+r.id;
+  if(seen.has(id))continue;seen.add(id);records.push({...r,actor:str(r.actor)||"(unknown author)"});
+ }
+ const coverage=new Map(arr(rec?.coverage).filter(c=>libs.has(c?.library)).map(c=>[c.library,c]));
+ return {libs,records,coverage,observedAt:str(rec?.observedAt)||str(reg?.observedAt),scope:str(rec?.scope)};
+}
+function counts(d,period="all",metric="merge"){
+ const now=Date.parse(d.observedAt),start=period==="2027"?Date.UTC(2027,0,1):["30","90"].includes(period)?now-Number(period)*86400000:-Infinity;
+ const matched=d.records.filter(r=>{
+  if(r.status!=="confirmed")return false;
+  if(r.kind!=="merge"||period==="all")return true;
+  const date=Date.parse(r.mergedAt);return Number.isFinite(date)&&date>=start;
+ });
+ const byLib=new Map([...d.libs].map(([id,l])=>[id,{id,name:l.name,merge:0,proof:0,review:0,reuse:0}]));
+ const byUser=new Map();
+ for(const r of matched){const l=byLib.get(r.library);l[r.kind]++;
+  if(r.actor==="[deleted]")continue;
+  const id=Number.isSafeInteger(r.actorId)?"id:"+r.actorId:r.actor.toLowerCase();if(!byUser.has(id))byUser.set(id,{id,name:r.actor,merge:0,proof:0,review:0,reuse:0,latest:""});
+  const user=byUser.get(id);user[r.kind]++;if((r.mergedAt||"")>user.latest){user.name=r.actor;user.latest=r.mergedAt}
+ }
+ const rank=m=>[...m.values()].sort((a,b)=>b[metric]-a[metric]||a.name.localeCompare(b.name));
+ return {libraries:rank(byLib),users:rank(byUser),matched};
+}
+const api={normalize,counts,safeURL};if(typeof module!=="undefined"&&module.exports)module.exports=api;
+if(!root.document)return;
+const $=id=>document.getElementById(id), el=(tag,t,cls)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e;};
+const link=(label,url)=>{const u=safeURL(url)||(/^[\w.-]+\/[\w.-]+$/.test(str(url))?safeURL("https://github.com/"+url):null);if(!u)return el("span",label);const a=el("a",label);a.href=u;return a};
+const replace=(id,...children)=>$(id).replaceChildren(...children);
+const text=(id,v)=>{$(id).textContent=v};
+let data=normalize({},{}),selection=null,summary=null,rawLoaded=false,rawBusy=false;
+function options(id,values){const s=$(id);while(s.options.length>1)s.remove(1);for(const value of [...new Set(values.filter(Boolean))].sort()){const o=el("option",value);o.value=value;s.append(o)}}
+function edges(){return [...data.libs.values()].flatMap(l=>l.links.filter(e=>data.libs.has(e?.target)&&(!$("kind").value||e.kind===$("kind").value)).map(e=>({...e,from:l.id})))}
+function select(id){selection=id;drawGalaxy();}
+function details(id){
+ const l=data.libs.get(id);if(!l){replace("detail",el("p","SELECT A STAR","eyebrow"),el("h3","Discover a library"),el("p","Inspect its published scope, source pin and recorded relationships."));return;}
+ const ds=[el("p",l.domain||"Library","eyebrow"),el("h3",l.name),el("span",l.status||"Status not recorded","badge"),el("p",l.description||"No description recorded."),el("p",l.scope||"No scope supplied."),el("p","Source pin: "+(l.head||"not recorded"))];
+ const ext=el("p");ext.append(link("Repository ↗",l.repo)," · ",link("Website ↗",l.site));ds.push(ext);
+ const related=edges().filter(e=>e.from===id||e.target===id);
+ ds.push(el("h4","Recorded links ("+related.length+")"));const ul=el("ul");for(const e of related){const other=data.libs.get(e.from===id?e.target:e.from);const li=el("li");li.append(link(other.name,other.repo)," · ",str(e.kind)||"link"," · ",link("source",e.source));ul.append(li)}if(!related.length)ul.append(el("li","No matching recorded links."));ds.push(ul);
+ const close=el("button","Clear selection");close.addEventListener("click",()=>select(null));ds.push(close);replace("detail",...ds);
+}
+function drawGalaxy(){
+ const query=$("search").value.toLowerCase(),domain=$("domain").value;
+ const ls=[...data.libs.values()].filter(l=>(!domain||l.domain===domain)&&[l.id,l.name,l.domain,l.repo,l.description].join(" ").toLowerCase().includes(query)).sort((a,b)=>a.name.localeCompare(b.name));
+ const ids=new Set(ls.map(l=>l.id));if(selection&&!ids.has(selection))selection=null;
+ const es=edges().filter(e=>ids.has(e.from)&&ids.has(e.target)),related=new Set(es.filter(e=>e.from===selection||e.target===selection).flatMap(e=>[e.from,e.target]));
+ const graph=$("graph");graph.replaceChildren();
+ const svg=(tag,attrs)=>{let e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e};
+ const pos=new Map();
+ for(let i=0;i<ls.length;i++){const a=2*Math.PI*i/Math.max(1,ls.length)-Math.PI/2;const ring=ls.length>14?(i%2?1:.58):1;pos.set(ls[i].id,[480+Math.cos(a)*340*ring,310+Math.sin(a)*220*ring]);}
+ for(const e of es){const a=pos.get(e.from),b=pos.get(e.target);graph.append(svg("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:"edge"+(selection&&e.from!==selection&&e.target!==selection?" dim":"")}))}
+ for(const l of ls){const [x,y]=pos.get(l.id),g=svg("g",{class:"star"+(selection===l.id?" selected":related.has(l.id)?" connect":selection?" dim":""),tabindex:"0",role:"button","aria-label":"Select "+l.name,"aria-pressed":String(selection===l.id)});g.append(svg("circle",{cx:x,cy:y,r:18}));let t=svg("text",{x,y:y+38,"text-anchor":"middle"});t.textContent=l.name;g.append(t);g.addEventListener("click",()=>select(l.id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(l.id);const next=[...graph.querySelectorAll("g")].find(n=>n.getAttribute("aria-label")==="Select "+l.name);next?.focus()}});graph.append(g)}
+ if(!ls.length){const t=svg("text",{x:480,y:310,"text-anchor":"middle",fill:"#a8b8d2","font-size":"22"});t.textContent="No matching libraries";graph.append(t)}
+ text("mapcount",ls.length+" stars · "+es.length+" links");text("filterStatus",ls.length+" of "+data.libs.size+" libraries shown.");
+ const cards=ls.map(l=>{const a=el("article",null,selection===l.id?"active":""),b=el("button",l.name);b.addEventListener("click",()=>{select(l.id);$("detail").scrollIntoView({block:"nearest",behavior:"instant"})});a.append(el("span",l.domain||"Unclassified","badge"),el("h3").appendChild(b).parentElement,el("p",l.description||"Description unavailable"),link("Repository ↗",l.repo));return a});replace("cards",...(cards.length?cards:[el("p","No matching entries.","empty")]));details(selection);
+}
+function drawBoards(){
+ const metric=$("metric").value,period=$("period").value,q=$("evidenceSearch").value.toLowerCase();let result=counts(data,period,metric);
+ if(summary&&!rawLoaded&&metric==="merge"&&period==="all"){const row=(id,name,count)=>({id,name,merge:count,proof:null,review:null,reuse:null});const m=new Map(arr(summary.libraries).map(x=>[x.library,x.count]));result={libraries:[...data.libs.values()].map(l=>row(l.id,l.name,m.get(l.id)||0)).sort((a,b)=>b.merge-a.merge||a.name.localeCompare(b.name)),users:arr(summary.users).map(u=>row(u.actor,u.actor,u.count)).sort((a,b)=>b.merge-a.merge||a.name.localeCompare(b.name)),matched:[]};}
+ if(!rawLoaded&&(metric!=="merge"||period!=="all"||!summary)){replace("libraryBoard",el("p","Load full receipts for this filter.","empty"));replace("userBoard",el("p","Load full receipts for this filter.","empty"));const b=el("button",rawBusy?"Loading…":"Load full receipts");b.disabled=rawBusy;b.addEventListener("click",loadRaw);replace("ledger",b);return;}
+ const cols=["merge","proof","review","reuse"];
+ const labels={merge:"Merges",proof:"Proofs",review:"Reviews",reuse:"Reuse"};
+ const covers=[...data.libs.keys()].map(id=>data.coverage.get(id)?.status||"unknown");
+ const complete=covers.length&&covers.every(x=>x==="complete");
+ function table(rows,library){
+  const w=el("div",null,"tablewrap"),t=el("table"),head=el("thead"),hr=el("tr"),body=el("tbody");
+  for(const c of [library?"Library":"Author",...cols,...(library?["Coverage"]:[])])hr.append(el("th",labels[c]||c));head.append(hr);
+  const filtered=rows.filter(r=>r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q));
+  for(const row of filtered){const tr=el("tr");tr.append(el("td",row.name));for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",data.coverage.get(row.id)?.status||"unknown"));body.append(tr)}
+  t.append(head,body);w.append(t);return filtered.length?w:el("p","No matching confirmed evidence.","empty");
+ }
+ replace("libraryBoard",table(result.libraries,true));replace("userBoard",table(result.users,false),el("p",complete?"All indexed libraries report complete merge coverage.":"Partial coverage: contributor totals are observed counts only.","status"));
+ const confirmed=new Set(result.matched.map(r=>r.kind+":"+r.id));
+ if(!rawLoaded){const loadButton=el("button",rawBusy?"Loading full receipt ledger…":"Load full receipt ledger");loadButton.disabled=rawBusy;loadButton.addEventListener("click",loadRaw);replace("ledger",el("p","The compact all-time leaderboard is loaded separately to save bandwidth. Load individual evidence on demand."),loadButton);return;}
+ const rows=data.records.filter(r=>(confirmed.has(r.kind+":"+r.id)||($("pending").checked&&r.status==="pending"))&&[r.actor,r.library,r.artifact,r.kind].join(" ").toLowerCase().includes(q));
+ const nodes=rows.slice(0,100).map(r=>{let a=el("article",null,"receipt"),s=el("div");s.append(link(r.artifact||r.id,r.url),el("small",r.library+" · "+r.actor+" · "+r.kind+(r.mergedAt?" · "+r.mergedAt.slice(0,10):"")));a.append(s,el("span",r.status,"badge"));return a});replace("ledger",el("p",rows.length+" matching receipt(s) · showing at most 100; full data in receipts JSON."),...(nodes.length?nodes:[el("p","No matching evidence.","empty")]));
+}
+async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
+ async function boot(){
+ const loaded=await Promise.allSettled(["registry.json","leaderboard.json"].map(async f=>{let r=await fetch("./"+f);if(!r.ok)throw Error(r.status);return r.json()}));
+ const good=loaded.map(x=>x.status==="fulfilled"&&x.value?.schemaVersion===1);
+ summary=good[1]?loaded[1].value:null;data=normalize(good[0]?loaded[0].value:{},summary||{});
+ const total=counts(data);
+ text("libCount",good[0]?data.libs.size:"—");text("reuseCount",good[0]&&good[1]?(summary?.totals?.records??"—"):"—");text("peopleCount",good[0]&&good[1]?(summary?.totals?.users??"—"):"—");
+ text("dataStatus",good.every(Boolean)?"Observed "+(data.observedAt||"date unavailable")+" · indexed public evidence":"Some public data could not be loaded. Missing data is not zero activity; open JSON links or retry online.");
+ text("scope",(data.scope||"Coverage is limited to indexed records.")+" Absence of a receipt does not establish absence of activity.");
+ options("domain",[...data.libs.values()].map(l=>l.domain));options("kind",edges().map(e=>e.kind));drawGalaxy();drawBoards();
+}
+for(const id of ["search","domain","kind"])$(id).addEventListener("input",drawGalaxy);
+for(const id of ["metric","period","evidenceSearch","pending"])$(id).addEventListener("input",()=>{if(!rawLoaded&&($("metric").value!=="merge"||$("period").value!=="all"||$("pending").checked))loadRaw();else drawBoards()});
+$("reset").addEventListener("click",()=>{$("search").value="";$("domain").value="";$("kind").value="";select(null)});
+boot();
+})(typeof globalThis!=="undefined"?globalThis:this);

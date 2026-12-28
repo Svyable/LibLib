@@ -1,0 +1,1021 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-28T21:36:40Z",
+  "scope": "50-repository pilot; curated seed and verified Lean-toolchain expansion. Public project index, not membership or affiliation.",
+  "libraries": [
+    {
+      "id": "lean",
+      "name": "Lean",
+      "domain": "Proof assistant",
+      "repo": "leanprover/lean4",
+      "branch": "master",
+      "site": "https://lean-lang.org/",
+      "description": "Lean language and kernel foundations.",
+      "head": "c9214f51d67055fb07d1501b37826e56ea5a5aea",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": []
+    },
+    {
+      "id": "mathlib",
+      "name": "Mathlib",
+      "domain": "Mathematics",
+      "repo": "leanprover-community/mathlib4",
+      "branch": "master",
+      "site": "https://leanprover-community.github.io/mathlib4_docs/",
+      "description": "General mathematical library.",
+      "head": "7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "tauceti",
+      "name": "Tau Ceti",
+      "domain": "Mathematics",
+      "repo": "TauCetiProject/TauCeti",
+      "branch": "main",
+      "site": "https://taucetiproject.org/",
+      "description": "AI-authored mathematics library with human-directed roadmaps.",
+      "head": "14737300615988e4a23e528695ecfb9b40c5c189",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "mel",
+      "name": "MathEconLib",
+      "domain": "Economics",
+      "repo": "matheconlib/matheconlib",
+      "branch": "main",
+      "site": "https://mathecon.dev/",
+      "description": "Formal economics, econometrics and decision theory.",
+      "head": "c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "physlib",
+      "name": "Physlib",
+      "domain": "Physics",
+      "repo": "leanprover-community/physlib",
+      "branch": "master",
+      "site": "https://leanprover-community.github.io/physlib/",
+      "description": "Formal physics.",
+      "head": "f79323bc21514ec27a5cb6aaebcf93b1109a7286",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "formalchem",
+      "name": "FormalChem",
+      "domain": "Chemistry",
+      "repo": "FormalChem/FormalChem",
+      "branch": "main",
+      "site": "https://formalchem.github.io/",
+      "description": "Chemistry and chemical engineering.",
+      "head": "1a355a93e469f271d230b3289f8fc8bc3443cdbe",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "englib",
+      "name": "Englib",
+      "domain": "Engineering",
+      "repo": "englib-community/Englib",
+      "branch": "main",
+      "site": null,
+      "description": "Formal engineering.",
+      "head": "dff6bcf5beeb4f705fc55b147148c5be94073347",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "physlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "fc",
+      "name": "Formal Conjectures",
+      "domain": "Mathematics",
+      "repo": "google-deepmind/formal-conjectures",
+      "branch": "main",
+      "site": null,
+      "description": "Formal statements and proofs of mathematical conjectures.",
+      "head": "eaef1164e46409d504791834b49da8428f8b0db0",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        {
+          "target": "tauceti",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "ecolib",
+      "name": "EcoLib",
+      "domain": "Ecology",
+      "repo": "jdhart81/ecolib",
+      "branch": "main",
+      "site": null,
+      "description": "Ecological and mathematical modeling.",
+      "head": "fb6de7a1eb28086769efd61b5428ddbc86bcb422",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "agri",
+      "name": "AgriLib",
+      "domain": "Agriculture",
+      "repo": "Svyable/AgriLib",
+      "branch": "main",
+      "site": "https://svyable.github.io/AgriLib/",
+      "description": "Verified agriculture, food and resource allocation.",
+      "head": "7adcd63af480e87ea97c71f05cc01665b229bcf0",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": [
+        {
+          "target": "mathlib",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--leansearchclient",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--import-graph",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--proofwidgets4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--aesop",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--quote4",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        },
+        {
+          "target": "leanprover-community--batteries",
+          "kind": "manifest dependency (direct or transitive)",
+          "source": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "wave",
+      "name": "WaveLib",
+      "domain": "Waves and signals",
+      "repo": "Svyable/WaveLib",
+      "branch": "main",
+      "site": "https://svyable.github.io/WaveLib/",
+      "description": "Verified signal and waveform mathematics.",
+      "head": "b29101042fda68207d9e6bca3198b7c1a245df94",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": []
+    },
+    {
+      "id": "energy",
+      "name": "EnergyLib",
+      "domain": "Energy",
+      "repo": "Svyable/EnergyLib",
+      "branch": "main",
+      "site": "https://svyable.github.io/EnergyLib/",
+      "description": "Verified energy planning and storage.",
+      "head": "63b36bfaf49718797c94c5d0d41e1a31339f811a",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": []
+    },
+    {
+      "id": "sb",
+      "name": "Snowball",
+      "domain": "Research methods",
+      "repo": "Svyable/snowball",
+      "branch": "main",
+      "site": "https://svyable.github.io/snowball/",
+      "description": "Reusable research and contribution procedures.",
+      "head": "90f02872a8b5efb2bec7067117cdf9596affb210",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": []
+    },
+    {
+      "id": "lc",
+      "name": "Lightcone",
+      "domain": "Research evidence",
+      "repo": "Svyable/lightcone",
+      "branch": "main",
+      "site": "https://svyable.github.io/lightcone/",
+      "description": "Evidence-backed research map.",
+      "head": "7eb4ccbaec6a5904791e08c0f3c49739f0b3084a",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": []
+    },
+    {
+      "id": "liblib",
+      "name": "LibLib",
+      "domain": "Meta-library",
+      "repo": "Svyable/LibLib",
+      "branch": "main",
+      "site": "https://svyable.github.io/LibLib/",
+      "description": "Federated public contribution index.",
+      "head": "57d6b785be81c744c32e21f435d9032ced2e085f",
+      "status": "observed",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "links": []
+    },
+    {
+      "id": "openai--navierstokesandeuler",
+      "name": "NavierStokesAndEuler",
+      "domain": "Mathematics and formal research",
+      "repo": "openai/NavierStokesAndEuler",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "toolchain": "leanprover/lean4:v4.34.0-rc2",
+      "links": []
+    },
+    {
+      "id": "teorth--analysis",
+      "name": "analysis",
+      "domain": "Mathematics and formal research",
+      "repo": "teorth/analysis",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "d0955f4070c4bcafe0d938930c5dbb4913fea045",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--riemann-hypothesis",
+      "name": "riemann-hypothesis",
+      "domain": "Mathematics and formal research",
+      "repo": "leanprover-community/riemann-hypothesis",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "cd181234705059a5719c24808d66945e79a23cab",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "google-deepmind--formal-papers",
+      "name": "formal-papers",
+      "domain": "Mathematics and formal research",
+      "repo": "google-deepmind/formal-papers",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "links": []
+    },
+    {
+      "id": "anthropics--fermats-last-theorem",
+      "name": "fermats-last-theorem",
+      "domain": "Mathematics and formal research",
+      "repo": "anthropics/fermats-last-theorem",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "links": []
+    },
+    {
+      "id": "imperialcollegelondon--flt",
+      "name": "FLT",
+      "domain": "Mathematics and formal research",
+      "repo": "ImperialCollegeLondon/FLT",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "86225c8a025d5407116db2fa120845c56600b885",
+      "toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "links": []
+    },
+    {
+      "id": "leanprover--cslib",
+      "name": "cslib",
+      "domain": "Computing and engineering",
+      "repo": "leanprover/cslib",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "9d63f629c8129f3b49ff88e8a5c4facebc90add8",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "cocosgt--riemann-hypothesis-lean",
+      "name": "riemann-hypothesis-lean",
+      "domain": "Mathematics and formal research",
+      "repo": "CocoSgt/riemann-hypothesis-lean",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "links": []
+    },
+    {
+      "id": "teorth--equational_theories",
+      "name": "equational_theories",
+      "domain": "Mathematics and formal research",
+      "repo": "teorth/equational_theories",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "c680a76783d26778c910823416cc40a48df7518d",
+      "toolchain": "leanprover/lean4:v4.29.1",
+      "links": []
+    },
+    {
+      "id": "lecopivo--scilean",
+      "name": "SciLean",
+      "domain": "Computing and engineering",
+      "repo": "lecopivo/SciLean",
+      "branch": "master",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "587126a7fa3ae36eedf92b4e997bbd9046f99397",
+      "toolchain": "leanprover/lean4:v4.28.0-rc1",
+      "links": []
+    },
+    {
+      "id": "verse-lab--veil",
+      "name": "veil",
+      "domain": "Computing and engineering",
+      "repo": "verse-lab/veil",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "c9e0439e03bba55397980be338b44bcf860fc591",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--batteries",
+      "name": "batteries",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover-community/batteries",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "22e7ff97d04609a39a33522f3057e47acc38d8c7",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "leanprover--verso",
+      "name": "verso",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover/verso",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "95df61b455b669bba319f2b0600dfbae8c47fe79",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--nng4",
+      "name": "NNG4",
+      "domain": "Education",
+      "repo": "leanprover-community/NNG4",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "7d84b801ceb2e768adedd185b3bda8d0130f0cb6",
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--aesop",
+      "name": "aesop",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover-community/aesop",
+      "branch": "master",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "f87ccd51e281863b9c2122609584fed4e6146ead",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "google-deepmind--code-verification",
+      "name": "code-verification",
+      "domain": "Computing and engineering",
+      "repo": "google-deepmind/code-verification",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "af5086ea93b3b41e989462d01991333ff78d5553",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "links": []
+    },
+    {
+      "id": "tensorlean--tensorlean",
+      "name": "TensorLean",
+      "domain": "Computing and engineering",
+      "repo": "TensorLean/TensorLean",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "9e72a2f8a763e410353cc1ab537e39fb25d50d6a",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "links": []
+    },
+    {
+      "id": "verified-zkevm--arklib",
+      "name": "ArkLib",
+      "domain": "Computing and engineering",
+      "repo": "Verified-zkEVM/ArkLib",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "5ef00c63169a9e5a51afcc72930b8eefc8a1a5cc",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "links": []
+    },
+    {
+      "id": "google-deepmind--alphaproof-nexus-results",
+      "name": "alphaproof-nexus-results",
+      "domain": "Mathematics and formal research",
+      "repo": "google-deepmind/alphaproof-nexus-results",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "0647711a71183c1ea492ad60860776617ce1ea88",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "links": []
+    },
+    {
+      "id": "strata-org--strata",
+      "name": "Strata",
+      "domain": "Computing and engineering",
+      "repo": "strata-org/Strata",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "202143c3fcdc929a08183b44a71bfb0f63da8dfd",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "links": []
+    },
+    {
+      "id": "ufmg-smite--lean-smt",
+      "name": "lean-smt",
+      "domain": "Computing and engineering",
+      "repo": "ufmg-smite/lean-smt",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "412049cbdcb2c2c099462254dcecb7b7ae20d55e",
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "links": []
+    },
+    {
+      "id": "math-inc--strongpnt",
+      "name": "strongpnt",
+      "domain": "Mathematics and formal research",
+      "repo": "math-inc/strongpnt",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "2f5835c322314f55f1026ec2f139d704b7c45c69",
+      "toolchain": "leanprover/lean4:v4.21.0",
+      "links": []
+    },
+    {
+      "id": "nyxfoundation--nyxis",
+      "name": "nyxis",
+      "domain": "Mathematics and formal research",
+      "repo": "NyxFoundation/nyxis",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "21284f9cd4fa76e85eb98d13fedc08897961e677",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "links": []
+    },
+    {
+      "id": "formalizedformallogic--foundation",
+      "name": "Foundation",
+      "domain": "Mathematics and formal research",
+      "repo": "FormalizedFormalLogic/Foundation",
+      "branch": "master",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "89dd1fd6292803770184e2ba6c4dc6af65bcbef9",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "links": []
+    },
+    {
+      "id": "digama0--lean4lean",
+      "name": "lean4lean",
+      "domain": "Lean infrastructure",
+      "repo": "digama0/lean4lean",
+      "branch": "master",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "links": []
+    },
+    {
+      "id": "opencompl--lean-mlir",
+      "name": "lean-mlir",
+      "domain": "Computing and engineering",
+      "repo": "opencompl/lean-mlir",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "b8c4a771319a044854a4bbb49b8821381ef86ff8",
+      "toolchain": "leanprover/lean4:nightly-2025-12-01",
+      "links": []
+    },
+    {
+      "id": "konne88--functorio",
+      "name": "functorio",
+      "domain": "Mathematics and formal research",
+      "repo": "konne88/functorio",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "d4d09d0c7ee9d76eedf852b322022a979ec7063f",
+      "toolchain": "leanprover/lean4:v4.20.1",
+      "links": []
+    },
+    {
+      "id": "lean-dojo--torchlean",
+      "name": "TorchLean",
+      "domain": "Computing and engineering",
+      "repo": "lean-dojo/TorchLean",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "4da8d63bb7072b85f0b76188a965ed9668245e76",
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--lean4-metaprogramming-book",
+      "name": "lean4-metaprogramming-book",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover-community/lean4-metaprogramming-book",
+      "branch": "master",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "18a66e4be88057e930dc7c0cc65da9d0a1d99fb2",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "lean-dojo--leancopilot",
+      "name": "LeanCopilot",
+      "domain": "Lean infrastructure",
+      "repo": "lean-dojo/LeanCopilot",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "4e12e03b20a97a65a595c8a68770ec7f1c308665",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "links": []
+    },
+    {
+      "id": "lean-dojo--leandojo",
+      "name": "LeanDojo",
+      "domain": "Lean infrastructure",
+      "repo": "lean-dojo/LeanDojo",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "7a9f600b250a89a62e991c05ffe81ba033018e6e",
+      "toolchain": "leanprover/lean4:v4.20.0",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--leansearchclient",
+      "name": "LeanSearchClient",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover-community/LeanSearchClient",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "a80446b3b976e4057d01185d727bfe095cdd2ee5",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--proofwidgets4",
+      "name": "ProofWidgets4",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover-community/ProofWidgets4",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "1e899575261fdacba2dfae571817964af264aee9",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--quote4",
+      "name": "quote4",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover-community/quote4",
+      "branch": "master",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "8fd9207ab2d145907fc9e34d772fe56a188c195f",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    },
+    {
+      "id": "leanprover-community--import-graph",
+      "name": "import-graph",
+      "domain": "Lean infrastructure",
+      "repo": "leanprover-community/import-graph",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project with a public root toolchain at the observed revision.",
+      "scope": "Public GitHub merged pull requests, all base branches",
+      "status": "observed",
+      "head": "f056aa77bfb9d33973444dc50bde42e58afbdc39",
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "links": []
+    }
+  ]
+}

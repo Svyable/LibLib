@@ -1,2 +1,21 @@
 # LibLib
-The library of libraries: federated formal knowledge, interoperable Lean evidence, and discovery for the public good.
+
+**The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
+
+[Explore the galaxy](https://svyable.github.io/LibLib/) · [Registry](docs/registry.json) · [LibLicense](LIBLICENSE.md) · [Snowball](https://github.com/Svyable/snowball) · [Lightcone](https://github.com/Svyable/lightcone)
+
+## First mission: 50/100
+
+The first registry covers 50 distinct public repositories. At 50, audit pagination, coverage, duplicates, author identity, UI performance and ranking conservation before expanding to 100 and then hundreds. Each repository is pinned to an observed public revision. Registry membership is not endorsement, collaboration, project ownership or a claim of proof.
+
+The existing repositories remain independent. LibLib stores public PR metadata only, deduplicating by repository and PR number. GitHub author IDs join renamed accounts where available. All base branches are included, and a merged PR counts once irrespective of commit count. Raw activity ranking is not a claim of scientific quality, proof validity, contribution credit beyond PR authorship, or maintainer status. Deleted authors are included in repository totals but not ranked as a person. For a proof, require an exact statement, source revision, toolchain/dependencies, independent kernel replay, standard-only axiom audit, and exact-head CI. A formal receipt model is a separate work stream.
+
+## Data and reproducibility
+
+- `docs/registry.json`: curated seed plus Lean toolchain-verified repository expansion. Manifest links are observed direct-or-transitive package entries, not inferred theorem-level dependencies.
+- `scripts/ingest.mjs`: public closed-PR pagination, includes merged only. First crawl or resumed history uses creation order; subsequent refreshes use an overlapping update watermark. Bounded concurrency/rate/time budgets and explicit partial or unavailable coverage. Complete denotes a finished API traversal, not immutable real-time completeness; late changes can appear in the next refresh.
+- Deployed `receipts.json`: all observed receipts with canonical source URLs, per-repository coverage and timestamps.
+- Deployed `leaderboard.json`: compact rollups, derived from the same receipts. No extra service, no credential exposed, no source-history rewrites.
+- `node --test scripts/ingest.test.mjs docs/tests/evidence.cjs` verifies dedup, history continuation, rate/error coverage, stable author identity and ranking conservation.
+
+The public Pages artifact is refreshed on main changes, manual dispatch and an hourly scheduled run. Never confuse an unavailable feed with zero contributions; audit exact records before making claims. Respect all source licenses and contribution rules.
