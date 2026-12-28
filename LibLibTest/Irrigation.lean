@@ -55,6 +55,6 @@ theorem missing_storage_replay :
   have bad := (hasRequiredEvidence_iff _ _).mpr h.2.2.2
   exact (by decide : hasRequiredEvidence
     (merge (localChecks pump) [claim storage .build, claim storage .standardAxiomAudit])
-    directUse.edge ≠ true) bad
+    directUse.edge.callee ≠ true) bad
 
 end LibLibTest.Irrigation
