@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: 0BSD
+name: LibLib public registry and Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: liblib-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test merge ingestion and interface
+        run: |
+          node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs docs/tests/evidence.cjs
+          node --check docs/galaxy.js
+          node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
+      - name: Generate public Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p _site
+          cp -R docs/. _site/
+          rm -rf _site/tests
+      - name: Capture canonical Mathlib commit history (no working tree)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          if timeout 180 git clone --quiet --filter=tree:0 --no-checkout --single-branch --branch master --no-tags https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib-history"; then
+            git -C "$RUNNER_TEMP/mathlib-history" log --first-parent --format='%H%x09%ct%x09%s' > "$RUNNER_TEMP/mathlib-history.tsv"
+            echo "MATHLIB_HISTORY_HEAD=$(git -C "$RUNNER_TEMP/mathlib-history" rev-parse HEAD)" >> "$GITHUB_ENV"
+          else
+            echo "Mathlib canonical history unavailable; coverage will remain partial."
+          fi
+      - name: Ingest public merged PRs
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATHLIB_HISTORY: ${{ runner.temp }}/mathlib-history.tsv
+          PREVIOUS_RECEIPTS_URL: https://svyable.github.io/LibLib/receipts.json
+        run: node scripts/ingest.mjs docs/registry.json _site
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
