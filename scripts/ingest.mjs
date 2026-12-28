@@ -32,29 +32,33 @@ export async function collectRepo({lib,prior=[],previous=null,readPage,observedA
  const isMathlib=lib.repo.toLowerCase()==='leanprover-community/mathlib4',strategyVersion=isMathlib?'native-and-bors-v1':'native-v1';
  // A native-only complete watermark cannot certify a combined Bors history.
  if(isMathlib&&previous?.strategyVersion!==strategyVersion)previous=null;
- const watermark=previous?.lastCompleteAt;
+ // Old partial snapshots recorded a count but not unresolved PR identities. Do not silently clear them.
+ if(previous?.unresolvedBors>0&&!Array.isArray(previous.unresolvedExternalIds))previous=null;
+ const watermark=previous?.lastTraversalAt??previous?.lastCompleteAt;
  // Re-read 48 hours of overlap. A partial initial scan is never treated as a full history.
  const since=Number.isFinite(ms(watermark))&&ms(watermark)<=ms(observedAt)?ms(watermark)-48*3600*1000:null;
  const resuming=since===null&&previous?.mode==='full'&&Number.isSafeInteger(previous?.nextPage)&&previous.nextPage>1&&!previous?.malformed;
  const scanStartedAt=resuming&&Number.isFinite(ms(previous.scanStartedAt))?previous.scanStartedAt:observedAt;
  const firstPage=resuming?Math.max(1,previous.nextPage-2):1;
- let done=false,malformed=false,pages=0,error=null,nextPage=firstPage,unresolvedBors=0;
+ let done=false,malformed=false,pages=0,error=null,nextPage=firstPage;
+ const unresolved=new Set((since!==null||resuming)?(previous?.unresolvedExternalIds??[]):[]);
  for(let page=firstPage;page<firstPage+maxPages;page++){
   let batch;try{batch=await readPage({page,sort:since===null?'created':'updated',direction:since===null?'asc':'desc'});if(!Array.isArray(batch))throw Error('Bad response')}catch(e){error=String(e.message).slice(0,200);break}
   pages++;nextPage=page+1;
   for(const raw of batch){try{
    let r=receipt(lib,raw,observedAt);
-   if(r){r.mergeEvidence='github-native';records.set(r.id,r);continue}
+   if(r){r.mergeEvidence='github-native';records.set(r.id,r);unresolved.delete(raw.number);continue}
    if(isMathlib){const match=matchBors(lib,raw,borsHistory,observedAt);
-    if(match?.unresolved){unresolvedBors++;continue}
-    if(match){r=receipt(lib,{...raw,merged_at:match.at,merge_commit_sha:match.commit},observedAt);if(r){r.mergeEvidence=match.method;r.commitUrl='https://github.com/'+lib.repo+'/commit/'+match.commit;records.set(r.id,r)}}
-   }else if(raw?.state==='closed'&&!raw?.merged_at&&/^\[Merged by Bors\]/.test(raw.title??''))unresolvedBors++;
+    if(match?.unresolved){unresolved.add(raw.number);continue}
+    if(match){r=receipt(lib,{...raw,merged_at:match.at,merge_commit_sha:match.commit},observedAt);if(r){r.mergeEvidence=match.method;r.commitUrl='https://github.com/'+lib.repo+'/commit/'+match.commit;records.set(r.id,r);unresolved.delete(raw.number)}}
+   }else if(raw?.state==='closed'&&!raw?.merged_at&&/^\[Merged by Bors\]/.test(raw.title??''))unresolved.add(raw.number);
   }catch{malformed=true}}
   if(batch.length<100||(since!==null&&batch.every(x=>Number.isFinite(ms(x.updated_at))&&ms(x.updated_at)<since))){done=true;break}
  }
- const complete=done&&!malformed&&!error&&!unresolvedBors&&(!isMathlib||borsHistory!==null);
+ const traversalComplete=done&&!malformed&&!error;const unresolvedBors=unresolved.size;
+ const complete=traversalComplete&&!unresolvedBors&&(!isMathlib||borsHistory!==null);
  const status=complete?'complete':records.size||pages?'partial':'unavailable';
- return {records:[...records.values()],coverage:{library:lib.id,status,observedAt,recordsCount:records.size,pages,lastCompleteAt:complete?(since===null?scanStartedAt:observedAt):watermark??null,mode:since===null?'full':'incremental',strategyVersion,scanStartedAt,nextPage:resuming&&!done?Math.max(previous.nextPage,nextPage):nextPage,malformed,unresolvedBors,canonicalHistoryHead:isMathlib?process.env.MATHLIB_HISTORY_HEAD??null:null,error:error??(malformed?'Malformed merged PR row':!done?'Page budget exhausted':isMathlib&&!borsHistory?'Canonical Mathlib history unavailable':unresolvedBors?'Unresolved external merge markers':null)}};
+ return {records:[...records.values()],coverage:{library:lib.id,status,observedAt,recordsCount:records.size,pages,lastCompleteAt:complete?(since===null?scanStartedAt:observedAt):previous?.lastCompleteAt??null,lastTraversalAt:traversalComplete?(since===null?scanStartedAt:observedAt):watermark??null,mode:since===null?'full':'incremental',strategyVersion,scanStartedAt,nextPage:resuming&&!done?Math.max(previous.nextPage,nextPage):nextPage,malformed,unresolvedBors,unresolvedExternalIds:[...unresolved].sort((a,b)=>a-b),canonicalHistoryHead:isMathlib?process.env.MATHLIB_HISTORY_HEAD??null:null,error:error??(malformed?'Malformed merged PR row':!done?'Page budget exhausted':isMathlib&&!borsHistory?'Canonical Mathlib history unavailable':unresolvedBors?'Unresolved external merge markers':null)}};
 }
 export function summarize(registry,records,coverage,observedAt){
  const counts=new Map(registry.libraries.map(l=>[l.id,{count:0,nativeCount:0,canonicalCount:0}])),actors=new Map(),seen=new Set();
@@ -100,3 +104,4 @@ async function main(){
  console.log('Coverage '+coverage.filter(x=>x.status==='complete').length+'/'+coverage.length+' complete; '+records.length+' observed merged PRs.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
+

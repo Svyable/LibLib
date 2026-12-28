@@ -16,3 +16,11 @@ test('Mathlib old native-only watermark forces full scan; actual Bors history ma
  assert.equal(x.records[0].mergeEvidence,'bors-canonical-history');assert.equal(x.records[0].mergeCommit,'c'.repeat(40));assert.equal(x.coverage.status,'complete');
  let y=await collectRepo({lib:m,observedAt:at,borsHistory:null,readPage:async()=>[b]});assert.equal(y.coverage.status,'partial');assert.equal(y.records.length,0);
 });
+
+test('unresolved external merge persists through successful incremental traversal and clears only on observed matched/native receipt',async()=>{
+ const m={id:'mathlib',repo:'leanprover-community/mathlib4'},title='A theorem',when='2026-12-27T00:00:00Z',b={...p,title:'[Merged by Bors] - '+title,state:'closed',base:{ref:'master'},merged_at:null,closed_at:when};
+ let x=await collectRepo({lib:m,observedAt:at,borsHistory:new Map(),readPage:async()=>[b]});assert.equal(x.coverage.status,'partial');assert.deepEqual(x.coverage.unresolvedExternalIds,[12]);assert.equal(x.coverage.lastTraversalAt,at);
+ let y=await collectRepo({lib:m,prior:x.records,previous:x.coverage,observedAt:'2026-12-28T01:00:00Z',borsHistory:new Map(),readPage:async a=>{assert.equal(a.sort,'updated');return []}});assert.equal(y.coverage.status,'partial');assert.equal(y.coverage.unresolvedBors,1);
+ let z=await collectRepo({lib:m,prior:y.records,previous:y.coverage,observedAt:'2026-12-28T02:00:00Z',borsHistory:new Map([[12,{commit:'c'.repeat(40),at:when,title}]]),readPage:async()=>[b]});assert.equal(z.coverage.status,'complete');assert.equal(z.coverage.unresolvedBors,0);assert.equal(z.records.length,1);
+});
+test('old count-only unresolved snapshot cannot fool a subsequent last-page scan',async()=>{const m={id:'mathlib',repo:'leanprover-community/mathlib4'};let r=await collectRepo({lib:m,previous:{strategyVersion:'native-and-bors-v1',unresolvedBors:2,mode:'full',nextPage:500,lastCompleteAt:null},observedAt:at,borsHistory:new Map(),readPage:async x=>{assert.equal(x.page,1);return []}});assert.equal(r.coverage.mode,'full')});
