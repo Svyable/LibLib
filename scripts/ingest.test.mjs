@@ -24,3 +24,11 @@ test('unresolved external merge persists through successful incremental traversa
  let z=await collectRepo({lib:m,prior:y.records,previous:y.coverage,observedAt:'2026-12-28T02:00:00Z',borsHistory:new Map([[12,{commit:'c'.repeat(40),at:when,title}]]),readPage:async()=>[b]});assert.equal(z.coverage.status,'complete');assert.equal(z.coverage.unresolvedBors,0);assert.equal(z.records.length,1);
 });
 test('old count-only unresolved snapshot cannot fool a subsequent last-page scan',async()=>{const m={id:'mathlib',repo:'leanprover-community/mathlib4'};let r=await collectRepo({lib:m,previous:{strategyVersion:'native-and-bors-v1',unresolvedBors:2,mode:'full',nextPage:500,lastCompleteAt:null},observedAt:at,borsHistory:new Map(),readPage:async x=>{assert.equal(x.page,1);return []}});assert.equal(r.coverage.mode,'full')});
+test('fork default, branch integration and canonical primary events stay distinct including missing base',()=>{
+ const f={id:'fork',repo:'Svyable/physlib',branch:'master',role:'fork'},r={id:'upstream',repo:'leanprover-community/physlib',branch:'master',role:'primary'},g={schemaVersion:1,libraries:[f,r]};
+ const a=receipt(f,{...p,base:{ref:'master'}},at),b=receipt(f,{...p,number:13,base:{ref:'research/stack'}},at),c=receipt(f,{...p,number:14},at),d=receipt(r,{...p,base:{ref:'master'}},at);
+ let s=summarize(g,[a,b,c,d,a],[],at),x=s.libraries.find(y=>y.library==='fork');
+ assert.deepEqual([x.count,x.defaultCount,x.otherBranchCount,x.unknownBaseCount],[3,1,1,1]);
+ assert.deepEqual([s.totals.records,s.totals.primaryRecords,s.totals.forkDefaultRecords,s.totals.forkOtherBranchRecords,s.totals.forkUnknownBaseRecords],[4,1,1,1,1]);
+ assert.deepEqual([s.users[0].primaryCount,s.users[0].forkDefaultCount,s.users[0].forkOtherBranchCount,s.users[0].forkUnknownBaseCount],[1,1,1,1]);
+});
