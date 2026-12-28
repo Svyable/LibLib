@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "observedAt": "2026-12-28T21:36:40Z",
-  "scope": "50-repository pilot; curated seed and verified Lean-toolchain expansion. Public project index, not membership or affiliation.",
+  "scope": "Curated tracked public repository index, not membership or affiliation. Discovery reservoir records remain separate.",
   "libraries": [
     {
       "id": "lean",
@@ -2145,6 +2145,34 @@
           "source": "https://github.com/Svyable/FormalChem"
         }
       ]
+    },
+    {
+      "id": "fraudlib",
+      "name": "FraudLib",
+      "domain": "Evidence integrity",
+      "repo": "Svyable/FraudLib",
+      "branch": "main",
+      "site": "https://svyable.github.io/FraudLib/",
+      "description": "Public reproducible statistical consistency and evidence-inference boundaries; no automated allegations or verdicts.",
+      "head": "cf99744c3cc8111a2b01b1d502029061dc70e905",
+      "status": "observed",
+      "role": "primary",
+      "scope": "Public native merged PR events, all base branches",
+      "links": []
+    },
+    {
+      "id": "tokenlib",
+      "name": "TokenLib",
+      "domain": "Knowledge representation",
+      "repo": "Svyable/TokenLib",
+      "branch": "main",
+      "site": "https://svyable.github.io/TokenLib/",
+      "description": "Typed semantic concept registry and verified finite interactions.",
+      "head": "0f7523dab8a0b570e930ba5289dcf6407ccc1c41",
+      "status": "observed",
+      "role": "primary",
+      "scope": "Public native merged PR events, all base branches",
+      "links": []
     }
   ]
 }
