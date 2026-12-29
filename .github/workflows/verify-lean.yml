@@ -47,3 +47,21 @@ jobs:
             bridge
       - name: Verify compiled downstream references
         run: FRAUDLIB_ROOT="$PWD/.fraudlib" bash checks/fraudlib.sh
+      - name: Check out the submitted feature-weight example at its pinned revision
+        uses: actions/checkout@v4
+        with:
+          repository: Svyable/matheconlib
+          ref: 98897c6c397a2b0b6e244d24bae380c08caa5220
+          path: .exemplar-source
+          persist-credentials: false
+          sparse-checkout: |
+            MathEconLibExamples/Decision
+      - name: Check feature-weight evidence and stale-key controls
+        run: |
+          set -euo pipefail
+          python3 checks/exemplar/check.py .exemplar-source
+          python3 checks/exemplar/panel.py
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:."
+          cd checks/exemplar
+          lean -DwarningAsError=true -o ExemplarLedger.olean ExemplarLedger.lean
+          leanchecker -v ExemplarLedger
