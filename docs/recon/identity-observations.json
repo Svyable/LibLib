@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "GitHub repository metadata observations",
-  "scope": "Bounded read-only snapshot; visibility, archive, fork and license classifier are observations, not live completeness, proof or license grant.",
+  "scope": "Two bounded read-only snapshots; all 50 pinned Rocq listings mapped to explicitly observed numeric IDs. Visibility, archive, branch, fork and license classifier are observations, not live completeness, proof or license grant.",
   "observedBetweenUTC": [
     "2026-12-29T03:25:29Z",
     "2026-12-29T03:28:21Z"
@@ -16,16 +16,40 @@
     "docs/recon/rocq-cohort.json": "9db3bed2afeb1d56437d95ed250fb39e6fa311f1"
   },
   "coverage": {
-    "attempted": 25,
-    "observed": 25,
+    "attempted": 50,
+    "observed": 50,
     "indexCohortCount": 50,
     "rawPublicAPI": 24,
-    "normalizedConnectorAPI": 1,
+    "normalizedConnectorAPI": 26,
     "knownTrackedSnapshotIds": 59,
     "observedStableIdCollisions": 0,
     "opaqueReservoirSourceNodes": 995,
-    "numericCollisionScope": "25 explicit observed numeric IDs and 59 prior explicit tracked snapshot IDs; no decoded global ID comparisons.",
-    "opaqueNodeCollisionScope": "Exact raw opaque node strings only where source metadata supplies them."
+    "numericCollisionScope": "50 explicit observed numeric IDs compared with each other and 59 prior explicit tracked snapshot IDs; no decoded node ID comparisons.",
+    "opaqueNodeCollisionScope": "Exact raw opaque node strings only where source metadata supplies them.",
+    "public": 50,
+    "archived": 3,
+    "canonicalChangesBeyondCase": 27,
+    "githubLicenseClassified": 21,
+    "githubLicenseUnknownOrUnclassified": 29,
+    "forkFlagsObserved": 24,
+    "batches": [
+      {
+        "count": 25,
+        "observedBetweenUTC": [
+          "2026-12-29T03:25:29Z",
+          "2026-12-29T03:28:21Z"
+        ],
+        "source": "1 normalized API response, 24 raw public API responses"
+      },
+      {
+        "count": 25,
+        "observedBetweenUTC": [
+          "2026-12-29T03:51:40Z",
+          "2026-12-29T03:52:10Z"
+        ],
+        "source": "25 normalized API responses; fork, node and license classifier not returned"
+      }
+    ]
   },
   "observations": [
     {
@@ -611,6 +635,581 @@
       "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-opam-website/coq-opam-website.1.0.0/opam",
       "indexLicenseLabels": [
         "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/cybele",
+      "canonical": "clarus/cybele",
+      "githubRepositoryId": "8411783",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/clarus/cybele",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-cybele/coq-cybele.1.3.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "clarus/io",
+      "canonical": "coq-io/io",
+      "githubRepositoryId": "30928357",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/coq-io/io",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-io/coq-io.2.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "clarus/io-evaluate",
+      "canonical": "coq-io/evaluate",
+      "githubRepositoryId": "32811934",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": true,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/coq-io/evaluate",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-io-evaluate/coq-io-evaluate.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "clarus/io-exception",
+      "canonical": "coq-io/exception",
+      "githubRepositoryId": "32695293",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": true,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/coq-io/exception",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-io-exception/coq-io-exception.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "clarus/io-list",
+      "canonical": "coq-io/list",
+      "githubRepositoryId": "32694747",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": true,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/coq-io/list",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-io-list/coq-io-list.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "clarus/io-system",
+      "canonical": "coq-io/system",
+      "githubRepositoryId": "30929191",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/coq-io/system",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-io-system/coq-io-system.2.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "clarus/io-system-ocaml",
+      "canonical": "coq-io/system-ocaml",
+      "githubRepositoryId": "31025792",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/coq-io/system-ocaml",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-io-system-ocaml/coq-io-system-ocaml.2.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/alea",
+      "canonical": "rocq-community/alea",
+      "githubRepositoryId": "212108420",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/alea",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-alea/coq-alea.8.11.0/opam",
+      "indexLicenseLabels": [
+        "LGPL-2.1-only"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/almost-full",
+      "canonical": "rocq-community/almost-full",
+      "githubRepositoryId": "239608933",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/almost-full",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-almost-full/coq-almost-full.8.12.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/apery",
+      "canonical": "rocq-community/apery",
+      "githubRepositoryId": "227214418",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/apery",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-mathcomp-apery/coq-mathcomp-apery.1.0.1/opam",
+      "indexLicenseLabels": [
+        "CECILL-C"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/autosubst",
+      "canonical": "rocq-community/autosubst",
+      "githubRepositoryId": "36807523",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/autosubst",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-autosubst/coq-autosubst.1.10/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/bits",
+      "canonical": "rocq-community/bits",
+      "githubRepositoryId": "43183138",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/bits",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-bits/coq-bits.1.0.0/opam",
+      "indexLicenseLabels": [
+        "Apache-2.0"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/chapar",
+      "canonical": "rocq-community/chapar",
+      "githubRepositoryId": "45560297",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/chapar",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-chapar/coq-chapar.8.10.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/comp-dec-modal",
+      "canonical": "rocq-community/comp-dec-modal",
+      "githubRepositoryId": "293567285",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/comp-dec-modal",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-comp-dec-modal/coq-comp-dec-modal.1.0/opam",
+      "indexLicenseLabels": [
+        "CECILL-B"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/coq-mmaps",
+      "canonical": "rocq-community/mmaps",
+      "githubRepositoryId": "52544387",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/mmaps",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-mmaps/coq-mmaps.1.0/opam",
+      "indexLicenseLabels": [
+        "LGPL-2.1-only"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/coqeal",
+      "canonical": "rocq-community/coqeal",
+      "githubRepositoryId": "16694745",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/coqeal",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-coqeal-refinements/coq-coqeal-refinements.0.9.1/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/coqffi",
+      "canonical": "rocq-community/coqffi",
+      "githubRepositoryId": "296642610",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "main",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/coqffi",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-coqffi/coq-coqffi.1.0.0~beta1/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/coqtail-math",
+      "canonical": "rocq-community/coqtail-math",
+      "githubRepositoryId": "303356036",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/coqtail-math",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-coqtail/coq-coqtail.8.11.2/opam",
+      "indexLicenseLabels": [
+        "LGPL-3.0-only"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/gaia",
+      "canonical": "rocq-community/gaia",
+      "githubRepositoryId": "286102273",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/gaia",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-gaia-numbers/coq-gaia-numbers.1.14/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/graph-theory",
+      "canonical": "rocq-community/graph-theory",
+      "githubRepositoryId": "250061406",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/graph-theory",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-graph-theory-planar/coq-graph-theory-planar.0.9.2/opam",
+      "indexLicenseLabels": [
+        "CECILL-B"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/hydra-battles",
+      "canonical": "rocq-community/hydra-battles",
+      "githubRepositoryId": "305692436",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/hydra-battles",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-addition-chains/coq-addition-chains.0.4/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/jmlcoq",
+      "canonical": "rocq-community/jmlcoq",
+      "githubRepositoryId": "238821391",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/jmlcoq",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-jmlcoq/coq-jmlcoq.8.12.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/regexp-brzozowski",
+      "canonical": "rocq-community/regexp-Brzozowski",
+      "githubRepositoryId": "25360604",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/regexp-Brzozowski",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-regexp-brzozowski/coq-regexp-brzozowski.1.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/reglang",
+      "canonical": "rocq-community/reglang",
+      "githubRepositoryId": "122990273",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/reglang",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-reglang/coq-reglang.1.0/opam",
+      "indexLicenseLabels": [
+        "CECILL-B"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
+      ]
+    },
+    {
+      "requested": "coq-community/trocq",
+      "canonical": "rocq-community/trocq",
+      "githubRepositoryId": "717137925",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/rocq-community/trocq",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-trocq-hott-examples/coq-trocq-hott-examples.0.2.0/opam",
+      "indexLicenseLabels": [
+        "LGPL-3.0-or-later"
+      ],
+      "observedBetweenUTC": [
+        "2026-12-29T03:51:40Z",
+        "2026-12-29T03:52:10Z"
       ]
     }
   ]
