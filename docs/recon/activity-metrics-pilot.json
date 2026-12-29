@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-29T04:57:08Z",
+  "scope": "Bounded pilot only. PR-reported commit occurrences, changed-file counts and diff line additions/deletions on selected native merged PRs, not unique authored commits, authored LOC, active lines or scientific/proof value. Primary and fork tracks kept separate. Missing fields remain null. Date is merge date, not individual commit date.",
+  "selection": {
+    "method": "Three returned is:merged, state closed, updated-desc search results per each of nine explicitly selected registered repositories; confirmed against individual PR details. Not the most recent merges by merge timestamp or a random sample. No Mathlib Bors synthetic receipts included.",
+    "repositories": [
+      "Svyable/AgriLib",
+      "Svyable/EnergyLib",
+      "Svyable/WaveLib",
+      "matheconlib/matheconlib",
+      "google-deepmind/formal-conjectures",
+      "leanprover/lean4",
+      "Svyable/matheconlib",
+      "Svyable/physlib",
+      "Svyable/formal-quantum-computation"
+    ],
+    "targetPerRepo": 3,
+    "searchCount": 9,
+    "detailsCount": 27,
+    "earliestMergedAt": "2026-12-26T10:28:10Z",
+    "latestMergedAt": "2026-12-29T04:37:34Z",
+    "registryBlob": "bb2094b1173504746c6294b0ae7e91199e166078"
+  },
+  "rows": [
+    {
+      "id": "svyable/agrilib#11",
+      "repo": "Svyable/AgriLib",
+      "library": "agri",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 11,
+      "url": "https://github.com/Svyable/AgriLib/pull/11",
+      "merged": true,
+      "mergedAt": "2026-12-29T02:52:51Z",
+      "head": "e05a08b3e3f884f37a69a58a3a77d0f7ade00bcd",
+      "mergeCommit": "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08",
+      "baseRef": "main",
+      "baseSha": "50f1daacc54bec1116784983c9367538f7cf2d99",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 1,
+      "prAdditions": 557,
+      "prDeletions": 18,
+      "prChangedFiles": 8,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/AgriLib/pulls/11"
+    },
+    {
+      "id": "svyable/agrilib#10",
+      "repo": "Svyable/AgriLib",
+      "library": "agri",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 10,
+      "url": "https://github.com/Svyable/AgriLib/pull/10",
+      "merged": true,
+      "mergedAt": "2026-12-29T02:47:06Z",
+      "head": "9f6ec257830e7fd3d17dc626ad1fa636b176da2d",
+      "mergeCommit": "50f1daacc54bec1116784983c9367538f7cf2d99",
+      "baseRef": "main",
+      "baseSha": "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 103,
+      "prDeletions": 40,
+      "prChangedFiles": 8,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/AgriLib/pulls/10"
+    },
+    {
+      "id": "svyable/agrilib#9",
+      "repo": "Svyable/AgriLib",
+      "library": "agri",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 9,
+      "url": "https://github.com/Svyable/AgriLib/pull/9",
+      "merged": true,
+      "mergedAt": "2026-12-29T02:44:38Z",
+      "head": "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+      "mergeCommit": "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+      "baseRef": "main",
+      "baseSha": "b765e5c2c71b7b624880f9b2ae8864be28bd8622",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 445,
+      "prDeletions": 2,
+      "prChangedFiles": 8,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/AgriLib/pulls/9"
+    },
+    {
+      "id": "svyable/energylib#21",
+      "repo": "Svyable/EnergyLib",
+      "library": "energy",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 21,
+      "url": "https://github.com/Svyable/EnergyLib/pull/21",
+      "merged": true,
+      "mergedAt": "2026-12-29T03:25:51Z",
+      "head": "7e9bea4922f09417d65aede4dc80d7619a0bc1a0",
+      "mergeCommit": "e9d1c4c5e7400694e8d0fe70ce8a71bac8f73c41",
+      "baseRef": "main",
+      "baseSha": "f378538b081a20c834515e28e7cf68866411a02a",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 2,
+      "prAdditions": 400,
+      "prDeletions": 0,
+      "prChangedFiles": 6,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/EnergyLib/pulls/21"
+    },
+    {
+      "id": "svyable/energylib#20",
+      "repo": "Svyable/EnergyLib",
+      "library": "energy",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 20,
+      "url": "https://github.com/Svyable/EnergyLib/pull/20",
+      "merged": true,
+      "mergedAt": "2026-12-29T03:09:05Z",
+      "head": "df00e24f121e575871d8e09e9f33163ec7cefd66",
+      "mergeCommit": "f378538b081a20c834515e28e7cf68866411a02a",
+      "baseRef": "main",
+      "baseSha": "037efac1e96595ceaa0d66d94bd2e715cd046350",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 547,
+      "prDeletions": 0,
+      "prChangedFiles": 7,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/EnergyLib/pulls/20"
+    },
+    {
+      "id": "svyable/energylib#19",
+      "repo": "Svyable/EnergyLib",
+      "library": "energy",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 19,
+      "url": "https://github.com/Svyable/EnergyLib/pull/19",
+      "merged": true,
+      "mergedAt": "2026-12-29T02:44:42Z",
+      "head": "afcc399ef3de0edb00943a490ee1cc7be1a0fcd4",
+      "mergeCommit": "037efac1e96595ceaa0d66d94bd2e715cd046350",
+      "baseRef": "main",
+      "baseSha": "b1e1680cfc382751cb25346a75e6b1235dc809b9",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 1,
+      "prAdditions": 168,
+      "prDeletions": 0,
+      "prChangedFiles": 3,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/EnergyLib/pulls/19"
+    },
+    {
+      "id": "svyable/wavelib#16",
+      "repo": "Svyable/WaveLib",
+      "library": "wave",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 16,
+      "url": "https://github.com/Svyable/WaveLib/pull/16",
+      "merged": true,
+      "mergedAt": "2026-12-29T04:09:00Z",
+      "head": "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+      "mergeCommit": "345db75f21d4497ae9b1ef46b245e46dffabf7c5",
+      "baseRef": "main",
+      "baseSha": "30f8fd764b21c1e205ee81b06ff4c54a8fb4a678",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 1,
+      "prAdditions": 1311,
+      "prDeletions": 2,
+      "prChangedFiles": 8,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/WaveLib/pulls/16"
+    },
+    {
+      "id": "svyable/wavelib#15",
+      "repo": "Svyable/WaveLib",
+      "library": "wave",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 15,
+      "url": "https://github.com/Svyable/WaveLib/pull/15",
+      "merged": true,
+      "mergedAt": "2026-12-29T03:10:50Z",
+      "head": "1750d7a63fb73be4770eebb857a0405882385f45",
+      "mergeCommit": "30f8fd764b21c1e205ee81b06ff4c54a8fb4a678",
+      "baseRef": "main",
+      "baseSha": "0a196e9105e9ad377964d272525d2652c6bf71e4",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 1,
+      "prAdditions": 202,
+      "prDeletions": 17,
+      "prChangedFiles": 6,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/WaveLib/pulls/15"
+    },
+    {
+      "id": "svyable/wavelib#12",
+      "repo": "Svyable/WaveLib",
+      "library": "wave",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 12,
+      "url": "https://github.com/Svyable/WaveLib/pull/12",
+      "merged": true,
+      "mergedAt": "2026-12-28T23:21:24Z",
+      "head": "850d11dc7accfbca5fffcb48be855c0e9c15a0b3",
+      "mergeCommit": "0a196e9105e9ad377964d272525d2652c6bf71e4",
+      "baseRef": "main",
+      "baseSha": "3aa5271bfa1f39f3ad2eb30d797d2bd975dac92d",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 7,
+      "prAdditions": 268,
+      "prDeletions": 1,
+      "prChangedFiles": 4,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/WaveLib/pulls/12"
+    },
+    {
+      "id": "matheconlib/matheconlib#1704",
+      "repo": "matheconlib/matheconlib",
+      "library": "mel",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 1704,
+      "url": "https://github.com/matheconlib/matheconlib/pull/1704",
+      "merged": true,
+      "mergedAt": "2026-12-29T04:37:34Z",
+      "head": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+      "mergeCommit": "8532720f9c94542cc0f921f96a712f0512816049",
+      "baseRef": "main",
+      "baseSha": "79435619d1ab3383d2ae74f86cfad4b019225113",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 305,
+      "prDeletions": 0,
+      "prChangedFiles": 4,
+      "detailEndpoint": "https://api.github.com/repos/matheconlib/matheconlib/pulls/1704"
+    },
+    {
+      "id": "matheconlib/matheconlib#279",
+      "repo": "matheconlib/matheconlib",
+      "library": "mel",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 279,
+      "url": "https://github.com/matheconlib/matheconlib/pull/279",
+      "merged": true,
+      "mergedAt": "2026-12-29T03:39:13Z",
+      "head": "adfac37d4b866c3c86897936f51d8063bf6c3e9b",
+      "mergeCommit": "6e18bf90c7018a129ce9dc7c6068c3d0b029fb80",
+      "baseRef": "main",
+      "baseSha": "6bca3e19a81f1622a5ed7b868824c1e825463816",
+      "prAuthor": "scduko",
+      "prAuthorId": 1210395,
+      "prReportedCommits": 19,
+      "prAdditions": 669,
+      "prDeletions": 19,
+      "prChangedFiles": 9,
+      "detailEndpoint": "https://api.github.com/repos/matheconlib/matheconlib/pulls/279"
+    },
+    {
+      "id": "matheconlib/matheconlib#1705",
+      "repo": "matheconlib/matheconlib",
+      "library": "mel",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 1705,
+      "url": "https://github.com/matheconlib/matheconlib/pull/1705",
+      "merged": true,
+      "mergedAt": "2026-12-28T23:03:51Z",
+      "head": "65fab1c97d044f1f1a86aa3503f5be81584740ca",
+      "mergeCommit": "6bca3e19a81f1622a5ed7b868824c1e825463816",
+      "baseRef": "main",
+      "baseSha": "79435619d1ab3383d2ae74f86cfad4b019225113",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 155,
+      "prDeletions": 0,
+      "prChangedFiles": 4,
+      "detailEndpoint": "https://api.github.com/repos/matheconlib/matheconlib/pulls/1705"
+    },
+    {
+      "id": "google-deepmind/formal-conjectures#12273",
+      "repo": "google-deepmind/formal-conjectures",
+      "library": "fc",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 12273,
+      "url": "https://github.com/google-deepmind/formal-conjectures/pull/12273",
+      "merged": true,
+      "mergedAt": "2026-12-29T04:20:58Z",
+      "head": "86200c4e70af171d75426385982264b608e8a115",
+      "mergeCommit": "d6154d8a3a4fcf1d2befd8ec7baa11692d033e4a",
+      "baseRef": "main",
+      "baseSha": "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63",
+      "prAuthor": "AIandLabor",
+      "prAuthorId": 362831617,
+      "prReportedCommits": 1,
+      "prAdditions": 53,
+      "prDeletions": 0,
+      "prChangedFiles": 1,
+      "detailEndpoint": "https://api.github.com/repos/google-deepmind/formal-conjectures/pulls/12273"
+    },
+    {
+      "id": "google-deepmind/formal-conjectures#12272",
+      "repo": "google-deepmind/formal-conjectures",
+      "library": "fc",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 12272,
+      "url": "https://github.com/google-deepmind/formal-conjectures/pull/12272",
+      "merged": true,
+      "mergedAt": "2026-12-29T04:20:58Z",
+      "head": "28a67cfad7d154566e791e8a654280f5b7bf0cc0",
+      "mergeCommit": "b638a60d8083055781481c8c5a0ebd959ccdf5af",
+      "baseRef": "main",
+      "baseSha": "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63",
+      "prAuthor": "AIandLabor",
+      "prAuthorId": 362831617,
+      "prReportedCommits": 1,
+      "prAdditions": 62,
+      "prDeletions": 0,
+      "prChangedFiles": 1,
+      "detailEndpoint": "https://api.github.com/repos/google-deepmind/formal-conjectures/pulls/12272"
+    },
+    {
+      "id": "google-deepmind/formal-conjectures#12270",
+      "repo": "google-deepmind/formal-conjectures",
+      "library": "fc",
+      "role": "primary",
+      "defaultRef": "main",
+      "number": 12270,
+      "url": "https://github.com/google-deepmind/formal-conjectures/pull/12270",
+      "merged": true,
+      "mergedAt": "2026-12-29T04:20:58Z",
+      "head": "77a6742ded1823cd8d3380c68d62e18fb39dbd79",
+      "mergeCommit": "50d0973c6d0b49fa27775b6bbed710772aa4aaa1",
+      "baseRef": "main",
+      "baseSha": "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63",
+      "prAuthor": "AIandLabor",
+      "prAuthorId": 362831617,
+      "prReportedCommits": 1,
+      "prAdditions": 64,
+      "prDeletions": 0,
+      "prChangedFiles": 1,
+      "detailEndpoint": "https://api.github.com/repos/google-deepmind/formal-conjectures/pulls/12270"
+    },
+    {
+      "id": "leanprover/lean4#17629",
+      "repo": "leanprover/lean4",
+      "library": "lean",
+      "role": "primary",
+      "defaultRef": "master",
+      "number": 17629,
+      "url": "https://github.com/leanprover/lean4/pull/17629",
+      "merged": true,
+      "mergedAt": "2026-12-29T02:27:07Z",
+      "head": "9b59b8aa83231c6804774e940ded18091f1ed865",
+      "mergeCommit": "fc0ac8824f9c85096a6b880df700b027b40b1005",
+      "baseRef": "master",
+      "baseSha": "d3bf6e3a6a61e33e21410842edd62918cc5b4741",
+      "prAuthor": "leodemoura",
+      "prAuthorId": 2778936,
+      "prReportedCommits": 2,
+      "prAdditions": 100,
+      "prDeletions": 44,
+      "prChangedFiles": 3,
+      "detailEndpoint": "https://api.github.com/repos/leanprover/lean4/pulls/17629"
+    },
+    {
+      "id": "leanprover/lean4#17634",
+      "repo": "leanprover/lean4",
+      "library": "lean",
+      "role": "primary",
+      "defaultRef": "master",
+      "number": 17634,
+      "url": "https://github.com/leanprover/lean4/pull/17634",
+      "merged": true,
+      "mergedAt": "2026-12-29T02:20:24Z",
+      "head": "ce57a10065243c84306731c87033b371940ca753",
+      "mergeCommit": "0bfe2588db266be88a4ee388555bbc8334dfd91d",
+      "baseRef": "master",
+      "baseSha": "3b8abb0449d4fab79e9a685099c856252de29515",
+      "prAuthor": "leodemoura",
+      "prAuthorId": 2778936,
+      "prReportedCommits": 2,
+      "prAdditions": 77,
+      "prDeletions": 8,
+      "prChangedFiles": 4,
+      "detailEndpoint": "https://api.github.com/repos/leanprover/lean4/pulls/17634"
+    },
+    {
+      "id": "leanprover/lean4#17633",
+      "repo": "leanprover/lean4",
+      "library": "lean",
+      "role": "primary",
+      "defaultRef": "master",
+      "number": 17633,
+      "url": "https://github.com/leanprover/lean4/pull/17633",
+      "merged": true,
+      "mergedAt": "2026-12-29T02:20:07Z",
+      "head": "7bc92e818aea55a1c214f8b8d3d4e0f191884721",
+      "mergeCommit": "f8b77e945877a428eda20ffbac560bcf5445bfa0",
+      "baseRef": "master",
+      "baseSha": "d3bf6e3a6a61e33e21410842edd62918cc5b4741",
+      "prAuthor": "leodemoura",
+      "prAuthorId": 2778936,
+      "prReportedCommits": 1,
+      "prAdditions": 35,
+      "prDeletions": 0,
+      "prChangedFiles": 2,
+      "detailEndpoint": "https://api.github.com/repos/leanprover/lean4/pulls/17633"
+    },
+    {
+      "id": "svyable/matheconlib#355",
+      "repo": "Svyable/matheconlib",
+      "library": "fork--svyable--matheconlib",
+      "role": "fork",
+      "defaultRef": "main",
+      "number": 355,
+      "url": "https://github.com/Svyable/matheconlib/pull/355",
+      "merged": true,
+      "mergedAt": "2026-12-28T22:33:45Z",
+      "head": "b88e8397b4344545355fed1a5113ba3d52b1fc01",
+      "mergeCommit": "aeb20b405adcb2c4cd15592a401380b142e36958",
+      "baseRef": "main",
+      "baseSha": "1ee874551d0cc1ef62903a16630e4cd9d5ee5296",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 4,
+      "prAdditions": 295,
+      "prDeletions": 0,
+      "prChangedFiles": 5,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/matheconlib/pulls/355"
+    },
+    {
+      "id": "svyable/matheconlib#275",
+      "repo": "Svyable/matheconlib",
+      "library": "fork--svyable--matheconlib",
+      "role": "fork",
+      "defaultRef": "main",
+      "number": 275,
+      "url": "https://github.com/Svyable/matheconlib/pull/275",
+      "merged": true,
+      "mergedAt": "2026-12-28T02:08:25Z",
+      "head": "f0fe8af0d078c14b19e1d1296f9e817d8edf54d9",
+      "mergeCommit": "1ee874551d0cc1ef62903a16630e4cd9d5ee5296",
+      "baseRef": "main",
+      "baseSha": "37b008f83bc74df33533d00c65cea3b70a679d23",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 1237,
+      "prDeletions": 0,
+      "prChangedFiles": 5,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/matheconlib/pulls/275"
+    },
+    {
+      "id": "svyable/matheconlib#278",
+      "repo": "Svyable/matheconlib",
+      "library": "fork--svyable--matheconlib",
+      "role": "fork",
+      "defaultRef": "main",
+      "number": 278,
+      "url": "https://github.com/Svyable/matheconlib/pull/278",
+      "merged": true,
+      "mergedAt": "2026-12-26T19:48:41Z",
+      "head": "a32da0563f426b0d5b6486d8e98e962e496396cd",
+      "mergeCommit": "a32da0563f426b0d5b6486d8e98e962e496396cd",
+      "baseRef": "econometrics/late-followup",
+      "baseSha": "5197a9d1400c6987138891f4785b2719ab75b87b",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 19,
+      "prAdditions": 609,
+      "prDeletions": 3,
+      "prChangedFiles": 9,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/matheconlib/pulls/278"
+    },
+    {
+      "id": "svyable/physlib#277",
+      "repo": "Svyable/physlib",
+      "library": "fork--svyable--physlib",
+      "role": "fork",
+      "defaultRef": "master",
+      "number": 277,
+      "url": "https://github.com/Svyable/physlib/pull/277",
+      "merged": true,
+      "mergedAt": "2026-12-26T18:40:09Z",
+      "head": "738e3e60d496ab3f7c0723d082219ed6d67ff01f",
+      "mergeCommit": "c998a537b81322e35af78a2465f0e9de2b4d6252",
+      "baseRef": "master",
+      "baseSha": "a60388bcdfc9c8fae0389c87ea1f5d94efe3bebf",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 494,
+      "prDeletions": 0,
+      "prChangedFiles": 3,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/physlib/pulls/277"
+    },
+    {
+      "id": "svyable/physlib#214",
+      "repo": "Svyable/physlib",
+      "library": "fork--svyable--physlib",
+      "role": "fork",
+      "defaultRef": "master",
+      "number": 214,
+      "url": "https://github.com/Svyable/physlib/pull/214",
+      "merged": true,
+      "mergedAt": "2026-12-26T13:24:54Z",
+      "head": "fc1e205c1e8b850591edc84641688a0dd74c988a",
+      "mergeCommit": "a60388bcdfc9c8fae0389c87ea1f5d94efe3bebf",
+      "baseRef": "master",
+      "baseSha": "0ed156cbb06ef756d5677ef0227385b6e8f2bb4a",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 3,
+      "prAdditions": 489,
+      "prDeletions": 0,
+      "prChangedFiles": 4,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/physlib/pulls/214"
+    },
+    {
+      "id": "svyable/physlib#213",
+      "repo": "Svyable/physlib",
+      "library": "fork--svyable--physlib",
+      "role": "fork",
+      "defaultRef": "master",
+      "number": 213,
+      "url": "https://github.com/Svyable/physlib/pull/213",
+      "merged": true,
+      "mergedAt": "2026-12-26T12:45:02Z",
+      "head": "f8dddbf67bb5c7a4b00c688f64daaf724b5734b6",
+      "mergeCommit": "c61912ba0a3b38e3ab69c6035ccecde6592e77a7",
+      "baseRef": "master",
+      "baseSha": "297c985ba12fa0f05c48b748fbc9fda66b108a3f",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 2,
+      "prAdditions": 405,
+      "prDeletions": 0,
+      "prChangedFiles": 3,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/physlib/pulls/213"
+    },
+    {
+      "id": "svyable/formal-quantum-computation#5",
+      "repo": "Svyable/formal-quantum-computation",
+      "library": "fork--svyable--formal-quantum-computation",
+      "role": "fork",
+      "defaultRef": "main",
+      "number": 5,
+      "url": "https://github.com/Svyable/formal-quantum-computation/pull/5",
+      "merged": true,
+      "mergedAt": "2026-12-26T17:22:14Z",
+      "head": "4a67aa2b3a7f676533890443a07472340243911f",
+      "mergeCommit": "4a67aa2b3a7f676533890443a07472340243911f",
+      "baseRef": "main",
+      "baseSha": "6ddd6ff2896b5a98b32e8880ca3a93927b4d4b9f",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 4,
+      "prAdditions": 1585,
+      "prDeletions": 0,
+      "prChangedFiles": 6,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/formal-quantum-computation/pulls/5"
+    },
+    {
+      "id": "svyable/formal-quantum-computation#25",
+      "repo": "Svyable/formal-quantum-computation",
+      "library": "fork--svyable--formal-quantum-computation",
+      "role": "fork",
+      "defaultRef": "main",
+      "number": 25,
+      "url": "https://github.com/Svyable/formal-quantum-computation/pull/25",
+      "merged": true,
+      "mergedAt": "2026-12-26T17:22:12Z",
+      "head": "05fa5477678f47018898d5cb53af04d49690a00d",
+      "mergeCommit": "94d84b59a560545ca1ac472620d31ba0d6d6c8d6",
+      "baseRef": "main",
+      "baseSha": "7dfc01efdfa2076916f9f5d21e1a8c1bb2ff9eeb",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 10,
+      "prAdditions": 2799,
+      "prDeletions": 0,
+      "prChangedFiles": 9,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/formal-quantum-computation/pulls/25"
+    },
+    {
+      "id": "svyable/formal-quantum-computation#22",
+      "repo": "Svyable/formal-quantum-computation",
+      "library": "fork--svyable--formal-quantum-computation",
+      "role": "fork",
+      "defaultRef": "main",
+      "number": 22,
+      "url": "https://github.com/Svyable/formal-quantum-computation/pull/22",
+      "merged": true,
+      "mergedAt": "2026-12-26T10:28:10Z",
+      "head": "2bbdce77e72f27db9a827ed64a686eeec8d56c79",
+      "mergeCommit": "7dfc01efdfa2076916f9f5d21e1a8c1bb2ff9eeb",
+      "baseRef": "main",
+      "baseSha": "853469fc9b09ab90753e041aeb864a7184651259",
+      "prAuthor": "Svyable",
+      "prAuthorId": 129682319,
+      "prReportedCommits": 2,
+      "prAdditions": 407,
+      "prDeletions": 0,
+      "prChangedFiles": 4,
+      "detailEndpoint": "https://api.github.com/repos/Svyable/formal-quantum-computation/pulls/22"
+    }
+  ],
+  "headCommitSample": {
+    "scope": "Five single-commit PRs with actual exact head commit records retrieved. No PR-commit-list connector available; this is only a verified head identity/author observation, not a complete commit history or attribution of other PR commits.",
+    "records": [
+      {
+        "id": "svyable/agrilib#11",
+        "repo": "Svyable/AgriLib",
+        "sha": "e05a08b3e3f884f37a69a58a3a77d0f7ade00bcd",
+        "author": "Svyable",
+        "authorId": 129682319,
+        "verified": true,
+        "source": "https://api.github.com/repos/Svyable/AgriLib/commits/e05a08b3e3f884f37a69a58a3a77d0f7ade00bcd"
+      },
+      {
+        "id": "svyable/energylib#19",
+        "repo": "Svyable/EnergyLib",
+        "sha": "afcc399ef3de0edb00943a490ee1cc7be1a0fcd4",
+        "author": "Svyable",
+        "authorId": 129682319,
+        "verified": true,
+        "source": "https://api.github.com/repos/Svyable/EnergyLib/commits/afcc399ef3de0edb00943a490ee1cc7be1a0fcd4"
+      },
+      {
+        "id": "svyable/wavelib#16",
+        "repo": "Svyable/WaveLib",
+        "sha": "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+        "author": "Svyable",
+        "authorId": 129682319,
+        "verified": true,
+        "source": "https://api.github.com/repos/Svyable/WaveLib/commits/1c4b6c5f462c3f9aed61952db7b45b85f00397cd"
+      },
+      {
+        "id": "svyable/wavelib#15",
+        "repo": "Svyable/WaveLib",
+        "sha": "1750d7a63fb73be4770eebb857a0405882385f45",
+        "author": "Svyable",
+        "authorId": 129682319,
+        "verified": true,
+        "source": "https://api.github.com/repos/Svyable/WaveLib/commits/1750d7a63fb73be4770eebb857a0405882385f45"
+      },
+      {
+        "id": "google-deepmind/formal-conjectures#12273",
+        "repo": "google-deepmind/formal-conjectures",
+        "sha": "86200c4e70af171d75426385982264b608e8a115",
+        "author": "AIandLabor",
+        "authorId": 362831617,
+        "verified": true,
+        "source": "https://api.github.com/repos/google-deepmind/formal-conjectures/commits/86200c4e70af171d75426385982264b608e8a115"
+      }
+    ]
+  },
+  "leanFileComparisons": {
+    "scope": "Exact comparison of reported base SHA to merge SHA for four selected PRs; Lean-file line changes include comments, tests and imports. Not semantic declarations, executable lines or a general per-PR file detail guarantee.",
+    "records": [
+      {
+        "id": "svyable/agrilib#9",
+        "base": "b765e5c2c71b7b624880f9b2ae8864be28bd8622",
+        "merge": "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+        "status": "ahead",
+        "tooLarge": null,
+        "files": [
+          {
+            "path": "AgriLib.lean",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 0
+          },
+          {
+            "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+            "status": "added",
+            "additions": 209,
+            "deletions": 0
+          },
+          {
+            "path": "AgriLibTest.lean",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 0
+          },
+          {
+            "path": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+            "status": "added",
+            "additions": 105,
+            "deletions": 0
+          },
+          {
+            "path": "docs/research/LossyRouteInventoryAudit.lean",
+            "status": "added",
+            "additions": 36,
+            "deletions": 0
+          }
+        ]
+      },
+      {
+        "id": "svyable/agrilib#11",
+        "base": "50f1daacc54bec1116784983c9367538f7cf2d99",
+        "merge": "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08",
+        "status": "ahead",
+        "tooLarge": null,
+        "files": []
+      },
+      {
+        "id": "svyable/wavelib#16",
+        "base": "30f8fd764b21c1e205ee81b06ff4c54a8fb4a678",
+        "merge": "345db75f21d4497ae9b1ef46b245e46dffabf7c5",
+        "status": "ahead",
+        "tooLarge": null,
+        "files": [
+          {
+            "path": "WaveLib.lean",
+            "status": "modified",
+            "additions": 3,
+            "deletions": 0
+          },
+          {
+            "path": "WaveLib/FIR/Slew.lean",
+            "status": "added",
+            "additions": 312,
+            "deletions": 0
+          },
+          {
+            "path": "WaveLib/FIR/SlewRegression.lean",
+            "status": "added",
+            "additions": 141,
+            "deletions": 0
+          },
+          {
+            "path": "WaveLib/Sampling/Slew.lean",
+            "status": "added",
+            "additions": 189,
+            "deletions": 0
+          }
+        ]
+      },
+      {
+        "id": "svyable/energylib#21",
+        "base": "f378538b081a20c834515e28e7cf68866411a02a",
+        "merge": "e9d1c4c5e7400694e8d0fe70ce8a71bac8f73c41",
+        "status": "ahead",
+        "tooLarge": null,
+        "files": [
+          {
+            "path": "EnergyLib/Reliability/WarningCapital.lean",
+            "status": "added",
+            "additions": 196,
+            "deletions": 0
+          }
+        ]
+      }
+    ]
+  },
+  "proofSamples": {
+    "scope": "Named audits from exact public receipts or logs, not whole-environment declaration counts and not necessarily new original definitions/theorems. No contributor attribution beyond the corresponding PR author. Source fingerprints match landed files; documentation-only receipt publication is not a second proof.",
+    "records": [
+      {
+        "proofPr": "svyable/agrilib#9",
+        "receiptPublicationPr": "svyable/agrilib#11",
+        "proofCommit": "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+        "receiptUrl": "https://github.com/Svyable/AgriLib/blob/2fbb6fc1427a9b7f792da44f06e0f1c652fabb08/docs/proof-receipts.d/lossy-route-inventory.json",
+        "receiptBlob": "15e75cacb61e9a7c0968b11a3133a91480f7cf2c",
+        "auditRun": "https://github.com/Svyable/AgriLib/actions/runs/52433535124/job/162198796794",
+        "namedAuditCount": 32,
+        "sourceTheorems": 9,
+        "regressionTheorems": 11,
+        "definitions": 8,
+        "donorAudits": 4,
+        "unclassified": 0,
+        "names": [
+          "AgriLib.Logistics.covers_append",
+          "AgriLib.Logistics.delivered_bounds",
+          "AgriLib.Logistics.delivered_compose",
+          "AgriLib.Logistics.dispatch_iff",
+          "AgriLib.Logistics.exists_dispatch_iff",
+          "AgriLib.Logistics.least_dispatch",
+          "AgriLib.Logistics.zero_retention_iff",
+          "AgriLib.Logistics.dated_cash_iff",
+          "AgriLib.Logistics.funded_dispatch_iff",
+          "AgriLibTest.LossyRouteInventory.source_rates",
+          "AgriLibTest.LossyRouteInventory.destination_rates",
+          "AgriLibTest.LossyRouteInventory.precovered",
+          "AgriLibTest.LossyRouteInventory.required_load",
+          "AgriLibTest.LossyRouteInventory.source_room",
+          "AgriLibTest.LossyRouteInventory.unique_load",
+          "AgriLibTest.LossyRouteInventory.capacity_failure",
+          "AgriLibTest.LossyRouteInventory.missed_deadline",
+          "AgriLibTest.LossyRouteInventory.full_transit_loss",
+          "AgriLibTest.LossyRouteInventory.funded_boundary",
+          "AgriLibTest.LossyRouteInventory.retained_stock_illiquidity"
+        ],
+        "namesScope": "20 named theorem entries; additional definition/donor audit counts reported by source receipt.",
+        "sourceMatches": [
+          {
+            "repo": "Svyable/AgriLib",
+            "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+            "refs": [
+              "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+              "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+              "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08"
+            ],
+            "blobs": [
+              {
+                "ref": "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+                "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
+              },
+              {
+                "ref": "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+                "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
+              },
+              {
+                "ref": "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08",
+                "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
+              }
+            ],
+            "matches": true
+          },
+          {
+            "repo": "Svyable/AgriLib",
+            "path": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+            "refs": [
+              "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+              "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+              "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08"
+            ],
+            "blobs": [
+              {
+                "ref": "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+                "blob": "3a388b8941cedfdb5607156a6fbfa0a6017f7adc"
+              },
+              {
+                "ref": "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+                "blob": "3a388b8941cedfdb5607156a6fbfa0a6017f7adc"
+              },
+              {
+                "ref": "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08",
+                "blob": "3a388b8941cedfdb5607156a6fbfa0a6017f7adc"
+              }
+            ],
+            "matches": true
+          },
+          {
+            "repo": "Svyable/AgriLib",
+            "path": "docs/research/LossyRouteInventoryAudit.lean",
+            "refs": [
+              "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+              "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+              "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08"
+            ],
+            "blobs": [
+              {
+                "ref": "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+                "blob": "ebc0d1c0575054cf71e4ca0aada95831fe2cfc77"
+              },
+              {
+                "ref": "ecdecad75e4e2f5fcb6234a32b9e6b641026effe",
+                "blob": "ebc0d1c0575054cf71e4ca0aada95831fe2cfc77"
+              },
+              {
+                "ref": "2fbb6fc1427a9b7f792da44f06e0f1c652fabb08",
+                "blob": "ebc0d1c0575054cf71e4ca0aada95831fe2cfc77"
+              }
+            ],
+            "matches": true
+          }
+        ]
+      },
+      {
+        "proofPr": "svyable/wavelib#16",
+        "receiptPublicationPr": "svyable/wavelib#16",
+        "proofCommit": "09a8252997896d6b4bffc12dad5eca825af2c0e8",
+        "receiptUrl": "https://github.com/Svyable/WaveLib/blob/345db75f21d4497ae9b1ef46b245e46dffabf7c5/docs/receipts.json",
+        "receiptBlob": "35b4dd97972679ac0db55bbb6b17590d88f5c5b1",
+        "classificationUrl": "https://github.com/Svyable/WaveLib/blob/345db75f21d4497ae9b1ef46b245e46dffabf7c5/docs/verification/bounded-slew-fir.md",
+        "auditRun": "https://github.com/Svyable/WaveLib/actions/runs/52433155935/job/162197511250",
+        "replayRun": "https://github.com/Svyable/WaveLib/actions/runs/52441558159/job/162225598362",
+        "namedAuditCount": 48,
+        "sourceTheorems": 29,
+        "regressionTheorems": 8,
+        "definitions": 11,
+        "donorAudits": 0,
+        "unclassified": 0,
+        "names": [
+          "WaveLib.Sampling.SlewWithin",
+          "WaveLib.Sampling.abs_sub_steps",
+          "WaveLib.Sampling.boundedRamp",
+          "WaveLib.Sampling.boundedRamp_abs",
+          "WaveLib.Sampling.boundedRamp_slew",
+          "WaveLib.Sampling.linearHold_difference_bound",
+          "WaveLib.Sampling.linearHold_global_ordered",
+          "WaveLib.Sampling.linearHold_global_difference",
+          "WaveLib.Sampling.fractionalSampleTime",
+          "WaveLib.Sampling.linearHold_clock_bound",
+          "WaveLib.Sampling.linearHold_jitter_bound",
+          "WaveLib.Sampling.linear_ramp_clock_attains",
+          "WaveLib.FIR.differenceRadius",
+          "WaveLib.FIR.differenceRadius_nonneg",
+          "WaveLib.FIR.twoTapDifference_le",
+          "WaveLib.FIR.twoTapDifference_attains",
+          "WaveLib.FIR.twoTapDifference_safe_iff",
+          "WaveLib.FIR.tapOutput_centered",
+          "WaveLib.FIR.tapOutput_slew_bound",
+          "WaveLib.FIR.zeroDC_slew_bound",
+          "WaveLib.FIR.lagPolytope",
+          "WaveLib.FIR.mem_lagPolytope",
+          "WaveLib.FIR.lagPolytope_compact",
+          "WaveLib.FIR.lagPolytope_zero",
+          "WaveLib.FIR.lagPolytope_neg",
+          "WaveLib.FIR.restrictLags",
+          "WaveLib.FIR.restrictLags_feasible",
+          "WaveLib.FIR.clampedLag",
+          "WaveLib.FIR.realizeLags",
+          "WaveLib.FIR.realizeLags_feasible",
+          "WaveLib.FIR.realizeLags_restrict",
+          "WaveLib.FIR.lagObjective",
+          "WaveLib.FIR.lagObjective_continuous",
+          "WaveLib.FIR.lagObjective_neg",
+          "WaveLib.FIR.tapOutput_eq_lagObjective",
+          "WaveLib.FIR.lagObjective_realize",
+          "WaveLib.FIR.lagLP_attains",
+          "WaveLib.FIR.tapOutput_exact_slew_peak",
+          "WaveLib.FIR.SlewRegression.lagThree",
+          "WaveLib.FIR.SlewRegression.lagThree_native",
+          "WaveLib.FIR.SlewRegression.lagThree_sharp",
+          "WaveLib.FIR.SlewRegression.sign_aligned_fails_slew",
+          "WaveLib.FIR.SlewRegression.startup_not_rate_bound",
+          "WaveLib.FIR.SlewRegression.pairedTaps",
+          "WaveLib.FIR.SlewRegression.pairedTaps_native",
+          "WaveLib.FIR.SlewRegression.pairedTaps_sharp",
+          "WaveLib.FIR.SlewRegression.clock_ramp_cross_interval",
+          "WaveLib.FIR.SlewRegression.clock_without_slew_falsifier"
+        ],
+        "namesScope": "48 distinct names in source-bound receipt; classification counts from pinned verification note; audit run cancelled after completed audits, replay completed on source-equivalent child.",
+        "sourceMatches": [
+          {
+            "repo": "Svyable/WaveLib",
+            "path": "WaveLib/Sampling/Slew.lean",
+            "refs": [
+              "09a8252997896d6b4bffc12dad5eca825af2c0e8",
+              "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+              "345db75f21d4497ae9b1ef46b245e46dffabf7c5"
+            ],
+            "expected": "ffaa542397b695e147377c1b1377e77faa8f2283",
+            "blobs": [
+              {
+                "ref": "09a8252997896d6b4bffc12dad5eca825af2c0e8",
+                "blob": "ffaa542397b695e147377c1b1377e77faa8f2283"
+              },
+              {
+                "ref": "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+                "blob": "ffaa542397b695e147377c1b1377e77faa8f2283"
+              },
+              {
+                "ref": "345db75f21d4497ae9b1ef46b245e46dffabf7c5",
+                "blob": "ffaa542397b695e147377c1b1377e77faa8f2283"
+              }
+            ],
+            "matches": true
+          },
+          {
+            "repo": "Svyable/WaveLib",
+            "path": "WaveLib/FIR/Slew.lean",
+            "refs": [
+              "09a8252997896d6b4bffc12dad5eca825af2c0e8",
+              "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+              "345db75f21d4497ae9b1ef46b245e46dffabf7c5"
+            ],
+            "expected": "328ec6ccdd0d2063e2370107f88dda0a2b4e9fc5",
+            "blobs": [
+              {
+                "ref": "09a8252997896d6b4bffc12dad5eca825af2c0e8",
+                "blob": "328ec6ccdd0d2063e2370107f88dda0a2b4e9fc5"
+              },
+              {
+                "ref": "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+                "blob": "328ec6ccdd0d2063e2370107f88dda0a2b4e9fc5"
+              },
+              {
+                "ref": "345db75f21d4497ae9b1ef46b245e46dffabf7c5",
+                "blob": "328ec6ccdd0d2063e2370107f88dda0a2b4e9fc5"
+              }
+            ],
+            "matches": true
+          },
+          {
+            "repo": "Svyable/WaveLib",
+            "path": "WaveLib/FIR/SlewRegression.lean",
+            "refs": [
+              "09a8252997896d6b4bffc12dad5eca825af2c0e8",
+              "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+              "345db75f21d4497ae9b1ef46b245e46dffabf7c5"
+            ],
+            "expected": "3eda05ab4c6181092f013cccb111fe4495fdfa62",
+            "blobs": [
+              {
+                "ref": "09a8252997896d6b4bffc12dad5eca825af2c0e8",
+                "blob": "3eda05ab4c6181092f013cccb111fe4495fdfa62"
+              },
+              {
+                "ref": "1c4b6c5f462c3f9aed61952db7b45b85f00397cd",
+                "blob": "3eda05ab4c6181092f013cccb111fe4495fdfa62"
+              },
+              {
+                "ref": "345db75f21d4497ae9b1ef46b245e46dffabf7c5",
+                "blob": "3eda05ab4c6181092f013cccb111fe4495fdfa62"
+              }
+            ],
+            "matches": true
+          }
+        ]
+      },
+      {
+        "proofPr": "svyable/energylib#21",
+        "receiptPublicationPr": null,
+        "proofCommit": "7e9bea4922f09417d65aede4dc80d7619a0bc1a0",
+        "receiptUrl": "https://github.com/Svyable/EnergyLib/actions/runs/52439540703/job/162218879513",
+        "receiptBlob": null,
+        "auditRun": "https://github.com/Svyable/EnergyLib/actions/runs/52439540703/job/162218879513",
+        "namedAuditCount": 23,
+        "sourceTheorems": null,
+        "regressionTheorems": null,
+        "definitions": null,
+        "donorAudits": null,
+        "unclassified": 23,
+        "names": [
+          "EnergyLib.WarningCapital.History",
+          "EnergyLib.WarningCapital.action",
+          "EnergyLib.WarningCapital.continuous_action",
+          "EnergyLib.WarningCapital.Eligible",
+          "EnergyLib.WarningCapital.closed_box",
+          "EnergyLib.WarningCapital.Optimal",
+          "EnergyLib.WarningCapital.attained",
+          "EnergyLib.WarningCapital.Refines",
+          "EnergyLib.WarningCapital.reuse",
+          "EnergyLib.WarningCapital.warning_value",
+          "EnergyLib.WarningCapital.Blind",
+          "EnergyLib.WarningCapital.Told",
+          "EnergyLib.WarningCapital.floorNeed",
+          "EnergyLib.WarningCapital.overlap",
+          "EnergyLib.WarningCapital.blind_iff",
+          "EnergyLib.WarningCapital.told_iff",
+          "EnergyLib.WarningCapital.informedCost",
+          "EnergyLib.WarningCapital.informed_min",
+          "EnergyLib.WarningCapital.blind_min",
+          "EnergyLib.WarningCapital.fee_iff",
+          "EnergyLib.WarningCapital.curve",
+          "EnergyLib.WarningCapital.peak",
+          "EnergyLib.WarningCapital.nonmonotone"
+        ],
+        "namesScope": "Actual successfully checked names from hosted audit; no exact theorem/definition classification or full inventory asserted. Workflow selects named declarations, not a kernel environment diff.",
+        "sourceMatches": [
+          {
+            "repo": "Svyable/EnergyLib",
+            "path": "EnergyLib/Reliability/WarningCapital.lean",
+            "refs": [
+              "7e9bea4922f09417d65aede4dc80d7619a0bc1a0",
+              "e9d1c4c5e7400694e8d0fe70ce8a71bac8f73c41"
+            ],
+            "expected": "5d5925ea613c78d3c298d0a0583cb37c85c91b6f",
+            "blobs": [
+              {
+                "ref": "7e9bea4922f09417d65aede4dc80d7619a0bc1a0",
+                "blob": "5d5925ea613c78d3c298d0a0583cb37c85c91b6f"
+              },
+              {
+                "ref": "e9d1c4c5e7400694e8d0fe70ce8a71bac8f73c41",
+                "blob": "5d5925ea613c78d3c298d0a0583cb37c85c91b6f"
+              }
+            ],
+            "matches": true
+          }
+        ]
+      }
+    ],
+    "negativeControl": {
+      "proofPr": "svyable/wavelib#12",
+      "reason": "The verification note at landing still says uncompiled candidate. A merged PR or numeric proposed audit count alone is not a proof receipt; this pilot does not establish the actual verification status.",
+      "receiptUrl": "https://github.com/Svyable/WaveLib/blob/0a196e9105e9ad377964d272525d2652c6bf71e4/docs/verification/overlap-save-donor-port.md"
+    }
+  }
+}
