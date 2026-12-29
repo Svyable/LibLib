@@ -34,3 +34,4 @@ roots=open('challenge_names-Results.txt').read().splitlines()
 require(len(req)==len(set(req))==3858 and roots[:3858]==req and len(set(roots))==len(roots)==3891,'roots')
 print('extra export roots',roots[3858:])
 PY
+zstdcat abc.zst | LC_ALL=C grep -E '^\{"(in|thm|axiom|ax|opaque)"' | python3 inventory.py

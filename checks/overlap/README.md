@@ -102,3 +102,13 @@ checkout. It has not been compiled here. Only the abstract projection was
 replayed. No new number-theoretic result is asserted.
 
 Prepared with OpenAI Codex assistance. No third-party proof archive is vendored.
+
+## Full ABC inventory control
+
+The last pipeline in reproduce.sh scans the full hash-checked ABC challenge
+for the Statements.*.proof family and compares the exact name multiset to the
+justifications in MIT's pinned comparison log. All 287 names matched, including
+Statements.abc.proof at type expression 1243325. This is a naming-convention
+check on this frozen archive. It does not infer holes in arbitrary Lean terms
+or independently certify the types in the solution. The upstream source is
+[lsernau/abc-lean](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/Challenge.lean).
