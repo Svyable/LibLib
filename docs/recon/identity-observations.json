@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "source": "GitHub repository metadata observations",
+  "scope": "Bounded read-only snapshot; visibility, archive, fork and license classifier are observations, not live completeness, proof or license grant.",
+  "observedBetweenUTC": [
+    "2026-12-29T03:25:29Z",
+    "2026-12-29T03:28:21Z"
+  ],
+  "indexRevision": "39ff49be3a18fbb4e1b482004f793b3d7c026a0d",
+  "indexCohortBlob": "9db3bed2afeb1d56437d95ed250fb39e6fa311f1",
+  "baselineRevision": "eb55263e90a74414e62ba61220e4825e75c70a6b",
+  "baselineSourceBlobs": {
+    "docs/registry.json": "bb2094b1173504746c6294b0ae7e91199e166078",
+    "docs/recon/reservoir-cohort-500.json": "3bdd57eb065759aaf58d5480a8b1d1217f6dc144",
+    "docs/recon/agda-cohort.json": "e03ee80e1895046ff5004c4d147cadb607fa2863",
+    "docs/recon/rocq-cohort.json": "9db3bed2afeb1d56437d95ed250fb39e6fa311f1"
+  },
+  "coverage": {
+    "attempted": 25,
+    "observed": 25,
+    "indexCohortCount": 50,
+    "rawPublicAPI": 24,
+    "normalizedConnectorAPI": 1,
+    "knownReservoirIds": 995,
+    "knownTrackedSnapshotIds": 59,
+    "observedStableIdCollisions": 0
+  },
+  "observations": [
+    {
+      "requested": "1dgw/coq-mk-reals-axioms",
+      "canonical": "1DGW/coq-mk-reals-axioms",
+      "githubRepositoryId": "845402544",
+      "githubNodeId": null,
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "main",
+      "fork": null,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/1DGW/coq-mk-reals-axioms",
+      "observedVia": "normalized-repository-metadata",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-mk-reals-axioms/coq-mk-reals-axioms.1.0.0/opam",
+      "indexLicenseLabels": [
+        "LGPL-2.1-only"
+      ]
+    },
+    {
+      "requested": "aa755/squiggleeq",
+      "canonical": "aa755/SquiggleEq",
+      "githubRepositoryId": "52628838",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnk1MjYyODgzOA==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "coq8.13",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/aa755/SquiggleEq",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-squiggle-eq/coq-squiggle-eq.1.0.1/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "arthuraa/coq-void",
+      "canonical": "arthuraa/coq-void",
+      "githubRepositoryId": "212882305",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyMTI4ODIzMDU=",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/arthuraa/coq-void",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-void/coq-void.0.1.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "arthuraa/deriving",
+      "canonical": "arthuraa/deriving",
+      "githubRepositoryId": "212888034",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyMTI4ODgwMzQ=",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/arthuraa/deriving",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-deriving/coq-deriving.0.1.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "arthuraa/extructures",
+      "canonical": "arthuraa/extructures",
+      "githubRepositoryId": "120051419",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkxMjAwNTE0MTk=",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/arthuraa/extructures",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-extructures/coq-extructures.0.1.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "au-cobra/concert",
+      "canonical": "AU-COBRA/ConCert",
+      "githubRepositoryId": "165117331",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkxNjUxMTczMzE=",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/AU-COBRA/ConCert",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/rocq-concert-examples/rocq-concert-examples.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "au-cobra/coq-elm-extraction",
+      "canonical": "AU-COBRA/coq-elm-extraction",
+      "githubRepositoryId": "550777702",
+      "githubNodeId": "R_kgDOINQzZg",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/AU-COBRA/coq-elm-extraction",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-elm-extraction/coq-elm-extraction.0.1.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "au-cobra/coq-rust-extraction",
+      "canonical": "AU-COBRA/coq-rust-extraction",
+      "githubRepositoryId": "547576544",
+      "githubNodeId": "R_kgDOIKNa4A",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/AU-COBRA/coq-rust-extraction",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-rust-extraction/coq-rust-extraction.0.1.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "barry-jay-personal/tree-calculus",
+      "canonical": "barry-jay-personal/tree-calculus",
+      "githubRepositoryId": "296540885",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyOTY1NDA4ODU=",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/barry-jay-personal/tree-calculus",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-tree-calculus/coq-tree-calculus.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "beta-ziliani/mtac-plugin",
+      "canonical": "beta-ziliani/mtac-plugin",
+      "githubRepositoryId": "37096317",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkzNzA5NjMxNw==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/beta-ziliani/mtac-plugin",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-mtac/coq-mtac.1.3.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "bollu/scev-coq",
+      "canonical": "bollu/SCEV-coq",
+      "githubRepositoryId": "134742593",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkxMzQ3NDI1OTM=",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/bollu/SCEV-coq",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-scev/coq-scev.1.0.1/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "ccr-project/freesim",
+      "canonical": "CCR-project/FreeSim",
+      "githubRepositoryId": "666231247",
+      "githubNodeId": "R_kgDOJ7Xhzw",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "main",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": null,
+      "sourceURL": "https://api.github.com/repos/CCR-project/FreeSim",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-freesim/coq-freesim.1.0.0/opam",
+      "indexLicenseLabels": [
+        "BSD-3-Clause"
+      ]
+    },
+    {
+      "requested": "ccyip/coq-idt",
+      "canonical": "ccyip/coq-idt",
+      "githubRepositoryId": "442281403",
+      "githubNodeId": "R_kgDOGlytuw",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/ccyip/coq-idt",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-idt/coq-idt.1.0.1/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "certichain/ceramist",
+      "canonical": "verse-lab/ceramist",
+      "githubRepositoryId": "189386550",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkxODkzODY1NTA=",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "node_id": "MDc6TGljZW5zZTk="
+      },
+      "sourceURL": "https://api.github.com/repos/verse-lab/ceramist",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-ceramist/coq-ceramist.1.0.0/opam",
+      "indexLicenseLabels": [
+        "GPL-3.0-or-later"
+      ]
+    },
+    {
+      "requested": "certikos/coqrel",
+      "canonical": "CertiKOS/coqrel",
+      "githubRepositoryId": "47093087",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnk0NzA5MzA4Nw==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "sourceURL": "https://api.github.com/repos/CertiKOS/coqrel",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-coqrel/coq-coqrel.0.1.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-chick-blog",
+      "canonical": "clarus/coq-chick-blog",
+      "githubRepositoryId": "28862338",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyODg2MjMzOA==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-chick-blog",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-chick-blog/coq-chick-blog.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-cunit",
+      "canonical": "clarus/coq-cunit",
+      "githubRepositoryId": "26438529",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNjQzODUyOQ==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-cunit",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-cunit/coq-cunit.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-error-handlers",
+      "canonical": "clarus/coq-error-handlers",
+      "githubRepositoryId": "25169792",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNTE2OTc5Mg==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-error-handlers",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-error-handlers/coq-error-handlers.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-function-ninjas",
+      "canonical": "clarus/coq-function-ninjas",
+      "githubRepositoryId": "25166427",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNTE2NjQyNw==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-function-ninjas",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-function-ninjas/coq-function-ninjas.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-hello-world",
+      "canonical": "coq-io/hello-world",
+      "githubRepositoryId": "31055839",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkzMTA1NTgzOQ==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/coq-io/hello-world",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-io-hello-world/coq-io-hello-world.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-iterable",
+      "canonical": "clarus/coq-iterable",
+      "githubRepositoryId": "25253482",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNTI1MzQ4Mg==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-iterable",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-iterable/coq-iterable.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-list-plus",
+      "canonical": "clarus/coq-list-plus",
+      "githubRepositoryId": "26275333",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNjI3NTMzMw==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-list-plus",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-list-plus/coq-list-plus.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-list-string",
+      "canonical": "clarus/coq-list-string",
+      "githubRepositoryId": "24882402",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNDg4MjQwMg==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-list-string",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-list-string/coq-list-string.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-moment",
+      "canonical": "clarus/coq-moment",
+      "githubRepositoryId": "25308139",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNTMwODEzOQ==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/clarus/coq-moment",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-moment/coq-moment.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    },
+    {
+      "requested": "clarus/coq-opam-website",
+      "canonical": "coq-io/opam-website",
+      "githubRepositoryId": "32521702",
+      "githubNodeId": "MDEwOlJlcG9zaXRvcnkzMjUyMTcwMg==",
+      "visibility": "public",
+      "archived": false,
+      "defaultBranch": "master",
+      "fork": false,
+      "parent": null,
+      "parentId": null,
+      "githubLicenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "sourceURL": "https://api.github.com/repos/coq-io/opam-website",
+      "observedVia": "public-repository-api",
+      "indexMetadataSource": "https://github.com/rocq-prover/opam/blob/39ff49be3a18fbb4e1b482004f793b3d7c026a0d/released/packages/coq-opam-website/coq-opam-website.1.0.0/opam",
+      "indexLicenseLabels": [
+        "MIT"
+      ]
+    }
+  ]
+}
