@@ -2,12 +2,11 @@
 # Lean source directory continuation (500 staged candidates)
 
 The first [73-candidate pilot](lean-source-cohort.md) and bounded Palomar
-registration snapshot are live. This **separate, staged data-only batch**
-is not currently read by the directory UI. It does not change any
-tracked registry, rank, activity or proof count. The 500 additional
-distinct source slugs would increase the directory from 1,222 to 1,722
-source identities on integration, subject to later observed identity
-collisions. 59 tracked repositories remain unchanged.
+registration snapshot are live. This **separate metadata continuation** is read by the directory through a
+source-specific adapter. It does not change any
+tracked registry, rank, activity or proof count. The 500 additional distinct source slugs increase the directory from
+1,222 to 1,722 source identities in the tested snapshot, subject to later
+observed identity collisions. 59 tracked repositories remain unchanged.
 
 ## Exact source provenance
 

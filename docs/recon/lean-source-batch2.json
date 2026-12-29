@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "lean-source-metadata-continuation",
-  "scope": "Staged discovery metadata only. Candidate categories are derived from source tier/provenance, not actual library roles; no proof verification, live repo audit or tracked merge activation. One independently observed direct source identity, 499 GigaLean index rows with unknown live identity. Not currently read by the directory until a separate reviewed adapter integration.",
+  "scope": "Staged discovery metadata only. Candidate categories are derived from source tier/provenance, not actual library roles; no proof verification, live repo audit or tracked merge activation. One independently observed direct source identity, 499 GigaLean index rows with unknown live identity. Discovery-only when exposed through the generic directory adapter; never a ranked evidence input.",
   "baseline": {
     "repository": "Svyable/LibLib",
     "revision": "307f22ee2ccb28526522be76e2e6ee41c1814d3a",
