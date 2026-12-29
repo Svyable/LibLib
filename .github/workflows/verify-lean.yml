@@ -35,3 +35,15 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           bash checks/verify.sh
+      - name: Check out pinned FraudLib sources
+        uses: actions/checkout@v4
+        with:
+          repository: Svyable/FraudLib
+          ref: 4797fcafd1cafd5f2b0e29cfaa09b629b2f40d76
+          path: .fraudlib
+          persist-credentials: false
+          sparse-checkout: |
+            FraudLib
+            bridge
+      - name: Verify compiled downstream references
+        run: FRAUDLIB_ROOT="$PWD/.fraudlib" bash checks/fraudlib.sh
