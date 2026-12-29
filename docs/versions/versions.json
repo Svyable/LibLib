@@ -1,0 +1,2112 @@
+{
+  "schemaVersion": 1,
+  "kind": "liblib-version-provenance-pilot",
+  "observedAt": "2026-12-29T03:19:10Z",
+  "registrySnapshot": {
+    "revision": "dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4",
+    "path": "docs/registry.json",
+    "source": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json",
+    "notes": "Historical source pins chosen from this exact registry file. Repository API metadata and commit dates have separate meanings. This does not claim latest heads."
+  },
+  "scope": "15 selected tracked Lean ecosystem repositories; exact source metadata and current repository identity only. Releases, actual combined builds, proof audits, full license validity and historical visibility not queried. A 404 means no file returned at the historical pin, not that a build has no dependencies.",
+  "repositories": [
+    {
+      "id": "lean",
+      "name": "Lean",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "129571436",
+        "repo": "leanprover/lean4",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "master",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/leanprover/lean4"
+      },
+      "snapshot": {
+        "revision": "c9214f51d67055fb07d1501b37826e56ea5a5aea",
+        "commitDate": "2026-12-28T20:53:21Z",
+        "source": "https://github.com/leanprover/lean4/commit/c9214f51d67055fb07d1501b37826e56ea5a5aea",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "build/release/stage1",
+        "kind": "local-stage-path",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "83c5d0ac9283bf4c9c302b0884fe7980ee1c1320",
+          "url": "https://github.com/leanprover/lean4/blob/c9214f51d67055fb07d1501b37826e56ea5a5aea/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": {
+        "value": "4.39.0-pre",
+        "kind": "source-default-version",
+        "evidence": {
+          "path": "src/CMakeLists.txt",
+          "sha": "b33df225b131536a5f8b86c8a4a77b5bca260f4f",
+          "url": "https://github.com/leanprover/lean4/blob/c9214f51d67055fb07d1501b37826e56ea5a5aea/src/CMakeLists.txt"
+        },
+        "notes": "Computed from the source defaults and release flag, not a published compiler or verified build."
+      },
+      "package": {
+        "name": null,
+        "declaredVersion": null,
+        "manifestName": null,
+        "configuration": null
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "813da297567374691eaae7a88739dbbefd2afdfd",
+          "url": "https://github.com/leanprover/lean4/blob/c9214f51d67055fb07d1501b37826e56ea5a5aea/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "manifest-not-found-at-snapshot",
+        "formatVersion": null,
+        "evidence": null,
+        "packages": null,
+        "configurationRequires": null,
+        "requestedMathlib": null,
+        "lockedMathlib": null,
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "mathlib",
+      "name": "Mathlib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "365697493",
+        "repo": "leanprover-community/mathlib4",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "master",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/leanprover-community/mathlib4"
+      },
+      "snapshot": {
+        "revision": "7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6",
+        "commitDate": "2026-12-28T20:21:04Z",
+        "source": "https://github.com/leanprover-community/mathlib4/commit/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.38.0-rc2",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "mathlib",
+        "declaredVersion": null,
+        "manifestName": "mathlib",
+        "configuration": {
+          "path": "lakefile.lean",
+          "sha": "aa9f3e48415f5d56666feb5905066b13741a6aba",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lakefile.lean"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "abca1471322c4e2368a3b4c3ac15a73057a90447",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "727982a6e4429c9700b7922891dc1cc912858e55",
+            "requestedRef": "main",
+            "inherited": false
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "a80446b3b976e4057d01185d727bfe095cdd2ee5",
+            "requestedRef": "main",
+            "inherited": false
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "f056aa77bfb9d33973444dc50bde42e58afbdc39",
+            "requestedRef": "main",
+            "inherited": false
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "1e899575261fdacba2dfae571817964af264aee9",
+            "requestedRef": "main",
+            "inherited": false
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "f87ccd51e281863b9c2122609584fed4e6146ead",
+            "requestedRef": "master",
+            "inherited": false
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "8fd9207ab2d145907fc9e34d772fe56a188c195f",
+            "requestedRef": "master",
+            "inherited": false
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
+            "requestedRef": "main",
+            "inherited": false
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "176e4337311004b244d9b1ff6574406153a40960",
+            "requestedRef": "v4.38.0-rc2",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": null,
+        "requestedMathlib": null,
+        "lockedMathlib": null,
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "tauceti",
+      "name": "Tau Ceti",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1256881326",
+        "repo": "TauCetiProject/TauCeti",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/TauCetiProject/TauCeti"
+      },
+      "snapshot": {
+        "revision": "14737300615988e4a23e528695ecfb9b40c5c189",
+        "commitDate": "2026-12-28T18:21:26Z",
+        "source": "https://github.com/TauCetiProject/TauCeti/commit/14737300615988e4a23e528695ecfb9b40c5c189",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.38.0-rc2",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "TauCeti",
+        "declaredVersion": null,
+        "manifestName": "TauCeti",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "d02d93374b52c5ed7349302d81bf53b48b5a5586",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "fc3bc7ae9e646b5f131230cc3038c303428f1c41",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "subDir": null,
+            "resolvedRevision": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+            "requestedRef": "master",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "727982a6e4429c9700b7922891dc1cc912858e55",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "a80446b3b976e4057d01185d727bfe095cdd2ee5",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "f056aa77bfb9d33973444dc50bde42e58afbdc39",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "1e899575261fdacba2dfae571817964af264aee9",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "f87ccd51e281863b9c2122609584fed4e6146ead",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "8fd9207ab2d145907fc9e34d772fe56a188c195f",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "176e4337311004b244d9b1ff6574406153a40960",
+            "requestedRef": "v4.38.0-rc2",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "requestedRef": "master",
+            "scope": null
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "requestedRef": "master",
+          "scope": null
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "subDir": null,
+          "resolvedRevision": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+          "requestedRef": "master",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "mel",
+      "name": "MathEconLib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1161314259",
+        "repo": "matheconlib/matheconlib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/matheconlib/matheconlib"
+      },
+      "snapshot": {
+        "revision": "c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+        "commitDate": "2026-12-28T15:10:24Z",
+        "source": "https://github.com/matheconlib/matheconlib/commit/c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.36.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "url": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "matheconlib",
+        "declaredVersion": "0.1.0",
+        "manifestName": "matheconlib",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "7aa01d272937b510d6fdb0dfd284d215f921dbee",
+          "url": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+          "url": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "47274b816ae86aef78467135b2ccc291721d37e8",
+          "url": "https://github.com/matheconlib/matheconlib/blob/c4b8d5674cfe2186e4783210e0c020e6f38fd546/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "subDir": null,
+            "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "requestedRef": "v4.36.0",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "50810f72af7618bee62fe9800dc26e806c188703",
+            "requestedRef": "v4.36.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": null,
+            "requestedRef": "v4.36.0",
+            "scope": "leanprover-community"
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": null,
+          "requestedRef": "v4.36.0",
+          "scope": "leanprover-community"
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "subDir": null,
+          "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "requestedRef": "v4.36.0",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "physlib",
+      "name": "Physlib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "787574978",
+        "repo": "leanprover-community/physlib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "master",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/leanprover-community/physlib"
+      },
+      "snapshot": {
+        "revision": "f79323bc21514ec27a5cb6aaebcf93b1109a7286",
+        "commitDate": "2026-12-28T14:45:38Z",
+        "source": "https://github.com/leanprover-community/physlib/commit/f79323bc21514ec27a5cb6aaebcf93b1109a7286",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.37.1",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "9f7b54986aeff6d07e0df2565475398be8438771",
+          "url": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "Physlib",
+        "declaredVersion": null,
+        "manifestName": "Physlib",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "195ae2cf2401b0c14a95e9b5beb257e8edbfd43c",
+          "url": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "url": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
+          "url": "https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4.git",
+            "subDir": null,
+            "resolvedRevision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+            "requestedRef": "v4.37.1",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "34f029c3662d55f9d83b8231c636030769aaa555",
+            "requestedRef": "v4.37.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4.git",
+            "requestedRef": "v4.37.1",
+            "scope": null
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4.git",
+          "requestedRef": "v4.37.1",
+          "scope": null
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4.git",
+          "subDir": null,
+          "resolvedRevision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+          "requestedRef": "v4.37.1",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "formalchem",
+      "name": "FormalChem",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1490483843",
+        "repo": "FormalChem/FormalChem",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/FormalChem/FormalChem"
+      },
+      "snapshot": {
+        "revision": "1a355a93e469f271d230b3289f8fc8bc3443cdbe",
+        "commitDate": "2026-12-28T11:45:57Z",
+        "source": "https://github.com/FormalChem/FormalChem/commit/1a355a93e469f271d230b3289f8fc8bc3443cdbe",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.36.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "url": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "formalchem",
+        "declaredVersion": "0.10.0",
+        "manifestName": "formalchem",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "63f86b99d97071416612c7aec09af1868c689a26",
+          "url": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "url": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "3eb97486cae50f848da1c9d2ae0d6e220f131046",
+          "url": "https://github.com/FormalChem/FormalChem/blob/1a355a93e469f271d230b3289f8fc8bc3443cdbe/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4.git",
+            "subDir": null,
+            "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "requestedRef": "v4.36.0",
+            "inherited": false
+          },
+          {
+            "name": "chemlib",
+            "source": "https://github.com/FormalChem/chemlib.git",
+            "subDir": null,
+            "resolvedRevision": "7bf6c287fbfe9ef87839f99b2bacd54941943cee",
+            "requestedRef": "v0.33.1",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "50810f72af7618bee62fe9800dc26e806c188703",
+            "requestedRef": "v4.36.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "chemlib",
+            "source": "https://github.com/FormalChem/chemlib.git",
+            "requestedRef": "v0.33.1",
+            "scope": null
+          },
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4.git",
+            "requestedRef": "v4.36.0",
+            "scope": null
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4.git",
+          "requestedRef": "v4.36.0",
+          "scope": null
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4.git",
+          "subDir": null,
+          "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "requestedRef": "v4.36.0",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "englib",
+      "name": "Englib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1478529985",
+        "repo": "englib-community/Englib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/englib-community/Englib"
+      },
+      "snapshot": {
+        "revision": "dff6bcf5beeb4f705fc55b147148c5be94073347",
+        "commitDate": "2026-12-28T19:20:41Z",
+        "source": "https://github.com/englib-community/Englib/commit/dff6bcf5beeb4f705fc55b147148c5be94073347",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.37.1",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "67dcc138cdeb6393eaef1a24819fec47ec4d0f91",
+          "url": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "englib",
+        "declaredVersion": "0.9.5",
+        "manifestName": "englib",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "567c8aba0e192ee6039721661d9b2f436066b18d",
+          "url": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "url": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "25134fef0fdfdf79073edd49968c773da63df2e6",
+          "url": "https://github.com/englib-community/Englib/blob/dff6bcf5beeb4f705fc55b147148c5be94073347/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "Physlib",
+            "source": "https://github.com/leanprover-community/physlib",
+            "subDir": null,
+            "resolvedRevision": "4509749d8045756834e28886bab1a46fa0771516",
+            "requestedRef": "v4.37.1",
+            "inherited": false
+          },
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "subDir": null,
+            "resolvedRevision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+            "requestedRef": "v4.37.1",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "34f029c3662d55f9d83b8231c636030769aaa555",
+            "requestedRef": "v4.37.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "requestedRef": "v4.37.1",
+            "scope": null
+          },
+          {
+            "name": "Physlib",
+            "source": "https://github.com/leanprover-community/physlib",
+            "requestedRef": "v4.37.1",
+            "scope": null
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "requestedRef": "v4.37.1",
+          "scope": null
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "subDir": null,
+          "resolvedRevision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+          "requestedRef": "v4.37.1",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "fc",
+      "name": "Formal Conjectures",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "982001159",
+        "repo": "google-deepmind/formal-conjectures",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/google-deepmind/formal-conjectures"
+      },
+      "snapshot": {
+        "revision": "eaef1164e46409d504791834b49da8428f8b0db0",
+        "commitDate": "2026-12-28T15:35:08Z",
+        "source": "https://github.com/google-deepmind/formal-conjectures/commit/eaef1164e46409d504791834b49da8428f8b0db0",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.36.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "formal_conjectures",
+        "declaredVersion": null,
+        "manifestName": "formal_conjectures",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "06e5e817656d6a08ccf652cac4d9d0175558cafe",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "0abd83005cf5132a532f8f8b5b175c9e16d4a01c",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "subDir": null,
+            "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "requestedRef": "v4.36.0",
+            "inherited": false
+          },
+          {
+            "name": "TauCeti",
+            "source": "https://github.com/TauCetiProject/TauCeti",
+            "subDir": null,
+            "resolvedRevision": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+            "requestedRef": "v4.36.0",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "50810f72af7618bee62fe9800dc26e806c188703",
+            "requestedRef": "v4.36.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "TauCeti",
+            "source": "https://github.com/TauCetiProject/TauCeti",
+            "requestedRef": "v4.36.0",
+            "scope": null
+          },
+          {
+            "name": "mathlib",
+            "source": null,
+            "requestedRef": "v4.36.0",
+            "scope": "leanprover-community"
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": null,
+          "requestedRef": "v4.36.0",
+          "scope": "leanprover-community"
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "subDir": null,
+          "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "requestedRef": "v4.36.0",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "ecolib",
+      "name": "EcoLib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1448961976",
+        "repo": "jdhart81/ecolib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/jdhart81/ecolib"
+      },
+      "snapshot": {
+        "revision": "fb6de7a1eb28086769efd61b5428ddbc86bcb422",
+        "commitDate": "2026-12-28T01:22:24Z",
+        "source": "https://github.com/jdhart81/ecolib/commit/fb6de7a1eb28086769efd61b5428ddbc86bcb422",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.28.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "4c685fa085fa1c66103533e992fc82c014a12142",
+          "url": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "ecolib",
+        "declaredVersion": "0.37.0",
+        "manifestName": "ecolib",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "185f2aa9f3c17b6be6e4dd9d888c041da1bc07df",
+          "url": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "url": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.1.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "bbb767e6ca637dfc2860bfe52fd5afa46ca9f34f",
+          "url": "https://github.com/jdhart81/ecolib/blob/fb6de7a1eb28086769efd61b5428ddbc86bcb422/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "subDir": null,
+            "resolvedRevision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+            "requestedRef": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "85b59af46828c029a9168f2f9c35119bd0721e6e",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "be3b2e63b1bbf496c478cef98b86972a37c1417d",
+            "requestedRef": "v0.0.87",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "f642a64c76df8ba9cb53dba3b919425a0c2aeaf1",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "b8f98e9087e02c8553945a2c5abf07cec8e798c3",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "495c008c3e3f4fb4256ff5582ddb3abf3198026f",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e",
+            "requestedRef": "v4.28.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": null,
+            "requestedRef": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+            "scope": "leanprover-community"
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": null,
+          "requestedRef": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+          "scope": "leanprover-community"
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "subDir": null,
+          "resolvedRevision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+          "requestedRef": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "agri",
+      "name": "AgriLib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1515426424",
+        "repo": "Svyable/AgriLib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/Svyable/AgriLib"
+      },
+      "snapshot": {
+        "revision": "7adcd63af480e87ea97c71f05cc01665b229bcf0",
+        "commitDate": "2026-12-28T21:32:44Z",
+        "source": "https://github.com/Svyable/AgriLib/commit/7adcd63af480e87ea97c71f05cc01665b229bcf0",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.36.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "url": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "agrilib",
+        "declaredVersion": "0.1.0",
+        "manifestName": "agrilib",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "e269cbe98618c8772ca52332e7bcb3d43ff6db29",
+          "url": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": "0BSD",
+        "rootTextIdentifier": "0BSD",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "c79c8b876d44a413346848c6fad5954ad3fb3335",
+          "url": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "611a11bf2d769e8a1bf31635251d7ef91668d86e",
+          "url": "https://github.com/Svyable/AgriLib/blob/7adcd63af480e87ea97c71f05cc01665b229bcf0/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "subDir": null,
+            "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "requestedRef": "v4.36.0",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "50810f72af7618bee62fe9800dc26e806c188703",
+            "requestedRef": "v4.36.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": null,
+            "requestedRef": "v4.36.0",
+            "scope": "leanprover-community"
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": null,
+          "requestedRef": "v4.36.0",
+          "scope": "leanprover-community"
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "subDir": null,
+          "resolvedRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "requestedRef": "v4.36.0",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "wave",
+      "name": "WaveLib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1515428003",
+        "repo": "Svyable/WaveLib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/Svyable/WaveLib"
+      },
+      "snapshot": {
+        "revision": "b29101042fda68207d9e6bca3198b7c1a245df94",
+        "commitDate": "2026-12-28T21:15:59Z",
+        "source": "https://github.com/Svyable/WaveLib/commit/b29101042fda68207d9e6bca3198b7c1a245df94",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.36.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "url": "https://github.com/Svyable/WaveLib/blob/b29101042fda68207d9e6bca3198b7c1a245df94/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "WaveLib",
+        "declaredVersion": "0.1.0",
+        "manifestName": null,
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "5233d15dbc9643805cde86542ecf46607089641a",
+          "url": "https://github.com/Svyable/WaveLib/blob/b29101042fda68207d9e6bca3198b7c1a245df94/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "0BSD",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "c79c8b876d44a413346848c6fad5954ad3fb3335",
+          "url": "https://github.com/Svyable/WaveLib/blob/b29101042fda68207d9e6bca3198b7c1a245df94/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "manifest-not-found-at-snapshot",
+        "formatVersion": null,
+        "evidence": null,
+        "packages": null,
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "requestedRef": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "scope": null
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "requestedRef": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "scope": null
+        },
+        "lockedMathlib": null,
+        "declaredMathlibRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "energy",
+      "name": "EnergyLib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1515429388",
+        "repo": "Svyable/EnergyLib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/Svyable/EnergyLib"
+      },
+      "snapshot": {
+        "revision": "63b36bfaf49718797c94c5d0d41e1a31339f811a",
+        "commitDate": "2026-12-28T21:32:53Z",
+        "source": "https://github.com/Svyable/EnergyLib/commit/63b36bfaf49718797c94c5d0d41e1a31339f811a",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.36.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "url": "https://github.com/Svyable/EnergyLib/blob/63b36bfaf49718797c94c5d0d41e1a31339f811a/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "EnergyLib",
+        "declaredVersion": "0.1.0",
+        "manifestName": null,
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "0aac66cf35e86753ed34f921bb24fda8a5e34037",
+          "url": "https://github.com/Svyable/EnergyLib/blob/63b36bfaf49718797c94c5d0d41e1a31339f811a/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "0BSD",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "c79c8b876d44a413346848c6fad5954ad3fb3335",
+          "url": "https://github.com/Svyable/EnergyLib/blob/63b36bfaf49718797c94c5d0d41e1a31339f811a/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "manifest-not-found-at-snapshot",
+        "formatVersion": null,
+        "evidence": null,
+        "packages": null,
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4.git",
+            "requestedRef": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "scope": null
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4.git",
+          "requestedRef": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "scope": null
+        },
+        "lockedMathlib": null,
+        "declaredMathlibRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "leanprover-community--leansearchclient",
+      "name": "LeanSearchClient",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "855548023",
+        "repo": "leanprover-community/LeanSearchClient",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/leanprover-community/LeanSearchClient"
+      },
+      "snapshot": {
+        "revision": "a80446b3b976e4057d01185d727bfe095cdd2ee5",
+        "commitDate": "2026-12-19T12:04:14Z",
+        "source": "https://github.com/leanprover-community/LeanSearchClient/commit/a80446b3b976e4057d01185d727bfe095cdd2ee5",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.38.0-rc2",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+          "url": "https://github.com/leanprover-community/LeanSearchClient/blob/a80446b3b976e4057d01185d727bfe095cdd2ee5/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "LeanSearchClient",
+        "declaredVersion": null,
+        "manifestName": "LeanSearchClient",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "ad1d0ac11df8f2f383366c2cc8dfc7581520be7c",
+          "url": "https://github.com/leanprover-community/LeanSearchClient/blob/a80446b3b976e4057d01185d727bfe095cdd2ee5/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "url": "https://github.com/leanprover-community/LeanSearchClient/blob/a80446b3b976e4057d01185d727bfe095cdd2ee5/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.1.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "d35842e496c7454fa8d74bef7aec17e8677d56dc",
+          "url": "https://github.com/leanprover-community/LeanSearchClient/blob/a80446b3b976e4057d01185d727bfe095cdd2ee5/lake-manifest.json"
+        },
+        "packages": [],
+        "configurationRequires": [],
+        "requestedMathlib": null,
+        "lockedMathlib": null,
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "formal-quantum",
+      "name": "Formal Quantum Computation",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1457222455",
+        "repo": "google-deepmind/formal-quantum-computation",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/google-deepmind/formal-quantum-computation"
+      },
+      "snapshot": {
+        "revision": "489edc7039aa4cdded53724b39ea90e33d2c88b4",
+        "commitDate": "2026-11-17T02:29:29Z",
+        "source": "https://github.com/google-deepmind/formal-quantum-computation/commit/489edc7039aa4cdded53724b39ea90e33d2c88b4",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.35.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+          "url": "https://github.com/google-deepmind/formal-quantum-computation/blob/489edc7039aa4cdded53724b39ea90e33d2c88b4/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "formal-quantum-computation",
+        "declaredVersion": "0.1.0",
+        "manifestName": "quantum_computation",
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "e84d9d9e64c1fa4818af5fb526ce473b74fd4a49",
+          "url": "https://github.com/google-deepmind/formal-quantum-computation/blob/489edc7039aa4cdded53724b39ea90e33d2c88b4/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "url": "https://github.com/google-deepmind/formal-quantum-computation/blob/489edc7039aa4cdded53724b39ea90e33d2c88b4/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "committed-manifest",
+        "formatVersion": "1.3.0",
+        "evidence": {
+          "path": "lake-manifest.json",
+          "sha": "0423070f11ec453e17f4f33304de2ec8a85006e3",
+          "url": "https://github.com/google-deepmind/formal-quantum-computation/blob/489edc7039aa4cdded53724b39ea90e33d2c88b4/lake-manifest.json"
+        },
+        "packages": [
+          {
+            "name": "physlib",
+            "source": "https://github.com/leanprover-community/physlib",
+            "subDir": null,
+            "resolvedRevision": "af04d60bcd7618af849ff511e0a19d77f709937e",
+            "requestedRef": "v4.35.0",
+            "inherited": false
+          },
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "subDir": null,
+            "resolvedRevision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+            "requestedRef": "v4.35.0",
+            "inherited": false
+          },
+          {
+            "name": "plausible",
+            "source": "https://github.com/leanprover-community/plausible",
+            "subDir": null,
+            "resolvedRevision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "source": "https://github.com/leanprover-community/LeanSearchClient",
+            "subDir": null,
+            "resolvedRevision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "importGraph",
+            "source": "https://github.com/leanprover-community/import-graph",
+            "subDir": null,
+            "resolvedRevision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "proofwidgets",
+            "source": "https://github.com/leanprover-community/ProofWidgets4",
+            "subDir": null,
+            "resolvedRevision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "aesop",
+            "source": "https://github.com/leanprover-community/aesop",
+            "subDir": null,
+            "resolvedRevision": "4a174c490d8707121c4a9290800489f105d85e07",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "Qq",
+            "source": "https://github.com/leanprover-community/quote4",
+            "subDir": null,
+            "resolvedRevision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+            "requestedRef": "master",
+            "inherited": true
+          },
+          {
+            "name": "batteries",
+            "source": "https://github.com/leanprover-community/batteries",
+            "subDir": null,
+            "resolvedRevision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+            "requestedRef": "main",
+            "inherited": true
+          },
+          {
+            "name": "Cli",
+            "source": "https://github.com/leanprover/lean4-cli",
+            "subDir": null,
+            "resolvedRevision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+            "requestedRef": "v4.35.0",
+            "inherited": true
+          }
+        ],
+        "configurationRequires": [
+          {
+            "name": "mathlib",
+            "source": "https://github.com/leanprover-community/mathlib4",
+            "requestedRef": "v4.35.0",
+            "scope": null
+          },
+          {
+            "name": "physlib",
+            "source": "https://github.com/leanprover-community/physlib",
+            "requestedRef": "v4.35.0",
+            "scope": null
+          }
+        ],
+        "requestedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "requestedRef": "v4.35.0",
+          "scope": null
+        },
+        "lockedMathlib": {
+          "name": "mathlib",
+          "source": "https://github.com/leanprover-community/mathlib4",
+          "subDir": null,
+          "resolvedRevision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "requestedRef": "v4.35.0",
+          "inherited": false
+        },
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    },
+    {
+      "id": "tokenlib",
+      "name": "TokenLib",
+      "ecosystem": "Lean",
+      "identity": {
+        "id": "1515737043",
+        "repo": "Svyable/TokenLib",
+        "visibility": "public",
+        "archived": false,
+        "defaultBranch": "main",
+        "observedAt": "2026-12-29T03:19:10Z",
+        "source": "https://api.github.com/repos/Svyable/TokenLib"
+      },
+      "snapshot": {
+        "revision": "0f7523dab8a0b570e930ba5289dcf6407ccc1c41",
+        "commitDate": "2026-12-28T22:02:45Z",
+        "source": "https://github.com/Svyable/TokenLib/commit/0f7523dab8a0b570e930ba5289dcf6407ccc1c41",
+        "registryRecord": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json"
+      },
+      "toolchain": {
+        "value": "leanprover/lean4:v4.36.0",
+        "kind": "version-selector",
+        "evidence": {
+          "path": "lean-toolchain",
+          "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "url": "https://github.com/Svyable/TokenLib/blob/0f7523dab8a0b570e930ba5289dcf6407ccc1c41/lean-toolchain"
+        }
+      },
+      "compilerSourceVersion": null,
+      "package": {
+        "name": "tokenlib",
+        "declaredVersion": "0.1.0",
+        "manifestName": null,
+        "configuration": {
+          "path": "lakefile.toml",
+          "sha": "4c055e4cc1d253f3136d5e781ee5829cf3dcce92",
+          "url": "https://github.com/Svyable/TokenLib/blob/0f7523dab8a0b570e930ba5289dcf6407ccc1c41/lakefile.toml"
+        }
+      },
+      "release": {
+        "status": "not-queried",
+        "tag": null,
+        "publishedAt": null,
+        "source": null
+      },
+      "license": {
+        "declared": null,
+        "rootTextIdentifier": "0BSD",
+        "evidence": {
+          "path": "LICENSE",
+          "sha": "c79c8b876d44a413346848c6fad5954ad3fb3335",
+          "url": "https://github.com/Svyable/TokenLib/blob/0f7523dab8a0b570e930ba5289dcf6407ccc1c41/LICENSE"
+        },
+        "scope": "Root license text observed; not an audit of every file, dependency or license grant."
+      },
+      "dependencyLock": {
+        "status": "manifest-not-found-at-snapshot",
+        "formatVersion": null,
+        "evidence": null,
+        "packages": null,
+        "configurationRequires": [],
+        "requestedMathlib": null,
+        "lockedMathlib": null,
+        "declaredMathlibRevision": null
+      },
+      "proofEvidence": {
+        "status": "not-queried",
+        "source": null
+      }
+    }
+  ],
+  "comparisons": [
+    [
+      "mel",
+      "agri"
+    ],
+    [
+      "mel",
+      "formalchem"
+    ],
+    [
+      "mel",
+      "fc"
+    ],
+    [
+      "physlib",
+      "englib"
+    ],
+    [
+      "tauceti",
+      "mathlib"
+    ],
+    [
+      "wave",
+      "energy"
+    ]
+  ]
+}
