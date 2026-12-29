@@ -42,3 +42,9 @@ lake env leanchecker --verbose LibLibTest.Antichain
 
 lake env leanchecker --verbose LibLib.Batch
 lake env leanchecker --verbose LibLibTest.Batch
+
+(
+  cd checks/overlap
+  lean -DwarningAsError=true Coverage.lean | tee "$out"
+  python3 check.py "$out"
+)
