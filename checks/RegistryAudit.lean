@@ -1,3 +1,4 @@
+import LibLibTest.FailureDomains
 import LibLibTest.Irrigation
 import LibLibTest.Registry
 import LibLibTest.ConsumerLock
@@ -110,3 +111,13 @@ import LibLibTest.ConsumerLock
 #print axioms LibLibTest.ConsumerLock.missing_provider_replay_blocks_even_mock_direct
 #print axioms LibLibTest.ConsumerLock.actual_pilot_partition
 #print axioms LibLibTest.ConsumerLock.mock_positive_partition
+#print axioms LibLib.Ledger.surviving
+#print axioms LibLib.Ledger.backing
+#print axioms LibLib.Ledger.missing_iff
+#print axioms LibLib.Ledger.failure_iff
+#print axioms LibLib.Ledger.failureThreshold
+#print axioms LibLib.Ledger.failureThreshold_le_iff
+#print axioms LibLibTest.Irrigation.pump_threshold
+#print axioms LibLibTest.Irrigation.mirrors
+#print axioms LibLibTest.Irrigation.mirror_control
+#print axioms LibLibTest.Irrigation.second_issuer
