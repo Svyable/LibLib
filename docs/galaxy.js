@@ -183,7 +183,7 @@ function historyURL(href,route){
  if(route){u.searchParams.set(route.library?"library":"author",route.id);u.searchParams.set("role",route.role);u.searchParams.set("period",route.period);u.hash="leaderboards";}
  return u.href;
 }
-const api={monthlyEndpoints,nearestHistoryPoint,registrationPoints,resolveHistoryRoute,historyURL,historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,sourceLabels,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
+const api={attentionSeries,monthlyEndpoints,nearestHistoryPoint,registrationPoints,resolveHistoryRoute,historyURL,historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,sourceLabels,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(!root.document)return;
 const $=id=>document.getElementById(id), el=(tag,t,cls)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e;};
 const link=(label,url)=>{const u=safeURL(url)||(/^[\w.-]+\/[\w.-]+$/.test(str(url))?safeURL("https://github.com/"+url):null);if(!u)return el("span",label);const a=el("a",label);a.href=u;return a};
@@ -331,12 +331,89 @@ async function attachRegistryLane(host,row,library,request){
  }catch{if(request===chartRequest&&$("historyDialog").open)panel.append(el("p","Registry cohort unavailable; no registered-result count inferred.","empty"))}
 }
 
+// Public attention is a separate point-in-time lane. Numeric identity, not display name,
+// joins accounts; repository keys must match the registered original repository or known ID.
+function attentionSeries(snapshot,{kind,key,repo=null,githubId=null}={}){
+ const nat=x=>Number.isSafeInteger(x)&&x>=0,id=x=>typeof x==="string"&&/^[1-9]\d*$/.test(x);
+ if(snapshot?.schemaVersion!==1||!Array.isArray(snapshot.days)||!["repo","user"].includes(kind)||typeof key!=="string")return {error:"Attention snapshot is unavailable."};
+ if(kind==="user"){if(!/^id:[1-9]\d*$/.test(key))return {error:"No verified numeric GitHub contributor identity."};githubId=key.slice(3)}
+ const fields=kind==="repo"?["stars","forks"]:["followers","following"],days=new Map(),matches=[];
+ for(const day of snapshot.days){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day?.day||"")||!Number.isFinite(Date.parse(day.day))||new Date(day.day).toISOString().slice(0,10)!==day.day||days.has(day.day)||!Array.isArray(day.rows))return {error:"Attention snapshot has conflicting day evidence."};
+  const rows=day.rows.filter(r=>r.kind===kind&&r.key===key);
+  if(rows.length>1)return {error:"Duplicate attention identity on the same date."};
+  const row=rows[0];if(row?.status==="observed"){
+   if(!id(row.githubId)||Object.keys(row.metrics||{}).sort().join(",")!==fields.slice().sort().join(",")||!fields.every(f=>nat(row.metrics[f]))||!Number.isFinite(Date.parse(row.observedAt))||row.observedAt.slice(0,10)!==day.day)return {error:"Invalid observed attention counter."};
+   if(kind==="repo"&&!(githubId&&row.githubId===githubId)&&repositorySlug(row.requested)!==repositorySlug(repo))return {error:"Repository identity does not match the current registry."};
+   if(githubId&&row.githubId!==githubId)return {error:"Attention identity changed; no mixed data shown."};
+   matches.push(row);if(!githubId)githubId=row.githubId;
+  }
+  days.set(day.day,row||null);
+ }
+ if(!matches.length)return {error:"No observed public attention counters in this bounded cohort. Missing is not zero."};
+ if(!matches.every(r=>r.githubId===githubId))return {error:"Attention identity changed; no mixed data shown."};
+ const sorted=[...days.keys()].sort(),points=[];
+ for(let t=Date.parse(sorted[0]);t<=Date.parse(sorted.at(-1));t+=86400000){const day=new Date(t).toISOString().slice(0,10),r=days.get(day);
+  points.push({day,observedAt:r?.status==="observed"?r.observedAt:null,values:r?.status==="observed"?r.metrics:null,status:r?.status==="observed"?"observed":r?.status||"not-observed"});
+ }
+ return {githubId,fields,points,known:matches.length,name:matches.at(-1).name};
+}
+function plotAttention(series){
+ const {points,fields}=series,colors=["#ffce75","#74e0e7"],labels=fields.map(f=>f[0].toUpperCase()+f.slice(1));
+ const svg=svgEl("svg",{viewBox:"0 0 720 280",role:"img","aria-label":"Daily point-in-time "+labels.join(" and ")+" observations; missing dates are not connected",class:"history-chart"});
+ const left=64,right=680,top=24,bottom=232,peak=points.reduce((max,p)=>p.values?Math.max(max,...fields.map(f=>p.values[f])):max,0),x=i=>points.length===1?(left+right)/2:left+(right-left)*i/(points.length-1),y=n=>bottom-(bottom-top)*n/Math.max(1,peak);
+ for(const n of [...new Set([0,Math.round(peak/2),peak])])svg.append(svgEl("line",{x1:left,x2:right,y1:y(n),y2:y(n),stroke:"#26415b","stroke-dasharray":n?"3 5":""}),svgEl("text",{x:left-8,y:y(n)+4,"text-anchor":"end",fill:"#afc9e0","font-size":14},formatNum(n)));
+ const endpointIndices=points.length===1?[0]:[0,points.length-1];for(const i of endpointIndices)svg.append(svgEl("text",{x:x(i),y:bottom+25,"text-anchor":points.length===1?"middle":i===0?"start":"end",fill:"#afc9e0","font-size":14},points[i].day));
+ for(const [j,f] of fields.entries()){
+  let d="",segments=0,previous=false;
+  for(const [i,p] of points.entries()){
+   if(!p.values){previous=false;continue}
+   if(!previous){d+=" M "+x(i)+" "+y(p.values[f]);segments++}else d+=" L "+x(i)+" "+y(p.values[f]);
+   previous=true;
+  }
+  if(series.known>1)svg.append(svgEl("path",{d,fill:"none",stroke:colors[j],"stroke-width":2.5,"stroke-linecap":"round","data-attention-series":f,"data-segments":segments}));
+  for(const [i,p] of points.entries())if(p.values){
+   const dot=j===0?svgEl("circle",{cx:x(i),cy:y(p.values[f]),r:6,fill:colors[j],stroke:"#071321","stroke-width":1.5}):svgEl("rect",{x:x(i)-4,y:y(p.values[f])-4,width:8,height:8,fill:colors[j],stroke:"#071321","stroke-width":1.5});
+   dot.setAttribute("data-attention-point",f);dot.append(svgEl("title",{},p.day+" "+labels[j]+" "+formatNum(p.values[f])));svg.append(dot);
+  }
+ }
+ const shell=el("div",null,"history-plot"),readout=el("div",null,"history-readout"),date=el("strong"),values=el("div",null,"history-readout-values"),range=el("input");
+ range.type="range";range.min=0;range.max=points.length-1;range.step=1;range.disabled=points.length===1;range.setAttribute("aria-label","Explore daily attention observations");
+ const vals=fields.map((f,j)=>{const a=el("span");a.style.color=colors[j];values.append(a);return [f,a]});
+ function select(i){const p=points[Math.max(0,Math.min(points.length-1,i))];range.value=i;date.textContent=p.day+" UTC";for(const [j,[f,cell]] of vals.entries())cell.textContent=labels[j]+": "+(p.values?formatNum(p.values[f]):"not observed");range.setAttribute("aria-valuetext",p.day+(p.values?": "+fields.map(f=>f+" "+p.values[f]).join(", "):": not observed"))}
+ const cross=svgEl("line",{x1:right,x2:right,y1:top,y2:bottom,stroke:"#e5f8ff","stroke-dasharray":"4 5",opacity:.7,"aria-hidden":"true"});svg.append(cross);
+ function show(i){i=Math.max(0,Math.min(points.length-1,i));select(i);cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i))}
+ range.addEventListener("input",()=>show(Number(range.value)));svg.addEventListener("pointerdown",e=>{const rect=svg.getBoundingClientRect();show(Math.round((e.clientX-rect.left)*720/Math.max(1,rect.width)/(right-left)*(points.length-1)-left/(right-left)*(points.length-1)))});
+ readout.append(date,values);show(points.length-1);shell.append(readout,svg,range);return shell;
+}
+let attentionCache=null;
+async function attachAttentionLane(row,library,request){
+ const panel=$("socialHistory");panel.replaceChildren(el("h3","GitHub · public attention"),el("p","Separate UTC daily counter observations; they may rise or fall. Not cumulative merges, not an impact score, and not limited to the selected merge period.","status"));
+ try{
+  if(!attentionCache){const r=await fetch("./social/signals.json",{cache:"no-store"});if(!r.ok)throw Error("Unavailable");attentionCache=await r.json()}
+  if(request!==chartRequest||!$("historyDialog").open)return;
+  const l=library?registry.get(row.id):null,selector=library?{kind:"repo",key:row.id,repo:l?.repo,githubId:l?numericRepositoryId(l):null}:{kind:"user",key:row.id};
+  const series=attentionSeries(attentionCache,selector);
+  const latest=arr(attentionCache.days).slice().sort((a,b)=>String(a.day).localeCompare(String(b.day))).at(-1);
+  if(latest&&Array.isArray(latest.rows)){const coverage=k=>{const rows=latest.rows.filter(r=>r.kind===k);return rows.filter(r=>r.status==="observed").length+"/"+rows.length};panel.append(el("p","Latest archive day "+latest.day+" · "+coverage("repo")+" tracked repos measured · "+coverage("user")+" selected accounts measured. "+(latest.day<new Date().toISOString().slice(0,10)?"Current UTC day not yet observed. ":"")+"Bounded observation, not full coverage.","status"))}
+  if(series.error){panel.append(el("p",series.error,"empty"));return}
+  const last=series.points.filter(p=>p.values).at(-1),first=series.points.find(p=>p.values);
+  panel.append(el("p",series.known+" measured UTC date"+(series.known===1?"":"s")+" · First observation "+first.day+" · Latest exact observation "+last.observedAt+" · GitHub ID "+series.githubId+".","status"),
+   plotAttention(series),el("p",library?"Repository stars and forks are public GitHub counters; a fork has its own identity.":"Followers and following are public account counters; GitHub does not expose an account stars-received metric.","status"));
+  const details=el("details"),heading=el("summary","View exact attention observations"),wrap=el("div",null,"tablewrap"),table=el("table"),thead=el("thead"),head=el("tr"),body=el("tbody");
+  head.append(...["UTC day",...series.fields,"Status"].map(f=>el("th",f)));thead.append(head);
+  for(const p of series.points){const tr=el("tr");tr.append(el("td",p.day),...series.fields.map(f=>el("td",p.values?formatNum(p.values[f]):"—")),el("td",p.status));body.append(tr)}
+  table.append(thead,body);wrap.append(table);details.append(heading,wrap);panel.append(details);
+  panel.append(link("Raw observed snapshot ↗","https://svyable.github.io/LibLib/social/signals.json"));
+ }catch{if(request===chartRequest&&$("historyDialog").open)panel.append(el("p","Attention observation data unavailable; no zero counts inferred.","empty"))}
+}
+
 function sameHistorySnapshot(a,b){return !!a?.historyStamp&&a.historyStamp===b?.historyStamp&&a.observedAt===b?.observedAt&&b.schemaVersion===1}
 async function fetchSnapshotJSON(path,query){const r=await fetch("./"+path+"?"+query,{cache:"no-store"});if(!r.ok)throw Error("Unavailable");return r.json()}
 function historyDialog(row,library,trigger,fromRoute=false){
  const role=$("boardRole").value,period=$("period").value,request=++chartRequest,d=$("historyDialog"),host=$("historyContent");let source=rawLoaded?data:summary,expected=row.merge;
  const href=historyURL(location.href,{library,id:row.id,role,period});if(href!==location.href){if(fromRoute)history.replaceState(history.state,'',href);else history.pushState({...history.state,liblibChart:true},'',href)}$("historyShare").href=href;$("historyShare").hidden=false;$("historyCopy").hidden=false;text("historyCopy","Copy link");
- closingFromPop=false;chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();
+ closingFromPop=false;chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();attachAttentionLane(row,library,request);
  (async()=>{try{
   let hist=historyCache;
   if(!sameHistorySnapshot(source,hist))hist=await fetchSnapshotJSON("history.json","snapshot="+encodeURIComponent(source?.historyStamp||"unknown"));
@@ -377,7 +454,7 @@ $("historyDialog").addEventListener("close",()=>{if($("historyDialog").open)retu
 
 $("historyCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("historyShare").href);text("historyCopy","Copied")}catch{text("historyCopy","Use share link")}});
 function routeError(message){
- chartRequest++;chartTrigger=null;text("historyTitle","Contribution history");text("historySubtitle","Link unavailable");$("historyShare").hidden=true;$("historyCopy").hidden=true;$("historyContent").replaceChildren(el("p",message,"empty"));if(!$("historyDialog").open)$("historyDialog").showModal();$("historyClose").focus();
+ $("socialHistory").replaceChildren();chartRequest++;chartTrigger=null;text("historyTitle","Contribution history");text("historySubtitle","Link unavailable");$("historyShare").hidden=true;$("historyCopy").hidden=true;$("historyContent").replaceChildren(el("p",message,"empty"));if(!$("historyDialog").open)$("historyDialog").showModal();$("historyClose").focus();
 }
 async function openRoute(){
  const token=++routeRequest,r=resolveHistoryRoute(location.search,registry,summary);
