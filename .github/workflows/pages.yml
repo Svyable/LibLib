@@ -32,6 +32,17 @@ jobs:
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs docs/tests/evidence.cjs
           node --check docs/galaxy.js
           node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
+      - name: Verify directory coverage in desktop and mobile browser
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --directory docs > "$RUNNER_TEMP/liblib-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/coverage-browser.mjs
       - name: Generate public Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |

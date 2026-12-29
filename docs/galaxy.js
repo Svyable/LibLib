@@ -59,7 +59,23 @@ function graphSubset(rows,edges,selection,cap=50){const ids=new Set(rows.map(x=>
 }
 function roleOf(l){return l.catalogStatus==="discovered"?"discovered":l.role==="fork"?"fork":"primary"}
 function repoOwner(l){return str(l.repo).replace(/^https:\/\/github\.com\//i,"").split("/")[0]}
-function coverageOf(l,coverage){return l.catalogStatus==="discovered"?"not-crawled":coverage.get(l.id)?.status||"unavailable"}
+function coverageOf(l,coverage){
+ if(l.catalogStatus==="discovered")return "not-crawled";
+ const status=coverage.get(l.id)?.status;return ["complete","partial","unavailable"].includes(status)?status:"not-recorded";
+}
+// Coverage is a partition of directory identities, not a count of coverage records.
+function coverageFunnel(c,coverage){
+ const out={tracked:0,complete:0,partial:0,unavailable:0,notRecorded:0,discoveryOnly:0,latestCompleteAt:null};
+ for(const l of c.values()){
+  const status=coverageOf(l,coverage);
+  if(status==="not-crawled"){out.discoveryOnly++;continue}
+  out.tracked++;
+  out[status==="not-recorded"?"notRecorded":status]++;
+  const stamp=coverage.get(l.id)?.lastCompleteAt;
+  if(Number.isFinite(Date.parse(stamp))&&(!out.latestCompleteAt||Date.parse(stamp)>Date.parse(out.latestCompleteAt)))out.latestCompleteAt=stamp;
+ }
+ return out;
+}
 function observedCount(id,coverage,summary){return coverage.get(id)?.status==="complete"||coverage.get(id)?.status==="partial"?summary.get(id)?.count??null:null}
 function sortCatalog(c,opts={}){const {query="",domain="",status="",owner="",coverageFilter="",sort="name",coverage=new Map(),mergeCounts=new Map()}=opts;
  const rows=filterCatalog(c,query,domain,"").filter(l=>(!status||(status==="tracked"?l.catalogStatus==="tracked":roleOf(l)===status))&&(!owner||repoOwner(l).toLowerCase().includes(owner.toLowerCase()))&&(!coverageFilter||coverageOf(l,coverage)===coverageFilter));
@@ -68,13 +84,21 @@ function sortCatalog(c,opts={}){const {query="",domain="",status="",owner="",cov
 }
 function scopedEvidence(data,role){const libs=new Map([...data.libs].filter(([id,l])=>roleOf(l)===role));return {...data,libs,records:data.records.filter(r=>libs.has(r.library)),coverage:new Map([...data.coverage].filter(([id])=>libs.has(id)))}}
 function baseBucket(r,l){const base=str(r.baseRef),def=str(l.branch||l.defaultBranch);return !base||!def?"unknownBaseCount":base===def?"defaultCount":"otherBranchCount"}
-const api={normalize,counts,safeURL,catalog,pageRows,filterCatalog,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket};if(typeof module!=="undefined"&&module.exports)module.exports=api;
+const api={normalize,counts,safeURL,catalog,pageRows,filterCatalog,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(!root.document)return;
 const $=id=>document.getElementById(id), el=(tag,t,cls)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e;};
 const link=(label,url)=>{const u=safeURL(url)||(/^[\w.-]+\/[\w.-]+$/.test(str(url))?safeURL("https://github.com/"+url):null);if(!u)return el("span",label);const a=el("a",label);a.href=u;return a};
 const replace=(id,...children)=>$(id).replaceChildren(...children);
 const text=(id,v)=>{$(id).textContent=v};
-let data=normalize({},{}),selection=null,summary=null,rawLoaded=false,rawBusy=false,registry=catalog({},{}),cardPage=0,boardPages={library:0,user:0};
+let data=normalize({},{}),selection=null,summary=null,rawLoaded=false,rawBusy=false,registry=catalog({},{}),cardPage=0,boardPages={library:0,user:0},directoryLoaded=false,discoveryLoaded=false;
+function renderCoverage(evidenceLoaded){
+ const f=coverageFunnel(registry,data.coverage);
+ text("crawlCount",directoryLoaded?f.tracked:"—");
+ text("coverageTracked",directoryLoaded?f.tracked:"—");
+ text("coverageDiscovery",directoryLoaded&&discoveryLoaded?f.discoveryOnly:"—");
+ for(const [id,k] of [["coverageComplete","complete"],["coveragePartial","partial"],["coverageUnavailable","unavailable"],["coverageNotRecorded","notRecorded"]])text(id,directoryLoaded&&evidenceLoaded?f[k]:"—");
+ text("coverageLastComplete",directoryLoaded&&evidenceLoaded?(f.latestCompleteAt?new Date(f.latestCompleteAt).toISOString():"No complete timestamp recorded"):"Coverage data unavailable");
+}
 function paginate(id,p,onPage){const host=$(id),prev=el('button','← Previous'),next=el('button','Next →'),label=el('span',p.total?'Page '+(p.page+1)+' of '+p.pages+' · '+p.total+' results':'No results');prev.disabled=p.page===0;next.disabled=p.page+1>=p.pages;prev.addEventListener('click',()=>onPage(p.page-1));next.addEventListener('click',()=>onPage(p.page+1));host.replaceChildren(prev,label,next);}
 
 function options(id,values){const s=$(id);while(s.options.length>1)s.remove(1);for(const value of [...new Set(values.filter(Boolean))].sort()){const o=el("option",value);o.value=value;s.append(o)}}
@@ -84,7 +108,7 @@ function details(id){
  const l=registry.get(id);if(!l){replace("catalogDetail");replace("detail",el("p","SELECT A STAR","eyebrow"),el("h3","Discover a library"),el("p","Inspect its published scope, source pin and recorded relationships."));return;}
  const ds=[el("p",l.domain||"Library","eyebrow"),el("h3",l.name),el("span",l.status||"Status not recorded","badge"),el("p",l.description||"No description recorded."),el("p",l.scope||"No scope supplied."),el("p","Source pin: "+(l.head||"not recorded"))];
  const ext=el("p");ext.append(link("Repository ↗",l.repo)," · ",link("Website ↗",l.site));ds.push(ext);
- if(l.role==="fork")ds.push(el("p","Fork lineage · own-repository merges do not count as upstream acceptance."),link("Parent repository ↗",l.parentRepo));const coverage=data.coverage.get(id);if(l.catalogStatus==="discovered"){ds.push(el("p","Discovery listing only. Merge history and dependencies have not been audited."),link("Reservoir source ↗",l.source),link("Cohort record ↗","https://github.com/Svyable/LibLib/blob/main/docs/recon/reservoir-cohort-500.json"));}else{ds.push(el("p","Crawl coverage: "+(coverage?.status||"unknown")+(coverage?.error?" · "+coverage.error:"")));if(coverage?.lastCompleteAt)ds.push(el("p","Last complete: "+coverage.lastCompleteAt));}
+ if(l.role==="fork")ds.push(el("p","Fork lineage · own-repository merges do not count as upstream acceptance."),link("Parent repository ↗",l.parentRepo));const coverage=data.coverage.get(id);if(l.catalogStatus==="discovered"){ds.push(el("p","Discovery listing only. Merge history and dependencies have not been audited."),link("Reservoir source ↗",l.source),link("Cohort record ↗","https://github.com/Svyable/LibLib/blob/main/docs/recon/reservoir-cohort-500.json"));}else{ds.push(el("p","Crawl coverage: "+(coverageOf(l,data.coverage))+(coverage?.error?" · "+coverage.error:"")));if(coverage?.lastCompleteAt)ds.push(el("p","Last complete: "+coverage.lastCompleteAt));}
  const related=edges().filter(e=>e.from===id||e.target===id);
  ds.push(el("h4","Recorded links ("+related.length+")"));const ul=el("ul");for(const e of related){const other=data.libs.get(e.from===id?e.target:e.from);const li=el("li");li.append(link(other.name,other.repo)," · ",str(e.kind)||"link"," · ",e.targetRevision?link("consumed "+e.targetRevision.slice(0,8),"https://github.com/"+data.libs.get(e.target).repo+"/tree/"+e.targetRevision):el("span","consumed pin unknown")," · ",link("manifest",e.source));ul.append(li)}if(!related.length)ul.append(el("li","No matching recorded links."));ds.push(ul);
  const close=el("button","Clear selection");close.addEventListener("click",()=>select(null));ds.push(close);replace("detail",...ds);if($("catalogView").value!=="network"){const target=$("catalogDetail");target.replaceChildren(el("div"));const copy=el("aside");for(const node of ds.slice(0,-1))copy.append(node.cloneNode(true));const btn=el("button","Clear selection");btn.addEventListener("click",()=>select(null));copy.append(btn);target.replaceChildren(copy)}else replace("catalogDetail");
@@ -125,14 +149,14 @@ function drawBoards(){
  const rows=scoped.records.filter(r=>(confirmed.has(r.kind+":"+r.id)||($("pending").checked&&r.status==="pending"))&&[r.actor,r.library,r.artifact,r.kind].join(" ").toLowerCase().includes(q));
  const nodes=rows.slice(0,100).map(r=>{let a=el("article",null,"receipt"),s=el("div");s.append(link(r.artifact||r.id,r.url),el("small",r.library+" · "+r.actor+" · "+r.kind+(r.mergeEvidence?" · "+r.mergeEvidence:"")+(r.mergedAt?" · "+r.mergedAt.slice(0,10):"")));if(r.commitUrl)s.append(link("Canonical commit ↗",r.commitUrl));a.append(s,el("span",r.status,"badge"));return a});replace("ledger",el("p",rows.length+" matching receipt(s) · showing at most 100; full data in receipts JSON."),...(nodes.length?nodes:[el("p","No matching evidence.","empty")]));
 }
-async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
+async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;renderCoverage(true);drawGalaxy();drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
  async function boot(){
  const loaded=await Promise.allSettled(["registry.json","leaderboard.json","recon/reservoir-cohort-500.json"].map(async f=>{let r=await fetch("./"+f);if(!r.ok)throw Error(r.status);return r.json()}));
  const good=loaded.map(x=>x.status==="fulfilled"&&x.value?.schemaVersion===1);
- summary=good[1]?loaded[1].value:null;const reg=good[0]?loaded[0].value:{};registry=catalog(reg,good[2]?loaded[2].value:{});data=normalize(reg,summary||{});
+ summary=good[1]?loaded[1].value:null;const reg=good[0]?loaded[0].value:{};registry=catalog(reg,good[2]?loaded[2].value:{});data=normalize(reg,summary||{});directoryLoaded=good[0];discoveryLoaded=good[2];
  const total=counts(data);
- text("libCount",good[0]?registry.size:"—");text("crawlCount",good[1]?data.coverage.size:"—");text("lineageStatus",good[0]?[...registry.values()].filter(l=>roleOf(l)==="primary").length+" primary · "+[...registry.values()].filter(l=>roleOf(l)==="fork").length+" registered forks · "+[...registry.values()].filter(l=>roleOf(l)==="discovered").length+" discovery-only": "Lineage not loaded");text("reuseCount",good[0]&&good[1]?(summary?.totals?.records??"—"):"—");text("peopleCount",good[0]&&good[1]?(summary?.totals?.users??"—"):"—");
- text("dataStatus",good[0]&&good[1]?"Observed "+(data.observedAt||"date unavailable")+" · "+data.coverage.size+" tracked coverage records · "+(registry.size-data.libs.size)+" reservoir-only candidates"+(!good[2]?" · discovery cohort unavailable":""):"Some public data could not be loaded. Missing data is not zero activity; open JSON links or retry online.");
+ text("libCount",good[0]&&good[2]?registry.size:"—");renderCoverage(good[1]);text("lineageStatus",good[0]?[...registry.values()].filter(l=>roleOf(l)==="primary").length+" primary · "+[...registry.values()].filter(l=>roleOf(l)==="fork").length+" registered forks · "+[...registry.values()].filter(l=>roleOf(l)==="discovered").length+" discovery-only": "Lineage not loaded");text("reuseCount",good[0]&&good[1]?(summary?.totals?.records??"—"):"—");text("peopleCount",good[0]&&good[1]?(summary?.totals?.users??"—"):"—");
+ text("dataStatus",good[0]&&good[1]?"Observed "+(data.observedAt||"date unavailable")+" · "+"coverage status counts shown above; observed merged PRs are not a completeness claim"+(!good[2]?" · discovery cohort unavailable":""):"Some public data could not be loaded. Missing data is not zero activity; open JSON links or retry online.");
  text("scope",(data.scope||"Coverage is limited to indexed records.")+" Absence of a receipt does not establish absence of activity.");
  options("domain",[...registry.values()].map(l=>l.domain));options("kind",edges().map(e=>e.kind));if([...$("kind").options].some(o=>o.value==="direct Lake dependency"))$("kind").value="direct Lake dependency";drawGalaxy();drawBoards();
 }
