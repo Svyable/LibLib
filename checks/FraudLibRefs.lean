@@ -1,11 +1,15 @@
 import Lean
 import FindingLedger
+import Funding
 
 /- Inspect a compiled consumer. A matching import alone cannot satisfy a body check. -/
 open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let edges := [
+    (``FraudLib.Funding.visible, ``LibLib.Ledger.dedup),
+    (``FraudLib.Funding.mem_visible, ``LibLib.Ledger.mem_dedup),
+    (``FraudLib.Funding.visible_nodup, ``LibLib.Ledger.dedup_nodup),
     (``FraudLib.PaperLedger.papers, ``LibLib.Ledger.dedup),
     (``FraudLib.PaperLedger.mem_papers, ``LibLib.Ledger.mem_dedup),
     (``FraudLib.PaperLedger.papers_nodup, ``LibLib.Ledger.dedup_nodup)]
@@ -19,4 +23,4 @@ run_cmd do
     if body.getUsedConstants.contains ``LibLib.Ledger.merge then
       throwError "the import-only negative control failed"
     IO.println s!"compiledBody {source} -> {target}"
-  IO.println "3 direct references. Negative import-only control passed."
+  IO.println "6 direct references. Negative import-only control passed."
