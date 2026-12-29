@@ -55,51 +55,56 @@ function catalog(reg,res,...additional){
  }}
  return out;
 }
-// A numeric repository ID is stable across GitHub case/slug changes. Only
-// exact typed node encodings or explicit decimal IDs are recognized.
+// GitHub numeric IDs and opaque global node IDs are distinct namespaces.
+// Never decode a global ID to infer its numeric repository ID.
 function numericRepositoryId(l){
  const explicit=l.githubRepositoryId??l.identity?.githubRepositoryId;
  if(typeof explicit==="number"&&Number.isSafeInteger(explicit)&&explicit>0)return String(explicit);
- if(/^\d+$/.test(str(explicit)))return str(explicit);
- const node=l.sourceId||l.githubNodeId||l.identity?.githubNodeId;
- if(typeof node!=="string")return null;
- try{
-  if(node.startsWith("R_")&&/^[A-Za-z0-9_-]+$/.test(node.slice(2))){
-   const raw=node.slice(2).replace(/-/g,"+").replace(/_/g,"/"),b=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),len={204:1,205:2,206:4,207:8}[b[2]];
-   if(b[0]!==146||b[1]!==0||!len||b.length!==3+len)return null;
-   let x=0n;for(const v of b.slice(3))x=(x<<8n)+BigInt(v);return x.toString();
-  }
-  return atob(node).match(/^\d+:Repository(\d+)$/)?.[1]||null;
- }catch{return null}
+ return /^[1-9]\d*$/.test(str(explicit))?str(explicit):null;
+}
+function opaqueRepositoryNode(l){
+ const node=l.githubNodeId||l.identity?.githubNodeId||l.sourceId;
+ return typeof node==="string"&&node.length>0?node:null;
 }
 const repositorySlug=s=>str(s).replace(/^https:\/\/github\.com\//i,"").replace(/\/$/,"").toLowerCase();
 const repoLink=l=>l.identityObservation?.canonical||l.repo;
 // Overlay evidence is accepted only against a matching discovery source pin.
 // Do not infer shared identity from neighboring names or unobserved slugs.
 function applyIdentityOverlay(c,overlay,trackedSnapshot=[]){
- const observed=new Map(),knownTracked=new Map(arr(trackedSnapshot).map(r=>[repositorySlug(r.repo),numericRepositoryId(r)]));
+ const observed=new Map(),knownTracked=new Map(arr(trackedSnapshot).map(r=>[repositorySlug(r.repo),r]));
  if(overlay?.schemaVersion===1)for(const r of arr(overlay.observations)){
   const k=repositorySlug(r.requested);
-  if(/^[\w.-]+\/[\w.-]+$/.test(k)&&/^[\w.-]+\/[\w.-]+$/.test(str(r.canonical))&&/^\d+$/.test(str(r.githubRepositoryId))&&r.visibility==="public"&&safeURL(r.sourceURL)){
+  if(/^[\w.-]+\/[\w.-]+$/.test(k)&&/^[\w.-]+\/[\w.-]+$/.test(str(r.canonical))&&numericRepositoryId(r)&&r.visibility==="public"&&safeURL(r.sourceURL)){
    if(observed.has(k)){observed.set(k,null);continue}
    observed.set(k,r)
   }
  }
- const out=new Map(),ids=new Map();
+ const out=new Map(),ids=new Map(),nodes=new Map(),boundNumeric=new Map();
  for(const [id,raw] of c){
-  const l={...raw},k=repositorySlug(l.repo),o=observed.get(k);
-  const prior=numericRepositoryId(l)||knownTracked.get(k)||null;
-  const valid=l.catalogStatus==="discovered"&&o&&arr(l.discoverySources).some(p=>p.source===o.indexMetadataSource)&&(!prior||prior===str(o.githubRepositoryId));
+  const l={...raw},k=repositorySlug(l.repo),o=observed.get(k),snapshot=knownTracked.get(k)||{};
+  const n0=numericRepositoryId(l),ns=numericRepositoryId(snapshot),prior=n0||ns||null;
+  const valid=l.catalogStatus==="discovered"&&o&&arr(l.discoverySources).some(p=>p.source===o.indexMetadataSource)&&(!prior||prior===numericRepositoryId(o));
   if(valid){l.identityObservation={...o,observedBetweenUTC:overlay.observedBetweenUTC};l.historicalRepo=l.repo;}
-  const n=valid?str(o.githubRepositoryId):prior;
-  if(n&&ids.has(n)&&l.catalogStatus==="discovered"){
-   const keep=out.get(ids.get(n));
+  const n=valid?numericRepositoryId(o):prior;
+  const node=valid?(opaqueRepositoryNode(o)||opaqueRepositoryNode(l)):opaqueRepositoryNode(l)||opaqueRepositoryNode(snapshot);
+  const byNumeric=n?ids.get(n):null,byNode=node?nodes.get(node):null;
+  // Conflicting independent keys are not sufficient to collapse a row.
+  let target=byNumeric&&byNode&&byNumeric!==byNode?null:byNumeric||byNode;
+  if(target&&n&&boundNumeric.get(target)&&boundNumeric.get(target)!==n)target=null;
+  if(target&&l.catalogStatus==="discovered"){
+   const keep=out.get(target);
    const aliases=[...(keep.identityAliases||[]),{repo:l.repo,source:arr(l.discoverySources),observation:l.identityObservation||null}];
    out.set(keep.id,{...keep,identityAliases:aliases});
+   // Learn the mapping only when explicitly present together on a row or API observation.
+   if(n&&!ids.has(n))ids.set(n,target);
+   if(n&&!boundNumeric.has(target))boundNumeric.set(target,n);
+   if(node&&!nodes.has(node))nodes.set(node,target);
    continue;
   }
   // Tracked registry is authoritative; preserve all tracked IDs and rank inputs.
   if(n&&!ids.has(n))ids.set(n,id);
+  if(n)boundNumeric.set(id,n);
+  if(node&&!nodes.has(node))nodes.set(node,id);
   out.set(id,l);
  }
  return out;

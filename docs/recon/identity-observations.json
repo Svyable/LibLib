@@ -21,9 +21,11 @@
     "indexCohortCount": 50,
     "rawPublicAPI": 24,
     "normalizedConnectorAPI": 1,
-    "knownReservoirIds": 995,
     "knownTrackedSnapshotIds": 59,
-    "observedStableIdCollisions": 0
+    "observedStableIdCollisions": 0,
+    "opaqueReservoirSourceNodes": 995,
+    "numericCollisionScope": "25 explicit observed numeric IDs and 59 prior explicit tracked snapshot IDs; no decoded global ID comparisons.",
+    "opaqueNodeCollisionScope": "Exact raw opaque node strings only where source metadata supplies them."
   },
   "observations": [
     {
