@@ -3,12 +3,12 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {parseHistory,matchBors} from './bors.mjs';
+import {parseHistory,matchBors,borsPolicy,validTauReceipt} from './bors.mjs';
 const slug=/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const sha=/^[0-9a-f]{40,64}$/;
 const login=/^[A-Za-z0-9-]{1,39}(?:\[bot\])?$/;
 const ms=x=>Date.parse(x);
-const scope='Observed GitHub native merges across registered public repositories, plus Mathlib canonical-master-history matched Bors landings. Counts are activity, not proof validity or scientific value. Primary repository events and fork default/other-branch events are distinct tracks; no cross-repository unique-work claim. Unknown historical base branches remain unknown. Coverage reports unresolved external merges separately.';
+const scope='Observed GitHub native merges across registered public repositories, plus verified allowlisted canonical-history Bors landings (Mathlib/master; Tau Ceti/main only with a separate trusted bot receipt). Counts are activity, not proof validity or scientific value. Primary repository events and fork default/other-branch events are distinct tracks; no cross-repository unique-work claim. Unknown historical base branches remain unknown. Coverage reports unresolved external merges separately.';
 export function validateRegistry(r){
  if(r?.schemaVersion!==1||!Array.isArray(r.libraries))throw Error('Invalid registry');
  const ids=new Set(),repos=new Set();
@@ -25,40 +25,122 @@ export function receipt(lib,p,observedAt){
 function safePrior(lib,r,observedAt){
  if(!r||r.library!==lib.id||r.kind!=='merge'||r.status!=='confirmed'||!Number.isFinite(ms(r.mergedAt))||ms(r.mergedAt)>ms(observedAt)||!(login.test(r.actor)||r.actor==='[deleted]'))return false;
  const m=r.id?.match(/#([1-9][0-9]*)$/);if(!m)return false;
- return r.id===lib.repo.toLowerCase()+'#'+m[1]&&r.url==='https://github.com/'+lib.repo+'/pull/'+m[1];
+ return r.id===lib.repo.toLowerCase()+'#'+m[1]&&r.url==='https://github.com/'+lib.repo+'/pull/'+m[1]&&
+   (borsPolicy(lib)?.kind!=='tauceti'||r.mergeEvidence!=='bors-canonical-history'||validTauReceipt(r));
 }
-export async function collectRepo({lib,prior=[],previous=null,readPage,observedAt,maxPages=1000,borsHistory=null}){
+// An opt-in caller may supply an issue-comment page reader. Refuse partial comment
+// histories (maximum three 100-row pages); one lookup is at most three requests.
+export function createTauBotReader(readPage){
+ return async ({number})=>{
+  if(!Number.isSafeInteger(number)||number<1)return null;
+  const comments=[];
+  for(let page=1;page<=3;page++){
+   const rows=await readPage({number,page,perPage:100});
+   if(!Array.isArray(rows)||rows.length>100)return null;
+   comments.push(...rows);
+   if(rows.length<100)return comments;
+  }
+  return null; // no evidence from a truncated comment listing
+ };
+}
+
+export async function collectRepo({lib,prior=[],previous=null,readPage,observedAt,maxPages=1000,
+ borsHistory=null,canonicalHistoryHead=null,readBotComments=null,maxTauBotLookups=0}){
  const records=new Map(prior.filter(r=>safePrior(lib,r,observedAt)).map(r=>[r.id,r]));
- const isMathlib=lib.repo.toLowerCase()==='leanprover-community/mathlib4',strategyVersion=isMathlib?'native-and-bors-v1':'native-v1';
- // A native-only complete watermark cannot certify a combined Bors history.
- if(isMathlib&&previous?.strategyVersion!==strategyVersion)previous=null;
+ const policy=borsPolicy(lib),isMathlib=policy?.kind==='mathlib',isTau=policy?.kind==='tauceti';
+ // Tau Ceti is deliberately opt-in. The caller must supply a successfully captured
+ // complete first-parent history and exact head, and a bounded trusted-comment reader.
+ // No title-only or raw staging-commit credit, and no live workflow enables this yet.
+ const tauReady=isTau&&borsHistory instanceof Map&&borsHistory.size>0&&sha.test(canonicalHistoryHead??'')&&
+   typeof readBotComments==='function'&&Number.isSafeInteger(maxTauBotLookups)&&
+   maxTauBotLookups>=1&&maxTauBotLookups<=64;
+ if(isTau&&!tauReady&&previous?.strategyVersion===policy.strategyVersion){
+  // Never advance a combined-history cursor while either evidence channel is absent.
+  // Previously confirmed observations survive; new external credits are not created.
+  return {records:[...records.values()],coverage:{...previous,library:lib.id,status:'partial',
+   observedAt,recordsCount:records.size,pages:0,botLookups:0,error:'Tau Ceti canonical history or bounded bot reader unavailable; cursor preserved'}};
+ }
+ const strategyVersion=isMathlib||tauReady?policy.strategyVersion:'native-v1';
+ const oldUnresolved=Array.isArray(previous?.unresolvedExternalIds)?previous.unresolvedExternalIds:[];
+ // Reconcile historical marker rows from the start when switching evidence strategy,
+ // retaining every known unresolved ID throughout the migration.
+ if((isMathlib||tauReady)&&previous?.strategyVersion!==strategyVersion)previous=null;
  // Old partial snapshots recorded a count but not unresolved PR identities. Do not silently clear them.
  if(previous?.unresolvedBors>0&&!Array.isArray(previous.unresolvedExternalIds))previous=null;
  const watermark=previous?.lastTraversalAt??previous?.lastCompleteAt;
- // Re-read 48 hours of overlap. A partial initial scan is never treated as a full history.
  const since=Number.isFinite(ms(watermark))&&ms(watermark)<=ms(observedAt)?ms(watermark)-48*3600*1000:null;
  const resuming=since===null&&previous?.mode==='full'&&Number.isSafeInteger(previous?.nextPage)&&previous.nextPage>1&&!previous?.malformed;
  const scanStartedAt=resuming&&Number.isFinite(ms(previous.scanStartedAt))?previous.scanStartedAt:observedAt;
  const firstPage=resuming?Math.max(1,previous.nextPage-2):1;
- let done=false,malformed=false,pages=0,error=null,nextPage=firstPage;
- const unresolved=new Set((since!==null||resuming)?(previous?.unresolvedExternalIds??[]):[]);
- for(let page=firstPage;page<firstPage+maxPages;page++){
+ let done=false,malformed=false,pages=0,error=null,nextPage=firstPage,botLookups=0;
+ const unresolved=new Set(isTau?oldUnresolved:(since!==null||resuming)?(previous?.unresolvedExternalIds??[]):[]);
+ // Once an ambiguous or incomplete comment history has been attempted in this
+ // traversal, skip its retry on overlap pages; keep it unresolved. Otherwise a
+ // full budget of ambiguous rows on one page can starve all later rows forever.
+ const tauAttempted=new Set(tauReady?(previous?.tauBotAttemptedIds??[]):[]);
+ const tauCanonicalPending=new Set(isTau?(previous?.tauCanonicalPendingIds??[]):[]);
+ scan: for(let page=firstPage;page<firstPage+maxPages;page++){
   let batch;try{batch=await readPage({page,sort:since===null?'created':'updated',direction:since===null?'asc':'desc'});if(!Array.isArray(batch))throw Error('Bad response')}catch(e){error=String(e.message).slice(0,200);break}
   pages++;nextPage=page+1;
   for(const raw of batch){try{
    let r=receipt(lib,raw,observedAt);
-   if(r){r.mergeEvidence='github-native';records.set(r.id,r);unresolved.delete(raw.number);continue}
-   if(isMathlib){const match=matchBors(lib,raw,borsHistory,observedAt);
+   if(r){r.mergeEvidence='github-native';records.set(r.id,r);unresolved.delete(raw.number);tauCanonicalPending.delete(raw.number);continue}
+   if(isMathlib||tauReady){
+    const priorRecord=records.get(lib.repo.toLowerCase()+'#'+raw.number);
+    if(priorRecord&&priorRecord.mergeEvidence!=='bors-canonical-history'){
+     // A duplicate closed/unmerged row cannot replace an already observed native merge.
+     unresolved.delete(raw.number);tauCanonicalPending.delete(raw.number);continue
+    }
+    let match=matchBors(lib,raw,borsHistory,observedAt);
+    if(tauReady&&match?.needsBot){
+     tauCanonicalPending.add(raw.number);
+     const seen=records.get(lib.repo.toLowerCase()+'#'+raw.number);
+     if(seen?.mergeEvidence==='bors-canonical-history'&&validTauReceipt(seen)&&
+        seen.mergeCommit===match.canonicalCandidate){
+      // The same canonical credit is already independently evidenced; a two-page
+      // overlap must not spend another comment lookup on it.
+      unresolved.delete(raw.number);tauCanonicalPending.delete(raw.number);continue
+     }
+     if(tauAttempted.has(raw.number)){unresolved.add(raw.number);continue}
+     if(botLookups>=maxTauBotLookups){
+      unresolved.add(raw.number);error='Tau Ceti bot lookup budget exhausted';
+      nextPage=page;break scan; // resume this partially processed page, never skip it
+     }
+     botLookups++;tauAttempted.add(raw.number);
+     let comments;try{comments=await readBotComments({number:raw.number,maxPages:3})}catch{comments=null}
+     match=matchBors(lib,raw,borsHistory,observedAt,Array.isArray(comments)?comments:[]);
+    }else if(tauReady)tauCanonicalPending.delete(raw.number);
     if(match?.unresolved){unresolved.add(raw.number);continue}
-    if(match){r=receipt(lib,{...raw,merged_at:match.at,merge_commit_sha:match.commit},observedAt);if(r){r.mergeEvidence=match.method;r.commitUrl='https://github.com/'+lib.repo+'/commit/'+match.commit;records.set(r.id,r);unresolved.delete(raw.number)}}
+    if(match){
+     r=receipt(lib,{...raw,merged_at:match.at,merge_commit_sha:match.commit},observedAt);
+     if(r){
+      r.mergeEvidence=match.method;r.commitUrl='https://github.com/'+(isTau?'TauCetiProject/TauCeti':lib.repo)+'/commit/'+match.commit;
+      if(tauReady)r.externalEvidence={...match.botEvidence,canonicalHistoryHead};
+      records.set(r.id,r);unresolved.delete(raw.number);tauCanonicalPending.delete(raw.number)
+     }
+    }
    }else if(raw?.state==='closed'&&!raw?.merged_at&&/^\[Merged by Bors\]/.test(raw.title??''))unresolved.add(raw.number);
   }catch{malformed=true}}
   if(batch.length<100||(since!==null&&batch.every(x=>Number.isFinite(ms(x.updated_at))&&ms(x.updated_at)<since))){done=true;break}
  }
  const traversalComplete=done&&!malformed&&!error;const unresolvedBors=unresolved.size;
- const complete=traversalComplete&&!unresolvedBors&&(!isMathlib||borsHistory!==null);
+ const evidenceReady=isMathlib?borsHistory!==null:isTau?tauReady:true;
+ const complete=traversalComplete&&!unresolvedBors&&evidenceReady;
  const status=complete?'complete':records.size||pages?'partial':'unavailable';
- return {records:[...records.values()],coverage:{library:lib.id,status,observedAt,recordsCount:records.size,pages,lastCompleteAt:complete?(since===null?scanStartedAt:observedAt):previous?.lastCompleteAt??null,lastTraversalAt:traversalComplete?(since===null?scanStartedAt:observedAt):watermark??null,mode:since===null?'full':'incremental',strategyVersion,scanStartedAt,nextPage:resuming&&!done?Math.max(previous.nextPage,nextPage):nextPage,malformed,unresolvedBors,unresolvedExternalIds:[...unresolved].sort((a,b)=>a-b),canonicalHistoryHead:isMathlib?process.env.MATHLIB_HISTORY_HEAD??null:null,error:error??(malformed?'Malformed merged PR row':!done?'Page budget exhausted':isMathlib&&!borsHistory?'Canonical Mathlib history unavailable':unresolvedBors?'Unresolved external merge markers':null)}};
+ const historyHead=isMathlib?process.env.MATHLIB_HISTORY_HEAD??null:tauReady?canonicalHistoryHead:null;
+ return {records:[...records.values()],coverage:{library:lib.id,status,observedAt,recordsCount:records.size,pages,
+  botLookups,lastCompleteAt:complete?(since===null?scanStartedAt:observedAt):previous?.lastCompleteAt??null,
+  lastTraversalAt:traversalComplete?(since===null?scanStartedAt:observedAt):watermark??null,
+  mode:since===null?'full':'incremental',strategyVersion,scanStartedAt,
+  nextPage:isTau?nextPage:resuming&&!done?Math.max(previous.nextPage,nextPage):nextPage,
+  malformed,unresolvedBors,unresolvedExternalIds:[...unresolved].sort((a,b)=>a-b),
+  ...(isTau?{tauCanonicalPendingIds:[...tauCanonicalPending].sort((a,b)=>a-b),
+   tauBotAttemptedIds:traversalComplete?[]:[...tauAttempted].sort((a,b)=>a-b)}:{}),
+  canonicalHistoryHead:historyHead,
+  error:error??(malformed?'Malformed merged PR row':!done?'Page budget exhausted':
+   isMathlib&&!borsHistory?'Canonical Mathlib history unavailable':
+   isTau&&!tauReady?'Tau Ceti canonical history or bounded bot reader unavailable':
+   unresolvedBors?'Unresolved external merge markers':null)}};
 }
 export function summarize(registry,records,coverage,observedAt){
  const librariesBy=new Map(registry.libraries.map(l=>[l.id,l]));
@@ -99,7 +181,7 @@ async function main(){
  let globalStop=null,next=0;const results=[],deadline=Date.now()+14*60*1000;
  const order=registry.libraries.map((lib,i)=>({lib,i})).sort((a,b)=>{
  const rank=x=>({unavailable:0,partial:1,complete:2})[coverageBy.get(x.lib.id)?.status]??0;return rank(a)-rank(b)||a.i-b.i});
- async function worker(){for(;;){const slot=order[next++];if(!slot)return;const {lib,i}=slot;const result=await collectRepo({lib,prior:priorBy.get(lib.id)??[],previous:coverageBy.get(lib.id)??null,observedAt,borsHistory,readPage:async({page,sort,direction})=>{
+ async function worker(){for(;;){const slot=order[next++];if(!slot)return;const {lib,i}=slot;const result=await collectRepo({lib,prior:priorBy.get(lib.id)??[],previous:coverageBy.get(lib.id)??null,observedAt,borsHistory:borsPolicy(lib)?.kind==='mathlib'?borsHistory:null,readPage:async({page,sort,direction})=>{
  if(globalStop)throw Error(globalStop);if(Date.now()>=deadline)throw Error('Run time budget exhausted');
  const u='https://api.github.com/repos/'+lib.repo+'/pulls?state=closed&sort='+sort+'&direction='+direction+'&per_page=100&page='+page;
  let r=await fetch(u,{headers,signal:AbortSignal.timeout(20000)});
