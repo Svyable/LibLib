@@ -51,7 +51,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Svyable/matheconlib
-          ref: d37876326ca9b5c2621a6782eb97c4e8e6fbe2a2
+          ref: 390e45bf946dae4c51833be3f706a4c8235e330f
           path: .exemplar-source
           persist-credentials: false
           sparse-checkout: |

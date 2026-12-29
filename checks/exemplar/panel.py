@@ -94,3 +94,48 @@ def coupled_check(k, m):
 if __name__ == "__main__":
     budgets = sum(coupled_check(k, m) for k in range(1, 6) for m in range(1, 9))
     print(f"{budgets} coupled panel budgets passed, including saturation")
+
+
+def overlap_check(k, m, root, bridge):
+    """Rebuild the integer tolerance table and the exact rational merged row."""
+    from fractions import Fraction
+
+    pairs = list(product(range(k), range(m)))
+    assert bridge[0] != root[0]
+    partner = (root[0], (root[1] + 1) % m)
+    level = {z: 1 if z == root else 2 if z == bridge else 3 for z in pairs}
+    delta = Fraction(1, k * k * m * m + 1)
+    alpha = delta / (level[partner] + delta)
+    owner = {z: z if z != root else partner for z in pairs}
+    rows = [z for z in pairs if z != root]
+    assert len(rows) == k * m - 1
+    compressed = {(u, j): (delta if u == root else level[u]) *
+                  (alpha if j == root else 1) * (owner[u] == owner[j])
+                  for u in pairs for j in pairs}
+    for u in pairs:
+        target = bridge if u[0] == root[0] else root
+        free, shared = [0] * k, [0] * k
+        for j in pairs:
+            query = ((1 if u == j else 5) if j[0] == u[0] else
+                     (-1 if u != root and j == target else -3))
+            for row in pairs:
+                train = ((0 if row == j else -2) if row[0] == j[0] else 2)
+                hit = abs(train - query) <= 1
+                expected = (row == j == u if row[0] == u[0] else
+                            j == u or (j[0] == row[0] and j != row) or
+                            (u != root and row == j == target))
+                assert hit == expected
+                if hit:
+                    free[row[0]] += level[row] * (row == j)
+                    shared[row[0]] += compressed[row, j]
+        assert 2 * free[u[0]] > sum(free)
+        assert 2 * shared[u[0]] > sum(shared)
+
+
+if __name__ == "__main__":
+    samples = 0
+    for k, m in product(range(2, 7), repeat=2):
+        for i in range(m):
+            overlap_check(k, m, (0, i), (k - 1, m - 1 - i))
+            samples += 1
+    print(f"{samples} overlapping panels passed with exact rational weights")
