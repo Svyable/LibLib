@@ -71,3 +71,6 @@ assert(rocq.selection.explicitRestrictedSourceSlugs.includes('absint/compcert'))
 const triple=catalog(fallbackReg,fallbackDiscovery,agda,rocq);assert.equal(triple.size,1126);assert.equal(filterCatalog(triple,'','Rocq ecosystem','discovered').length,50);assert.equal(coverageFunnel(triple,normalize(fallbackReg,fallbackSummary).coverage).discoveryOnly,1067);assert.equal(filterCatalog(triple,'','','tracked').length,59);assert.equal(pageRows(filterCatalog(triple),999).pages,47);
 assert.equal(catalog({libraries:[]},agda,rocq,{...rocq,libraries:[rocq.libraries[0]]}).size,72);
 console.log('Rocq exact metadata controls, 1126 combined directory / 1067 discovery / 59 tracked, 3-feed identity and license boundary passed');
+
+// Execute the standalone version/provenance validator through the existing cheap Node gate.
+require("node:test").test("version observatory snapshots and reproducible static page", async () => { await import("../versions/validate.mjs"); });

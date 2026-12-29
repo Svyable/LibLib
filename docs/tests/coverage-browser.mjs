@@ -104,5 +104,33 @@ try{
   await page.close();
  }
  console.log('LIBLIB_PAGINATION_FOCUS_PASS desktop and narrow viewport; three pagers, both boundaries, filtering, async evidence refresh');
+ // Version provenance is a directory companion, not a leaderboard input.
+ for(const versionPage of [p,mobile]){
+  const link=versionPage.getByRole('link',{name:'Versions',exact:true});
+  assert.equal(await link.getAttribute('href'),'./versions/');
+  await link.click();await versionPage.waitForURL(base+'/versions/');
+  await versionPage.getByRole('heading',{name:'Version observatory',exact:true}).waitFor();
+  assert.equal(await versionPage.locator('#records tr:visible').count(),15);
+  await count(versionPage,'count','15 snapshots');
+  const mismatch=versionPage.locator('.comparison').filter({hasText:'Tau Ceti × Mathlib'});
+  assert.equal(await mismatch.count(),1);
+  assert.match(await mismatch.textContent(),/Same declared toolchain selector/);
+  assert.match(await mismatch.textContent(),/8 shared source\/subdirectory identities · 1 differing revisions/);
+  assert.match(await mismatch.textContent(),/208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4.*00039a73925e2518a9ad449e39f3f84d8805f8d8/s);
+  assert.equal(await mismatch.getByRole('link',{name:'Tau Ceti manifest',exact:true}).getAttribute('href'),'https://github.com/TauCetiProject/TauCeti/blob/14737300615988e4a23e528695ecfb9b40c5c189/lake-manifest.json');
+  assert.equal(await mismatch.getByRole('link',{name:'Mathlib manifest',exact:true}).getAttribute('href'),'https://github.com/leanprover-community/mathlib4/blob/7afdd1c2b0348aa306e4f50d4c48e05b4b5ee5e6/lake-manifest.json');
+  const releaseRow=versionPage.locator('#records tr').filter({has:versionPage.getByRole('link',{name:'FormalChem',exact:true})});
+  assert.match(await releaseRow.textContent(),/Published latest observation v0.10.0.*matches registry source pin/s);
+  assert.equal(await releaseRow.getByRole('link',{name:'v0.10.0',exact:true}).getAttribute('href'),'https://github.com/FormalChem/FormalChem/releases/tag/v0.10.0');
+  await versionPage.locator('#filter').fill('4.36.0');await count(versionPage,'count','7 of 15 snapshots');
+  assert.equal(await versionPage.locator('#records tr:visible').count(),7);
+  await versionPage.locator('#filter').fill('no-such-version-or-repo');await count(versionPage,'count','0 of 15 snapshots');
+  await versionPage.locator('#filter').fill('');await count(versionPage,'count','15 of 15 snapshots');
+  assert.equal(await versionPage.locator('#records tr:visible').count(),15);
+  assert.ok(await versionPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'version observatory should not overflow the page');
+  if(versionPage===mobile)assert.ok(await versionPage.locator('.table-wrap').evaluate(e=>e.scrollWidth>e.clientWidth),'mobile version table scrolls within its own wrapper');
+  await versionPage.getByRole('link',{name:'← LibLib directory',exact:true}).click();await versionPage.waitForURL(base+'/');
+ }
+ console.log('LIBLIB_VERSION_ENTRYPOINT_PASS desktop and narrow mobile; nav, static snapshot filter, release tag source, same-toolchain lock mismatch and scoped table overflow');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
 }finally{await browser.close()}
