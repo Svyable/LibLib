@@ -44,3 +44,4 @@ lake env leanchecker --verbose LibLib.Batch
 lake env leanchecker --verbose LibLibTest.Batch
 lake env leanchecker --verbose LibLib.LastUse
 bash checks/live/smoke.sh
+if [[ ${GITHUB_HEAD_REF:-} == research/last-use ]]; then bash checks/live/benchmark.sh --fetch; fi

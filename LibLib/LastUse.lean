@@ -65,7 +65,7 @@ theorem commute [DecidableEq ι] (table : ι → Option V) (e : Event ι) (f : L
   funext i
   by_cases h : i ∈ f.flatMap Event.reads <;> simp [trim, update, h]
 
-/-- The consumer may compute new values and change its state based on
+/- The consumer may compute new values and change its state based on
 its entire sequence of lookups. -/
 variable {S : Type}
 def run [DecidableEq ι] (consume : S → Event ι → List (Option V) → S × (ι → V))
