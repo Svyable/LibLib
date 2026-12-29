@@ -36,5 +36,55 @@ try{
  await count(mobile,'coverageLastComplete',new Date(observedAt).toISOString());
  await mobile.selectOption('#catalogView','directory');await mobile.selectOption('#coverageFilter','not-recorded');await mobile.waitForFunction(()=>document.getElementById('cards').textContent.includes('not-recorded'));assert.match(await mobile.locator('#cards').textContent(),/D.*not-recorded/s);
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ // Deterministic multi-page snapshot: all three pagers have a middle and final page.
+ const pagingReg={schemaVersion:1,libraries:Array.from({length:60},(_,i)=>{const n=String(i).padStart(2,'0');return {id:'lib'+n,name:'Library '+n,repo:'fixture/lib'+n,branch:'main',domain:'Fixture',links:[]}})};
+ const pagingResults=await Promise.all(pagingReg.libraries.map((lib,i)=>collectRepo({lib,observedAt,readPage:async()=>[{...aRaw,user:{login:'Author'+String(i).padStart(2,'0'),id:100+i}}]})));
+ const pagingRecords=pagingResults.flatMap(x=>x.records),pagingCoverage=pagingResults.map(x=>x.coverage);
+ const pagingSummary=summarize(pagingReg,pagingRecords,pagingCoverage,observedAt);
+ for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
+  const page=await browser.newPage({viewport});
+  await page.route('**/registry.json',r=>r.fulfill({json:pagingReg}));
+  await page.route('**/leaderboard.json',r=>r.fulfill({json:pagingSummary}));
+  await page.route('**/reservoir-cohort-500.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
+  let releaseRaw,rawRequested;const rawReady=new Promise(resolve=>{rawRequested=resolve}),rawGate=new Promise(resolve=>{releaseRaw=resolve});
+  await page.route('**/receipts.json',async r=>{rawRequested();await rawGate;await r.fulfill({json:{schemaVersion:1,observedAt,records:pagingRecords,coverage:pagingCoverage}})});
+  await page.goto(base+'/');await count(page,'coverageTracked',60);
+  await page.selectOption('#catalogView','directory');
+  const pager=(id,dir)=>page.locator('#'+id+' [data-page-direction="'+dir+'"]');
+  const label=async(id,n)=>assert.match(await page.locator('#'+id+' span').textContent(),new RegExp('^Page '+n+' of 3'));
+  const focused=async(id,dir)=>assert.ok(await pager(id,dir).evaluate(e=>document.activeElement===e&&!e.disabled),id+' should focus enabled '+dir);
+  // Enter twice without artificially restoring focus between activations.
+  for(const id of ['cardPages','pages-library','pages-user']){
+   await label(id,1);
+   await pager(id,'next').focus();await page.keyboard.press('Enter');
+   await label(id,2);await focused(id,'next');
+   await page.keyboard.press('Enter');await label(id,3);await focused(id,'previous');
+   assert.ok(await pager(id,'next').isDisabled());
+   await page.keyboard.press('Enter');await label(id,2);await focused(id,'previous');
+   await page.keyboard.press('Enter');await label(id,1);await focused(id,'next');
+   assert.ok(await pager(id,'previous').isDisabled());
+  }
+  // Activating one leaderboard must not move either of the others.
+  await pager('pages-library','next').focus();await page.keyboard.press('Enter');
+  await label('pages-library',2);await label('pages-user',1);await label('cardPages',1);await focused('pages-library','next');
+  await pager('pages-user','next').focus();await page.keyboard.press('Enter');await label('pages-user',2);await label('pages-library',2);await focused('pages-user','next');
+  await page.locator('#search').fill('Library 00');
+  assert.ok(await page.locator('#search').evaluate(e=>document.activeElement===e));
+  assert.match(await page.locator('#cardPages span').textContent(),/^Page 1 of 1/);
+  assert.ok(await pager('cardPages','next').isDisabled());assert.ok(await pager('cardPages','previous').isDisabled());
+  await page.locator('#search').fill('');
+  await page.locator('#evidenceSearch').fill('Author00');
+  assert.ok(await page.locator('#evidenceSearch').evaluate(e=>document.activeElement===e));
+  assert.match(await page.locator('#pages-user span').textContent(),/^Page 1 of 1/);
+  assert.equal(await page.locator('#pages-library').count(),0);
+  await page.locator('#evidenceSearch').fill('');
+  await page.getByRole('button',{name:'Load full receipt ledger'}).click();await rawReady;
+  await page.locator('#search').focus();releaseRaw();
+  await page.waitForFunction(()=>document.getElementById('ledger').textContent.includes('matching receipt(s)'));
+  assert.ok(await page.locator('#search').evaluate(e=>document.activeElement===e),'async refresh must not steal focus');
+  await label('cardPages',1);await label('pages-library',1);await label('pages-user',1);
+  await page.close();
+ }
+ console.log('LIBLIB_PAGINATION_FOCUS_PASS desktop and narrow viewport; three pagers, both boundaries, filtering, async evidence refresh');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
 }finally{await browser.close()}
