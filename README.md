@@ -99,3 +99,7 @@ Contributor and library history dialogs also expose three bounded samples indepe
 Each lane has its own units and visible sample scope; no ranking or new API workflow is activated. The standalone history/role/metrics validators and browser controls run in the existing inexpensive gate.
 
 **Builders navigation:** the main Builders link opens the actual contributor leaderboard and author search; the separate [Reuse evidence](docs/reuse/index.html) page contains two sampled draft-client examples, not a general builder directory. Exact source-observed reuse is also shown on the affected numeric provider/client profiles and MEL's repository view as a short provenance-linked relationship. No reuse is inferred for other profiles or added to rankings.
+
+## Medical research observatory
+
+[FraudLib](checks/fraudlib.md) uses the registry to count distinct papers covered by surviving evidence revisions. An adapter checks three immediate references in compiled declarations and rejects an import-only control. No ranking credit is added.
