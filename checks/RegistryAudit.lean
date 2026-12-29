@@ -1,5 +1,6 @@
 import LibLibTest.Policy
 import LibLibTest.FailureDomains
+import LibLibTest.PromotionSummary
 import LibLibTest.Irrigation
 import LibLibTest.Registry
 import LibLibTest.ConsumerLock
@@ -112,6 +113,15 @@ import LibLibTest.ConsumerLock
 #print axioms LibLibTest.ConsumerLock.missing_provider_replay_blocks_even_mock_direct
 #print axioms LibLibTest.ConsumerLock.actual_pilot_partition
 #print axioms LibLibTest.ConsumerLock.mock_positive_partition
+#print axioms LibLib.Ledger.promotionKeys
+#print axioms LibLib.Ledger.mem_promotionKeys
+#print axioms LibLib.Ledger.promotion_from_keys
+#print axioms LibLib.Ledger.mem_promotionKeys_append
+#print axioms LibLib.Ledger.key_iff_possible
+#print axioms LibLib.Ledger.promotion_equiv_iff
+#print axioms LibLib.Ledger.future_promotion_equiv_iff
+#print axioms LibLibTest.ConsumerLock.delayed_receipt_separates
+#print axioms LibLibTest.ConsumerLock.redundant_observations
 #print axioms LibLib.Ledger.surviving
 #print axioms LibLib.Ledger.backing
 #print axioms LibLib.Ledger.missing_iff
