@@ -29,3 +29,13 @@ b=Science.TreeHopfAlgebras.exists_equiv_of_map_univ_eq
 mods=(Cube ForMathlib.Algebra.ProdZpow ForMathlib.Combinatorics.Relabelling)
 leanexport "${mods[@]}" -- "$c" "$a" > pair.ndjson
 leanexport "${mods[@]}" -- "$c" "$a" "$b" > cube.ndjson
+# Expose the private proof for export. Keep its original statement and proof.
+fetch ForMathlib/AbsolutelyContinuousLemmas 4f87f15d8fefae909e67bdf8b814bbb37de2e4e4
+{
+  echo 'import Mathlib.MeasureTheory.Function.AbsolutelyContinuous'
+  echo 'namespace GlnBench'
+  sed -n '11,24p' ForMathlib/AbsolutelyContinuousLemmas.lean | sed 's/^private theorem/theorem/'
+  echo 'end GlnBench'
+} > AnalysisRoot.lean
+lean -DwarningAsError=true -o AnalysisRoot.olean AnalysisRoot.lean
+leanexport "${mods[@]}" AnalysisRoot -- "$c" "$a" "$b" GlnBench.comp_absCont > analysis.ndjson
