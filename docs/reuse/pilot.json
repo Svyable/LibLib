@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded manually source-inspected independent-declaration reuse pilot; same-repository draft clients. Not a citation index, proof authenticity checker, or impact score.",
+  "observedAt": "2026-12-29T04:51:03.590Z",
+  "groups": [
+    {
+      "client": {
+        "repository": "matheconlib/matheconlib",
+        "number": 1920,
+        "url": "https://github.com/matheconlib/matheconlib/pull/1920",
+        "head": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "actor": {
+          "id": "1121490",
+          "login": "bocowgill"
+        }
+      },
+      "kind": "worked-example",
+      "verification": {
+        "upstreamCI": "https://github.com/matheconlib/matheconlib/actions/runs/52448605699",
+        "conclusion": "success",
+        "independentReplay": "https://github.com/Svyable/matheconlib/actions/runs/52448996618/job/162250222044",
+        "review": "https://github.com/matheconlib/matheconlib/pull/1920#pullrequestreview-6540086016"
+      },
+      "description": "Maintainer-authored worked example applying three selected-response declarations to a complementary-input choice consistent with observations.",
+      "edges": [
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1359,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1359",
+            "head": "da4f67c2bd406ca9bc2dfb183d9c69670c79524a",
+            "state": "open",
+            "draft": false,
+            "merged": false,
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.ComparativeStatics.exists_least_monotone_maximizer_extension",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "a51b56342b9cc3ec5084fffbdcf39e1f188f63d0",
+            "path": "MathEconLib/ComparativeStatics/MilgromShannon.lean",
+            "blob": "032c36a590c3e92bc87c144f94776dee04eb5d1f",
+            "line": 341,
+            "url": "https://github.com/matheconlib/matheconlib/blob/a51b56342b9cc3ec5084fffbdcf39e1f188f63d0/MathEconLib/ComparativeStatics/MilgromShannon.lean#L341"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+            "path": "MathEconLib/ComparativeStatics/MilgromShannon.lean",
+            "blob": "aa9afca247d0c44dddc67c582c8a011dae70eba6",
+            "line": 432,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLib/ComparativeStatics/MilgromShannon.lean#L432"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+            "path": "MathEconLibExamples/ComparativeStatics/Topkis.lean",
+            "blob": "b6a100f13066b11cd44fe8c15701c426a7741923",
+            "line": 166,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLibExamples/ComparativeStatics/Topkis.lean#L166"
+          },
+          "clientSite": "private theorem inputChoices_iff",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            166
+          ]
+        },
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1359,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1359",
+            "head": "da4f67c2bd406ca9bc2dfb183d9c69670c79524a",
+            "state": "open",
+            "draft": false,
+            "merged": false,
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.ComparativeStatics.exists_greatest_monotone_maximizer_extension",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "a51b56342b9cc3ec5084fffbdcf39e1f188f63d0",
+            "path": "MathEconLib/ComparativeStatics/MilgromShannon.lean",
+            "blob": "032c36a590c3e92bc87c144f94776dee04eb5d1f",
+            "line": 360,
+            "url": "https://github.com/matheconlib/matheconlib/blob/a51b56342b9cc3ec5084fffbdcf39e1f188f63d0/MathEconLib/ComparativeStatics/MilgromShannon.lean#L360"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+            "path": "MathEconLib/ComparativeStatics/MilgromShannon.lean",
+            "blob": "aa9afca247d0c44dddc67c582c8a011dae70eba6",
+            "line": 451,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLib/ComparativeStatics/MilgromShannon.lean#L451"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+            "path": "MathEconLibExamples/ComparativeStatics/Topkis.lean",
+            "blob": "b6a100f13066b11cd44fe8c15701c426a7741923",
+            "line": 168,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLibExamples/ComparativeStatics/Topkis.lean#L168"
+          },
+          "clientSite": "private theorem inputChoices_iff",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            168
+          ]
+        },
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1370,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1370",
+            "head": "86c96a60e5a8f285c3ae5c88df07da25f1a35e67",
+            "state": "open",
+            "draft": false,
+            "merged": false,
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.ComparativeStatics.exists_monotone_maximizer_eq_iff",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "86c96a60e5a8f285c3ae5c88df07da25f1a35e67",
+            "path": "MathEconLib/ComparativeStatics/MilgromShannon.lean",
+            "blob": "3f4330174ddab13933ea5aea69097cae7b4230c1",
+            "line": 245,
+            "url": "https://github.com/matheconlib/matheconlib/blob/86c96a60e5a8f285c3ae5c88df07da25f1a35e67/MathEconLib/ComparativeStatics/MilgromShannon.lean#L245"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+            "path": "MathEconLib/ComparativeStatics/MilgromShannon.lean",
+            "blob": "aa9afca247d0c44dddc67c582c8a011dae70eba6",
+            "line": 249,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLib/ComparativeStatics/MilgromShannon.lean#L249"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+            "path": "MathEconLibExamples/ComparativeStatics/Topkis.lean",
+            "blob": "b6a100f13066b11cd44fe8c15701c426a7741923",
+            "line": 189,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLibExamples/ComparativeStatics/Topkis.lean#L189"
+          },
+          "clientSite": "private theorem inputChoices_iff",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            189
+          ]
+        }
+      ]
+    },
+    {
+      "client": {
+        "repository": "matheconlib/matheconlib",
+        "number": 1451,
+        "url": "https://github.com/matheconlib/matheconlib/pull/1451",
+        "head": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "actor": {
+          "id": "1121490",
+          "login": "bocowgill"
+        }
+      },
+      "kind": "regression",
+      "verification": {
+        "upstreamCI": "https://github.com/matheconlib/matheconlib/actions/runs/52053210754",
+        "conclusion": "success",
+        "independentReplay": null,
+        "review": null
+      },
+      "description": "Maintainer-authored regression composing stationary innovation variance, long-run rate, and finite-horizon RMS bound; potential span decreases from seven to two in the regression.",
+      "edges": [
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1130,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1130",
+            "head": "ca143c931083e1b9aa67991261b5eae6112c0b86",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            },
+            "mergeCommit": "3055e15ec33cfb523a6506c7477bcec56c298149"
+          },
+          "declaration": "MathEconLib.Probability.FinDist.poisson_variance_eq",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "ca143c931083e1b9aa67991261b5eae6112c0b86",
+            "path": "MathEconLib/Probability/FinDist/StationaryEnergy.lean",
+            "blob": "8adb65860c248cc25623d9d8e6d321ad311876ff",
+            "line": 94,
+            "url": "https://github.com/matheconlib/matheconlib/blob/ca143c931083e1b9aa67991261b5eae6112c0b86/MathEconLib/Probability/FinDist/StationaryEnergy.lean#L94"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+            "path": "MathEconLib/Probability/FinDist/StationaryEnergy.lean",
+            "blob": "2487ffb745f16c4d0630befe81ce0ed577c66a3b",
+            "line": 98,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0c06db0e955d1095efeab3f459b0b6f8dda11403/MathEconLib/Probability/FinDist/StationaryEnergy.lean#L98"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+            "path": "MathEconLibTest/Probability/FinDistStationaryEnergy.lean",
+            "blob": "3686df6f5c8b0b884fcdafa0935b9c17105a6796",
+            "line": 141,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0c06db0e955d1095efeab3f459b0b6f8dda11403/MathEconLibTest/Probability/FinDistStationaryEnergy.lean#L141"
+          },
+          "clientSite": "anonymous example at line 131",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            141
+          ]
+        },
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1315,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1315",
+            "head": "053c5d3f5989a9ea95fa25fd8118f97c54ee7820",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            },
+            "mergeCommit": "f4046b7c61a0d35489605af163d883e46c404eb4"
+          },
+          "declaration": "MathEconLib.Probability.FinDist.reward_variance_rate",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "053c5d3f5989a9ea95fa25fd8118f97c54ee7820",
+            "path": "MathEconLib/Probability/FinDist/RewardVariance.lean",
+            "blob": "867d08d29f88566661734da30eea9aa19d0aa4f8",
+            "line": 175,
+            "url": "https://github.com/matheconlib/matheconlib/blob/053c5d3f5989a9ea95fa25fd8118f97c54ee7820/MathEconLib/Probability/FinDist/RewardVariance.lean#L175"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+            "path": "MathEconLib/Probability/FinDist/RewardVariance.lean",
+            "blob": "dd018b413aa029b6cd85251d407058c3d6e7a618",
+            "line": 179,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0c06db0e955d1095efeab3f459b0b6f8dda11403/MathEconLib/Probability/FinDist/RewardVariance.lean#L179"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+            "path": "MathEconLibTest/Probability/FinDistStationaryEnergy.lean",
+            "blob": "3686df6f5c8b0b884fcdafa0935b9c17105a6796",
+            "line": 137,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0c06db0e955d1095efeab3f459b0b6f8dda11403/MathEconLibTest/Probability/FinDistStationaryEnergy.lean#L137"
+          },
+          "clientSite": "anonymous example at line 131",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            137
+          ]
+        },
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1315,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1315",
+            "head": "053c5d3f5989a9ea95fa25fd8118f97c54ee7820",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            },
+            "mergeCommit": "f4046b7c61a0d35489605af163d883e46c404eb4"
+          },
+          "declaration": "MathEconLib.Probability.FinDist.reward_rms_error",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "053c5d3f5989a9ea95fa25fd8118f97c54ee7820",
+            "path": "MathEconLib/Probability/FinDist/RewardVariance.lean",
+            "blob": "867d08d29f88566661734da30eea9aa19d0aa4f8",
+            "line": 140,
+            "url": "https://github.com/matheconlib/matheconlib/blob/053c5d3f5989a9ea95fa25fd8118f97c54ee7820/MathEconLib/Probability/FinDist/RewardVariance.lean#L140"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+            "path": "MathEconLib/Probability/FinDist/RewardVariance.lean",
+            "blob": "dd018b413aa029b6cd85251d407058c3d6e7a618",
+            "line": 144,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0c06db0e955d1095efeab3f459b0b6f8dda11403/MathEconLib/Probability/FinDist/RewardVariance.lean#L144"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+            "path": "MathEconLibTest/Probability/FinDistStationaryEnergy.lean",
+            "blob": "3686df6f5c8b0b884fcdafa0935b9c17105a6796",
+            "line": 142,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0c06db0e955d1095efeab3f459b0b6f8dda11403/MathEconLibTest/Probability/FinDistStationaryEnergy.lean#L142"
+          },
+          "clientSite": "anonymous example at line 131",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            142
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "url": "https://github.com/matheconlib/matheconlib/pull/1704",
+      "reason": "Merged collaborative result. Transport specialization remains proposed; no observed downstream invocation established by this pilot."
+    },
+    {
+      "url": "https://github.com/matheconlib/matheconlib/pull/1748",
+      "reason": "Coauthored panel extension with explicit credit, distinct from a demonstrated declaration invocation. Not counted in this pilot."
+    },
+    {
+      "url": "https://github.com/Svyable/LibLib/pull/4",
+      "reason": "Cross-repository same-author reuse is a separate evidence class; not an independent-author edge."
+    }
+  ]
+}
