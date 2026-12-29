@@ -88,7 +88,7 @@ theorem hasPromotion_iff (xs : List Evidence) (rs : List ReuseReceipt)
     (ws : List UseObservation) (e : ReuseEdge) :
     hasPromotion xs rs ws e = true ↔ HasPromotion xs rs ws e := by
   simp [hasPromotion, HasPromotion, HasCrossRepositoryReuseBundle,
-    Bool.and_eq_true_iff, hasRequiredEvidence_iff, hasCompiledDirect_iff, and_assoc]
+    hasRequiredEvidence_iff, hasCompiledDirect_iff, and_assoc]
 
 /-- Gate monotonicity under arbitrary inclusion, not just a specific merger. -/
 theorem covers_mono {xs ys : List Evidence} (h : ∀ v, v ∈ xs → v ∈ ys)
