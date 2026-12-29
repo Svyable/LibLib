@@ -2,6 +2,7 @@
 // Snapshot public merged PRs. No source or personal profile data is harvested.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {parseHistory,matchBors} from './bors.mjs';
 const slug=/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -60,25 +61,56 @@ export async function collectRepo({lib,prior=[],previous=null,readPage,observedA
  const status=complete?'complete':records.size||pages?'partial':'unavailable';
  return {records:[...records.values()],coverage:{library:lib.id,status,observedAt,recordsCount:records.size,pages,lastCompleteAt:complete?(since===null?scanStartedAt:observedAt):previous?.lastCompleteAt??null,lastTraversalAt:traversalComplete?(since===null?scanStartedAt:observedAt):watermark??null,mode:since===null?'full':'incremental',strategyVersion,scanStartedAt,nextPage:resuming&&!done?Math.max(previous.nextPage,nextPage):nextPage,malformed,unresolvedBors,unresolvedExternalIds:[...unresolved].sort((a,b)=>a-b),canonicalHistoryHead:isMathlib?process.env.MATHLIB_HISTORY_HEAD??null:null,error:error??(malformed?'Malformed merged PR row':!done?'Page budget exhausted':isMathlib&&!borsHistory?'Canonical Mathlib history unavailable':unresolvedBors?'Unresolved external merge markers':null)}};
 }
-export function summarize(registry,records,coverage,observedAt){
+export const actorKey=r=>r.actorId!==null&&r.actorId!==undefined?'id:'+r.actorId:'login:'+r.actor.toLowerCase();
+export function summarize(registry,records,coverage,observedAt,accepted=null){
  const librariesBy=new Map(registry.libraries.map(l=>[l.id,l]));
  const counts=new Map(registry.libraries.map(l=>[l.id,{count:0,nativeCount:0,canonicalCount:0,defaultCount:0,otherBranchCount:0,unknownBaseCount:0}])),actors=new Map(),seen=new Set();
  const totals={records:0,libraries:registry.libraries.length,users:0,primaryRecords:0,forkDefaultRecords:0,forkOtherBranchRecords:0,forkUnknownBaseRecords:0,deletedAuthorRecords:0};
- for(const r of records){if(!counts.has(r.library)||r.kind!=='merge'||r.status!=='confirmed'||seen.has(r.id))continue;seen.add(r.id);
+ for(const r of records){if(!counts.has(r.library)||r.kind!=='merge'||r.status!=='confirmed'||seen.has(r.id))continue;seen.add(r.id);if(accepted)accepted.push(r);
  const lib=librariesBy.get(r.library),libCounts=counts.get(r.library),isFork=lib.role==='fork';
  libCounts.count++;totals.records++;
  if(r.mergeEvidence==='bors-canonical-history')libCounts.canonicalCount++;else libCounts.nativeCount++;
- const where=typeof r.baseRef!=='string'||!r.baseRef?'unknown':r.baseRef===lib.branch?'default':'other';
+ const def=lib.branch||lib.defaultBranch;const where=typeof r.baseRef!=='string'||!r.baseRef||!def?'unknown':r.baseRef===def?'default':'other';
  if(where==='default')libCounts.defaultCount++;else if(where==='other')libCounts.otherBranchCount++;else libCounts.unknownBaseCount++;
  if(!isFork)totals.primaryRecords++;else if(where==='default')totals.forkDefaultRecords++;else if(where==='other')totals.forkOtherBranchRecords++;else totals.forkUnknownBaseRecords++;
  if(r.actor==='[deleted]'){totals.deletedAuthorRecords++;continue}
- const key=r.actorId!==null&&r.actorId!==undefined?'id:'+r.actorId:'login:'+r.actor.toLowerCase();
+ const key=actorKey(r);
  let a=actors.get(key);if(!a){a={actor:r.actor,count:0,libs:new Set(),latest:'',primaryCount:0,primaryDefaultCount:0,primaryOtherBranchCount:0,primaryUnknownBaseCount:0,forkCount:0,forkDefaultCount:0,forkOtherBranchCount:0,forkUnknownBaseCount:0};actors.set(key,a)}a.count++;a.libs.add(r.library);
  if(!isFork){a.primaryCount++;if(where==='default')a.primaryDefaultCount++;else if(where==='other')a.primaryOtherBranchCount++;else a.primaryUnknownBaseCount++;}else{a.forkCount++;if(where==='default')a.forkDefaultCount++;else if(where==='other')a.forkOtherBranchCount++;else a.forkUnknownBaseCount++;}
  if(r.mergedAt>a.latest){a.actor=r.actor;a.latest=r.mergedAt}}
  const libraries=[...counts].map(([library,c])=>({library,role:librariesBy.get(library).role==='fork'?'fork':'primary',...c})).sort((a,b)=>b.count-a.count||a.library.localeCompare(b.library));
- const users=[...actors.values()].map(a=>({actor:a.actor,count:a.count,libraries:a.libs.size,primaryCount:a.primaryCount,primaryDefaultCount:a.primaryDefaultCount,primaryOtherBranchCount:a.primaryOtherBranchCount,primaryUnknownBaseCount:a.primaryUnknownBaseCount,forkCount:a.forkCount,forkDefaultCount:a.forkDefaultCount,forkOtherBranchCount:a.forkOtherBranchCount,forkUnknownBaseCount:a.forkUnknownBaseCount})).sort((a,b)=>b.count-a.count||a.actor.localeCompare(b.actor));totals.users=users.length;
+ const users=[...actors].map(([actorKey,a])=>({actorKey,actor:a.actor,count:a.count,libraries:a.libs.size,primaryCount:a.primaryCount,primaryDefaultCount:a.primaryDefaultCount,primaryOtherBranchCount:a.primaryOtherBranchCount,primaryUnknownBaseCount:a.primaryUnknownBaseCount,forkCount:a.forkCount,forkDefaultCount:a.forkDefaultCount,forkOtherBranchCount:a.forkOtherBranchCount,forkUnknownBaseCount:a.forkUnknownBaseCount})).sort((a,b)=>b.count-a.count||a.actor.localeCompare(b.actor));totals.users=users.length;
  return {schemaVersion:1,observedAt,scope,coverage,libraries,users,totals};
+}
+// One accepted receipt stream supplies both rank and history. Monthly all-time
+// and calendar-year buckets bound size; exact rolling cutoffs use daily buckets.
+export function snapshotArtifacts(registry,records,coverage,observedAt){
+ const accepted=[],summary=summarize(registry,records,coverage,observedAt,accepted);
+ const historyStamp=createHash('sha256').update(JSON.stringify([observedAt,registry.libraries.map(l=>[l.id,l.role||'primary']),accepted])).digest('hex');
+ summary.historyStamp=historyStamp;
+ const now=ms(observedAt),starts={all:-Infinity,'2027':Date.UTC(2027,0,1),'30':now-30*86400000,'90':now-90*86400000};
+ const libs=new Map(registry.libraries.map(l=>[l.id,l])),series=new Map();
+ function init(key){if(!series.has(key))series.set(key,new Map(Object.keys(starts).map(period=>[period,{total:0,undated:0,buckets:new Map()}])))}
+ function add(key,r){
+  init(key);
+  const periods=series.get(key),date=ms(r.mergedAt),dated=Number.isFinite(date)&&date<=now;
+  for(const [period,start] of Object.entries(starts)){
+   if(period!=='all'&&(!dated||date<start))continue;
+   if(!periods.has(period))periods.set(period,{total:0,undated:0,buckets:new Map()});
+   const p=periods.get(period);p.total++;
+   if(!dated){p.undated++;continue}
+   const stamp=new Date(date).toISOString().slice(0,period==='30'||period==='90'?10:7);
+   const bucket=p.buckets.get(stamp)||[0,0,0,0,0,0],lib=libs.get(r.library),def=lib.branch||lib.defaultBranch;
+   const component=typeof r.baseRef!=='string'||!r.baseRef||!def?3:r.baseRef===def?1:2;
+   bucket[0]++;bucket[component]++;bucket[r.mergeEvidence==='bors-canonical-history'?5:4]++;p.buckets.set(stamp,bucket);
+  }
+ }
+ for(const l of registry.libraries)init('library:'+l.id);
+ for(const a of summary.users){init('author:primary:'+a.actorKey);init('author:fork:'+a.actorKey)}
+ for(const r of accepted){const role=libs.get(r.library).role==='fork'?'fork':'primary';add('library:'+r.library,r);if(r.actor!=='[deleted]')add('author:'+role+':'+actorKey(r),r)}
+ const entries=Object.fromEntries([...series].map(([key,periods])=>[key,Object.fromEntries([...periods].map(([p,x])=>[p,{total:x.total,undated:x.undated,points:[...x.buckets].sort(([a],[b])=>a.localeCompare(b)).map(([date,counts])=>[date,...counts])}]))]));
+ const history={schemaVersion:1,observedAt,historyStamp,scope:'Cumulative dated observed confirmed merged PRs only, not stars or scientific value. No pre-observation baseline; missing evidence is not zero activity.',entries};
+ return {summary,history,snapshot:{schemaVersion:1,observedAt,historyStamp,scope,coverage,records}};
 }
 async function loadPrior(){
  const url=process.env.PREVIOUS_RECEIPTS_URL;
@@ -108,9 +140,8 @@ async function main(){
  results[i]=result;console.log(lib.repo+': '+result.coverage.status+', '+result.records.length+' observed merges, '+result.coverage.pages+' pages');}}
  await Promise.all(Array.from({length:3},worker));
  const coverage=results.map(r=>r.coverage),records=results.flatMap(r=>r.records).sort((a,b)=>a.id.localeCompare(b.id));
- const snapshot={schemaVersion:1,observedAt,scope,coverage,records};
- const summary=summarize(registry,records,coverage,observedAt);
- await mkdir(out,{recursive:true});await writeFile(resolve(out,'receipts.json'),JSON.stringify(snapshot)+'\n');await writeFile(resolve(out,'leaderboard.json'),JSON.stringify(summary)+'\n');
+ const {snapshot,summary,history}=snapshotArtifacts(registry,records,coverage,observedAt);
+ await mkdir(out,{recursive:true});await writeFile(resolve(out,'receipts.json'),JSON.stringify(snapshot)+'\n');await writeFile(resolve(out,'leaderboard.json'),JSON.stringify(summary)+'\n');await writeFile(resolve(out,'history.json'),JSON.stringify(history)+'\n');
  console.log('Coverage '+coverage.filter(x=>x.status==='complete').length+'/'+coverage.length+' complete; '+records.length+' observed merged PRs.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
