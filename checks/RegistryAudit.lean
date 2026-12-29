@@ -1,3 +1,4 @@
+import LibLibTest.Policy
 import LibLibTest.FailureDomains
 import LibLibTest.PromotionSummary
 import LibLibTest.Irrigation
@@ -131,3 +132,11 @@ import LibLibTest.ConsumerLock
 #print axioms LibLibTest.Irrigation.mirrors
 #print axioms LibLibTest.Irrigation.mirror_control
 #print axioms LibLibTest.Irrigation.second_issuer
+#print axioms LibLib.Ledger.Policy.holds
+#print axioms LibLib.Ledger.Policy.cuts
+#print axioms LibLib.Ledger.Policy.fails_iff
+#print axioms LibLib.Ledger.Policy.affordable_iff
+#print axioms LibLib.Ledger.Policy.canFail
+#print axioms LibLib.Ledger.Policy.canFail_iff
+#print axioms LibLibTest.Irrigation.shared_endpoint_loss
+#print axioms LibLibTest.Irrigation.greedy_fails
