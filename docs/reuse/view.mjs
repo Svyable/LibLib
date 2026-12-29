@@ -3,7 +3,7 @@ import {summarizePilot} from "./model.mjs";
 const esc = x => String(x).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gh = u => /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/(?:pull\/[1-9][0-9]*(?:#[A-Za-z0-9_-]+)?|actions\/runs\/[1-9][0-9]*(?:\/job\/[1-9][0-9]*)?|blob\/[a-f0-9]{40}\/[A-Za-z0-9_.\/-]+#L[1-9][0-9]*)$/.test(u);
 const link = (url,label) => gh(url)?`<a href="${esc(url)}">${esc(label)}</a>`:esc(label);
-const person = (a) => `<a href="https://github.com/${encodeURIComponent(a.login)}">${esc(a.login)}</a>`;
+const person = (a) => `<a href="../?author=id%3A${encodeURIComponent(a.id)}&amp;role=primary&amp;period=all#leaderboards">${esc(a.login)}</a>`;
 const source = (s,label) => link(s.url,label+" · "+s.revision.slice(0,8)+":L"+s.line);
 export function renderPilot(data) {
   const stats=summarizePilot(data);
@@ -16,14 +16,14 @@ export function renderPilot(data) {
   return `
     <div class="metrics">
       <div><strong>${stats.draftClients}</strong><span>Open draft clients</span></div>
-      <div><strong>${stats.declarationEdges}</strong><span>Declaration edges</span></div>
-      <div><strong>${stats.relationships.length}</strong><span>Account relationships</span></div>
+      <div><strong>${stats.declarationEdges}</strong><span>Distinct declaration uses</span></div>
+      <div><strong>${stats.relationships.length}</strong><span>Observed account pairs</span></div>
       <div><strong>${stats.mergedClients}</strong><span>Merged clients</span></div>
     </div>
     <p class="stamp">Observed <time datetime="${esc(data.observedAt)}">${esc(data.observedAt)}</time> · Bounded, source-inspected sample · ${stats.providerPRs} provider PRs</p>
-    <section aria-labelledby="relationships"><h2 id="relationships">Builder relationships</h2>
-    <div class="relations">${stats.relationships.map(r=>`<article class="relation"><div><span class="eyebrow">Provider PR account</span><h3>${person(r.provider)}</h3><p class="actorid">GitHub ID ${esc(r.provider.id)}</p></div><div class="connector"><span aria-hidden="true">→</span><strong>${r.declarationEdges} edges</strong><small>${r.clients} clients</small></div><div><span class="eyebrow">Client PR account</span><h3>${person(r.consumer)}</h3><p class="actorid">GitHub ID ${esc(r.consumer.id)}</p></div></article>`).join("")}</div>
-    <p>Distinct observed PR-author accounts, not a claim of sole or independently unaided human authorship. An edge is a distinct (provider PR, declaration, client PR) triple; repeated calls do not increase this count.</p>
+    <section aria-labelledby="relationships"><h2 id="relationships">Observed reuse relationship</h2>
+    <div class="relations">${stats.relationships.map(r=>`<article class="relation"><div><span class="eyebrow">Provider PR account</span><h3>${person(r.provider)}</h3><p class="actorid">GitHub ID ${esc(r.provider.id)}</p></div><div class="connector"><span aria-hidden="true">→</span><strong>${r.declarationEdges} declaration uses</strong><small>${r.clients} clients</small></div><div><span class="eyebrow">Client PR account</span><h3>${person(r.consumer)}</h3><p class="actorid">GitHub ID ${esc(r.consumer.id)}</p></div></article>`).join("")}</div>
+    <p>The arrow points from the PR account that supplied declarations to the PR account whose draft proof invokes them. Distinct observed PR-author accounts, not a claim of sole or independently unaided human authorship. An edge is a distinct (provider PR, declaration, client PR) triple; repeated calls do not increase this count.</p>
     </section>
     <section aria-labelledby="clients"><h2 id="clients">Observed client evidence</h2>
     ${[...groups.values()].map(g=>`<article class="client"><div class="clienthead"><h3>${link(g.client.url,"MEL #"+g.client.number)} <span class="kind">${esc(g.kind)}</span></h3><span class="status">${g.client.merged?"Merged":g.client.draft?"Open draft":esc(g.client.state)}</span></div><p>${esc(g.description)}</p><p class="receipt">Client ${esc(g.client.head.slice(0,8))} · ${link(g.verification.upstreamCI,"Successful exact-head CI")} ${g.verification.independentReplay?" · "+link(g.verification.independentReplay,"Separate replay receipt"):" · Independent client replay not recorded here"} ${g.verification.review?" · "+link(g.verification.review,"Review receipt"):""}</p>

@@ -112,7 +112,7 @@ try{
   await mobile.route('**/lean-source-cohort.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-pilot",libraries:[]}}));
   await mobile.route('**/lean-source-batch2.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-continuation",libraries:[]}}));
   await mobile.route('**/registrations.json',r=>r.fulfill({json:{schemaVersion:1,entries:[]}}));
- await mobile.route('**/history.json*',r=>r.fulfill({json:artifacts.history}));await mobile.route('**/receipts.json',r=>r.fulfill({json:artifacts.snapshot}));
+ await mobile.route(base+'/history.json*',r=>r.fulfill({json:artifacts.history}));await mobile.route('**/receipts.json',r=>r.fulfill({json:artifacts.snapshot}));
  await mobile.goto(base+'/');await count(mobile,'coverageTracked',4);await count(mobile,'coverageComplete',1);await count(mobile,'coveragePartial',1);await count(mobile,'coverageUnavailable',1);await count(mobile,'coverageNotRecorded',1);await count(mobile,'coverageDiscovery',1);
  await count(mobile,'coverageLastComplete',new Date(observedAt).toISOString());
  await mobile.route('**/registrations.json',r=>r.fulfill({json:registrations}));
@@ -131,7 +131,7 @@ try{
   const attention=await browser.newPage({viewport});
   await attention.route('**/registry.json',r=>r.fulfill({json:attentionReg}));
   await attention.route('**/leaderboard.json*',r=>r.fulfill({json:attentionArtifacts.summary}));
-  await attention.route('**/history.json*',r=>r.fulfill({json:attentionArtifacts.history}));
+  await attention.route(base+'/history.json*',r=>r.fulfill({json:attentionArtifacts.history}));
   await attention.route('**/receipts.json',r=>r.fulfill({json:attentionArtifacts.snapshot}));
   for(const path of ['reservoir-cohort-500.json','agda-cohort.json','rocq-cohort.json','lean-source-cohort.json'])await attention.route('**/'+path,r=>r.fulfill({json:{schemaVersion:1,libraries:[],kind:'lean-source-metadata-pilot'}}));
   await attention.route('**/lean-source-batch2.json',r=>r.fulfill({json:{schemaVersion:1,kind:'lean-source-metadata-continuation',libraries:[]}}));
@@ -145,16 +145,43 @@ try{
   assert.equal(await social.locator('[data-attention-point]').count(),2);
   assert.equal(await social.locator('[data-attention-series]').count(),0);
   assert.ok(await social.getByRole('slider',{name:'Explore daily attention observations'}).isDisabled());
+  const extra=attention.locator('#extendedEvidence'),stars=extra.locator('[data-lane="star-history"]');
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="star-history"] [data-extra-point="creations"]'));
+  assert.match(await stars.textContent(),/2,465 returned creations in 413 observed daily buckets/);
+  assert.equal(await stars.locator('[data-extra-point="creations"]').count(),413);
+  await stars.getByLabel('Reported star creation chart measure').selectOption('cumulative');
+  assert.equal(await stars.locator('[data-extra-point="cumulative"]').count(),413);
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('kim-em'));
+  assert.match(await extra.locator('[data-lane="badges"]').textContent(),/GitHub contributor association \(observed\)/);
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="change-volume"]')?.textContent.includes('No sampled change-detail'));
+  assert.match(await extra.locator('[data-lane="change-volume"]').textContent(),/no zero inferred/);
   await attention.keyboard.press('Escape');
   await attention.goto(base+'/?author=id%3A129682319#leaderboards');
   await attention.waitForFunction(()=>document.querySelector('#socialHistory [data-attention-point="followers"]'));
   assert.match(await social.textContent(),/Followers: 6.*Following: 32/s);
   assert.equal(await social.locator('[data-attention-point]').count(),2);
   assert.equal(await social.locator('[data-attention-series]').count(),0);
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('Core contributor proposed'));
+  const roles=extra.locator('[data-lane="badges"]');
+  assert.match(await roles.textContent(),/GitHub collaborator \(observed\)/);
+  assert.match(await roles.textContent(),/Core contributor proposed \(draft\)/);
+  assert.match(await roles.textContent(),/Submitted nonblocking comment review/);
+  assert.match(await roles.textContent(),/No GitHub association reported on this record/);
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('2 sampled draft clients, 6 explicit invocations'));
+  assert.match(await roles.textContent(),/Svyable → bocowgill: 2 sampled draft clients, 6 explicit invocations.*0 landed clients at observation/s);
+  assert.equal(await extra.locator('[data-lane="star-history"]').count(),0);
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="change-volume"]')?.textContent.includes('PR commit occurrences: 28'));
+  const output=extra.locator('[data-lane="change-volume"]');
+  assert.match(await output.textContent(),/11 matched of 27 sample receipts/);
+  assert.match(await output.textContent(),/PR commit occurrences: 28/);
+  assert.match(await output.textContent(),/Definitions: unknown/);
+  assert.match(await output.textContent(),/Separate receipt-publication PR/);
+  assert.equal(await output.locator('[data-extra-series="prReportedCommits"]').count(),1);
   assert.ok(await attention.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.getElementById('historyDialog').scrollWidth<=document.getElementById('historyDialog').clientWidth+1));
   await attention.close();
  }
  console.log('LIBLIB_ATTENTION_SEED_PASS actual repository and account point, no fabricated path, mobile and desktop');
+ console.log('LIBLIB_EXTENDED_EVIDENCE_PASS 413 provider buckets/daily-cumulative switch, scoped public roles, exact PR/audit sample and unknown controls, desktop and mobile');
  // Simulated deployment skew: stale initial leaderboard and new history.
  const updatedRecords=[...a.records,...b.records,{...a.records[0],id:'test/a#99',url:'https://github.com/test/a/pull/99',mergedAt:'2026-12-29T00:30:00Z'}];
  const updated=snapshotArtifacts(reg,updatedRecords,[a.coverage,b.coverage,c.coverage],'2026-12-29T03:00:00Z');
@@ -162,7 +189,7 @@ try{
   const skew=await browser.newPage({viewport:{width:390,height:844}});let leaders=0,histories=0,rawFetch=0;
   await skew.route('**/registry.json',r=>r.fulfill({json:reg}));
   await skew.route('**/leaderboard.json*',r=>{leaders++;return r.fulfill({json:new URL(r.request().url()).searchParams.has('refresh')&&!persistent?updated.summary:compact})});
-  await skew.route('**/history.json*',r=>{histories++;return r.fulfill({json:updated.history})});
+  await skew.route(base+'/history.json*',r=>{histories++;return r.fulfill({json:updated.history})});
   await skew.route('**/receipts.json',r=>{rawFetch++;return r.fulfill({json:artifacts.snapshot})});
   await skew.route('**/reservoir-cohort-500.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));await skew.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));await skew.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await skew.route('**/lean-source-cohort.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-pilot",libraries:[]}}));
@@ -182,7 +209,7 @@ try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
   const page=await browser.newPage({viewport});
   await page.route('**/registry.json',r=>r.fulfill({json:pagingReg}));
-  await page.route('**/leaderboard.json*',r=>r.fulfill({json:pagingSummary}));await page.route('**/history.json*',r=>r.fulfill({json:pagingArtifacts.history}));
+  await page.route('**/leaderboard.json*',r=>r.fulfill({json:pagingSummary}));await page.route(base+'/history.json*',r=>r.fulfill({json:pagingArtifacts.history}));
   await page.route('**/reservoir-cohort-500.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await page.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await page.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
@@ -263,17 +290,21 @@ try{
  }
  console.log('LIBLIB_VERSION_ENTRYPOINT_PASS desktop and narrow mobile; nav, static snapshot filter, release tag source, same-toolchain lock mismatch and scoped table overflow');
  // Source-observed builder relationships are a separate evidence route.
- for(const [page,label] of [[p,'Builders'],[mobile,'Source-observed builder relationships']]){
+ for(const page of [p,mobile]){
+  const builders=page.getByRole('link',{name:'Builders',exact:true});assert.equal(await builders.getAttribute('href'),'#builders');await builders.click();await page.waitForFunction(()=>location.hash==='#builders');assert.ok(await page.getByRole('heading',{name:'Contributor leaderboard',exact:true}).count());
+  const label='Reuse evidence';
   const link=page.getByRole('link',{name:label,exact:true});
   assert.equal(await link.getAttribute('href'),'./reuse/');
   await link.click();await page.waitForURL(base+'/reuse/');
-  await page.getByRole('heading',{name:'Who builds on whose work?',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Reuse evidence',exact:true}).waitFor();
   await page.locator('.metrics').waitFor();
   assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['2','6','1','0']);
-  assert.deepEqual(await page.locator('.metrics span').allTextContents(),['Open draft clients','Declaration edges','Account relationships','Merged clients']);
+  assert.deepEqual(await page.locator('.metrics span').allTextContents(),['Open draft clients','Distinct declaration uses','Observed account pairs','Merged clients']);
   assert.equal(await page.locator('.relation').count(),1);assert.equal(await page.locator('.status').filter({hasText:'Open draft'}).count(),2);
   assert.equal(await page.locator('.edges li').count(),6);assert.equal(await page.locator('.sourcelinks a').count(),18);
   assert.match(await page.locator('.relation').textContent(),/Svyable.*129682319.*bocowgill.*1121490/s);
+  assert.equal(await page.locator('.relation').getByRole('link',{name:'Svyable',exact:true}).getAttribute('href'),'../?author=id%3A129682319&role=primary&period=all#leaderboards');
+  assert.match(await page.locator('.hero').textContent(),/Two sampled MathEconLib draft clients.*neither client was merged at observation/s);
   assert.equal(await page.getByRole('link',{name:'MEL #1920',exact:true}).getAttribute('href'),'https://github.com/matheconlib/matheconlib/pull/1920');
   assert.equal(await page.getByRole('link',{name:'Proof invocation · 0b6ff707:L166',exact:true}).getAttribute('href'),'https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLibExamples/ComparativeStatics/Topkis.lean#L166');
   assert.equal(await page.locator('.controls li').count(),3);assert.match(await page.locator('.controls').textContent(),/no observed downstream invocation.*Not counted.*not an independent-author edge/s);
@@ -285,6 +316,6 @@ try{
  const noReuse=await browser.newPage({viewport:{width:390,height:844}});
  await noReuse.route('**/reuse/pilot.json',r=>r.fulfill({status:503,body:'unavailable'}));await noReuse.goto(base+'/reuse/');
  await noReuse.getByRole('alert').waitFor();assert.match(await noReuse.getByRole('alert').textContent(),/No counts are shown/);assert.equal(await noReuse.locator('.metrics').count(),0);await noReuse.close();
- console.log('LIBLIB_BUILDER_ENTRYPOINT_PASS desktop and narrow mobile; exact source relationships, draft status, controls, back navigation and missing evidence refusal');
+ console.log('LIBLIB_REUSE_ENTRYPOINT_PASS actual Builders contributor anchor; separate reuse page, stable profile links, exact sampled drafts, mobile and missing evidence refusal');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
 }finally{await browser.close()}

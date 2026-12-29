@@ -87,3 +87,15 @@ The [social observation contract](docs/social/README.md) documents exact source 
 ## Lean source continuation: 500 additional candidates
 
 The [second source cohort](docs/recon/lean-source-batch2.md) adds 499 pinned GigaLean metadata source candidates and one direct original source observation, sets-of-uniqueness. This expands the tested directory from 1,222 to 1,722 entries, with 59 unchanged tracked and 1,663 discovery-only. The source-type filter covers 571 GigaLean source projects (72 + 499) and one Direct source project, preserving Mathlib downstream, Reservoir, Agda, Rocq and Palomar semantics. The continuation's 204 unknown-source classifications and other provenance-tier labels describe source candidates, not independently audited reusable libraries. Pinned metadata source links and scope appear in repository details, including source attribution NOTICE and exact source/toolchain for the direct candidate. No extra merge, attention, version or proof records are created; the actual tracked collectors and persistence workflows remain unchanged.
+
+## Independent evidence lanes
+
+Contributor and library history dialogs also expose three bounded samples independently of cumulative merge ranks and the daily star/fork/follower stock observations:
+
+- [GitHub aggregate star-creation history](docs/star-history/README.md): ten tracked repos, 15 exact aggregate payloads, 1,988 returned provider-defined daily buckets across six repos after withholding the newest potentially incomplete week. Four current-week-only projects have no completed history. Daily returned creations and within-window cumulative views do not reconstruct historical net star balances or UTC-exact boundaries.
+- [Repository badge evidence](docs/badges/README.md): eight public PR/review observations, three repositories, four accounts, explicit published/proposed roster evidence. The observed GitHub association, observed activity and project-issued recognition are separate. No current private permission or admin role inferred.
+- [Sampled PR change volume and named audits](docs/recon/activity-metrics-pilot.md): 27 exact selected native merged PR details with primary/fork-separated reported commit and changed-file occurrences and diff line counts. Three source-bound named audit samples are shown only with exact landing evidence; no claim of exact new declarations or individual commit/proof authorship. Missing days and unknown audit categories remain unknown.
+
+Each lane has its own units and visible sample scope; no ranking or new API workflow is activated. The standalone history/role/metrics validators and browser controls run in the existing inexpensive gate.
+
+**Builders navigation:** the main Builders link opens the actual contributor leaderboard and author search; the separate [Reuse evidence](docs/reuse/index.html) page contains two sampled draft-client examples, not a general builder directory. Exact source-observed reuse is also shown on the affected numeric provider/client profiles and MEL's repository view as a short provenance-linked relationship. No reuse is inferred for other profiles or added to rankings.
