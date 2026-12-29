@@ -31,13 +31,22 @@ assert.equal(c.lockState,"missing");
 assert.equal(c.identicalResolvedSet,false);
 assert.equal(by.lean.toolchain.kind,"local-stage-path");
 assert.equal(by.lean.compilerSourceVersion.value,"4.39.0-pre");
-assert.equal(by.lean.release.tag,null);
+assert.equal(by.lean.release.tag,"v4.37.1");
+assert.equal(by.lean.release.tagResolution.exactSnapshotMatch,false);
+assert.equal(data.repositories.filter(r=>r.release.status==="published-latest-release-observed").length,5);
+assert.equal(data.repositories.filter(r=>r.release.status==="latest-release-not-returned").length,10);
+assert.equal(by.formalchem.release.tagResolution.exactSnapshotMatch,true);
+assert.equal(by.formalchem.release.tagResolution.chain[0].type,"tag");
+assert.equal(by.englib.release.tagResolution.chain[0].type,"tag");
+assert.equal(by.mathlib.release.tagResolution.resolvedCommit,by.physlib.dependencyLock.lockedMathlib.resolvedRevision);
+assert.equal(by.mathlib.release.tagResolution.resolvedCommit,by.englib.dependencyLock.lockedMathlib.resolvedRevision);
 // Negative controls: duplicate identity, stale source pin, false release and false lock.
 for (const mutate of [
   d=>d.repositories[1].identity.id=d.repositories[0].identity.id,
   d=>d.repositories[0].toolchain.evidence.url=d.repositories[0].toolchain.evidence.url.replace(d.repositories[0].snapshot.revision,"main"),
-  d=>d.repositories[0].release.tag="v4.39.0",
+  d=>d.repositories.find(r=>r.id==="wave").release.tag="v0.1.0",
+  d=>d.repositories.find(r=>r.id==="formalchem").release.tagResolution.chain[1].sha="0000000000000000000000000000000000000000",
   d=>d.repositories.find(r=>r.id==="wave").dependencyLock.packages=[]
 ]) { const bad=structuredClone(data);mutate(bad);assert.throws(()=>validate(bad)); }
 assert.equal(fs.readFileSync(new URL("./index.html",import.meta.url),"utf8"),render(data,compare,validate));
-console.log("Validated 15 source snapshots, 11 committed locks, comparison boundaries, 4 negative controls, and reproducible static HTML.");
+console.log("Validated 15 source snapshots, 11 committed locks, comparison boundaries, 5 negative controls, and reproducible static HTML.");

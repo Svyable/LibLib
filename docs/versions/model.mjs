@@ -31,7 +31,21 @@ export function validate(data) {
     assert(r.identity.source==="https://api.github.com/repos/"+r.identity.repo,r.id+" identity provenance");
     const sources=[r.toolchain.evidence,r.package.configuration,r.dependencyLock.evidence,r.license.evidence,r.compilerSourceVersion?.evidence].filter(Boolean);
     for(const f of sources) assert(sha.test(f.sha) && f.url===base+"/blob/"+p+"/"+f.path,r.id+" exact file");
-    assert(r.release.status==="not-queried" && r.release.tag===null && r.release.publishedAt===null && r.release.source===null,r.id+" release overclaim");
+    const rel=r.release;
+    assert(!Number.isNaN(Date.parse(rel.observedAt)) && rel.metadataURL===r.identity.source+"/releases/latest",r.id+" release observation");
+    if(rel.status==="published-latest-release-observed"){
+      assert(rel.tag && rel.source===base+"/releases/tag/"+encodeURIComponent(rel.tag) && rel.draft===false && rel.prerelease===false && !Number.isNaN(Date.parse(rel.publishedAt)),r.id+" published latest release");
+      const t=rel.tagResolution;
+      assert(t && t.ref==="refs/tags/"+rel.tag && t.chain.length>0 && t.chain[0].url===r.identity.source+"/git/ref/tags/"+encodeURIComponent(rel.tag),r.id+" tag ref");
+      for(let i=0;i<t.chain.length;i++){
+        const q=t.chain[i];assert(sha.test(q.sha),r.id+" tag SHA");
+        if(i>0)assert(t.chain[i-1].type==="tag" && q.url===r.identity.source+"/git/tags/"+t.chain[i-1].sha,r.id+" annotated tag chain");
+      }
+      assert(t.chain.at(-1).type==="commit"&&t.chain.at(-1).sha===t.resolvedCommit&&t.commitAPI===r.identity.source+"/git/commits/"+t.resolvedCommit&&!Number.isNaN(Date.parse(t.commitDate)),r.id+" resolved tag commit");
+      assert(t.exactSnapshotMatch===(t.resolvedCommit===p),r.id+" snapshot equality");
+    } else {
+      assert(["latest-release-not-returned","release-lookup-unavailable"].includes(rel.status) && rel.tag===null && rel.publishedAt===null && rel.source===null && rel.tagResolution===null,r.id+" unavailable release overclaim");
+    }
     assert(r.proofEvidence.status==="not-queried",r.id+" proof overclaim");
     assert(r.toolchain.evidence && r.toolchain.value.length,r.id+" toolchain");
     const l=r.dependencyLock;

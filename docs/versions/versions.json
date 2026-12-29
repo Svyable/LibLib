@@ -8,7 +8,7 @@
     "source": "https://github.com/Svyable/LibLib/blob/dff5ebdc8d90a9c5d400ba2b1facf016a04a36a4/docs/registry.json",
     "notes": "Historical source pins chosen from this exact registry file. Repository API metadata and commit dates have separate meanings. This does not claim latest heads."
   },
-  "scope": "15 selected tracked Lean ecosystem repositories; exact source metadata and current repository identity only. Releases, actual combined builds, proof audits, full license validity and historical visibility not queried. A 404 means no file returned at the historical pin, not that a build has no dependencies.",
+  "scope": "15 selected tracked Lean ecosystem repositories; exact historical source metadata, current repository identity and GitHub latest-release endpoint observations only. Actual combined builds, proof audits, full license validity and historical visibility not queried. A file 404 means no file returned at the historical pin, not that a build has no dependencies. A latest-release 404 means no latest release returned at the time, not absence of tags or every release.",
   "repositories": [
     {
       "id": "lean",
@@ -55,10 +55,32 @@
         "configuration": null
       },
       "release": {
-        "status": "not-queried",
-        "tag": null,
-        "publishedAt": null,
-        "source": null
+        "status": "published-latest-release-observed",
+        "tag": "v4.37.1",
+        "name": "v4.37.1",
+        "publishedAt": "2026-12-17T13:52:55Z",
+        "createdAt": "2026-12-17T11:26:56Z",
+        "prerelease": false,
+        "draft": false,
+        "releaseId": 486446869,
+        "source": "https://github.com/leanprover/lean4/releases/tag/v4.37.1",
+        "metadataURL": "https://api.github.com/repos/leanprover/lean4/releases/latest",
+        "targetCommitish": "master",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "tagResolution": {
+          "ref": "refs/tags/v4.37.1",
+          "chain": [
+            {
+              "url": "https://api.github.com/repos/leanprover/lean4/git/ref/tags/v4.37.1",
+              "type": "commit",
+              "sha": "6be762c4573d467cf3159beda61a8e74cc269a36"
+            }
+          ],
+          "resolvedCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+          "commitDate": "2026-12-17T11:26:56Z",
+          "commitAPI": "https://api.github.com/repos/leanprover/lean4/git/commits/6be762c4573d467cf3159beda61a8e74cc269a36",
+          "exactSnapshotMatch": false
+        }
       },
       "license": {
         "declared": null,
@@ -125,10 +147,32 @@
         }
       },
       "release": {
-        "status": "not-queried",
-        "tag": null,
-        "publishedAt": null,
-        "source": null
+        "status": "published-latest-release-observed",
+        "tag": "v4.37.1",
+        "name": "v4.37.1",
+        "publishedAt": "2026-12-18T13:30:08Z",
+        "createdAt": "2026-12-18T13:29:43Z",
+        "prerelease": false,
+        "draft": false,
+        "releaseId": 487938340,
+        "source": "https://github.com/leanprover-community/mathlib4/releases/tag/v4.37.1",
+        "metadataURL": "https://api.github.com/repos/leanprover-community/mathlib4/releases/latest",
+        "targetCommitish": "master",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "tagResolution": {
+          "ref": "refs/tags/v4.37.1",
+          "chain": [
+            {
+              "url": "https://api.github.com/repos/leanprover-community/mathlib4/git/ref/tags/v4.37.1",
+              "type": "commit",
+              "sha": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+            }
+          ],
+          "resolvedCommit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+          "commitDate": "2026-12-18T13:29:43Z",
+          "commitAPI": "https://api.github.com/repos/leanprover-community/mathlib4/git/commits/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+          "exactSnapshotMatch": false
+        }
       },
       "license": {
         "declared": null,
@@ -264,10 +308,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/TauCetiProject/TauCeti/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": null,
@@ -430,10 +478,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/matheconlib/matheconlib/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": "Apache-2.0",
@@ -596,10 +648,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/leanprover-community/physlib/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": null,
@@ -762,10 +818,38 @@
         }
       },
       "release": {
-        "status": "not-queried",
-        "tag": null,
-        "publishedAt": null,
-        "source": null
+        "status": "published-latest-release-observed",
+        "tag": "v0.10.0",
+        "name": "v0.10.0",
+        "publishedAt": "2026-12-28T12:05:12Z",
+        "createdAt": "2026-12-28T11:46:02Z",
+        "prerelease": false,
+        "draft": false,
+        "releaseId": 500815896,
+        "source": "https://github.com/FormalChem/FormalChem/releases/tag/v0.10.0",
+        "metadataURL": "https://api.github.com/repos/FormalChem/FormalChem/releases/latest",
+        "targetCommitish": "main",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "tagResolution": {
+          "ref": "refs/tags/v0.10.0",
+          "chain": [
+            {
+              "url": "https://api.github.com/repos/FormalChem/FormalChem/git/ref/tags/v0.10.0",
+              "type": "tag",
+              "sha": "13153ef07f810152a556b0a921506330943ebf34"
+            },
+            {
+              "url": "https://api.github.com/repos/FormalChem/FormalChem/git/tags/13153ef07f810152a556b0a921506330943ebf34",
+              "type": "commit",
+              "sha": "1a355a93e469f271d230b3289f8fc8bc3443cdbe",
+              "tag": "v0.10.0"
+            }
+          ],
+          "resolvedCommit": "1a355a93e469f271d230b3289f8fc8bc3443cdbe",
+          "commitDate": "2026-12-28T11:45:57Z",
+          "commitAPI": "https://api.github.com/repos/FormalChem/FormalChem/git/commits/1a355a93e469f271d230b3289f8fc8bc3443cdbe",
+          "exactSnapshotMatch": true
+        }
       },
       "license": {
         "declared": "Apache-2.0",
@@ -942,10 +1026,38 @@
         }
       },
       "release": {
-        "status": "not-queried",
-        "tag": null,
-        "publishedAt": null,
-        "source": null
+        "status": "published-latest-release-observed",
+        "tag": "v0.9.5",
+        "name": "Englib 0.9.5",
+        "publishedAt": "2026-12-28T08:44:22Z",
+        "createdAt": "2026-12-28T08:09:44Z",
+        "prerelease": false,
+        "draft": false,
+        "releaseId": 500561869,
+        "source": "https://github.com/englib-community/Englib/releases/tag/v0.9.5",
+        "metadataURL": "https://api.github.com/repos/englib-community/Englib/releases/latest",
+        "targetCommitish": "main",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "tagResolution": {
+          "ref": "refs/tags/v0.9.5",
+          "chain": [
+            {
+              "url": "https://api.github.com/repos/englib-community/Englib/git/ref/tags/v0.9.5",
+              "type": "tag",
+              "sha": "55a9cb5ce13b4bf3de6dfb6e6574c70f7577e997"
+            },
+            {
+              "url": "https://api.github.com/repos/englib-community/Englib/git/tags/55a9cb5ce13b4bf3de6dfb6e6574c70f7577e997",
+              "type": "commit",
+              "sha": "1df57cf5c814ced142ecc568152c143b8ee01467",
+              "tag": "v0.9.5"
+            }
+          ],
+          "resolvedCommit": "1df57cf5c814ced142ecc568152c143b8ee01467",
+          "commitDate": "2026-12-28T07:26:43Z",
+          "commitAPI": "https://api.github.com/repos/englib-community/Englib/git/commits/1df57cf5c814ced142ecc568152c143b8ee01467",
+          "exactSnapshotMatch": false
+        }
       },
       "license": {
         "declared": "Apache-2.0",
@@ -1122,10 +1234,32 @@
         }
       },
       "release": {
-        "status": "not-queried",
-        "tag": null,
-        "publishedAt": null,
-        "source": null
+        "status": "published-latest-release-observed",
+        "tag": "bench-v1-lean4.27.0",
+        "name": "bench-v1-lean4.27.0",
+        "publishedAt": "2026-05-06T07:42:07Z",
+        "createdAt": "2026-05-06T05:04:54Z",
+        "prerelease": false,
+        "draft": false,
+        "releaseId": 318252209,
+        "source": "https://github.com/google-deepmind/formal-conjectures/releases/tag/bench-v1-lean4.27.0",
+        "metadataURL": "https://api.github.com/repos/google-deepmind/formal-conjectures/releases/latest",
+        "targetCommitish": "main",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "tagResolution": {
+          "ref": "refs/tags/bench-v1-lean4.27.0",
+          "chain": [
+            {
+              "url": "https://api.github.com/repos/google-deepmind/formal-conjectures/git/ref/tags/bench-v1-lean4.27.0",
+              "type": "commit",
+              "sha": "7a41db3d761324599812d6ca6cb6a9f311046dc7"
+            }
+          ],
+          "resolvedCommit": "7a41db3d761324599812d6ca6cb6a9f311046dc7",
+          "commitDate": "2026-05-06T05:04:54Z",
+          "commitAPI": "https://api.github.com/repos/google-deepmind/formal-conjectures/git/commits/7a41db3d761324599812d6ca6cb6a9f311046dc7",
+          "exactSnapshotMatch": false
+        }
       },
       "license": {
         "declared": null,
@@ -1302,10 +1436,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/jdhart81/ecolib/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": "Apache-2.0",
@@ -1468,10 +1606,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/Svyable/AgriLib/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": "0BSD",
@@ -1634,10 +1776,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/Svyable/WaveLib/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": null,
@@ -1716,10 +1862,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/Svyable/EnergyLib/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": null,
@@ -1798,10 +1948,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/leanprover-community/LeanSearchClient/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": null,
@@ -1872,10 +2026,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/google-deepmind/formal-quantum-computation/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": null,
@@ -2052,10 +2210,14 @@
         }
       },
       "release": {
-        "status": "not-queried",
+        "status": "latest-release-not-returned",
+        "observedAt": "2026-12-29T03:22:28Z",
+        "metadataURL": "https://api.github.com/repos/Svyable/TokenLib/releases/latest",
+        "error": "NOT_FOUND",
         "tag": null,
         "publishedAt": null,
-        "source": null
+        "source": null,
+        "tagResolution": null
       },
       "license": {
         "declared": null,
@@ -2108,5 +2270,6 @@
       "wave",
       "energy"
     ]
-  ]
+  ],
+  "releaseObservationAt": "2026-12-29T03:22:28Z"
 }
