@@ -2,7 +2,7 @@
 
 Run `bash checks/fraudlib.sh` from LibLib with a sibling checkout of [this FraudLib revision](https://github.com/Svyable/FraudLib/tree/501d4e2880d89f3f594d5d34840e0cabc60d0e14/bridge). Set FRAUDLIB_ROOT to use another checkout. The [historical run log](fraudlib.log) covers the original paper ledger only. For both consumers, use the exact commit's Verify Lean job.
 
-The reader examines the immediate constants in the type and compiled proof or definition body of each declaration under the same build. CI requires the following direct body references.
+The reader examines the immediate constants in the type and compiled proof or definition body of each declaration under the same build. CI requires five direct body references. For Funding.mem_visible it also accepts a compiled proof path of at most four body edges whose intermediate definitions belong to Funding. Lean's simplifier can extract auxiliary proofs. The run prints the actual path and never counts imports or type-only references.
 
 | FraudLib.PaperLedger | FraudLib.Funding | LibLib.Ledger |
 |---|---|---|
