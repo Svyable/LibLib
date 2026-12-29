@@ -1,5 +1,6 @@
 import LibLibTest.Irrigation
 import LibLibTest.Registry
+import LibLibTest.ConsumerLock
 #print axioms LibLib.LibraryId
 #print axioms LibLib.ArtifactId
 #print axioms LibLib.EvidenceKind
@@ -67,3 +68,45 @@ import LibLibTest.Registry
 #print axioms LibLibTest.Irrigation.irrigation_bundle
 #print axioms LibLibTest.Irrigation.counted_once
 #print axioms LibLibTest.Irrigation.missing_storage_replay
+
+#print axioms LibLib.Ledger.DirectKind
+#print axioms LibLib.Ledger.Qualifies
+#print axioms LibLib.Ledger.qualifies
+#print axioms LibLib.Ledger.qualifies_iff
+#print axioms LibLib.Ledger.HasCompiledDirect
+#print axioms LibLib.Ledger.hasCompiledDirect
+#print axioms LibLib.Ledger.hasCompiledDirect_iff
+#print axioms LibLib.Ledger.HasPromotion
+#print axioms LibLib.Ledger.hasPromotion
+#print axioms LibLib.Ledger.hasPromotion_iff
+#print axioms LibLib.Ledger.covers_mono
+#print axioms LibLib.Ledger.required_mono
+#print axioms LibLib.Ledger.promotion_mono
+#print axioms LibLib.Ledger.not_promotion_of_wrong_lock
+#print axioms LibLib.Ledger.not_promotion_of_no_direct_kind
+#print axioms LibLib.Ledger.eligibleEdges
+#print axioms LibLib.Ledger.blockedEdges
+#print axioms LibLib.Ledger.mem_eligibleEdges
+#print axioms LibLib.Ledger.mem_blockedEdges
+#print axioms LibLib.Ledger.partition_membership
+#print axioms LibLib.Ledger.partition_disjoint
+#print axioms LibLib.UseKind
+#print axioms LibLib.UseObservation
+#print axioms LibLibTest.ConsumerLock.evidence
+#print axioms LibLibTest.ConsumerLock.historical
+#print axioms LibLibTest.ConsumerLock.sourceChecked
+#print axioms LibLibTest.ConsumerLock.historical_not_promoted
+#print axioms LibLibTest.ConsumerLock.actual_source_not_promoted
+#print axioms LibLibTest.ConsumerLock.mock
+#print axioms LibLibTest.ConsumerLock.synthetic_direct_body_promotes
+#print axioms LibLibTest.ConsumerLock.synthetic_direct_type_promotes
+#print axioms LibLibTest.ConsumerLock.synthetic_transitive_import_do_not_promote
+#print axioms LibLibTest.ConsumerLock.newPump
+#print axioms LibLibTest.ConsumerLock.newStorage
+#print axioms LibLibTest.ConsumerLock.newEdge
+#print axioms LibLibTest.ConsumerLock.newClaim
+#print axioms LibLibTest.ConsumerLock.same_source_other_lock_rejected
+#print axioms LibLibTest.ConsumerLock.restamped_edge_wrong_reader_lock_rejected
+#print axioms LibLibTest.ConsumerLock.missing_provider_replay_blocks_even_mock_direct
+#print axioms LibLibTest.ConsumerLock.actual_pilot_partition
+#print axioms LibLibTest.ConsumerLock.mock_positive_partition
