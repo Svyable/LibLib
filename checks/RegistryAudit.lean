@@ -1,3 +1,4 @@
+import LibLibTest.Batch
 import LibLibTest.Antichain
 import LibLibTest.Policy
 import LibLibTest.FailureDomains
@@ -170,3 +171,23 @@ import LibLibTest.ConsumerLock
 #print axioms LibLibTest.ConsumerLock.exact_size_boundary
 #print axioms LibLib.Ledger.Cut.minimum_length
 #print axioms LibLib.Ledger.Policy.frontier_minimum
+#print axioms LibLib.Batch.Row
+#print axioms LibLib.Batch.cost
+#print axioms LibLib.Batch.mass
+#print axioms LibLib.Batch.part
+#print axioms LibLib.Batch.Agree
+#print axioms LibLib.Batch.audit_bound
+#print axioms LibLib.Batch.audit_complete
+#print axioms LibLib.Batch.audit_one_sided
+#print axioms LibLib.Batch.audit_with_mass
+#print axioms LibLib.Batch.merge_rows
+#print axioms LibLib.Batch.reorder
+#print axioms LibLib.Batch.Index
+#print axioms LibLib.Batch.put
+#print axioms LibLib.Batch.pack
+#print axioms LibLib.Batch.answer
+#print axioms LibLib.Batch.mem_answer
+#print axioms LibLib.Batch.profile
+#print axioms LibLib.Batch.cost_eq_length
+#print axioms LibLib.Batch.Parity.sharp
+#print axioms LibLib.Batch.Parity.sharp_equal_mass
