@@ -3,8 +3,9 @@
 
 This is a standalone data-only discovery cohort, not a new leaderboard,
 not proof-level ingestion, and not a claim of 73 independently audited
-Lean libraries. The current site does not read this file. Existing
-tracked, Reservoir, Agda and Rocq cohorts and rankings remain unchanged.
+Lean libraries. The generic directory reads the related JSON through a source-specific
+adapter; its rows remain discovery-only. Existing tracked, Reservoir, Agda
+and Rocq cohort files and rankings remain unchanged.
 
 ## Exact sources and overlap
 

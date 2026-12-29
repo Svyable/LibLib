@@ -38,20 +38,27 @@ function counts(d,period="all",metric="merge"){
 
 // Merge public listing records separately from tracked evidence. Repository identity is
 // case-insensitive; an established tracked entry always wins over a discovered duplicate.
+function mergeSourceEvidence(a,b){
+ const unique=(xs,key)=>[...new Map(xs.map(x=>[key(x),x])).values()];
+ return {...a,discoverySources:unique([...arr(a.discoverySources),...arr(b.discoverySources)],p=>[p.label,p.source,p.head||""].join("\u0000")),registrationEvidence:unique([...arr(a.registrationEvidence),...arr(b.registrationEvidence)],p=>p.id+"@"+p.version),registrationIdentity:a.registrationIdentity||b.registrationIdentity||null};
+}
+function sourceLabels(l){return [...new Set([...arr(l.discoverySources),...arr(l.identityAliases).flatMap(a=>arr(a.source))].map(p=>p.label).filter(Boolean))]}
 function catalog(reg,res,...additional){
- const out=new Map(),keys=new Set();
+ const out=new Map(),keys=new Map();
  const key=l=>str(l.repo||l.full_name||l.fullName||l.repository||l.name).replace(/^https:\/\/github\.com\//i,"").replace(/\/$/,"").toLowerCase();
- for(const l of arr(reg?.libraries)){const k=key(l);if(!k||keys.has(k))continue;keys.add(k);out.set(l.id,{...l,catalogStatus:"tracked"})}
+ for(const l of arr(reg?.libraries)){const k=key(l);if(!k||keys.has(k))continue;keys.set(k,l.id);out.set(l.id,{...l,catalogStatus:"tracked"})}
  for(const feed of [res,...additional]){
  const rows=Array.isArray(feed)?feed:arr(feed?.libraries||feed?.repositories||feed?.candidates||feed?.records||feed?.entries);
  const label=str(feed?.sourceLabel)||"Reservoir";
  const cohortURL=str(feed?.cohortURL)||"https://github.com/Svyable/LibLib/blob/main/docs/recon/reservoir-cohort-500.json";
  for(const l of rows){const k=key(l);if(!/^[\w.-]+\/[\w.-]+$/.test(k))continue;
   const provenance={label,cohortURL,source:str(l.registrySource||l.sourceURL||l.sourceUrl||l.source)||str(feed?.sourceURL||feed?.sourceUrl||feed?.source)};
-  if(keys.has(k)){const prior=out.get("discovery:"+k);if(prior)prior.discoverySources.push(provenance);continue}keys.add(k);
+  const discoverySources=arr(l.discoverySources).length?arr(l.discoverySources):[provenance];
+  const sourceLabel=discoverySources[0].label;
+  if(keys.has(k)){const id=keys.get(k);out.set(id,mergeSourceEvidence(out.get(id),{...l,discoverySources}));continue}
   const repo=str(l.repo||l.full_name||l.fullName||l.repository||l.name).replace(/^https:\/\/github\.com\//i,"").replace(/\/$/,"");
-  const id="discovery:"+k;
-  out.set(id,{...l,id,repo,name:str(l.displayName||l.name).includes("/")?repo.split("/")[1]:str(l.displayName||l.name)||repo.split("/")[1],domain:str(l.domain)||"Discovery cohort",description:str(l.description)||"Index listing; detailed project audit pending.",status:label+" listed · not crawled",head:null,links:[],catalogStatus:"discovered",source:provenance.source,discoverySources:[provenance],sourceLabel:label});
+  const id="discovery:"+k;keys.set(k,id);
+  out.set(id,{...l,id,repo,name:str(l.displayName||l.name).includes("/")?repo.split("/")[1]:str(l.displayName||l.name)||repo.split("/")[1],domain:str(l.domain)||"Discovery cohort",description:str(l.description)||"Index listing; detailed project audit pending.",status:sourceLabel+" listed · not crawled",head:null,links:[],catalogStatus:"discovered",source:discoverySources[0].source,discoverySources,sourceLabel});
  }}
  return out;
 }
@@ -94,7 +101,7 @@ function applyIdentityOverlay(c,overlay,trackedSnapshot=[]){
   if(target&&l.catalogStatus==="discovered"){
    const keep=out.get(target);
    const aliases=[...(keep.identityAliases||[]),{repo:l.repo,source:arr(l.discoverySources),observation:l.identityObservation||null}];
-   out.set(keep.id,{...keep,identityAliases:aliases});
+   out.set(keep.id,{...mergeSourceEvidence(keep,l),identityAliases:aliases});
    // Learn the mapping only when explicitly present together on a row or API observation.
    if(n&&!ids.has(n))ids.set(n,target);
    if(n&&!boundNumeric.has(target))boundNumeric.set(target,n);
@@ -111,7 +118,7 @@ function applyIdentityOverlay(c,overlay,trackedSnapshot=[]){
 }
 
 function pageRows(rows,index,size=24){const n=rows.length, pages=Math.max(1,Math.ceil(n/size)),page=Math.max(0,Math.min(pages-1,index)); return {rows:rows.slice(page*size,(page+1)*size),page,pages,total:n}}
-function filterCatalog(c,query="",domain="",status=""){return [...c.values()].filter(l=>(!domain||l.domain===domain)&&(!status||l.catalogStatus===status)&&[l.id,l.name,l.domain,l.repo,l.description,l.toolchain,l.identityObservation?.canonical,...arr(l.identityAliases).map(a=>a.repo)].join(" ").toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.catalogStatus===b.catalogStatus?a.name.localeCompare(b.name):a.catalogStatus==="tracked"?-1:1)}
+function filterCatalog(c,query="",domain="",status=""){return [...c.values()].filter(l=>(!domain||l.domain===domain)&&(!status||l.catalogStatus===status)&&[l.id,l.name,l.domain,l.repo,l.description,l.toolchain,l.identityObservation?.canonical,...sourceLabels(l),...arr(l.registrationEvidence).flatMap(r=>[r.id,r.title]),...arr(l.identityAliases).map(a=>a.repo)].join(" ").toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.catalogStatus===b.catalogStatus?a.name.localeCompare(b.name):a.catalogStatus==="tracked"?-1:1)}
 function graphSubset(rows,edges,selection,cap=50){const ids=new Set(rows.map(x=>x.id)), chosen=new Set();if(ids.has(selection))chosen.add(selection);for(const e of edges)if(e.from===selection||e.target===selection){for(const id of [e.from,e.target])if(ids.has(id)&&chosen.size<cap)chosen.add(id)}
  for(const l of rows)if(l.catalogStatus==="tracked"&&chosen.size<cap)chosen.add(l.id);
  // Discovery-only rows remain searchable without filling the network with unrelated stars.
@@ -137,8 +144,8 @@ function coverageFunnel(c,coverage){
  return out;
 }
 function observedCount(id,coverage,summary){return coverage.get(id)?.status==="complete"||coverage.get(id)?.status==="partial"?summary.get(id)?.count??null:null}
-function sortCatalog(c,opts={}){const {query="",domain="",status="",owner="",coverageFilter="",sort="name",coverage=new Map(),mergeCounts=new Map()}=opts;
- const rows=filterCatalog(c,query,domain,"").filter(l=>(!status||(status==="tracked"?l.catalogStatus==="tracked":roleOf(l)===status))&&(!owner||repoOwner(l).toLowerCase().includes(owner.toLowerCase()))&&(!coverageFilter||coverageOf(l,coverage)===coverageFilter));
+function sortCatalog(c,opts={}){const {query="",domain="",status="",owner="",coverageFilter="",sourceFilter="",sort="name",coverage=new Map(),mergeCounts=new Map()}=opts;
+ const rows=filterCatalog(c,query,domain,"").filter(l=>(!status||(status==="tracked"?l.catalogStatus==="tracked":roleOf(l)===status))&&(!owner||repoOwner(l).toLowerCase().includes(owner.toLowerCase()))&&(!coverageFilter||coverageOf(l,coverage)===coverageFilter)&&(!sourceFilter||sourceLabels(l).includes(sourceFilter)));
  const names=(a,b)=>a.name.localeCompare(b.name)||str(a.repo).localeCompare(str(b.repo));
  return rows.sort((a,b)=>sort==="merges"?((observedCount(b.id,coverage,mergeCounts)??-1)-(observedCount(a.id,coverage,mergeCounts)??-1)||names(a,b)):sort==="owner"?(repoOwner(a).localeCompare(repoOwner(b))||names(a,b)):sort==="domain"?(str(a.domain).localeCompare(str(b.domain))||names(a,b)):names(a,b));
 }
@@ -176,7 +183,7 @@ function historyURL(href,route){
  if(route){u.searchParams.set(route.library?"library":"author",route.id);u.searchParams.set("role",route.role);u.searchParams.set("period",route.period);u.hash="leaderboards";}
  return u.href;
 }
-const api={resolveHistoryRoute,historyURL,historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
+const api={resolveHistoryRoute,historyURL,historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,sourceLabels,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(!root.document)return;
 const $=id=>document.getElementById(id), el=(tag,t,cls)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e;};
 const link=(label,url)=>{const u=safeURL(url)||(/^[\w.-]+\/[\w.-]+$/.test(str(url))?safeURL("https://github.com/"+url):null);if(!u)return el("span",label);const a=el("a",label);a.href=u;return a};
@@ -213,7 +220,23 @@ function details(id){
  const l=registry.get(id);if(!l){replace("catalogDetail");replace("detail",el("p","SELECT A STAR","eyebrow"),el("h3","Discover a library"),el("p","Inspect its published scope, source pin and recorded relationships."));return;}
  const ds=[el("p",l.domain||"Library","eyebrow"),el("h3",l.name),el("span",l.status||"Status not recorded","badge"),el("p",l.description||"No description recorded."),el("p",l.scope||"No scope supplied."),el("p","Source pin: "+(l.head||"not recorded"))];
  const ext=el("p");ext.append(link("Repository ↗",repoLink(l))," · ",link("Website ↗",l.site));ds.push(ext);
- if(l.role==="fork")ds.push(el("p","Fork lineage · own-repository merges do not count as upstream acceptance."),link("Parent repository ↗",l.parentRepo));const coverage=data.coverage.get(id);if(l.catalogStatus==="discovered"){ds.push(el("p","Discovery listing only. Merge history and dependencies have not been audited."),...l.discoverySources.flatMap(p=>[link(p.label+" source ↗",p.source),link(p.label+" cohort ↗",p.cohortURL)]),el("p","Index-reported license (not audited): "+(l.license||"unknown")+" · kind: "+(l.projectKind||"unknown")));}else{ds.push(el("p","Crawl coverage: "+(coverageOf(l,data.coverage))+(coverage?.error?" · "+coverage.error:"")));if(coverage?.lastCompleteAt)ds.push(el("p","Last complete: "+coverage.lastCompleteAt));}
+ if(l.role==="fork")ds.push(el("p","Fork lineage · own-repository merges do not count as upstream acceptance."),link("Parent repository ↗",l.parentRepo));const coverage=data.coverage.get(id);if(l.catalogStatus==="discovered"){ds.push(el("p","Discovery listing only. Merge history and dependencies have not been audited."),el("p","Index-reported license (not audited): "+(l.license||"unknown")+" · kind: "+(l.projectKind||"unknown")));}else{ds.push(el("p","Crawl coverage: "+(coverageOf(l,data.coverage))+(coverage?.error?" · "+coverage.error:"")));if(coverage?.lastCompleteAt)ds.push(el("p","Last complete: "+coverage.lastCompleteAt));}
+ if(arr(l.discoverySources).length){
+  ds.push(el("h4","Source provenance"));
+  for(const p of l.discoverySources){
+   ds.push(link(p.label+" source ↗",p.source),link(p.label+" cohort ↗",p.cohortURL));
+   if(p.detail)ds.push(el("p",p.detail));
+   if(p.head)ds.push(el("p","Source-specific pin: "+p.head),link("Exact source revision ↗",p.headURL));
+  }
+ }
+ if(arr(l.registrationEvidence).length){
+  const results=new Set(l.registrationEvidence.map(r=>r.id));
+  ds.push(el("h4","Palomar registrations"),el("p",results.size+" distinct registered result ID(s) · "+l.registrationEvidence.length+" exact observed version receipt(s). Registrations are not merge or independently audited proof counts."));
+  const list=el("ul");
+  for(const r of l.registrationEvidence){const row=el("li");row.append(el("p",r.title),link(r.id+" v"+r.version,r.recordURL)," · ",link("Original source "+r.commit.slice(0,8)+" ↗",r.sourceURL));list.append(row)}
+  ds.push(list,link("Registered results evidence page ↗","https://svyable.github.io/LibLib/registrations/"));
+  if(l.registrationIdentity)ds.push(el("p","Observed public GitHub repository ID: "+l.registrationIdentity.githubRepositoryId+" (no author-account mapping)."),link("Repository identity source ↗",l.registrationIdentity.source));
+ }
  if(l.catalogStatus==="discovered"){
   const o=l.identityObservation;
   if(o){
@@ -222,7 +245,7 @@ function details(id){
     el("p","Observed visibility: "+o.visibility+" · archived: "+(o.archived==null?"unknown":o.archived?"yes":"no")+" · default branch: "+(o.defaultBranch||"unknown")+" · fork: "+(o.fork==null?"unknown":o.fork?"yes":"no")),
     el("p","GitHub-reported license classifier (not audited): "+(lic==="NOASSERTION"?"unclassified (NOASSERTION)":lic||"unknown")),
     el("p","Observation window (UTC): "+arr(o.observedBetweenUTC).join(" to ")+" · not live completeness or proof evidence."),link("Repository metadata source ↗",o.sourceURL));
-  }else ds.push(el("p","Live repository identity observation unavailable · visibility, branch, archive, fork and GitHub license unknown."));
+  }else if(l.registrationIdentity)ds.push(el("p","Only public repository ID observed; branch, archive, fork and license unknown."));else ds.push(el("p","Live repository identity observation unavailable · visibility, branch, archive, fork and GitHub license unknown."));
  }
  for(const a of arr(l.identityAliases))ds.push(el("p","Additional index alias: "+a.repo),...arr(a.source).map(p=>link(p.label+" pinned alias source ↗",p.source)));
  const related=edges().filter(e=>e.from===id||e.target===id);
@@ -231,7 +254,7 @@ function details(id){
 }
 function drawGalaxy(){
  const query=$("search").value.toLowerCase(),domain=$("domain").value;
- const view=$("catalogView").value,mergeCounts=new Map(arr(summary?.libraries).map(x=>[x.library,x]));$("networkPanel").hidden=view!=="network";const all=sortCatalog(registry,{query,domain,status:$("catalogStatus").value,owner:$("ownerFilter").value,coverageFilter:$("coverageFilter").value,sort:$("catalogSort").value,coverage:data.coverage,mergeCounts});const ls=graphSubset(all,edges(),selection);
+ const view=$("catalogView").value,mergeCounts=new Map(arr(summary?.libraries).map(x=>[x.library,x]));$("networkPanel").hidden=view!=="network";const all=sortCatalog(registry,{query,domain,status:$("catalogStatus").value,owner:$("ownerFilter").value,coverageFilter:$("coverageFilter").value,sourceFilter:$("sourceFilter").value,sort:$("catalogSort").value,coverage:data.coverage,mergeCounts});const ls=graphSubset(all,edges(),selection);
  const ids=new Set(ls.map(l=>l.id));if(selection&&!all.some(l=>l.id===selection))selection=null;
  const es=edges().filter(e=>ids.has(e.from)&&ids.has(e.target)),related=new Set(es.filter(e=>e.from===selection||e.target===selection).flatMap(e=>[e.from,e.target]));
  const graph=$("graph");graph.replaceChildren();
@@ -242,7 +265,7 @@ function drawGalaxy(){
  for(const l of ls){const [x,y]=pos.get(l.id),g=svg("g",{class:"star"+(selection===l.id?" selected":related.has(l.id)?" connect":selection?" dim":""),tabindex:"0",role:"button","aria-label":"Select "+l.name,"aria-pressed":String(selection===l.id)});g.append(svg("circle",{cx:x,cy:y,r:ls.length>24?11:18}));let t=svg("text",{x,y:y+(ls.length>24?24:38),"text-anchor":"middle","font-size":ls.length>24?10:17});t.textContent=ls.length>24&&l.name.length>13?l.name.slice(0,12)+"…":l.name;g.append(t);g.addEventListener("click",()=>select(l.id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(l.id);const next=[...graph.querySelectorAll("g")].find(n=>n.getAttribute("aria-label")==="Select "+l.name);next?.focus()}});graph.append(g)}
  if(!ls.length){const t=svg("text",{x:480,y:310,"text-anchor":"middle",fill:"#a8b8d2","font-size":"22"});t.textContent="No matching libraries";graph.append(t)}
  text("mapcount",ls.length+" stars · "+es.length+" links");text("filterStatus",all.length+" matching repositories of "+registry.size+" · map shows "+ls.length+" tracked/selected stars (at most 50).");const p=pageRows(all,cardPage);cardPage=p.page;
- const cards=p.rows.map(l=>{const a=el("article",null,selection===l.id?"active":""),b=el("button",l.name);b.addEventListener("click",()=>{select(l.id);$(view==="network"?"detail":"catalogDetail").scrollIntoView({block:"nearest",behavior:"instant"})});a.append(el("span",l.catalogStatus==="discovered"?l.sourceLabel+" · not crawled":l.role==="fork"?"Fork · local history":l.domain||"Unclassified","badge"),el("h3").appendChild(b).parentElement,el("p",l.description||"Description unavailable"),el("p",repoOwner(l)+" · "+coverageOf(l,data.coverage)),link("Repository ↗",repoLink(l)));return a});if(view==="directory"&&p.rows.length){const wrap=el("div",null,"tablewrap directory"),t=el("table"),h=el("thead"),r=el("tr"),body=el("tbody");for(const k of ["Repository","Owner","Role","Domain","Coverage","Observed merges"])r.append(el("th",k));h.append(r);for(const l of p.rows){const tr=el("tr"),button=el("button",l.name);button.addEventListener("click",()=>select(l.id));const td=el("td");td.append(button,link(" ↗",repoLink(l)));tr.append(td,el("td",repoOwner(l)),el("td",roleOf(l)),el("td",l.domain||"—"),el("td",coverageOf(l,data.coverage)),el("td",observedCount(l.id,data.coverage,mergeCounts)==null?"—":String(observedCount(l.id,data.coverage,mergeCounts))+(coverageOf(l,data.coverage)==="partial"?"+":"")));body.append(tr)}t.append(h,body);wrap.append(t);replace("cards",wrap)}else replace("cards",...(cards.length?cards:[el("p","No matching entries.","empty")]));paginate($("cardPages"),p,n=>{cardPage=n;drawGalaxy();$("cardPages").scrollIntoView({block:"nearest"})});details(selection);
+ const cards=p.rows.map(l=>{const a=el("article",null,selection===l.id?"active":""),b=el("button",l.name);b.addEventListener("click",()=>{select(l.id);$(view==="network"?"detail":"catalogDetail").scrollIntoView({block:"nearest",behavior:"instant"})});a.append(el("span",l.catalogStatus==="discovered"?sourceLabels(l).join(" + ")+" · not crawled":l.role==="fork"?"Fork · local history":l.domain||"Unclassified","badge"),el("h3").appendChild(b).parentElement,el("p",l.description||"Description unavailable"),el("p",repoOwner(l)+" · "+coverageOf(l,data.coverage)),link("Repository ↗",repoLink(l)));return a});if(view==="directory"&&p.rows.length){const wrap=el("div",null,"tablewrap directory"),t=el("table"),h=el("thead"),r=el("tr"),body=el("tbody");for(const k of ["Repository","Owner","Role","Domain","Sources","Coverage","Observed merges"])r.append(el("th",k));h.append(r);for(const l of p.rows){const tr=el("tr"),button=el("button",l.name);button.addEventListener("click",()=>select(l.id));const td=el("td");td.append(button,link(" ↗",repoLink(l)));tr.append(td,el("td",repoOwner(l)),el("td",roleOf(l)),el("td",l.domain||"—"),el("td",sourceLabels(l).join(", ")||"Tracked registry"),el("td",coverageOf(l,data.coverage)),el("td",observedCount(l.id,data.coverage,mergeCounts)==null?"—":String(observedCount(l.id,data.coverage,mergeCounts))+(coverageOf(l,data.coverage)==="partial"?"+":"")));body.append(tr)}t.append(h,body);wrap.append(t);replace("cards",wrap)}else replace("cards",...(cards.length?cards:[el("p","No matching entries.","empty")]));paginate($("cardPages"),p,n=>{cardPage=n;drawGalaxy();$("cardPages").scrollIntoView({block:"nearest"})});details(selection);
 }
 let historyCache=null,chartRequest=0,chartTrigger=null,routeRequest=0,routeBooted=false,closingFromPop=false;
 const formatNum=n=>new Intl.NumberFormat().format(n);
@@ -259,14 +282,36 @@ function plotHistory(points,lines){
  svg.append(svgEl("text",{x:62,y:264,fill:"#a8bbd1","font-size":12},points[0][0]),svgEl("text",{x:678,y:264,"text-anchor":"end",fill:"#a8bbd1","font-size":12},points.at(-1)[0]),svgEl("text",{x:678,y:18,"text-anchor":"end",fill:"#62e6ea","font-size":17,"font-weight":700},formatNum(peak)));
  return svg;
 }
+function sameHistorySnapshot(a,b){return !!a?.historyStamp&&a.historyStamp===b?.historyStamp&&a.observedAt===b?.observedAt&&b.schemaVersion===1}
+async function fetchSnapshotJSON(path,query){const r=await fetch("./"+path+"?"+query,{cache:"no-store"});if(!r.ok)throw Error("Unavailable");return r.json()}
 function historyDialog(row,library,trigger,fromRoute=false){
- const role=$("boardRole").value,period=$("period").value,source=rawLoaded?data:summary,request=++chartRequest,d=$("historyDialog"),host=$("historyContent");
+ const role=$("boardRole").value,period=$("period").value,request=++chartRequest,d=$("historyDialog"),host=$("historyContent");let source=rawLoaded?data:summary,expected=row.merge;
  const href=historyURL(location.href,{library,id:row.id,role,period});if(href!==location.href){if(fromRoute)history.replaceState(history.state,'',href);else history.pushState({...history.state,liblibChart:true},'',href)}$("historyShare").href=href;$("historyShare").hidden=false;$("historyCopy").hidden=false;text("historyCopy","Copy link");
  closingFromPop=false;chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();
  (async()=>{try{
-  if(!historyCache||historyCache.historyStamp!==source?.historyStamp){const r=await fetch("./history.json");if(!r.ok)throw Error("Unavailable");historyCache=await r.json()}
+  let hist=historyCache;
+  if(!sameHistorySnapshot(source,hist))hist=await fetchSnapshotJSON("history.json","snapshot="+encodeURIComponent(source?.historyStamp||"unknown"));
   if(request!==chartRequest||!d.open)return;
-  const key=library?"library:"+row.id:"author:"+role+":"+row.id,selection=historySelection(historyCache,source?.historyStamp,source?.observedAt,key,period,row.merge);
+  const key=library?"library:"+row.id:"author:"+role+":"+row.id;
+  if(!sameHistorySnapshot(source,hist)){
+   if(rawLoaded||period!=="all"){host.replaceChildren(el("p","Receipts and history are from different snapshots. Reload the page and select this range again; no mixed counts are shown.","empty"));return}
+   // One bounded coherent-pair refresh, not a full receipt download.
+   const nonce="refresh="+Date.now()+"-"+request;
+   const [freshSummary,freshHistory]=await Promise.all([fetchSnapshotJSON("leaderboard.json",nonce),fetchSnapshotJSON("history.json",nonce)]);
+   if(request!==chartRequest||!d.open)return;
+   if(!sameHistorySnapshot(freshSummary,freshHistory)){host.replaceChildren(el("p","Contribution history is unavailable for this exact leaderboard snapshot. Try again after deployment settles.","empty"));return}
+   const refreshedRow=library?arr(freshSummary.libraries).find(x=>x.library===row.id):arr(freshSummary.users).find(x=>x.actorKey===row.id);
+   const refreshedCount=library?refreshedRow?.count:refreshedRow?.[role+"Count"];
+   const checked=historySelection(freshHistory,freshSummary.historyStamp,freshSummary.observedAt,key,period,refreshedCount);
+   if(checked.error){host.replaceChildren(el("p",checked.error,"empty"));return}
+   if(rawLoaded){host.replaceChildren(el("p","Full receipts changed during refresh. Reload the page to select a coherent snapshot.","empty"));return}
+   const restore=!!chartTrigger;summary=freshSummary;source=summary;hist=freshHistory;expected=refreshedCount;data=normalize({libraries:[...data.libs.values()]},summary);renderCoverage(true);drawGalaxy();drawBoards();
+   if(restore)chartTrigger=[...document.querySelectorAll("button.history-name")].find(b=>b.dataset.historyId===row.id&&b.dataset.historyKind===(library?"library":"author"))||null;
+   text("reuseCount",summary?.totals?.records??"—");text("peopleCount",summary?.totals?.users??"—");const status=$("dataStatus");status.textContent=status.textContent.replace(/^Observed [^·]+·/,"Observed "+summary.observedAt+" ·");
+   if(!library&&refreshedRow?.actor)text("historyTitle",refreshedRow.actor);
+  }
+  historyCache=hist;
+  const selection=historySelection(hist,source?.historyStamp,source?.observedAt,key,period,expected);
   if(selection.error){host.replaceChildren(el("p",selection.error,"empty"));return}
   const stamp=el("p","Snapshot "+source.observedAt+" · "+(period==="30"||period==="90"?"UTC daily":"UTC monthly")+" buckets · "+(library?(data.coverage.get(row.id)?.status||"unknown")+" library coverage":"Observed across selected scope; coverage varies"),"status");
   const metrics=el("div",null,"history-metrics");for(const [label,value] of [["Dated merges",selection.dated],["Undated",selection.undated],["Leaderboard total",selection.total]]){const cell=el("div");cell.append(el("strong",formatNum(value)),el("span",label));metrics.append(cell)}
@@ -313,7 +358,7 @@ function drawBoards(){
   const w=el("div",null,"tablewrap"),t=el("table"),head=el("thead"),hr=el("tr"),body=el("tbody");
   for(const c of [library?"Library":"Author",...cols,...(library?["Native","Canonical history","Coverage"]:[]),"Default branch","Other branch","Unknown base"])hr.append(el("th",labels[c]||c));head.append(hr);
   const filtered=rows.filter(r=>r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q));
-  const key=library?"library":"user",p=pageRows(filtered,boardPages[key],25);boardPages[key]=p.page;for(const row of p.rows){const tr=el("tr");const nameCell=el("td"),button=el("button",row.name+(row.name.endsWith("[bot]")?" · automated account":""),"history-name");button.setAttribute("aria-label","Contribution history for "+row.name);button.addEventListener("click",()=>historyDialog(row,library,button));nameCell.append(button);tr.append(nameCell);for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",row.native==null?"—":String(row.native)),el("td",row.canonical==null?"—":String(row.canonical)),el("td",(data.coverage.get(row.id)?.status||"unknown")+(data.coverage.get(row.id)?.error?" · "+data.coverage.get(row.id).error:"")));tr.append(el("td",row.defaultCount==null?"—":String(row.defaultCount)),el("td",row.otherBranchCount==null?"—":String(row.otherBranchCount)),el("td",row.unknownBaseCount==null?"—":String(row.unknownBaseCount)));body.append(tr)}
+  const key=library?"library":"user",p=pageRows(filtered,boardPages[key],25);boardPages[key]=p.page;for(const row of p.rows){const tr=el("tr");const nameCell=el("td"),button=el("button",row.name+(row.name.endsWith("[bot]")?" · automated account":""),"history-name");button.setAttribute("aria-label","Contribution history for "+row.name);button.dataset.historyId=row.id;button.dataset.historyKind=library?"library":"author";button.addEventListener("click",()=>historyDialog(row,library,button));nameCell.append(button);tr.append(nameCell);for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",row.native==null?"—":String(row.native)),el("td",row.canonical==null?"—":String(row.canonical)),el("td",(data.coverage.get(row.id)?.status||"unknown")+(data.coverage.get(row.id)?.error?" · "+data.coverage.get(row.id).error:"")));tr.append(el("td",row.defaultCount==null?"—":String(row.defaultCount)),el("td",row.otherBranchCount==null?"—":String(row.otherBranchCount)),el("td",row.unknownBaseCount==null?"—":String(row.unknownBaseCount)));body.append(tr)}
   t.append(head,body);w.append(t);const pager=el("div",null,"pagination");const id="pages-"+key;pager.id=id;const box=el("div");box.append(w,pager);if(filtered.length)paginate(pager,p,n=>{boardPages[key]=n;drawBoards()});return filtered.length?box:el("p","No matching confirmed evidence.","empty");
  }
  replace("libraryBoard",table(result.libraries,true));replace("userBoard",...(!rawLoaded&&forks&&!arr(summary?.users).some(u=>Number.isFinite(role==="fork"?u.forkCount:u.primaryCount))?[el("p","Role-separated author counts are not supplied in the compact snapshot. Load receipts for this ranking.","empty")]:[table(result.users,false)]),el("p",complete?"All indexed libraries report complete merge coverage.":"Partial coverage: contributor totals are observed counts only.","status"));
@@ -324,18 +369,19 @@ function drawBoards(){
 }
 async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;renderCoverage(true);drawGalaxy();drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
  async function boot(){
- const discoveryFeeds=[{path:"recon/reservoir-cohort-500.json",label:"Reservoir"},{path:"recon/agda-cohort.json",label:"Agda"},{path:"recon/rocq-cohort.json",label:"Rocq OPAM"}];
- const loaded=await Promise.allSettled(["registry.json","leaderboard.json",...discoveryFeeds.map(d=>d.path),"recon/identity-observations.json"].map(async f=>{let r=await fetch("./"+f);if(!r.ok)throw Error(r.status);return r.json()}));
+ const discoveryFeeds=[{path:"recon/reservoir-cohort-500.json",label:"Reservoir"},{path:"recon/agda-cohort.json",label:"Agda"},{path:"recon/rocq-cohort.json",label:"Rocq OPAM"},{path:"recon/lean-source-cohort.json",label:"Lean source cohort",adapter:"leanSourceFeed"},{path:"registrations/registrations.json",label:"Palomar",adapter:"registrationFeed"}];
+ const adapters=await import("./discovery-feeds.mjs?v=37e2996ec9d9").catch(()=>null);
+ const loaded=await Promise.allSettled(["registry.json","leaderboard.json",...discoveryFeeds.map(d=>d.path),"recon/identity-observations.json"].map(async f=>{let r=await fetch("./"+f+(f==="leaderboard.json"?"?view="+Date.now():""),f==="leaderboard.json"?{cache:"no-store"}:undefined);if(!r.ok)throw Error(r.status);const data=await r.json(),descriptor=discoveryFeeds.find(d=>d.path===f);if(descriptor?.adapter){if(!adapters)throw Error("Discovery adapter unavailable");return adapters[descriptor.adapter](data)}return data}));
  const good=loaded.map(x=>x.status==="fulfilled"&&x.value?.schemaVersion===1);
  summary=good[1]?loaded[1].value:null;const reg=good[0]?loaded[0].value:{};const overlayIndex=2+discoveryFeeds.length;registry=applyIdentityOverlay(catalog(reg,...discoveryFeeds.map((_,i)=>good[i+2]?loaded[i+2].value:{})),good[overlayIndex]?loaded[overlayIndex].value:{},good[2]?loaded[2].value?.extension?.trackedIdentities:[]);data=normalize(reg,summary||{});directoryLoaded=good[0];discoveryLoaded=discoveryFeeds.every((_,i)=>good[i+2]);
  const total=counts(data);
  text("libCount",good[0]&&discoveryLoaded?registry.size:"—");renderCoverage(good[1]);text("lineageStatus",good[0]?[...registry.values()].filter(l=>roleOf(l)==="primary").length+" primary · "+[...registry.values()].filter(l=>roleOf(l)==="fork").length+" registered forks · "+[...registry.values()].filter(l=>roleOf(l)==="discovered").length+" discovery-only"+(!discoveryLoaded?" (partial discovery feeds)":""): "Lineage not loaded");text("reuseCount",good[0]&&good[1]?(summary?.totals?.records??"—"):"—");text("peopleCount",good[0]&&good[1]?(summary?.totals?.users??"—"):"—");
  text("dataStatus",good[0]&&good[1]?"Observed "+(data.observedAt||"date unavailable")+" · "+"coverage status counts shown above; observed merged PRs are not a completeness claim"+discoveryFeeds.map((d,i)=>good[i+2]?"":" · "+d.label+" discovery unavailable").join("")+(!good[overlayIndex]?" · Identity observations unavailable":""):"Some public data could not be loaded. Missing data is not zero activity; open JSON links or retry online.");
  text("scope",(data.scope||"Coverage is limited to indexed records.")+" Absence of a receipt does not establish absence of activity.");
- options("domain",[...registry.values()].map(l=>l.domain));options("kind",edges().map(e=>e.kind));if([...$("kind").options].some(o=>o.value==="direct Lake dependency"))$("kind").value="direct Lake dependency";drawGalaxy();drawBoards();routeBooted=true;await openRoute();
+ options("domain",[...registry.values()].map(l=>l.domain));options("sourceFilter",[...registry.values()].flatMap(sourceLabels));options("kind",edges().map(e=>e.kind));if([...$("kind").options].some(o=>o.value==="direct Lake dependency"))$("kind").value="direct Lake dependency";drawGalaxy();drawBoards();routeBooted=true;await openRoute();
 }
-for(const id of ["search","domain","kind","catalogStatus","ownerFilter","coverageFilter","catalogSort","catalogView"])$(id).addEventListener("input",()=>{cardPage=0;drawGalaxy()});
+for(const id of ["search","domain","kind","catalogStatus","ownerFilter","coverageFilter","sourceFilter","catalogSort","catalogView"])$(id).addEventListener("input",()=>{cardPage=0;drawGalaxy()});
 for(const id of ["metric","period","evidenceSearch","pending","boardRole"])$(id).addEventListener("input",()=>{boardPages={library:0,user:0};if(!rawLoaded&&($("metric").value!=="merge"||$("period").value!=="all"||$("pending").checked))loadRaw();else drawBoards()});
-$("reset").addEventListener("click",()=>{$("search").value="";$("domain").value="";$("kind").value="";$("catalogStatus").value="";$("ownerFilter").value="";$("coverageFilter").value="";$("catalogSort").value="name";$("catalogView").value="network";cardPage=0;select(null)});
+$("reset").addEventListener("click",()=>{$("search").value="";$("domain").value="";$("kind").value="";$("catalogStatus").value="";$("ownerFilter").value="";$("coverageFilter").value="";$("sourceFilter").value="";$("catalogSort").value="name";$("catalogView").value="network";cardPage=0;select(null)});
 boot();
 })(typeof globalThis!=="undefined"?globalThis:this);

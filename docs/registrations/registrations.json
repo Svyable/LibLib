@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "sourceProtocol": "https://palomar-registry.org/llms.txt",
+  "revision": 4680,
+  "release": "2c6f2044352446f36a536f6e76d9d359c28e316905a039c869a38c50232e46a2",
+  "reportedTotals": {
+    "results": 4677,
+    "projects": 3496
+  },
+  "coverage": "Bounded partial observation: first unfiltered current-results page (25), complete literal q=Svyable query (8, next=null), complete explicit upstream Formal Conjectures repository query (1, next=null). Not full coverage or proof of author identity.",
+  "batches": [
+    {
+      "id": "newest-page",
+      "url": "https://data.palomar-registry.org/api/v1/results",
+      "count": 25,
+      "complete": false
+    },
+    {
+      "id": "svyable-query",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Svyable",
+      "count": 8,
+      "complete": true
+    },
+    {
+      "id": "upstream-fc-query",
+      "url": "https://data.palomar-registry.org/api/v1/results?repo=google-deepmind%2Fformal-conjectures",
+      "count": 1,
+      "complete": true
+    }
+  ],
+  "entries": [
+    {
+      "id": "PALOMAR-2026-12-25-000244",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity",
+        "commit": "51f09fd8df783bfd1afd2a43a8fe0cf8db8535eb"
+      },
+      "publishedAt": "2026-12-25T20:15:34Z",
+      "authors": [
+        "Robert D. Barish"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 11,
+      "title": "NP-completeness of tiling simply connected regions with five Wang tiles having two colors and with three rectangles",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000243",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "formal-network-science/lean4-nagamochi1992",
+        "commit": "8b0d817a1ef2a510cde1fa489c44a80cf36e13da"
+      },
+      "publishedAt": "2026-12-25T20:10:19Z",
+      "authors": [
+        "The-Anh Vu-Le"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 14,
+      "title": "Nagamochi and Ibaraki 1992: computing edge-connectivity in multigraphs and capacitated graphs",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000242",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "formal-network-science/lean4-louvain",
+        "commit": "c3c4e3ca54344d798532183136a172e7b161e61e"
+      },
+      "publishedAt": "2026-12-25T20:06:44Z",
+      "authors": [
+        "The-Anh Vu-Le"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 23,
+      "title": "Blondel, Guillaume, Lambiotte, Lefebvre 2008: the Louvain method",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000241",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "patators-commits/rotge-tenenbaum-box-nonuniqueness",
+        "commit": "9a4bfcf56ea7a775c70da5b9b58a8f718646f832"
+      },
+      "publishedAt": "2026-12-25T20:03:10Z",
+      "authors": [
+        "Aleksei Voskresenskii"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 4,
+      "title": "Dimensional Classification and Higher-Dimensional Non-Uniqueness of Minimum-Surface Integral Boxes",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000240",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "LegatronX/lean-asymptotics",
+        "commit": "221bde919c7b61b8c9171481c263926895ebdf7b"
+      },
+      "publishedAt": "2026-12-25T19:59:08Z",
+      "authors": [
+        "Christian Rolando"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 2,
+      "title": "The terminal velocity of a softening spring",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000239",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "david44hello/paper_strong-exchange-phase-separation-t-j-model",
+        "commit": "63b3ce97227ce6ced7011a9e00c236fda0bc35bc"
+      },
+      "publishedAt": "2026-12-25T19:55:39Z",
+      "authors": [
+        "Dave Goel"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 6,
+      "title": "Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000238",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "david44hello/paper_free-fermion-entanglement-two-balls",
+        "commit": "3703d61c185dab83d71268b65c1ccd4cb1034bdc"
+      },
+      "publishedAt": "2026-12-25T19:51:37Z",
+      "authors": [
+        "Dave Goel"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 5,
+      "title": "Universal Lower Bounds for Free-Fermion Entanglement and Fourier Concentration Operators on R^d and Z^d",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000237",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "RoaminS/wowii-conjecture392e-disproof-lean4",
+        "commit": "f4630c16e1ca7ebbbb004f7b42869f44dc221a1d"
+      },
+      "publishedAt": "2026-12-25T19:47:36Z",
+      "authors": [
+        "Romain Kocupyr"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 1,
+      "title": "Formal Disproof of Written on the Wall II Graph Conjecture 392e in Lean 4",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000236",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "YK-math/zero-forcing-path",
+        "commit": "1b13e0a8309951f6c765f33dde2c9db6c71f36c7"
+      },
+      "publishedAt": "2026-12-25T19:43:48Z",
+      "authors": [
+        "Yoshitsugu Kojima"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 4,
+      "title": "The path has the most zero forcing sets of every size",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000235",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "liuhua3251/erdos-834-hypergraph-critical",
+        "commit": "08658b6e89ed7c474f6a4e185aa9ee9b11436e17"
+      },
+      "publishedAt": "2026-12-25T19:39:43Z",
+      "authors": [
+        "liuhua (GitHub: liuhua3251)"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 1,
+      "title": "Erdős Problem 834 (Part ii): A 3-Critical 3-Uniform Hypergraph with Minimum Degree 7",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000234",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "graviterra/reconstruction-proofs",
+        "commit": "cec4e87497e91de4b9fe760a2c8f3594cc303e47"
+      },
+      "publishedAt": "2026-12-25T19:35:13Z",
+      "authors": [
+        "Michael J Reale"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 1,
+      "title": "The exact four-probe maximum at six copies",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000233",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "formal-network-science/lean4-fiedler1973",
+        "commit": "ba4c023817ef9b9a8e6021ead89b577588b3189e"
+      },
+      "publishedAt": "2026-12-25T19:31:17Z",
+      "authors": [
+        "The-Anh Vu-Le"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 33,
+      "title": "Fiedler 1973: algebraic connectivity of graphs",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000232",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "graviterra/reconstruction-proofs",
+        "commit": "cec4e87497e91de4b9fe760a2c8f3594cc303e47"
+      },
+      "publishedAt": "2026-12-25T19:26:41Z",
+      "authors": [
+        "Michael J Reale"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 5,
+      "title": "Two six-profile lists attain the factor of two",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000231",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "graviterra/reconstruction-proofs",
+        "commit": "cec4e87497e91de4b9fe760a2c8f3594cc303e47"
+      },
+      "publishedAt": "2026-12-25T19:22:56Z",
+      "authors": [
+        "Michael J Reale"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 11,
+      "title": "Constructing efficient measurement panels in dimensions at least two",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000230",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "graviterra/reconstruction-proofs",
+        "commit": "cec4e87497e91de4b9fe760a2c8f3594cc303e47"
+      },
+      "publishedAt": "2026-12-25T19:18:56Z",
+      "authors": [
+        "Michael J Reale"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 3,
+      "title": "Planar forcing and determination extrema",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000229",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "graviterra/reconstruction-proofs",
+        "commit": "654c1c689c39da5369dfa3bb295b27db235e8499"
+      },
+      "publishedAt": "2026-12-25T19:15:29Z",
+      "authors": [
+        "Michael J Reale"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 5,
+      "title": "Simultaneous neighbor-prefix bounds on arbitrary finite graphs",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000228",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "graviterra/reconstruction-proofs",
+        "commit": "cec4e87497e91de4b9fe760a2c8f3594cc303e47"
+      },
+      "publishedAt": "2026-12-25T19:12:04Z",
+      "authors": [
+        "Michael J Reale"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 18,
+      "title": "The geometric criterion for parity extremizers",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000227",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "graviterra/reconstruction-proofs",
+        "commit": "0a31b897e42214b401f16b8c2016bc6dfe491e4f"
+      },
+      "publishedAt": "2026-12-25T19:07:45Z",
+      "authors": [
+        "Michael J Reale"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 7,
+      "title": "Rigidity of the first wins at even budgets",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000226",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Justus42/sirs-global-stability",
+        "commit": "81665b34e52db6ba616f50766178613334372e35"
+      },
+      "publishedAt": "2026-12-25T19:04:05Z",
+      "authors": [
+        "Justus Jeserigk"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 4,
+      "title": "Epidemic threshold and global stability in a multi-group SAIRS model with vaccination, waning immunity and disease-induced deaths",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000225",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "ad-he-nx/brocard-ramanujan-lean",
+        "commit": "8c9e6242153a0a4dda1e1634cdc10e62b066869a"
+      },
+      "publishedAt": "2026-12-25T19:00:41Z",
+      "authors": [
+        "Adam Henriksson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 11,
+      "title": "Finiteness in the generalized Brocard–Ramanujan problem",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000224",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "aaslyan/friedberg-muchnik-lean",
+        "commit": "422284cafd12c79693f7ea372228f3c268146901"
+      },
+      "publishedAt": "2026-12-25T18:56:46Z",
+      "authors": [
+        "Ara Aslyan"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 2,
+      "title": "Finite-injury priority arguments: the Friedberg–Muchnik and Sacks splitting theorems",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000223",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "ad-he-nx/sharp-shifts-lean",
+        "commit": "aaeb5249852f182a131920b19d3b046982870a63"
+      },
+      "publishedAt": "2026-12-25T18:53:16Z",
+      "authors": [
+        "Adam Henriksson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 34,
+      "title": "A proof of the sharp four exponentials conjecture",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000222",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "math-optimization-problems/c21b-epstein-dbn-constant",
+        "commit": "8c2ee406db37524f9ced023205abeab7c1154bc6"
+      },
+      "publishedAt": "2026-12-25T18:49:35Z",
+      "authors": [
+        "G. Du"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 2,
+      "title": "Certified simple nonreal zero and lower bound >= 0.30527071302430734025933741421668949936919662459971549503767384451189551146161044 for the Epstein zeta heat flow (C_21b)",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000221",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "ChanTinPing/QRS",
+        "commit": "e252a7b8938d3393b3fc03cacb0f7000fa6e7265"
+      },
+      "publishedAt": "2026-12-25T18:43:30Z",
+      "authors": [
+        "Chan Tin Ping"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 3,
+      "title": "The typical chromatic number of uniform simple regular graphs",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000220",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "ChanTinPing/QRS",
+        "commit": "e252a7b8938d3393b3fc03cacb0f7000fa6e7265"
+      },
+      "publishedAt": "2026-12-25T18:39:08Z",
+      "authors": [
+        "Chan Tin Ping"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 3,
+      "title": "The large fixed-palette Erdős–Rényi colourability threshold",
+      "batch": "newest-page"
+    },
+    {
+      "id": "PALOMAR-2026-12-25-000055",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "svyable/500",
+        "commit": "1f81389ebc905612b7f206215f890db1bff8964e"
+      },
+      "publishedAt": "2026-12-25T03:49:28Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 2,
+      "title": "Density threshold for prime-plus-power exception sets and linear transition bound",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-12-24-000019",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Svyable/erdos-460",
+        "commit": "5f7c482b35809d8a544e7e65f3c7f34dd342ee48"
+      },
+      "publishedAt": "2026-12-24T01:06:08Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 3,
+      "title": "Erdős 460(ii): Nondivergence of the proper-only reciprocal sum",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-12-21-000078",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Svyable/500",
+        "commit": "d36d66e7cc5e5a2e048e2ea6517c2681ed798900"
+      },
+      "publishedAt": "2026-12-21T12:40:31Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 3,
+      "title": "Equality in the 10/19 top-two bound on two blocks",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-12-18-000073",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Svyable/500",
+        "commit": "7994c106d72a48176f397fab7c0628b7c39e47ad"
+      },
+      "publishedAt": "2026-12-18T11:42:57Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 3,
+      "title": "Explicit finite bounds for ternary trifferent codes",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-12-11-000027",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Svyable/erdos-514-ii-palomar",
+        "commit": "5c84f9816c5d5ad76bf3079a07ee6b8addbed16e"
+      },
+      "publishedAt": "2026-12-11T09:17:54Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 1,
+      "title": "Erdős 514(ii): total disk length of a superpolynomial escape path",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-12-08-000076",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Svyable/erdos-514-palomar",
+        "commit": "51c8250132b3d67bb4e1aa43eb2840309ff56476"
+      },
+      "publishedAt": "2026-12-08T23:05:44Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 3,
+      "title": "The dominating number and universal growth comparisons for entire functions",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-12-08-000043",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Svyable/formal-conjectures",
+        "commit": "55cbc7cb26a75048238ae11ff586861eb81ea085"
+      },
+      "publishedAt": "2026-12-08T08:56:26Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 5,
+      "title": "Erdős 514: paths of entire functions and universal growth comparisons",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-12-05-000069",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "Svyable/erdos-1218-palomar",
+        "commit": "251e04670db1149ddab4e1ea00a636d0a2c72d20"
+      },
+      "publishedAt": "2026-12-05T16:45:44Z",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 4,
+      "title": "Erdős Problem 1218: negative partition relations in ZFC",
+      "batch": "svyable-query"
+    },
+    {
+      "id": "PALOMAR-2026-08-20-000005",
+      "version": 1,
+      "reportedVersions": 1,
+      "status": "registered",
+      "source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "commit": "d2e3d71ef64e3c7a67b0ea942d0a49e454a853b4"
+      },
+      "publishedAt": "2026-08-20T06:11:14Z",
+      "authors": [
+        "The Formal Conjectures Authors",
+        "Moritz Firsching",
+        "Codrut Grosu",
+        "Reklle"
+      ],
+      "authorAccountVerification": "not-verified",
+      "theoremCount": 1,
+      "title": "google-deepmind/formal-conjectures",
+      "batch": "upstream-fc-query"
+    }
+  ],
+  "repositoryIdentities": [
+    {
+      "repository": "Svyable/500",
+      "githubRepositoryId": "1494411170",
+      "source": "https://api.github.com/repos/Svyable/500",
+      "scope": "Observed GitHub public repository identity only; no author-account mapping."
+    },
+    {
+      "repository": "Svyable/erdos-460",
+      "githubRepositoryId": "1484293899",
+      "source": "https://api.github.com/repos/Svyable/erdos-460",
+      "scope": "Observed GitHub public repository identity only; no author-account mapping."
+    },
+    {
+      "repository": "Svyable/erdos-514-ii-palomar",
+      "githubRepositoryId": "1489180666",
+      "source": "https://api.github.com/repos/Svyable/erdos-514-ii-palomar",
+      "scope": "Observed GitHub public repository identity only; no author-account mapping."
+    },
+    {
+      "repository": "Svyable/erdos-514-palomar",
+      "githubRepositoryId": "1488530811",
+      "source": "https://api.github.com/repos/Svyable/erdos-514-palomar",
+      "scope": "Observed GitHub public repository identity only; no author-account mapping."
+    },
+    {
+      "repository": "Svyable/formal-conjectures",
+      "githubRepositoryId": "1474950624",
+      "source": "https://api.github.com/repos/Svyable/formal-conjectures",
+      "scope": "Observed GitHub public repository identity only; no author-account mapping."
+    },
+    {
+      "repository": "Svyable/erdos-1218-palomar",
+      "githubRepositoryId": "1475889972",
+      "source": "https://api.github.com/repos/Svyable/erdos-1218-palomar",
+      "scope": "Observed GitHub public repository identity only; no author-account mapping."
+    },
+    {
+      "repository": "google-deepmind/formal-conjectures",
+      "githubRepositoryId": "982001159",
+      "source": "https://api.github.com/repos/google-deepmind/formal-conjectures",
+      "scope": "Observed GitHub public repository identity only; no author-account mapping."
+    }
+  ],
+  "catalogBaseline": {
+    "commit": "9ef85c98a77bb617442eb7202551b7ab79dcc7b2",
+    "matches": [
+      {
+        "id": "fc",
+        "repo": "google-deepmind/formal-conjectures",
+        "source": "docs/registry.json"
+      },
+      {
+        "id": "fork--svyable--formal-conjectures",
+        "repo": "svyable/formal-conjectures",
+        "source": "docs/registry.json"
+      }
+    ],
+    "scope": "Exact casefolded source repository slug match against tracked plus existing discovery cohorts. No inferred affiliation, dependency or archive aliases. 5 separately observed Svyable source projects have no directory match."
+  },
+  "observedAtUTC": "2026-12-29T04:20:56Z",
+  "repositoryIdentityScope": "Selected 7 prior observations of public GitHub repository IDs. Other sources are registry-reported names only, not verified live/current public repo identities."
+}

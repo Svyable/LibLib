@@ -30,8 +30,10 @@ jobs:
           node-version: '22'
       - name: Test merge ingestion and interface
         run: |
-          node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs docs/tests/evidence.cjs
+          node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
           node --check docs/galaxy.js
+          node docs/registrations/validate.mjs
+          python3 scripts/validate-lean-cohort.py
           node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
       - name: Verify directory coverage in desktop and mobile browser
         if: github.event_name == 'pull_request'
