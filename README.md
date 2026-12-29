@@ -103,3 +103,7 @@ Each lane has its own units and visible sample scope; no ranking or new API work
 ## Medical research observatory
 
 [FraudLib](checks/fraudlib.md) uses the registry to count distinct papers covered by surviving evidence revisions. An adapter checks three immediate references in compiled declarations and rejects an import-only control. No ranking credit is added.
+
+## Exact declaration evidence
+
+[Multiple-exemplar decision welfare](checks/exemplar/README.md) records a submitted MathEconLib example at an immutable fork revision, with source signatures, dependency identity, standard-axiom checks, fresh kernel replay and hosted verification. This evidence stays separate from merge rankings and Palomar registrations.
