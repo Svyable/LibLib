@@ -1,3 +1,4 @@
+import LibLibTest.FailureDomains
 import LibLibTest.PromotionSummary
 import LibLibTest.Irrigation
 import LibLibTest.Registry
@@ -120,3 +121,13 @@ import LibLibTest.ConsumerLock
 #print axioms LibLib.Ledger.future_promotion_equiv_iff
 #print axioms LibLibTest.ConsumerLock.delayed_receipt_separates
 #print axioms LibLibTest.ConsumerLock.redundant_observations
+#print axioms LibLib.Ledger.surviving
+#print axioms LibLib.Ledger.backing
+#print axioms LibLib.Ledger.missing_iff
+#print axioms LibLib.Ledger.failure_iff
+#print axioms LibLib.Ledger.failureThreshold
+#print axioms LibLib.Ledger.failureThreshold_le_iff
+#print axioms LibLibTest.Irrigation.pump_threshold
+#print axioms LibLibTest.Irrigation.mirrors
+#print axioms LibLibTest.Irrigation.mirror_control
+#print axioms LibLibTest.Irrigation.second_issuer
