@@ -28,9 +28,11 @@ def getExpr (eidx : Nat) : M Lean.Expr := do
 def addExpr (eidx : Nat) (e : Lean.Expr) : M Unit := do
   unless (← get).nextId == eidx do fail "expected dense fresh expression IDs"
   let dead ← release
-  modify fun s =>
-    let m := if dead then s.exprMap else s.exprMap.insert eidx e
-    { s with nextId := eidx+1, exprMap := m, peak := max s.peak m.size }
+  if dead then
+    modify fun s => { s with nextId := eidx+1 }
+  else
+    modify fun s => { s with nextId := eidx+1, peak := max s.peak (s.exprMap.size + 1) }
+    modify fun s => { s with exprMap := s.exprMap.insert eidx e }
 
 ''' + s[j:]
 s += '''

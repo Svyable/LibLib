@@ -17,7 +17,7 @@ for arg in sys.argv[1:]:
     plan=run([sys.executable,str(pathlib.Path(__file__).with_name('plan.py')),arg])
     _, peak, flags = map(int,plan['log'].rsplit(' ',3)[1:])
     print(json.dumps(dict(export=arg,sha256=digest,bytes=path.stat().st_size,plan=plan)),flush=True)
-    for mode in [False,True,True,False,False,True]:
+    for mode in [False,True] * int(os.environ.get("LIVE_TRIALS","3")):
         r=run(['./reader',arg]+([arg+'.flags'] if mode else []))
         n,live,c=map(int,re.search(r'expressions=(\d+) peak=(\d+) constants=(\d+)',r['log']).groups())
         if live != (peak if mode else n) or 'kernel replay passed' not in r['log']:
