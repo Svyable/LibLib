@@ -4,12 +4,12 @@ This case follows the compiled proof bodies of [MEL draft #1986](https://github.
 
 ## Replay
 
-With Lean 4.36.0 and a clean [MEL checkout](https://github.com/Svyable/matheconlib/tree/6b8759bfec12c5e98ca0ba0087575253bb483ef9), run from LibLib
+With Lean 4.36.0 and a clean [MEL checkout](https://github.com/Svyable/matheconlib/tree/cfc4b1c65249c73213e7b8b3a62919b265ff7a92), run from LibLib
 
     MEL_ROOT=/absolute/path/to/matheconlib bash checks/feature-pruning.sh
     python3 checks/pruning_cases.py
 
-The [reader](FeaturePruningRefs.lean) checks four references from the [example](https://github.com/Svyable/matheconlib/blob/6b8759bfec12c5e98ca0ba0087575253bb483ef9/MathEconLibExamples/Decision/FeaturePruning.lean) to [FinDist](https://github.com/Svyable/matheconlib/blob/6b8759bfec12c5e98ca0ba0087575253bb483ef9/MathEconLib/Probability/FinDist/Expect.lean) and one internal edge. A statement-only mention fails. FinDist.expect_pure is imported but must be absent from these proof bodies.
+The [reader](FeaturePruningRefs.lean) checks four references from the [example](https://github.com/Svyable/matheconlib/blob/cfc4b1c65249c73213e7b8b3a62919b265ff7a92/MathEconLibExamples/Decision/FeaturePruning.lean) to [FinDist](https://github.com/Svyable/matheconlib/blob/cfc4b1c65249c73213e7b8b3a62919b265ff7a92/MathEconLib/Probability/FinDist/Expect.lean) and one internal edge. A statement-only mention fails. FinDist.expect_pure is imported but must be absent from these proof bodies.
 
 | Consumer | Required in proof body |
 |---|---|
@@ -18,7 +18,7 @@ The [reader](FeaturePruningRefs.lean) checks four references from the [example](
 | aggregate | expect_mono |
 | sharp_envelope | loss_le_exposure |
 
-[Upstream CI](https://github.com/matheconlib/matheconlib/actions/runs/52572596840) and [pinned replay and reference check](https://github.com/Svyable/matheconlib/actions/runs/52572590685) report their own outcomes. The LibLib Pages job runs the independent finite tests only.
+[Upstream CI](https://github.com/matheconlib/matheconlib/actions/runs/52573107087) and [pinned replay and reference check](https://github.com/Svyable/matheconlib/actions/runs/52573102625) report their own outcomes. The LibLib Pages job runs the independent finite tests only.
 
 ## Economic interpretation
 
