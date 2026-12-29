@@ -17,3 +17,31 @@ assert.equal(fallback.tracked,fallback.complete+fallback.partial+fallback.unavai
 assert.equal(fallback.tracked,fallbackReg.libraries.length);
 assert.equal(fallback.complete,fallbackSummary.coverage.filter(x=>x.status==='complete'&&fallbackReg.libraries.some(l=>l.id===x.library)).length);
 console.log('Coverage partition, retained timestamp, missing vs unavailable, discovery and fallback controls passed');
+
+const expandedCatalog=catalog(fallbackReg,fallbackDiscovery);
+const originalCatalog=catalog(fallbackReg,{libraries:fallbackDiscovery.libraries.slice(0,500)});
+const expandedRows=filterCatalog(expandedCatalog);
+assert.equal(expandedCatalog.size,1054);
+assert.equal(filterCatalog(expandedCatalog,'','','tracked').length,59);
+assert.equal(filterCatalog(expandedCatalog,'','','discovered').length,995);
+assert.equal(fallback.discoveryOnly,995);
+assert.deepEqual(filterCatalog(expandedCatalog,'','','tracked').map(x=>x.id),
+  filterCatalog(originalCatalog,'','','tracked').map(x=>x.id));
+assert.equal(pageRows(expandedRows,0).rows.length,24);
+assert.equal(pageRows(expandedRows,999).pages,44);
+assert.equal(pageRows(expandedRows,999).rows.length,22);
+const tail=fallbackDiscovery.libraries.at(-1);
+const tailResult=filterCatalog(expandedCatalog,tail.repo,'','discovered');
+assert.equal(tailResult.length,1);
+assert.equal(tailResult[0].source,tail.registrySource);
+assert.equal(coverageOf(tailResult[0],new Map()),'not-crawled');
+assert.equal(graphSubset(expandedRows,[],'',50).length,50);
+assert.equal(graphSubset(filterCatalog(expandedCatalog,'','','discovered'),[],'',50).length,0);
+// The ingestion/leaderboard input is unchanged: directory expansion cannot
+// add a synthetic merge, user, or ranked discovery-only library.
+const ranked=normalize(fallbackReg,fallbackSummary);
+assert.equal(ranked.libs.size,59);
+assert(!ranked.libs.has(tailResult[0].id));
+const priorRank=counts(normalize(fallbackReg,fallbackSummary));
+assert.deepEqual(counts(ranked),priorRank);
+console.log('Actual 1,054-entry catalog: 59 tracked, 995 discovery, 44 directory pages, stable tracked order, new source search, bounded graph, unchanged leaderboard input passed.');
