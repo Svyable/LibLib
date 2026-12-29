@@ -1,6 +1,18 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { compare, validate } from "./model.mjs";
+import {createHash} from "node:crypto";
+import {joinPlatform,parsePick,comparePicks,renderPlatform} from "./platform.mjs";
+const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),"utf8"));
+const platform=read("./platform-picks.json"),cohort=read("../recon/rocq-cohort.json"),identity=read("../recon/identity-observations.json");
+for(const p of platform.picks){const raw=Buffer.from(p.csv);assert.equal(createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),p.sha)}
+const joined=joinPlatform(platform,cohort,identity);assert.deepEqual(joined.comparison,{shared:154,changed:18,onlyA:2,onlyB:0});assert.equal(joined.rows.length,4);assert(joined.maps.every(m=>m.get("coq").version==="8.18.0"));
+const coqeal=joined.rows.find(r=>r.package==="coq-coqeal");assert.equal(coqeal.githubRepositoryId,"16694745");assert.deepEqual(coqeal.versions.map(v=>v.version),["1.1.3","2.0.0"]);
+const wrong=structuredClone(platform);wrong.rows.find(r=>r.package==="coq-coqeal").versions[0].version="2.0.0";assert.throws(()=>joinPlatform(wrong,cohort,identity));
+const wrongSource=structuredClone(cohort);wrongSource.libraries.find(l=>l.repo==="coq-community/coqeal").metadata=wrongSource.libraries.find(l=>l.repo==="coq-community/coqeal").metadata.filter(m=>!m.path.includes("coq-coqeal.1.1.3/"));assert.throws(()=>joinPlatform(platform,wrongSource,identity));
+const falsePatch=structuredClone(platform);falsePatch.scope.patches="verified";assert.throws(()=>joinPlatform(falsePatch,cohort,identity));
+assert.deepEqual(comparePicks(new Map([["foo",{version:"1"}]]),new Map()),{shared:0,changed:0,onlyA:1,onlyB:0});
+console.log("Rocq Platform exact source join passed: 154 shared, 18 changed, four canonical repos, eight recipes; wrong version, missing recipe and false patch rejected");
 import { render } from "./render.mjs";
 const path=new URL("./versions.json",import.meta.url);
 const data=JSON.parse(fs.readFileSync(path,"utf8"));
@@ -48,5 +60,5 @@ for (const mutate of [
   d=>d.repositories.find(r=>r.id==="formalchem").release.tagResolution.chain[1].sha="0000000000000000000000000000000000000000",
   d=>d.repositories.find(r=>r.id==="wave").dependencyLock.packages=[]
 ]) { const bad=structuredClone(data);mutate(bad);assert.throws(()=>validate(bad)); }
-assert.equal(fs.readFileSync(new URL("./index.html",import.meta.url),"utf8"),render(data,compare,validate));
+assert.equal(fs.readFileSync(new URL("./index.html",import.meta.url),"utf8"),render(data,compare,validate,renderPlatform(platform)));
 console.log("Validated 15 source snapshots, 11 committed locks, comparison boundaries, 5 negative controls, and reproducible static HTML.");

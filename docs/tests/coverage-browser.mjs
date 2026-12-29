@@ -120,6 +120,8 @@ try{
   await versionPage.getByRole('heading',{name:'Version observatory',exact:true}).waitFor();
   assert.equal(await versionPage.locator('#records tr:visible').count(),15);
   await count(versionPage,'count','15 snapshots');
+  const platform=versionPage.locator('#platform-picks');assert.match(await platform.textContent(),/154 common package names · 18 changed versions/);assert.match(await platform.textContent(),/Effective source revisions and patch state are unknown/);
+  const coqeal=platform.locator('.comparison').filter({hasText:'coq-coqeal'});assert.match(await coqeal.textContent(),/1.1.3 → 2.0.0/);assert.equal(await coqeal.getByRole('link',{name:'rocq-community/coqeal'}).getAttribute('href'),'https://github.com/rocq-community/coqeal');
   const mismatch=versionPage.locator('.comparison').filter({hasText:'Tau Ceti × Mathlib'});
   assert.equal(await mismatch.count(),1);
   assert.match(await mismatch.textContent(),/Same declared toolchain selector/);

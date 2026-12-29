@@ -34,3 +34,6 @@ node docs/versions/build.mjs
 node docs/versions/validate.mjs
 ```
 These tests check schema, immutable links, distinct repository identity, exact comparison results (including the same-toolchain mismatch), missing-manifest refusal, four deliberately invalid metadata mutations and byte-for-byte reproducible HTML. They do not fetch the upstream metadata again or assert compiled compatibility. The existing lightweight Pages Node test imports this validator, and the existing headless browser regression follows the Versions navigation on desktop/mobile, checks search, the exact same-toolchain mismatch, the published release source and a contained scrolling table. No extra workflow is introduced.
+
+## Rocq Platform evidence
+The two official 8.18.0 pick CSVs and exact source blob pins are retained in platform-picks.json. The adapter joins exact package+version to the pinned OPAM cohort recipe, and canonical identity to the existing overlay. 154 shared names, 18 changes, 2 November-only; four existing repositories/eight recipe matches. This is not a complete lock or build, patch resolution, source replay or license audit. Missing package is not incompatible. No new ranking inputs.
