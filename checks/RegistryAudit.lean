@@ -1,3 +1,4 @@
+import LibLibTest.Antichain
 import LibLibTest.Policy
 import LibLibTest.FailureDomains
 import LibLibTest.PromotionSummary
@@ -140,3 +141,32 @@ import LibLibTest.ConsumerLock
 #print axioms LibLib.Ledger.Policy.canFail_iff
 #print axioms LibLibTest.Irrigation.shared_endpoint_loss
 #print axioms LibLibTest.Irrigation.greedy_fails
+#print axioms LibLib.Ledger.Cut.Hits
+#print axioms LibLib.Ledger.Cut.Antichain
+#print axioms LibLib.Ledger.Cut.essential
+#print axioms LibLib.Ledger.Cut.add
+#print axioms LibLib.Ledger.Cut.add_antichain
+#print axioms LibLib.Ledger.Cut.hits_add
+#print axioms LibLib.Ledger.Cut.prune
+#print axioms LibLib.Ledger.Cut.prune_antichain
+#print axioms LibLib.Ledger.Cut.hits_prune
+#print axioms LibLib.Ledger.Cut.cross
+#print axioms LibLib.Ledger.Cut.cross_antichain
+#print axioms LibLib.Ledger.Cut.hits_cross
+#print axioms LibLib.Ledger.Cut.budget_iff
+#print axioms LibLib.Ledger.Policy.frontier
+#print axioms LibLib.Ledger.Policy.frontier_antichain
+#print axioms LibLib.Ledger.Policy.fails_iff_frontier
+#print axioms LibLib.Ledger.Policy.frontier_iff_cuts
+#print axioms LibLib.Ledger.Policy.frontier_essential
+#print axioms LibLib.Ledger.Policy.frontier_budget_iff
+#print axioms LibLib.Ledger.Policy.canFailPruned
+#print axioms LibLib.Ledger.Policy.canFailPruned_eq
+#print axioms LibLib.Ledger.promotionCuts
+#print axioms LibLib.Ledger.promotion_fails_iff
+#print axioms LibLibTest.ConsumerLock.irrigation_summary
+#print axioms LibLibTest.ConsumerLock.mock_promotion
+#print axioms LibLibTest.ConsumerLock.shortest_unsound
+#print axioms LibLibTest.ConsumerLock.exact_size_boundary
+#print axioms LibLib.Ledger.Cut.minimum_length
+#print axioms LibLib.Ledger.Policy.frontier_minimum
