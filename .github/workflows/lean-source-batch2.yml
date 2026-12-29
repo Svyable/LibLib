@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: 0BSD
+name: Lean source continuation metadata
+on:
+  pull_request:
+    paths: ['docs/recon/lean-source-batch2.json','scripts/validate-lean-source-batch2.py','.github/workflows/lean-source-batch2.yml']
+  push:
+    branches: [main]
+    paths: ['docs/recon/lean-source-batch2.json','scripts/validate-lean-source-batch2.py','.github/workflows/lean-source-batch2.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Validate 500 staged candidates and baseline offline
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 scripts/validate-lean-source-batch2.py --pinned-baseline
+      - name: Replay exact metadata selection (one pinned manifest, no proof shards)
+        run: |
+          set -euxo pipefail
+          curl --fail --silent --show-error --location --max-time 60 --max-filesize 3000000 'https://raw.githubusercontent.com/ricfulop/mit-cba-gigalean/f18de1706d65275d3675f01e8927ff660f5f1791/index/manifest.json' -o "$RUNNER_TEMP/gigalean-metadata.json"
+          test "$(git hash-object "$RUNNER_TEMP/gigalean-metadata.json")" = 95069a1d5517efb9299dcbe71719848baba189ea
+          python3 scripts/validate-lean-source-batch2.py --pinned-baseline --giga-manifest "$RUNNER_TEMP/gigalean-metadata.json"
