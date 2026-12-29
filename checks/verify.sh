@@ -42,3 +42,5 @@ lake env leanchecker --verbose LibLibTest.Antichain
 
 lake env leanchecker --verbose LibLib.Batch
 lake env leanchecker --verbose LibLibTest.Batch
+
+bash checks/cones/check.sh
