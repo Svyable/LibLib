@@ -1,6 +1,6 @@
 # Shared feature welfare • declaration receipts
 
-This evidence record concerns [MEL draft PR #1988](https://github.com/matheconlib/matheconlib/pull/1988), [design issue #1987](https://github.com/matheconlib/matheconlib/issues/1987) and the [exact submitted tree](https://github.com/Svyable/matheconlib/tree/98897c6c397a2b0b6e244d24bae380c08caa5220/MathEconLibExamples/Decision). The historical source is [Zhuravlev and Mukhamedgaliev (1976), §3, p. 1556](https://www.mathnet.ru/eng/zvmmf6057). Product budgets and the welfare comparison are additional assumptions.
+This evidence record concerns [MEL PR #1988](https://github.com/matheconlib/matheconlib/pull/1988), [design issue #1987](https://github.com/matheconlib/matheconlib/issues/1987) and the [exact submitted tree](https://github.com/Svyable/matheconlib/tree/d37876326ca9b5c2621a6782eb97c4e8e6fbe2a2/MathEconLibExamples/Decision). The historical source is [Zhuravlev and Mukhamedgaliev (1976), §3, p. 1556](https://www.mathnet.ru/eng/zvmmf6057). Product budgets and the welfare comparison are additional assumptions.
 
 For k actions, nonnegative gains for correct strict decisions, and arbitrarily many independently weighted exemplars, one product retains at least 1/k of any free table's expected gain. No fixed positive budget improves that uniform factor. The witness uses one fixed training table with unit tolerances. With m exemplars per action and 1 ≤ r ≤ m, the free table scores km successes, and r products attain exactly m + (k−1)r on this family. This is a finite panel optimum, with no assertion that this panel is worst for fixed m.
 
@@ -20,14 +20,34 @@ $
 
 For every proposed improvement above $1/k$, a sufficiently large finite $m$ defeats it. This is a sharp uniform guarantee over growing panels. For $k=r=2$ and $m=3$ the shared optimum already drops from six to five.
 
+## Exact finite guarantee under private matches
+
+There are $k$ nonempty classes and $m$ exemplars per class. Index observations and features by pairs $(c,i)$. The observation $(c,i)$ must match exemplar $i$ of class $c$ on feature $(c,i)$. A rival $d$ may never match any of its own exemplars $e$ on that exemplar's diagonal feature $(d,e)$ for this observation. Every other match is unrestricted. Weights are nonnegative, an action must beat all rivals combined and the budget is $r\ge 1$. All observations have equal prior mass and unit reward when correct.
+
+The free identity table wins all $km$ observations. With $r$ products the guaranteed number of wins is exactly
+
+$
+\min\{km,\ m+r-1\}.
+$
+
+Here is the quantifier order. Every incidence table satisfying the private-match hypotheses admits a product policy with at least that many wins. A single integer training table with tolerance one prevents **every** such policy from winning more. MEL's uniform FinDist turns counts into expected rewards by dividing by $km$. This result only applies to these private panels. The earlier unrestricted result still applies to arbitrary incidences, prior weights and nonnegative gains.
+
+**Guarantee.** Choose one class and give every exemplar in it weight one on every feature. Each extra product protects one more observation with an isolated diagonal of weight $km^2+1$. No isolated diagonal can hurt a different class. A protected observation beats the total possible contribution of the dense class. Full recovery is thus guaranteed at $r=1+(k-1)m$.
+
+**Obstruction.** On feature $(c,i)$ put its owner at zero, the other exemplars of $c$ at $-2$, and all rivals at $2$. Query $(c,i)$ uses value $1$ there, $5$ on other features of $c$ and $-3$ outside $c$. Consequently, in addition to its within-class off-diagonal sum, every rival scores its entire column on the requested feature.
+
+Pick a globally heaviest exemplar for each product, breaking ties arbitrarily. For an observation outside those picks, a product picked in another class is covered by rival column mass. A product picked in the correct class is covered by that class's off-diagonal mass. For such an observation to win, its class must have a pick and must have strictly larger off-diagonal mass than every rival. Only one class can satisfy this, so at most $m-1$ extra wins are possible beyond the $r$ picks.
+
+At $(k,m,r)=(2,3,2)$ the separate-block example allows five out of six. The coupled example permits exactly four. Both examples satisfy the same private-match conditions.
+
 ## Verification scope
 
-The [pinned verification job](https://github.com/Svyable/matheconlib/actions/runs/52588151836) checks out 98897c6c397a2b0b6e244d24bae380c08caa5220 explicitly and checks HEAD before compilation. Its workflow lives on a separate verifier branch to keep testing infrastructure out of the submitted example. It compiles the three modules with warnings fatal, audits the listed declarations, replays each module against its imports and runs leanchecker --fresh on the final module with both earlier modules in its dependency closure. This reruns Lean's kernel separately. It does not use a different kernel implementation. Three pre-existing FinDist.Basic deprecations are outside the added modules.
+The [pinned verification job](https://github.com/Svyable/matheconlib/actions/runs/52596755851) checks out d37876326ca9b5c2621a6782eb97c4e8e6fbe2a2 explicitly and checks HEAD before compilation. Its workflow lives on a separate verifier branch to keep testing infrastructure out of the submitted example. It compiles the four modules with warnings fatal, audits the listed declarations, replays each module against its imports and runs leanchecker --fresh on the final module with all three earlier modules in its dependency closure. This reruns Lean's kernel separately. It does not use a different kernel implementation. Three pre-existing FinDist.Basic deprecations are outside the added modules.
 
 The manifest records SHA-256 over raw source bytes. The dependency digest hashes the concatenation of lean-toolchain and lake-manifest.json in that order. Signature digests cover the UTF-8 source declaration from the word theorem up to but excluding the proof delimiter consisting of a space, :=, a space, by, and a newline. They pin source text. They are not hashes of elaborated expressions.
 
 The exact-key ledger records build, standard axiom audit, kernel replay and hosted CI separately. The checker tests the pinned public inputs. The Lean examples check complete bundles and reject stale revision, signature and dependency keys. The ledger itself does not authenticate the external issuer. No Palomar submission, accepted upstream contribution, adoption credit or leaderboard event is inferred.
 
-Run `python3 checks/exemplar/check.py /path/to/pinned/matheconlib` from the LibLib root, followed by `lake build LibLib` and `lake env lean -DwarningAsError=true checks/exemplar/ExemplarLedger.lean`. The integer test in this directory reconstructs the tolerance masks and both witness tables for 180 parameter triples. It provides a separate check of the examples. The universal upper bound comes from Lean.
+Run `python3 checks/exemplar/check.py /path/to/pinned/matheconlib` from the LibLib root, followed by `lake build LibLib` and `lake env lean -DwarningAsError=true checks/exemplar/ExemplarLedger.lean`. The integer test in this directory reconstructs the tolerance masks and both witness tables for 180 original parameter triples and 580 coupled budgets. It provides a separate check of the examples. The universal upper bound comes from Lean.
 
-The manifest preserves the named axiom lists and replay messages extracted from [the successful job](https://github.com/Svyable/matheconlib/actions/runs/52588151836/job/162722331671). The checker compares their coverage with the pinned source. To repeat the mathematical verification, use the [verifier workflow](https://github.com/Svyable/matheconlib/blob/b815bddd1f46e225b43a3f7c90c4081cad7f5d80/.github/workflows/check-products.yml) at the recorded revision.
+The manifest preserves the named axiom lists and replay messages extracted from [the successful job](https://github.com/Svyable/matheconlib/actions/runs/52596755851/job/162752001950). The checker compares their coverage with the pinned source. To repeat the mathematical verification, use the [verifier workflow](https://github.com/Svyable/matheconlib/blob/3927471e0f82ce12e1bc23968ce385611eed19cc/.github/workflows/check-products.yml) at the recorded revision.

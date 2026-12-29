@@ -15,9 +15,9 @@ manifest supply their provenance. This creates no Palomar or merge record.
 namespace ExemplarEvidence
 open LibLib LibLib.Ledger
 
-def revision := "98897c6c397a2b0b6e244d24bae380c08caa5220"
+def revision := "d37876326ca9b5c2621a6782eb97c4e8e6fbe2a2"
 def dependencies := "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45"
-def verification := "https://github.com/Svyable/matheconlib/actions/runs/52588151836"
+def verification := "https://github.com/Svyable/matheconlib/actions/runs/52596755851"
 
 def artifact (modName decl digest : String) : ArtifactId :=
   ⟨⟨"github.com", "Svyable", "matheconlib"⟩, revision,
@@ -55,7 +55,27 @@ def entries : List ArtifactId := [
   artifact "ExemplarSharp" "sharp"
     "37a6d65eeca52c8fed656d8c225ac22b757deaabf3c2e6902c6f41441523554e",
   artifact "ExemplarSharp" "expected_sharp"
-    "9f0e63162c9fc7167cc0a04506f9dc99b84aff28556c3f0c3c7a44490a0563d1"
+    "9f0e63162c9fc7167cc0a04506f9dc99b84aff28556c3f0c3c7a44490a0563d1",
+  artifact "ExemplarPrivate" "coupled_private"
+    "3081fd9ba3e6cdda5c22bd989429c4dd5a82cb122f74f4e85690b2465b20d5ee",
+  artifact "ExemplarPrivate" "coupled_iff"
+    "311bb1ea7f998b3f38cdff0b00d1a0734ae6bb606ebde4a18f28abf74b1d75a5",
+  artifact "ExemplarPrivate" "coupled_score"
+    "e54d2c11d3045ab8cf33c7ee652c2425417ba05598e8804e2a698318c67d8fbc",
+  artifact "ExemplarPrivate" "private_full"
+    "863be95fcff06cca67798f2647bcff9f33a4129e63211434e98370fdbb526bb2",
+  artifact "ExemplarPrivate" "missed_diagonal"
+    "d9a1245024e4b413c4f0f77dc33f121c468c62e939381d7cec4e12a7e62d1752",
+  artifact "ExemplarPrivate" "coupled_bound"
+    "293852e0af5c0b2e41a4b5cf4860f4191ea2017568e9e205e11eec9a4852259e",
+  artifact "ExemplarPrivate" "protect"
+    "d92b85bc542ddaa6ef541c588432d7278acbbc8f566c47129c357ac62912a572",
+  artifact "ExemplarPrivate" "private_bound"
+    "af35bccb42de212caf4ee48d8109e42c277eebc6058d911e2c3a508f6adc2682",
+  artifact "ExemplarPrivate" "coupled_exact"
+    "71e4c1e81c467c5d372ebeed5c061b4e4b8c3eb0db40594e9ddc6a1cc79e5faa",
+  artifact "ExemplarPrivate" "hits_value"
+    "6dc87585202cd31070f88797e0523661b8ea3818d99333675e4b292fa0ddfeaa"
 ]
 
 def bundle (a : ArtifactId) : List Evidence :=
@@ -68,9 +88,13 @@ set_option maxHeartbeats 2000000 in
 example : entries.all (fun a => hasRequiredEvidence (bundle a) a &&
     hasKind (bundle a) a .hostedCI) = true := by decide
 
-example : entries.length = 15 := by decide
+example : entries.length = 25 := by decide
 
-def target := artifact "ExemplarSharp" "sharp" "37a6d65eeca52c8fed656d8c225ac22b757deaabf3c2e6902c6f41441523554e"
+def target := artifact "ExemplarPrivate" "coupled_exact" "71e4c1e81c467c5d372ebeed5c061b4e4b8c3eb0db40594e9ddc6a1cc79e5faa"
+
+-- The four exact-key lookups below inspect up to 100 receipts.
+set_option maxRecDepth 4096
+set_option maxHeartbeats 2000000
 
 example : hasRequiredEvidence ledger target = true := by decide
 example : hasRequiredEvidence ledger { target with revision := "stale" } = false := by decide
