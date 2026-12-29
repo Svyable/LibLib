@@ -52,11 +52,11 @@ try{
  const artifacts=snapshotArtifacts(reg,[...a.records,...b.records],[a.coverage,b.coverage,c.coverage],observedAt),compact=artifacts.summary;
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.route('**/registry.json',r=>r.fulfill({json:reg}));
- await mobile.route('**/leaderboard.json',r=>r.fulfill({json:compact}));
+ await mobile.route('**/leaderboard.json*',r=>r.fulfill({json:compact}));
  await mobile.route('**/reservoir-cohort-500.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[{repo:'some/discovery'}]}}));
  await mobile.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
  await mobile.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
- await mobile.route('**/history.json',r=>r.fulfill({json:artifacts.history}));await mobile.route('**/receipts.json',r=>r.fulfill({json:artifacts.snapshot}));
+ await mobile.route('**/history.json*',r=>r.fulfill({json:artifacts.history}));await mobile.route('**/receipts.json',r=>r.fulfill({json:artifacts.snapshot}));
  await mobile.goto(base+'/');await count(mobile,'coverageTracked',4);await count(mobile,'coverageComplete',1);await count(mobile,'coveragePartial',1);await count(mobile,'coverageUnavailable',1);await count(mobile,'coverageNotRecorded',1);await count(mobile,'coverageDiscovery',1);
  await count(mobile,'coverageLastComplete',new Date(observedAt).toISOString());
  await mobile.getByRole('button',{name:'Contribution history for A',exact:true}).click();await mobile.waitForFunction(()=>document.querySelector('#historyContent svg'));assert.match(await mobile.locator('#historyContent').textContent(),/Dated merges.*1.*Leaderboard total/s);await mobile.getByRole('checkbox',{name:/Default branch/}).uncheck();assert.equal(await mobile.locator('#historyContent [data-series="2"]').evaluate(e=>e.style.visibility),'hidden');await mobile.selectOption('#historyPartition','evidence');assert.equal(await mobile.locator('#historyContent path[data-series]').count(),3);assert.ok(await mobile.getByRole('checkbox',{name:/Native merges/}).count());await mobile.keyboard.press('Escape');assert.ok(await mobile.getByRole('button',{name:'Contribution history for A',exact:true}).evaluate(e=>document.activeElement===e));
@@ -66,6 +66,22 @@ try{
  await mobile.goto(base+'/?author=Alice&period=30&role=primary&keep=1#leaderboards');await mobile.waitForFunction(()=>document.querySelector('#historyDialog[open] #historyContent svg'));assert.match(mobile.url(),/author=id%3A1/);assert.match(mobile.url(),/keep=1/);assert.equal(await mobile.locator('#historyShare').getAttribute('href'),mobile.url());await mobile.reload();await mobile.waitForFunction(()=>document.querySelector('#historyDialog[open] #historyContent svg'));assert.match(await mobile.locator('#historyTitle').textContent(),/Alice/);await mobile.keyboard.press('Escape');await mobile.waitForFunction(()=>!new URL(location.href).searchParams.has('author'));assert.match(mobile.url(),/keep=1/);
  await mobile.selectOption('#catalogView','directory');await mobile.selectOption('#coverageFilter','not-recorded');await mobile.waitForFunction(()=>document.getElementById('cards').textContent.includes('not-recorded'));assert.match(await mobile.locator('#cards').textContent(),/D.*not-recorded/s);
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ // Simulated deployment skew: stale initial leaderboard and new history.
+ const updatedRecords=[...a.records,...b.records,{...a.records[0],id:'test/a#99',url:'https://github.com/test/a/pull/99'}];
+ const updated=snapshotArtifacts(reg,updatedRecords,[a.coverage,b.coverage,c.coverage],'2026-12-29T03:00:00Z');
+ for(const persistent of [false,true]){
+  const skew=await browser.newPage({viewport:{width:390,height:844}});let leaders=0,histories=0,rawFetch=0;
+  await skew.route('**/registry.json',r=>r.fulfill({json:reg}));
+  await skew.route('**/leaderboard.json*',r=>{leaders++;return r.fulfill({json:new URL(r.request().url()).searchParams.has('refresh')&&!persistent?updated.summary:compact})});
+  await skew.route('**/history.json*',r=>{histories++;return r.fulfill({json:updated.history})});
+  await skew.route('**/receipts.json',r=>{rawFetch++;return r.fulfill({json:artifacts.snapshot})});
+  await skew.route('**/reservoir-cohort-500.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));await skew.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));await skew.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
+  await skew.goto(base+'/?author=id%3A1&role=primary&period=all#leaderboards');
+  if(persistent){await skew.waitForFunction(()=>document.getElementById('historyContent').textContent.includes('Try again after deployment settles'));assert.equal(await skew.locator('#historyContent svg').count(),0)}
+  else{await skew.waitForFunction(()=>document.querySelector('#historyContent svg'));assert.match(await skew.locator('#historyContent').textContent(),/Leaderboard total/);assert.match(await skew.locator('#historyContent').textContent(),/2026-12-29T03:00:00Z/);assert.ok(await skew.getByRole('checkbox',{name:/Total 2/}).count())}
+  assert.equal(leaders,2);assert.equal(histories,2);assert.equal(rawFetch,0);assert.match(skew.url(),/author=id%3A1/);await skew.keyboard.press('Escape');await skew.waitForFunction(()=>!document.getElementById('historyDialog').open);await skew.close();
+ }
+ console.log('LIBLIB_HISTORY_SNAPSHOT_REFRESH_PASS bounded pair refresh success, persistent mismatch refuses and no receipt fetch');
  // Deterministic multi-page snapshot: all three pagers have a middle and final page.
  const pagingReg={schemaVersion:1,libraries:Array.from({length:60},(_,i)=>{const n=String(i).padStart(2,'0');return {id:'lib'+n,name:'Library '+n,repo:'fixture/lib'+n,branch:'main',domain:'Fixture',links:[]}})};
  const pagingResults=await Promise.all(pagingReg.libraries.map((lib,i)=>collectRepo({lib,observedAt,readPage:async()=>[{...aRaw,user:{login:'Author'+String(i).padStart(2,'0'),id:100+i}}]})));
@@ -74,7 +90,7 @@ try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
   const page=await browser.newPage({viewport});
   await page.route('**/registry.json',r=>r.fulfill({json:pagingReg}));
-  await page.route('**/leaderboard.json',r=>r.fulfill({json:pagingSummary}));await page.route('**/history.json',r=>r.fulfill({json:pagingArtifacts.history}));
+  await page.route('**/leaderboard.json*',r=>r.fulfill({json:pagingSummary}));await page.route('**/history.json*',r=>r.fulfill({json:pagingArtifacts.history}));
   await page.route('**/reservoir-cohort-500.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await page.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await page.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
