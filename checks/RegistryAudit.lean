@@ -1,3 +1,4 @@
+import LibLib.LastUse
 import LibLibTest.Batch
 import LibLibTest.Antichain
 import LibLibTest.Policy
@@ -191,3 +192,17 @@ import LibLibTest.ConsumerLock
 #print axioms LibLib.Batch.cost_eq_length
 #print axioms LibLib.Batch.Parity.sharp
 #print axioms LibLib.Batch.Parity.sharp_equal_mass
+#print axioms LibLib.LastUse.Live
+#print axioms LibLib.LastUse.necessary
+#print axioms LibLib.LastUse.step_live
+#print axioms LibLib.LastUse.trim
+#print axioms LibLib.LastUse.read_eq
+#print axioms LibLib.LastUse.update
+#print axioms LibLib.LastUse.commute
+#print axioms LibLib.LastUse.run
+#print axioms LibLib.LastUse.replay_eq
+#print axioms LibLib.LastUse.Fresh
+#print axioms LibLib.LastUse.Admissible
+#print axioms LibLib.LastUse.feasible
+#print axioms LibLib.LastUse.load
+#print axioms LibLib.LastUse.capacity_optimal
