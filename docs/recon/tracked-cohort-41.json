@@ -1,0 +1,2162 @@
+{
+  "schemaVersion": 1,
+  "kind": "staged-tracked-cohort",
+  "observedAt": "2026-12-29T02:31:00Z",
+  "scope": "41 metadata-verified public primary-repository candidates, not active tracking or a contribution census. Staged pending coverage and crawl-budget approval. No theorem proof audit.",
+  "baseline": {
+    "repository": "Svyable/LibLib",
+    "revision": "19b85658b073a6f99905844583985d642839d965",
+    "registry": "docs/registry.json",
+    "registryBlob": "bb2094b1173504746c6294b0ae7e91199e166078",
+    "trackedCount": 59,
+    "discovery": "docs/recon/reservoir-cohort-500.json",
+    "discoveryBlob": "e0566d7112187278e86fe8077c8f9b9aa94c96bb",
+    "discoveryCount": 500,
+    "trackedIdentities": [
+      {
+        "id": "lean",
+        "repo": "leanprover/lean4",
+        "githubRepositoryId": "129571436"
+      },
+      {
+        "id": "mathlib",
+        "repo": "leanprover-community/mathlib4",
+        "githubRepositoryId": "365697493"
+      },
+      {
+        "id": "tauceti",
+        "repo": "TauCetiProject/TauCeti",
+        "githubRepositoryId": "1256881326"
+      },
+      {
+        "id": "mel",
+        "repo": "matheconlib/matheconlib",
+        "githubRepositoryId": "1161314259"
+      },
+      {
+        "id": "physlib",
+        "repo": "leanprover-community/physlib",
+        "githubRepositoryId": "787574978"
+      },
+      {
+        "id": "formalchem",
+        "repo": "FormalChem/FormalChem",
+        "githubRepositoryId": "1490483843"
+      },
+      {
+        "id": "englib",
+        "repo": "englib-community/Englib",
+        "githubRepositoryId": "1478529985"
+      },
+      {
+        "id": "fc",
+        "repo": "google-deepmind/formal-conjectures",
+        "githubRepositoryId": "982001159"
+      },
+      {
+        "id": "ecolib",
+        "repo": "jdhart81/ecolib",
+        "githubRepositoryId": "1448961976"
+      },
+      {
+        "id": "agri",
+        "repo": "Svyable/AgriLib",
+        "githubRepositoryId": "1515426424"
+      },
+      {
+        "id": "wave",
+        "repo": "Svyable/WaveLib",
+        "githubRepositoryId": "1515428003"
+      },
+      {
+        "id": "energy",
+        "repo": "Svyable/EnergyLib",
+        "githubRepositoryId": "1515429388"
+      },
+      {
+        "id": "sb",
+        "repo": "Svyable/snowball",
+        "githubRepositoryId": "1515254343"
+      },
+      {
+        "id": "lc",
+        "repo": "Svyable/lightcone",
+        "githubRepositoryId": "1513171807"
+      },
+      {
+        "id": "liblib",
+        "repo": "Svyable/LibLib",
+        "githubRepositoryId": "1515729354"
+      },
+      {
+        "id": "openai--navierstokesandeuler",
+        "repo": "openai/NavierStokesAndEuler",
+        "githubRepositoryId": "1361260630"
+      },
+      {
+        "id": "teorth--analysis",
+        "repo": "teorth/analysis",
+        "githubRepositoryId": "993895164"
+      },
+      {
+        "id": "leanprover-community--riemann-hypothesis",
+        "repo": "leanprover-community/riemann-hypothesis",
+        "githubRepositoryId": "1465547415"
+      },
+      {
+        "id": "google-deepmind--formal-papers",
+        "repo": "google-deepmind/formal-papers",
+        "githubRepositoryId": "1483794163"
+      },
+      {
+        "id": "anthropics--fermats-last-theorem",
+        "repo": "anthropics/fermats-last-theorem",
+        "githubRepositoryId": "1357228959"
+      },
+      {
+        "id": "imperialcollegelondon--flt",
+        "repo": "ImperialCollegeLondon/FLT",
+        "githubRepositoryId": "720818377"
+      },
+      {
+        "id": "leanprover--cslib",
+        "repo": "leanprover/cslib",
+        "githubRepositoryId": "1003510928"
+      },
+      {
+        "id": "cocosgt--riemann-hypothesis-lean",
+        "repo": "CocoSgt/riemann-hypothesis-lean",
+        "githubRepositoryId": "1465559592"
+      },
+      {
+        "id": "teorth--equational_theories",
+        "repo": "teorth/equational_theories",
+        "githubRepositoryId": "863611788"
+      },
+      {
+        "id": "lecopivo--scilean",
+        "repo": "lecopivo/SciLean",
+        "githubRepositoryId": "411052875"
+      },
+      {
+        "id": "verse-lab--veil",
+        "repo": "verse-lab/veil",
+        "githubRepositoryId": "925604254"
+      },
+      {
+        "id": "leanprover-community--batteries",
+        "repo": "leanprover-community/batteries",
+        "githubRepositoryId": "529900532"
+      },
+      {
+        "id": "leanprover--verso",
+        "repo": "leanprover/verso",
+        "githubRepositoryId": "728109556"
+      },
+      {
+        "id": "leanprover-community--nng4",
+        "repo": "leanprover-community/NNG4",
+        "githubRepositoryId": "632549439"
+      },
+      {
+        "id": "leanprover-community--aesop",
+        "repo": "leanprover-community/aesop",
+        "githubRepositoryId": "372832100"
+      },
+      {
+        "id": "google-deepmind--code-verification",
+        "repo": "google-deepmind/code-verification",
+        "githubRepositoryId": "1434640768"
+      },
+      {
+        "id": "tensorlean--tensorlean",
+        "repo": "TensorLean/TensorLean",
+        "githubRepositoryId": "1463617542"
+      },
+      {
+        "id": "verified-zkevm--arklib",
+        "repo": "Verified-zkEVM/ArkLib",
+        "githubRepositoryId": "905336586"
+      },
+      {
+        "id": "google-deepmind--alphaproof-nexus-results",
+        "repo": "google-deepmind/alphaproof-nexus-results",
+        "githubRepositoryId": "1237573710"
+      },
+      {
+        "id": "strata-org--strata",
+        "repo": "strata-org/Strata",
+        "githubRepositoryId": "1025097945"
+      },
+      {
+        "id": "ufmg-smite--lean-smt",
+        "repo": "ufmg-smite/lean-smt",
+        "githubRepositoryId": "431250460"
+      },
+      {
+        "id": "math-inc--strongpnt",
+        "repo": "math-inc/strongpnt",
+        "githubRepositoryId": "1050822358"
+      },
+      {
+        "id": "nyxfoundation--nyxis",
+        "repo": "NyxFoundation/nyxis",
+        "githubRepositoryId": "1433899399"
+      },
+      {
+        "id": "formalizedformallogic--foundation",
+        "repo": "FormalizedFormalLogic/Foundation",
+        "githubRepositoryId": "600521950"
+      },
+      {
+        "id": "digama0--lean4lean",
+        "repo": "digama0/lean4lean",
+        "githubRepositoryId": "704323189"
+      },
+      {
+        "id": "opencompl--lean-mlir",
+        "repo": "opencompl/lean-mlir",
+        "githubRepositoryId": "603407164"
+      },
+      {
+        "id": "konne88--functorio",
+        "repo": "konne88/functorio",
+        "githubRepositoryId": "1042554142"
+      },
+      {
+        "id": "lean-dojo--torchlean",
+        "repo": "lean-dojo/TorchLean",
+        "githubRepositoryId": "1235168970"
+      },
+      {
+        "id": "leanprover-community--lean4-metaprogramming-book",
+        "repo": "leanprover-community/lean4-metaprogramming-book",
+        "githubRepositoryId": "473383667"
+      },
+      {
+        "id": "lean-dojo--leancopilot",
+        "repo": "lean-dojo/LeanCopilot",
+        "githubRepositoryId": "689172454"
+      },
+      {
+        "id": "lean-dojo--leandojo",
+        "repo": "lean-dojo/LeanDojo",
+        "githubRepositoryId": "653344081"
+      },
+      {
+        "id": "leanprover-community--leansearchclient",
+        "repo": "leanprover-community/LeanSearchClient",
+        "githubRepositoryId": "855548023"
+      },
+      {
+        "id": "leanprover-community--proofwidgets4",
+        "repo": "leanprover-community/ProofWidgets4",
+        "githubRepositoryId": "566256168"
+      },
+      {
+        "id": "leanprover-community--quote4",
+        "repo": "leanprover-community/quote4",
+        "githubRepositoryId": "365590674"
+      },
+      {
+        "id": "leanprover-community--import-graph",
+        "repo": "leanprover-community/import-graph",
+        "githubRepositoryId": "733661380"
+      },
+      {
+        "id": "formal-quantum",
+        "repo": "google-deepmind/formal-quantum-computation",
+        "githubRepositoryId": "1457222455"
+      },
+      {
+        "id": "fork--svyable--physlib",
+        "repo": "Svyable/physlib",
+        "githubRepositoryId": "1511831811"
+      },
+      {
+        "id": "fork--svyable--matheconlib",
+        "repo": "Svyable/matheconlib",
+        "githubRepositoryId": "1477282312"
+      },
+      {
+        "id": "fork--svyable--formal-conjectures",
+        "repo": "Svyable/formal-conjectures",
+        "githubRepositoryId": "1474950624"
+      },
+      {
+        "id": "fork--svyable--formal-quantum-computation",
+        "repo": "Svyable/formal-quantum-computation",
+        "githubRepositoryId": "1512018755"
+      },
+      {
+        "id": "fork--svyable--mathlib4",
+        "repo": "Svyable/mathlib4",
+        "githubRepositoryId": "1512104471"
+      },
+      {
+        "id": "fork--svyable--formalchem",
+        "repo": "Svyable/FormalChem",
+        "githubRepositoryId": "1514203880"
+      },
+      {
+        "id": "fraudlib",
+        "repo": "Svyable/FraudLib",
+        "githubRepositoryId": "1515792712"
+      },
+      {
+        "id": "tokenlib",
+        "repo": "Svyable/TokenLib",
+        "githubRepositoryId": "1515737043"
+      }
+    ]
+  },
+  "liveCoverage": {
+    "source": "https://svyable.github.io/LibLib/receipts.json",
+    "leaderboard": "https://svyable.github.io/LibLib/leaderboard.json",
+    "observedAt": "2026-12-29T02:10:11.470Z",
+    "trackedCount": 59,
+    "receipts": 95171,
+    "rankedAuthors": 2069,
+    "complete": 56,
+    "partial": 2,
+    "unavailable": 1,
+    "pages": 99,
+    "unresolved": [
+      {
+        "id": "mathlib",
+        "count": 83,
+        "error": "Unresolved external merge markers"
+      },
+      {
+        "id": "tauceti",
+        "count": 52798,
+        "error": "Unresolved external merge markers"
+      },
+      {
+        "id": "openai--navierstokesandeuler",
+        "count": null,
+        "error": "HTTP 404"
+      }
+    ],
+    "classification": "Current published incremental traversal only; counts and coverage can change.",
+    "sampledExternalLandings": {
+      "repo": "TauCetiProject/TauCeti",
+      "canonicalHead": "5913d8b60a940c8c57897a33cf1351bfc45298aa",
+      "sampleMethod": "first, middle and last unresolved PR number in published receipt array",
+      "sample": [
+        {
+          "pr": 8194,
+          "canonicalCommit": "331cba4750f2074be37b8641fdf5354f7b686e58",
+          "botComment": "https://github.com/TauCetiProject/TauCeti/pull/8194#issuecomment-6159720364",
+          "botNumericId": 337246530,
+          "apiMergeSha": "3a513537eef4eb0fcbe89064929664beb78b05cd",
+          "canonicalCompare": "ahead; behind_by=0",
+          "apiCompare": "diverged"
+        },
+        {
+          "pr": 40885,
+          "canonicalCommit": "3656f4675c8c17fdaaed16acd8d6a0bbae979a76",
+          "botComment": "https://github.com/TauCetiProject/TauCeti/pull/40885#issuecomment-6971447359",
+          "botNumericId": 352291600,
+          "reportedRevision": "9af7ffd41804014c4fcc2ab99430a31d8c7f6778",
+          "canonicalCompare": "ahead; behind_by=0",
+          "reportedCompare": "diverged"
+        },
+        {
+          "pr": 74194,
+          "canonicalCommit": "2ea344329df32d0c6328e7fd7efff5c81e010a74",
+          "botComment": "https://github.com/TauCetiProject/TauCeti/pull/74194#issuecomment-8171232545",
+          "botNumericId": 352291600,
+          "reportedRevision": "05b0fb029c47ac6a487a981bd043ffc4c45b52a1",
+          "canonicalCompare": "ahead; behind_by=0",
+          "reportedCompare": "diverged"
+        }
+      ],
+      "limit": "Three public corroborated examples; ancestry checked, full canonical first-parent histories not traversed. No score change or extrapolation."
+    }
+  },
+  "selection": {
+    "method": "Curate formal-science, mathematical and theorem-prover projects; compare existing canonical GitHub numeric IDs and casefolded names; check exact default-branch commit, README and Lean toolchain; verify raw current GitHub public/nonfork/nonarchived/nondisabled metadata and match Reservoir node IDs. Dedup against 59 live tracked IDs; no popularity score.",
+    "metadataObserved": 41,
+    "existingDiscoveryPromotions": 39,
+    "newCanonicalRepositories": 2,
+    "distinctCandidateRepoIds": 41,
+    "distinctCandidateCanonicalSlugs": 41,
+    "existingTrackedIdOverlap": 0,
+    "existingTrackedSlugOverlap": 0,
+    "priorDiscoverySourceIdMatches": 39,
+    "legacyNodeFormatResolved": 1,
+    "rawMetadataProbeOnly": true,
+    "noPRHistoryCrawl": true,
+    "rateBudget": "Bounded public API metadata requests, one retry for six transport timeouts; final alias check remaining 14/60 on observed route. No raw PR pagination.",
+    "structuralReservoirIdAudit": {
+      "sourceIdsObserved": 500,
+      "uniqueRecordedSourceIds": 500,
+      "modernIdPayloadsConsistentWithNumericShape": 500,
+      "existingTrackedOverlapsUnderNumericShape": 0,
+      "selectedRawNodeMatches": 38,
+      "selectedRawMigratedNodeMatches": 1,
+      "warning": "Only selected 41 and existing tracked 59 have live numeric identity checks; the unselected discovery entries are historical metadata, not live verified."
+    }
+  },
+  "promotion": {
+    "status": "staged-not-approved",
+    "targetTracked": 100,
+    "removeFromDiscoveryOnPromotion": 39,
+    "addNewCanonical": 2,
+    "remainingDiscovery": 461,
+    "projectedDistinctDirectory": 561,
+    "minimumFreshPRPages": 41,
+    "actualFreshPRPages": null,
+    "reason": "Current coverage still partial/unavailable; original midpoint audit gate remains unmet. Existing three-worker 14-minute budget needs controlled graduation and actual page measurements."
+  },
+  "deferredExamples": [
+    {
+      "repo": "AxiomMath/PrimeNumberTheoremAnd",
+      "reason": "Pinned README explicitly identifies a temporary local fork of AlexKontorovich/PrimeNumberTheoremAnd; do not conflate with canonical root."
+    },
+    {
+      "repo": "Beneficial-AI-Foundation/curve25519-dalek-lean-verify",
+      "reason": "Pinned README directs active development to another fork; hold old repository to avoid counting a superseded track."
+    },
+    {
+      "repo": "leanprover/lean4export",
+      "reason": "Pinned README says exporter merged into Lean core and is deprecated."
+    },
+    {
+      "repo": "cslib-community/complexitylib",
+      "reason": "Live GitHub connector resolves to cslib-community/cslib-frontier with identical numeric ID 1420662136; count only canonical repository."
+    },
+    {
+      "repo": "SamuelSchlesinger/complexitylib-v1",
+      "reason": "Pinned README preserves old version history but redirects current development."
+    },
+    {
+      "repo": "leanprover/TensorLib",
+      "reason": "Live metadata archived, README redirects active development to LeanMachineLearning/Numeric."
+    },
+    {
+      "repo": "leanprover/TenCert",
+      "reason": "README describes a meta-package; prioritize concrete active libraries."
+    },
+    {
+      "repo": "Xiyou-Wu/RiemannianGeometry",
+      "reason": "Live connector metadata unavailable; not counted."
+    },
+    {
+      "repo": "FormalizedFormalLogic/Arithmetization",
+      "reason": "Live metadata archived."
+    },
+    {
+      "repo": "leanprover/LeanInk",
+      "reason": "Live metadata archived."
+    },
+    {
+      "repo": "fgdorais/algebra4",
+      "reason": "Live metadata archived."
+    },
+    {
+      "repo": "fgdorais/logic4",
+      "reason": "Live metadata archived."
+    },
+    {
+      "repo": "alok/lean-autograd",
+      "reason": "Small early implementation and old nightly pin; prioritize current substantive source."
+    },
+    {
+      "repo": "predictable-machines/lean4-flow",
+      "reason": "Generic reactive stream library; lower formal-science priority."
+    },
+    {
+      "repo": "JamesGallicchio/lean-openapi",
+      "reason": "Generic HTTP binding generation; lower verification priority."
+    },
+    {
+      "repo": "argumentcomputer/Poseidon.lean",
+      "reason": "Old nightly implementation; prioritize verified mathematical source diversity."
+    },
+    {
+      "repo": "jsm28/AperiodicMonotilesLean",
+      "reason": "No pinned README retrieved; defer until source role/readme audit complete."
+    }
+  ],
+  "libraries": [
+    {
+      "id": "vihdzp--combinatorial-games",
+      "name": "Combinatorial games",
+      "domain": "Game theory",
+      "repo": "vihdzp/combinatorial-games",
+      "branch": "master",
+      "site": null,
+      "description": "Lean development of combinatorial game theory.",
+      "head": "4cb9c9b8e7f8ad3548cef17f984a87d52ef3280b",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "938524437",
+        "githubNodeId": "R_kgDON_C_FQ",
+        "githubApi": "https://api.github.com/repos/vihdzp/combinatorial-games",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "master",
+        "pushedAt": "2026-12-25T22:11:30Z"
+      },
+      "sources": {
+        "readme": "https://github.com/vihdzp/combinatorial-games/blob/4cb9c9b8e7f8ad3548cef17f984a87d52ef3280b/README.md",
+        "readmeBlob": "3545c7a1e702ef306a7ce09b5a56ce60ac7fccfc",
+        "toolchain": "https://github.com/vihdzp/combinatorial-games/blob/4cb9c9b8e7f8ad3548cef17f984a87d52ef3280b/lean-toolchain",
+        "toolchainBlob": "5fb08844ad0588432b3981bf401354415a8fe7ab",
+        "toolchainValue": "leanprover/lean4:v4.38.0-rc2",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDON_C_FQ",
+        "sourceId": "R_kgDON_C_FQ",
+        "packageId": "vihdzp/CombinatorialGames",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/vihdzp/combinatorialgames/metadata.json"
+      }
+    },
+    {
+      "id": "mrdouglasny--bochner",
+      "name": "Bochner–Minlos",
+      "domain": "Probability and analysis",
+      "repo": "mrdouglasny/bochner",
+      "branch": "main",
+      "site": null,
+      "description": "Formalization project for Fourier characterization of probability measures.",
+      "head": "58405ecd328cf8383a1c0b53d37605fe61a0b3f6",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1167817589",
+        "githubNodeId": "R_kgDORZt7dQ",
+        "githubApi": "https://api.github.com/repos/mrdouglasny/bochner",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-08-08T22:37:46Z"
+      },
+      "sources": {
+        "readme": "https://github.com/mrdouglasny/bochner/blob/58405ecd328cf8383a1c0b53d37605fe61a0b3f6/README.md",
+        "readmeBlob": "db93d60e0f1404d3689341a5bd67d5f61ec6edea",
+        "toolchain": "https://github.com/mrdouglasny/bochner/blob/58405ecd328cf8383a1c0b53d37605fe61a0b3f6/lean-toolchain",
+        "toolchainBlob": "fd85b262bf1c734663aa8292b0101f672168788f",
+        "toolchainValue": "leanprover/lean4:v4.33.0-rc1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDORZt7dQ",
+        "sourceId": "R_kgDORZt7dQ",
+        "packageId": "mrdouglasny/BochnerMinlos",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/mrdouglasny/bochnerminlos/metadata.json"
+      }
+    },
+    {
+      "id": "teorth--expdb",
+      "name": "Analytic number theory exponent database",
+      "domain": "Number theory",
+      "repo": "teorth/expdb",
+      "branch": "main",
+      "site": null,
+      "description": "Structured exponent database with Lean components.",
+      "head": "bb3b3d99091f4fbcebbaca8899dfd8f95b7368bd",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "838429026",
+        "githubNodeId": "R_kgDOMflpYg",
+        "githubApi": "https://api.github.com/repos/teorth/expdb",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-26T18:01:13Z"
+      },
+      "sources": {
+        "readme": "https://github.com/teorth/expdb/blob/bb3b3d99091f4fbcebbaca8899dfd8f95b7368bd/README.md",
+        "readmeBlob": "16ca4e4219b2e22cc8a4eb8bdc60d3d1c180b7e9",
+        "toolchain": "https://github.com/teorth/expdb/blob/bb3b3d99091f4fbcebbaca8899dfd8f95b7368bd/lean-toolchain",
+        "toolchainBlob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+        "toolchainValue": "leanprover/lean4:v4.36.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOMflpYg",
+        "sourceId": "R_kgDOMflpYg",
+        "packageId": "teorth/expdb",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/teorth/expdb/metadata.json"
+      }
+    },
+    {
+      "id": "julian--generatingfunctionology.lean",
+      "name": "Generatingfunctionology",
+      "domain": "Combinatorics",
+      "repo": "Julian/generatingfunctionology.lean",
+      "branch": "main",
+      "site": null,
+      "description": "Lean project on generating functions.",
+      "head": "6d1998e1de117018ba9ad475c801e55b4751272b",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "843877611",
+        "githubNodeId": "R_kgDOMkyM6w",
+        "githubApi": "https://api.github.com/repos/Julian/generatingfunctionology.lean",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2024-11-08T01:12:07Z"
+      },
+      "sources": {
+        "readme": "https://github.com/Julian/generatingfunctionology.lean/blob/6d1998e1de117018ba9ad475c801e55b4751272b/README.md",
+        "readmeBlob": "0166f54adbf7c5558cb4f7354fef3327af5f269c",
+        "toolchain": "https://github.com/Julian/generatingfunctionology.lean/blob/6d1998e1de117018ba9ad475c801e55b4751272b/lean-toolchain",
+        "toolchainBlob": "57a4710c03ea5e18577887531a95c7ce63a515e7",
+        "toolchainValue": "leanprover/lean4:v4.14.0-rc2",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOMkyM6w",
+        "sourceId": "R_kgDOMkyM6w",
+        "packageId": "Julian/Generatingfunctionology",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/julian/generatingfunctionology/metadata.json"
+      }
+    },
+    {
+      "id": "loganrjmurphy--leaneuclid",
+      "name": "LeanEuclid",
+      "domain": "Geometry and autoformalization",
+      "repo": "loganrjmurphy/LeanEuclid",
+      "branch": "master",
+      "site": null,
+      "description": "Euclidean geometry autoformalization research code.",
+      "head": "33a72c0fa83914202532998a2e7b8771295c3cc7",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "806353877",
+        "githubNodeId": "R_kgDOMA_71Q",
+        "githubApi": "https://api.github.com/repos/loganrjmurphy/LeanEuclid",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "master",
+        "pushedAt": "2026-10-13T10:55:54Z"
+      },
+      "sources": {
+        "readme": "https://github.com/loganrjmurphy/LeanEuclid/blob/33a72c0fa83914202532998a2e7b8771295c3cc7/README.md",
+        "readmeBlob": "c76a1e72045e05f5e91a6837acbe2418cd0a0496",
+        "toolchain": "https://github.com/loganrjmurphy/LeanEuclid/blob/33a72c0fa83914202532998a2e7b8771295c3cc7/lean-toolchain",
+        "toolchainBlob": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+        "toolchainValue": "leanprover/lean4:v4.19.0",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOMA_71Q",
+        "sourceId": "R_kgDOMA_71Q",
+        "packageId": "loganrjmurphy/lib",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/loganrjmurphy/lib/metadata.json"
+      }
+    },
+    {
+      "id": "abdoo8080--lean-cvc5",
+      "name": "Lean cvc5",
+      "domain": "Proof tooling",
+      "repo": "abdoo8080/lean-cvc5",
+      "branch": "main",
+      "site": null,
+      "description": "Lean interface to cvc5 used by solver-backed proof tooling.",
+      "head": "25ee3a853ba38bfdcac65c146331fe8320a380ab",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "736765099",
+        "githubNodeId": "R_kgDOK-okqw",
+        "githubApi": "https://api.github.com/repos/abdoo8080/lean-cvc5",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-18T22:53:04Z"
+      },
+      "sources": {
+        "readme": "https://github.com/abdoo8080/lean-cvc5/blob/25ee3a853ba38bfdcac65c146331fe8320a380ab/README.md",
+        "readmeBlob": "2197aa7ac06b77cc276d26314525372869c9ffc8",
+        "toolchain": "https://github.com/abdoo8080/lean-cvc5/blob/25ee3a853ba38bfdcac65c146331fe8320a380ab/lean-toolchain",
+        "toolchainBlob": "27eb7cb9b55fe3ff08f63f01d77c471703db8820",
+        "toolchainValue": "leanprover/lean4:v4.37.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOK-okqw",
+        "sourceId": "R_kgDOK-okqw",
+        "packageId": "abdoo8080/cvc5",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/abdoo8080/cvc5/metadata.json"
+      }
+    },
+    {
+      "id": "avigad--mathematics_in_lean_source",
+      "name": "Mathematics in Lean",
+      "domain": "Education and reference",
+      "repo": "avigad/mathematics_in_lean_source",
+      "branch": "master",
+      "site": null,
+      "description": "Source repository for the Mathematics in Lean textbook and checked exercises.",
+      "head": "645b5a4d754e3c68a54fc2a7ea0c5327c6bf1939",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "258659670",
+        "githubNodeId": "MDEwOlJlcG9zaXRvcnkyNTg2NTk2NzA=",
+        "githubNextGlobalId": "R_kgDOD2rVVg",
+        "migrationRequestHeader": "X-Github-Next-Global-ID: 1",
+        "githubApi": "https://api.github.com/repos/avigad/mathematics_in_lean_source",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "master",
+        "pushedAt": "2026-10-29T16:16:47Z"
+      },
+      "sources": {
+        "readme": "https://github.com/avigad/mathematics_in_lean_source/blob/645b5a4d754e3c68a54fc2a7ea0c5327c6bf1939/README.md",
+        "readmeBlob": "5642e235aa6fb45b6360045b2398633a0d6c5f9c",
+        "toolchain": "https://github.com/avigad/mathematics_in_lean_source/blob/645b5a4d754e3c68a54fc2a7ea0c5327c6bf1939/lean-toolchain",
+        "toolchainBlob": "d87704efd3de81b2ecd0f3ba0a7f033001da5b36",
+        "toolchainValue": "leanprover/lean4:v4.35.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOD2rVVg",
+        "sourceId": "R_kgDOD2rVVg",
+        "packageId": "avigad/mil",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/avigad/mil/metadata.json"
+      }
+    },
+    {
+      "id": "leanprover--lnsym",
+      "name": "LNSym",
+      "domain": "Formal verification",
+      "repo": "leanprover/LNSym",
+      "branch": "main",
+      "site": null,
+      "description": "Lean symbolic simulation of ARM machine code.",
+      "head": "9dbef107d4ffc5d1e9b0816c5b3f70d97c4de57e",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "739003338",
+        "githubNodeId": "R_kgDOLAxLyg",
+        "githubApi": "https://api.github.com/repos/leanprover/LNSym",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-29T00:09:47Z"
+      },
+      "sources": {
+        "readme": "https://github.com/leanprover/LNSym/blob/9dbef107d4ffc5d1e9b0816c5b3f70d97c4de57e/README.md",
+        "readmeBlob": "5e852d295a0a3e21e4cccf61cf6d8c156ac195d4",
+        "toolchain": "https://github.com/leanprover/LNSym/blob/9dbef107d4ffc5d1e9b0816c5b3f70d97c4de57e/lean-toolchain",
+        "toolchainBlob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "toolchainValue": "leanprover/lean4:v4.35.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOLAxLyg",
+        "sourceId": "R_kgDOLAxLyg",
+        "packageId": "leanprover/lnsym",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/leanprover/lnsym/metadata.json"
+      }
+    },
+    {
+      "id": "wwylele--pentagonalnumbertheorem",
+      "name": "Pentagonal number theorem",
+      "domain": "Number theory",
+      "repo": "wwylele/PentagonalNumberTheorem",
+      "branch": "master",
+      "site": null,
+      "description": "Lean formalization project for the pentagonal number theorem.",
+      "head": "07ed8a020453aa406d73801182c7ce85c7c9d4cc",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1041064591",
+        "githubNodeId": "R_kgDOPg1ijw",
+        "githubApi": "https://api.github.com/repos/wwylele/PentagonalNumberTheorem",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "master",
+        "pushedAt": "2026-05-22T13:33:26Z"
+      },
+      "sources": {
+        "readme": "https://github.com/wwylele/PentagonalNumberTheorem/blob/07ed8a020453aa406d73801182c7ce85c7c9d4cc/README.md",
+        "readmeBlob": "d4e65a13ca93c978500cc7fb6611585771146e5e",
+        "toolchain": "https://github.com/wwylele/PentagonalNumberTheorem/blob/07ed8a020453aa406d73801182c7ce85c7c9d4cc/lean-toolchain",
+        "toolchainBlob": "7035713c5522d1113de6e26251f8791eba689308",
+        "toolchainValue": "leanprover/lean4:v4.26.0-rc2",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOPg1ijw",
+        "sourceId": "R_kgDOPg1ijw",
+        "packageId": "wwylele/PentagonalNumber",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/wwylele/pentagonalnumber/metadata.json"
+      }
+    },
+    {
+      "id": "inqwire--leanquantum",
+      "name": "LeanQuantum",
+      "domain": "Quantum computing",
+      "repo": "inQWIRE/LeanQuantum",
+      "branch": "main",
+      "site": null,
+      "description": "Lean quantum-information and circuit verification library.",
+      "head": "44fc4eb1f4ba512e659deacd3468fda0a764d162",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "916276306",
+        "githubNodeId": "R_kgDONp1EUg",
+        "githubApi": "https://api.github.com/repos/inQWIRE/LeanQuantum",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-07-14T20:25:20Z"
+      },
+      "sources": {
+        "readme": "https://github.com/inQWIRE/LeanQuantum/blob/44fc4eb1f4ba512e659deacd3468fda0a764d162/README.md",
+        "readmeBlob": "4d80e47fb38167b3db885affd68a8a721c5fd658",
+        "toolchain": "https://github.com/inQWIRE/LeanQuantum/blob/44fc4eb1f4ba512e659deacd3468fda0a764d162/lean-toolchain",
+        "toolchainBlob": "635bb9534e5a211d17a7d660a07dd31d1d64c450",
+        "toolchainValue": "leanprover/lean4:v4.30.0-rc2",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDONp1EUg",
+        "sourceId": "R_kgDONp1EUg",
+        "packageId": "inQWIRE/quantumlib",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/inqwire/quantumlib/metadata.json"
+      }
+    },
+    {
+      "id": "leanprover-community--con-nf",
+      "name": "Con(NF)",
+      "domain": "Logic and set theory",
+      "repo": "leanprover-community/con-nf",
+      "branch": "main",
+      "site": null,
+      "description": "Lean development of consistency of New Foundations.",
+      "head": "73f4033c7db83bce99c327606ad1ed9e947cd7f9",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "476157715",
+        "githubNodeId": "R_kgDOHGGXEw",
+        "githubApi": "https://api.github.com/repos/leanprover-community/con-nf",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-22T13:11:35Z"
+      },
+      "sources": {
+        "readme": "https://github.com/leanprover-community/con-nf/blob/73f4033c7db83bce99c327606ad1ed9e947cd7f9/README.md",
+        "readmeBlob": "6268f13a5470ce4498e23921ed8c0ecfe3e22860",
+        "toolchain": "https://github.com/leanprover-community/con-nf/blob/73f4033c7db83bce99c327606ad1ed9e947cd7f9/lean-toolchain",
+        "toolchainBlob": "7dde2f2883827dbc3a1d8da5a7dcc13fc1be4413",
+        "toolchainValue": "leanprover/lean4:v4.37.0-rc1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOHGGXEw",
+        "sourceId": "R_kgDOHGGXEw",
+        "packageId": "leanprover-community/ConNF",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/leanprover-community/connf/metadata.json"
+      }
+    },
+    {
+      "id": "verified-optimization--cvxlean",
+      "name": "CvxLean",
+      "domain": "Optimization",
+      "repo": "verified-optimization/CvxLean",
+      "branch": "main",
+      "site": null,
+      "description": "Convex optimization modeling and verified reformulation in Lean.",
+      "head": "c62c2f292c6420f31a12e738ebebdfed50f6f840",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "551391090",
+        "githubNodeId": "R_kgDOIN2Pcg",
+        "githubApi": "https://api.github.com/repos/verified-optimization/CvxLean",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2024-05-31T12:43:00Z"
+      },
+      "sources": {
+        "readme": "https://github.com/verified-optimization/CvxLean/blob/c62c2f292c6420f31a12e738ebebdfed50f6f840/README.md",
+        "readmeBlob": "8445410c86c07e962e9b52130282c70e288f5f72",
+        "toolchain": "https://github.com/verified-optimization/CvxLean/blob/c62c2f292c6420f31a12e738ebebdfed50f6f840/lean-toolchain",
+        "toolchainBlob": "d8a6d7efb3abf693219833f11dc328af505b1eb9",
+        "toolchainValue": "leanprover/lean4:v4.8.0-rc1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOIN2Pcg",
+        "sourceId": "R_kgDOIN2Pcg",
+        "packageId": "verified-optimization/CvxLean",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/verified-optimization/cvxlean/metadata.json"
+      }
+    },
+    {
+      "id": "andrejbauer--partial-combinatory-algebras",
+      "name": "Partial combinatory algebras",
+      "domain": "Logic",
+      "repo": "andrejbauer/partial-combinatory-algebras",
+      "branch": "main",
+      "site": null,
+      "description": "Lean formalization of partial combinatory algebra.",
+      "head": "8a97af138268bfe1a3bd0e2e21333bd70d14c4ee",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "885768301",
+        "githubNodeId": "R_kgDONMvAbQ",
+        "githubApi": "https://api.github.com/repos/andrejbauer/partial-combinatory-algebras",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2025-01-06T15:13:38Z"
+      },
+      "sources": {
+        "readme": "https://github.com/andrejbauer/partial-combinatory-algebras/blob/8a97af138268bfe1a3bd0e2e21333bd70d14c4ee/README.md",
+        "readmeBlob": "ea2c6487f516ab8ff023425c77ba4201d2300183",
+        "toolchain": "https://github.com/andrejbauer/partial-combinatory-algebras/blob/8a97af138268bfe1a3bd0e2e21333bd70d14c4ee/lean-toolchain",
+        "toolchainBlob": "cf25a9816f061512de2c8b3142f7cf73f0c08639",
+        "toolchainValue": "leanprover/lean4:v4.15.0-rc1",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDONMvAbQ",
+        "sourceId": "R_kgDONMvAbQ",
+        "packageId": "andrejbauer/partial-combinatory-algebras",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/andrejbauer/partial-combinatory-algebras/metadata.json"
+      }
+    },
+    {
+      "id": "mlyean--lean-coxeter",
+      "name": "Coxeter groups",
+      "domain": "Algebra",
+      "repo": "mlyean/lean-coxeter",
+      "branch": "main",
+      "site": null,
+      "description": "Lean development of Coxeter groups and related representations.",
+      "head": "090860845785119b69b0cb4330e3fd0aca1da639",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1145803806",
+        "githubNodeId": "R_kgDOREuUHg",
+        "githubApi": "https://api.github.com/repos/mlyean/lean-coxeter",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-24T17:44:03Z"
+      },
+      "sources": {
+        "readme": "https://github.com/mlyean/lean-coxeter/blob/090860845785119b69b0cb4330e3fd0aca1da639/README.md",
+        "readmeBlob": "7b01b3309ff232e0e6bf0eae6ba95dea8a40cf37",
+        "toolchain": "https://github.com/mlyean/lean-coxeter/blob/090860845785119b69b0cb4330e3fd0aca1da639/lean-toolchain",
+        "toolchainBlob": "0e037f58f9a1aa2d5139277bcc4be0061ebeeb05",
+        "toolchainValue": "leanprover/lean4:v4.37.0-rc1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOREuUHg",
+        "sourceId": "R_kgDOREuUHg",
+        "packageId": "mlyean/coxeter",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/mlyean/coxeter/metadata.json"
+      }
+    },
+    {
+      "id": "cbirkbeck--uniform-sheafy-tate-domains-lean",
+      "name": "Uniform sheafy Tate rings",
+      "domain": "Nonarchimedean geometry",
+      "repo": "CBirkbeck/uniform-sheafy-tate-domains-lean",
+      "branch": "main",
+      "site": null,
+      "description": "Formalization accompanying counterexamples about stability of uniform Tate rings.",
+      "head": "2f45865e87d20dd460cc5a14d04850bf03be4570",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1331847074",
+        "githubNodeId": "R_kgDOT2Jfog",
+        "githubApi": "https://api.github.com/repos/CBirkbeck/uniform-sheafy-tate-domains-lean",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-08-22T23:36:00Z"
+      },
+      "sources": {
+        "readme": "https://github.com/CBirkbeck/uniform-sheafy-tate-domains-lean/blob/2f45865e87d20dd460cc5a14d04850bf03be4570/README.md",
+        "readmeBlob": "95e0a63ff83f5ee50f6cc9fc3a1a63578f3b262e",
+        "toolchain": "https://github.com/CBirkbeck/uniform-sheafy-tate-domains-lean/blob/2f45865e87d20dd460cc5a14d04850bf03be4570/lean-toolchain",
+        "toolchainBlob": "025e59548e48cf71f2744154e2890beefe30a258",
+        "toolchainValue": "leanprover/lean4:v4.33.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOT2Jfog",
+        "sourceId": "R_kgDOT2Jfog",
+        "packageId": "CBirkbeck/UniformSheafyTateDomains",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/cbirkbeck/uniformsheafytatedomains/metadata.json"
+      }
+    },
+    {
+      "id": "acmepjz--lean-iwasawa",
+      "name": "Lean Iwasawa",
+      "domain": "Number theory",
+      "repo": "acmepjz/lean-iwasawa",
+      "branch": "master",
+      "site": null,
+      "description": "Iwasawa theory formalization project.",
+      "head": "7fffeb8c80fbe13f989f318c23cbb0dcf2230092",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "956453947",
+        "githubNodeId": "R_kgDOOQJUOw",
+        "githubApi": "https://api.github.com/repos/acmepjz/lean-iwasawa",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "master",
+        "pushedAt": "2026-12-13T09:17:30Z"
+      },
+      "sources": {
+        "readme": "https://github.com/acmepjz/lean-iwasawa/blob/7fffeb8c80fbe13f989f318c23cbb0dcf2230092/README.md",
+        "readmeBlob": "0414d07be4cccedd33a9de0d98de9e5b3e150d94",
+        "toolchain": "https://github.com/acmepjz/lean-iwasawa/blob/7fffeb8c80fbe13f989f318c23cbb0dcf2230092/lean-toolchain",
+        "toolchainBlob": "fd85b262bf1c734663aa8292b0101f672168788f",
+        "toolchainValue": "leanprover/lean4:v4.33.0-rc1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOOQJUOw",
+        "sourceId": "R_kgDOOQJUOw",
+        "packageId": "acmepjz/Iwasawalib",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/acmepjz/iwasawalib/metadata.json"
+      }
+    },
+    {
+      "id": "mgignoux--lean4-gl-coalgebras",
+      "name": "GL coalgebras",
+      "domain": "Logic",
+      "repo": "mgignoux/lean4-gl-coalgebras",
+      "branch": "main",
+      "site": null,
+      "description": "Coalgebraic proof formalization of interpolation for provability logic.",
+      "head": "1faed382f0c4d2b6656801a595b9dd2a4b0c2ea6",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1031281072",
+        "githubNodeId": "R_kgDOPXgZsA",
+        "githubApi": "https://api.github.com/repos/mgignoux/lean4-gl-coalgebras",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-06-29T20:14:54Z"
+      },
+      "sources": {
+        "readme": "https://github.com/mgignoux/lean4-gl-coalgebras/blob/1faed382f0c4d2b6656801a595b9dd2a4b0c2ea6/README.md",
+        "readmeBlob": "9a32f161366dce51e90511f6171f13e3918fdf07",
+        "toolchain": "https://github.com/mgignoux/lean4-gl-coalgebras/blob/1faed382f0c4d2b6656801a595b9dd2a4b0c2ea6/lean-toolchain",
+        "toolchainBlob": "4c685fa085fa1c66103533e992fc82c014a12142",
+        "toolchainValue": "leanprover/lean4:v4.28.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOPXgZsA",
+        "sourceId": "R_kgDOPXgZsA",
+        "packageId": "mgignoux/GL",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/mgignoux/gl/metadata.json"
+      }
+    },
+    {
+      "id": "formalproofs--mdplib",
+      "name": "MDPLib",
+      "domain": "Decision theory",
+      "repo": "formalproofs/MDPLib",
+      "branch": "main",
+      "site": null,
+      "description": "Lean algorithms and theorems for finite Markov decision processes.",
+      "head": "e4173f245e459707f0feaf092c5589c5a4334c72",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1072627187",
+        "githubNodeId": "R_kgDOP-798w",
+        "githubApi": "https://api.github.com/repos/formalproofs/MDPLib",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-01T02:55:13Z"
+      },
+      "sources": {
+        "readme": "https://github.com/formalproofs/MDPLib/blob/e4173f245e459707f0feaf092c5589c5a4334c72/README.md",
+        "readmeBlob": "b9da5e7831e5c0f62238ad96aa8e2b2fabe188f3",
+        "toolchain": "https://github.com/formalproofs/MDPLib/blob/e4173f245e459707f0feaf092c5589c5a4334c72/lean-toolchain",
+        "toolchainBlob": "7dde2f2883827dbc3a1d8da5a7dcc13fc1be4413",
+        "toolchainValue": "leanprover/lean4:v4.37.0-rc1",
+        "githubReportedLicense": "Unlicense",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOP-798w",
+        "sourceId": "R_kgDOP-798w",
+        "packageId": "formalproofs/mdplib",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/formalproofs/mdplib/metadata.json"
+      }
+    },
+    {
+      "id": "thefundamentaltheor3m--sphere-packing-lean",
+      "name": "Sphere Packing in Lean",
+      "domain": "Discrete geometry",
+      "repo": "thefundamentaltheor3m/Sphere-Packing-Lean",
+      "branch": "main",
+      "site": null,
+      "description": "Formalization project for sphere packing.",
+      "head": "a7edea16ba530904519f8e143111e626703dae4a",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "764529766",
+        "githubNodeId": "R_kgDOLZHMZg",
+        "githubApi": "https://api.github.com/repos/thefundamentaltheor3m/Sphere-Packing-Lean",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-28T14:19:03Z"
+      },
+      "sources": {
+        "readme": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/blob/a7edea16ba530904519f8e143111e626703dae4a/README.md",
+        "readmeBlob": "efe29f761ea40f67434fb7b4921fa8fecf326a1c",
+        "toolchain": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/blob/a7edea16ba530904519f8e143111e626703dae4a/lean-toolchain",
+        "toolchainBlob": "27eb7cb9b55fe3ff08f63f01d77c471703db8820",
+        "toolchainValue": "leanprover/lean4:v4.37.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOLZHMZg",
+        "sourceId": "R_kgDOLZHMZg",
+        "packageId": "thefundamentaltheor3m/SpherePacking",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/thefundamentaltheor3m/spherepacking/metadata.json"
+      }
+    },
+    {
+      "id": "axiommath--mmp",
+      "name": "Minimal Model Program",
+      "domain": "Algebraic geometry",
+      "repo": "AxiomMath/MMP",
+      "branch": "main",
+      "site": null,
+      "description": "Formalization project on the minimal model program.",
+      "head": "53e5ba1a99cff54a19cae10b910942ef991710e2",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1460420852",
+        "githubNodeId": "R_kgDOVwxA9A",
+        "githubApi": "https://api.github.com/repos/AxiomMath/MMP",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-02T12:24:45Z"
+      },
+      "sources": {
+        "readme": "https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/README.md",
+        "readmeBlob": "fe187e4a0f317ecb1019fa22eff08efc3ea96f8b",
+        "toolchain": "https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/lean-toolchain",
+        "toolchainBlob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+        "toolchainValue": "leanprover/lean4:v4.36.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOVwxA9A",
+        "sourceId": "R_kgDOVwxA9A",
+        "packageId": "AxiomMath/MMP",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/axiommath/mmp/metadata.json"
+      }
+    },
+    {
+      "id": "axiommath--lattice-triangle",
+      "name": "Lattice triangle",
+      "domain": "Discrete geometry",
+      "repo": "AxiomMath/lattice-triangle",
+      "branch": "main",
+      "site": null,
+      "description": "Companion formalization for a paper on lattice triangles.",
+      "head": "102f7c7e511c65080ae26639c04af2d4c2571b4c",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1177848214",
+        "githubNodeId": "R_kgDORjSJlg",
+        "githubApi": "https://api.github.com/repos/AxiomMath/lattice-triangle",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-09-11T07:55:26Z"
+      },
+      "sources": {
+        "readme": "https://github.com/AxiomMath/lattice-triangle/blob/102f7c7e511c65080ae26639c04af2d4c2571b4c/README.md",
+        "readmeBlob": "31244473bfcfbe9b56266b8942e2a0705e08332f",
+        "toolchain": "https://github.com/AxiomMath/lattice-triangle/blob/102f7c7e511c65080ae26639c04af2d4c2571b4c/lean-toolchain",
+        "toolchainBlob": "b814d987e0c93cb99938be934d9b277778495ba1",
+        "toolchainValue": "leanprover/lean4:v4.34.0-rc2",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDORjSJlg",
+        "sourceId": "R_kgDORjSJlg",
+        "packageId": "AxiomMath/LatticeTriangle",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/axiommath/latticetriangle/metadata.json"
+      }
+    },
+    {
+      "id": "axiommath--parity-differential",
+      "name": "Parity differential",
+      "domain": "Algebraic geometry",
+      "repo": "AxiomMath/parity-differential",
+      "branch": "main",
+      "site": null,
+      "description": "Companion formalization on parity of differentials.",
+      "head": "2b7f353175cfded199801b845041b663ff67bad1",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1142852553",
+        "githubNodeId": "R_kgDORB6LyQ",
+        "githubApi": "https://api.github.com/repos/AxiomMath/parity-differential",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-09-11T07:55:01Z"
+      },
+      "sources": {
+        "readme": "https://github.com/AxiomMath/parity-differential/blob/2b7f353175cfded199801b845041b663ff67bad1/README.md",
+        "readmeBlob": "2e8e26906d0c04dd1cf1f95fae631cfcbbe4e39d",
+        "toolchain": "https://github.com/AxiomMath/parity-differential/blob/2b7f353175cfded199801b845041b663ff67bad1/lean-toolchain",
+        "toolchainBlob": "b814d987e0c93cb99938be934d9b277778495ba1",
+        "toolchainValue": "leanprover/lean4:v4.34.0-rc2",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDORB6LyQ",
+        "sourceId": "R_kgDORB6LyQ",
+        "packageId": "AxiomMath/ParityDifferential",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/axiommath/paritydifferential/metadata.json"
+      }
+    },
+    {
+      "id": "google-deepmind--formal-imo",
+      "name": "Formal IMO",
+      "domain": "Benchmark",
+      "repo": "google-deepmind/formal-imo",
+      "branch": "main",
+      "site": null,
+      "description": "Formal mathematical olympiad problem benchmark.",
+      "head": "a85d84b97c8e88a352c136b1e29c355139609bea",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1030481262",
+        "githubNodeId": "R_kgDOPWvlbg",
+        "githubApi": "https://api.github.com/repos/google-deepmind/formal-imo",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-04-23T14:15:57Z"
+      },
+      "sources": {
+        "readme": "https://github.com/google-deepmind/formal-imo/blob/a85d84b97c8e88a352c136b1e29c355139609bea/README.md",
+        "readmeBlob": "e9789862d028bad67bbce9676dac40eb98cb1437",
+        "toolchain": "https://github.com/google-deepmind/formal-imo/blob/a85d84b97c8e88a352c136b1e29c355139609bea/lean-toolchain",
+        "toolchainBlob": "5249182c0dd885dfd2c6fb87ed4b4113a2449a6c",
+        "toolchainValue": "leanprover/lean4:v4.27.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOPWvlbg",
+        "sourceId": "R_kgDOPWvlbg",
+        "packageId": "google-deepmind/imo",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/google-deepmind/imo/metadata.json"
+      }
+    },
+    {
+      "id": "lean-dojo--pdeatlas",
+      "name": "PDEAtlas",
+      "domain": "Analysis and PDE",
+      "repo": "lean-dojo/PDEAtlas",
+      "branch": "main",
+      "site": null,
+      "description": "Lean library and blueprint of partial differential equations.",
+      "head": "214af299c1321427e04441c92d96e1a242f38920",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1455734409",
+        "githubNodeId": "R_kgDOVsS-iQ",
+        "githubApi": "https://api.github.com/repos/lean-dojo/PDEAtlas",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-23T18:06:06Z"
+      },
+      "sources": {
+        "readme": "https://github.com/lean-dojo/PDEAtlas/blob/214af299c1321427e04441c92d96e1a242f38920/README.md",
+        "readmeBlob": "835576d02eaa6d47e38df35a6dfca68c2951220e",
+        "toolchain": "https://github.com/lean-dojo/PDEAtlas/blob/214af299c1321427e04441c92d96e1a242f38920/lean-toolchain",
+        "toolchainBlob": "27eb7cb9b55fe3ff08f63f01d77c471703db8820",
+        "toolchainValue": "leanprover/lean4:v4.37.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOVsS-iQ",
+        "sourceId": "R_kgDOVsS-iQ",
+        "packageId": "lean-dojo/PDEAtlas",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/lean-dojo/pdeatlas/metadata.json"
+      }
+    },
+    {
+      "id": "lean-mods--statsmllib",
+      "name": "StatsMLlib",
+      "domain": "Probability and statistics",
+      "repo": "Lean-MoDS/StatsMLlib",
+      "branch": "main",
+      "site": null,
+      "description": "Formal probability, statistics and machine learning theory library.",
+      "head": "edcd3104f1eaf6b2eba9d2fc7ecb0f09aa7f606f",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1315362620",
+        "githubNodeId": "R_kgDOTmbXPA",
+        "githubApi": "https://api.github.com/repos/Lean-MoDS/StatsMLlib",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-05T08:40:19Z"
+      },
+      "sources": {
+        "readme": "https://github.com/Lean-MoDS/StatsMLlib/blob/edcd3104f1eaf6b2eba9d2fc7ecb0f09aa7f606f/README.md",
+        "readmeBlob": "9303f337d48763b95e486551e5050af28ad43dda",
+        "toolchain": "https://github.com/Lean-MoDS/StatsMLlib/blob/edcd3104f1eaf6b2eba9d2fc7ecb0f09aa7f606f/lean-toolchain",
+        "toolchainBlob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "toolchainValue": "leanprover/lean4:v4.35.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOTmbXPA",
+        "sourceId": "R_kgDOTmbXPA",
+        "packageId": "Lean-MoDS/StatsMLlib",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/lean-mods/statsmllib/metadata.json"
+      }
+    },
+    {
+      "id": "leanprover-community--plausible",
+      "name": "Plausible",
+      "domain": "Proof tooling",
+      "repo": "leanprover-community/plausible",
+      "branch": "main",
+      "site": null,
+      "description": "Property-testing integration for Lean.",
+      "head": "727982a6e4429c9700b7922891dc1cc912858e55",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "877610518",
+        "githubNodeId": "R_kgDONE9GFg",
+        "githubApi": "https://api.github.com/repos/leanprover-community/plausible",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-19T12:52:14Z"
+      },
+      "sources": {
+        "readme": "https://github.com/leanprover-community/plausible/blob/727982a6e4429c9700b7922891dc1cc912858e55/README.md",
+        "readmeBlob": "10bdd17647a31b5f181abc562dd80a602ec43fcf",
+        "toolchain": "https://github.com/leanprover-community/plausible/blob/727982a6e4429c9700b7922891dc1cc912858e55/lean-toolchain",
+        "toolchainBlob": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+        "toolchainValue": "leanprover/lean4:v4.38.0-rc2",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDONE9GFg",
+        "sourceId": "R_kgDONE9GFg",
+        "packageId": "leanprover-community/plausible",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/leanprover-community/plausible/metadata.json"
+      }
+    },
+    {
+      "id": "leanprover--reference-manual",
+      "name": "Lean Language Reference",
+      "domain": "Reference",
+      "repo": "leanprover/reference-manual",
+      "branch": "main",
+      "site": null,
+      "description": "Versioned Lean reference with checked examples.",
+      "head": "c78ce786b0dfe8c10727f3c334c0b86aaa8e0f9f",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "822450976",
+        "githubNodeId": "R_kgDOMQWbIA",
+        "githubApi": "https://api.github.com/repos/leanprover/reference-manual",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-24T23:24:40Z"
+      },
+      "sources": {
+        "readme": "https://github.com/leanprover/reference-manual/blob/c78ce786b0dfe8c10727f3c334c0b86aaa8e0f9f/README.md",
+        "readmeBlob": "715d65d889ece2a766e47bf36d6b0aa773b33d47",
+        "toolchain": "https://github.com/leanprover/reference-manual/blob/c78ce786b0dfe8c10727f3c334c0b86aaa8e0f9f/lean-toolchain",
+        "toolchainBlob": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+        "toolchainValue": "leanprover/lean4:v4.38.0-rc2",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOMQWbIA",
+        "sourceId": "R_kgDOMQWbIA",
+        "packageId": "leanprover/verso-manual",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/leanprover/verso-manual/metadata.json"
+      }
+    },
+    {
+      "id": "leanprover--subverso",
+      "name": "SubVerso",
+      "domain": "Proof documentation tooling",
+      "repo": "leanprover/subverso",
+      "branch": "main",
+      "site": null,
+      "description": "Subprocess support for documentation across Lean versions.",
+      "head": "d2bedd2af4a6fed903c47d21c7fc86a86f930d3f",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "764638973",
+        "githubNodeId": "R_kgDOLZN2_Q",
+        "githubApi": "https://api.github.com/repos/leanprover/subverso",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-25T09:34:16Z"
+      },
+      "sources": {
+        "readme": "https://github.com/leanprover/subverso/blob/d2bedd2af4a6fed903c47d21c7fc86a86f930d3f/README.md",
+        "readmeBlob": "b70d4deadb64fd99e5136ab990fed8be372509a8",
+        "toolchain": "https://github.com/leanprover/subverso/blob/d2bedd2af4a6fed903c47d21c7fc86a86f930d3f/lean-toolchain",
+        "toolchainBlob": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+        "toolchainValue": "leanprover/lean4:v4.38.0-rc2",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOLZN2_Q",
+        "sourceId": "R_kgDOLZN2_Q",
+        "packageId": "leanprover/subverso",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/leanprover/subverso/metadata.json"
+      }
+    },
+    {
+      "id": "leanprover--sos",
+      "name": "SOS",
+      "domain": "Proof tooling",
+      "repo": "leanprover/sos",
+      "branch": "main",
+      "site": null,
+      "description": "Lean sum-of-squares arithmetic decision procedure.",
+      "head": "3e218819b96ed88d7dd53ea2021a5562368c7f16",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1232997943",
+        "githubNodeId": "R_kgDOSX4ONw",
+        "githubApi": "https://api.github.com/repos/leanprover/sos",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-24T06:28:58Z"
+      },
+      "sources": {
+        "readme": "https://github.com/leanprover/sos/blob/3e218819b96ed88d7dd53ea2021a5562368c7f16/README.md",
+        "readmeBlob": "d8e2bc87243ec2c3c0897739d3e66e87f5679930",
+        "toolchain": "https://github.com/leanprover/sos/blob/3e218819b96ed88d7dd53ea2021a5562368c7f16/lean-toolchain",
+        "toolchainBlob": "67dcc138cdeb6393eaef1a24819fec47ec4d0f91",
+        "toolchainValue": "leanprover/lean4:v4.37.1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOSX4ONw",
+        "sourceId": "R_kgDOSX4ONw",
+        "packageId": "leanprover/sos",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/leanprover/sos/metadata.json"
+      }
+    },
+    {
+      "id": "axiommath--fel-polynomial",
+      "name": "Fel polynomial",
+      "domain": "Commutative algebra",
+      "repo": "AxiomMath/fel-polynomial",
+      "branch": "main",
+      "site": null,
+      "description": "Companion formalization for a numerical semigroup syzygy conjecture.",
+      "head": "0d2b549fc6c999c22628b37d4c5fca05ab5baa8d",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1120303061",
+        "githubNodeId": "R_kgDOQsZ31Q",
+        "githubApi": "https://api.github.com/repos/AxiomMath/fel-polynomial",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-09-11T07:55:43Z"
+      },
+      "sources": {
+        "readme": "https://github.com/AxiomMath/fel-polynomial/blob/0d2b549fc6c999c22628b37d4c5fca05ab5baa8d/README.md",
+        "readmeBlob": "d05f4fece36543ef339a796e48d2b021c26c916f",
+        "toolchain": "https://github.com/AxiomMath/fel-polynomial/blob/0d2b549fc6c999c22628b37d4c5fca05ab5baa8d/lean-toolchain",
+        "toolchainBlob": "b814d987e0c93cb99938be934d9b277778495ba1",
+        "toolchainValue": "leanprover/lean4:v4.34.0-rc2",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOQsZ31Q",
+        "sourceId": "R_kgDOQsZ31Q",
+        "packageId": "AxiomMath/FelConjecture",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/axiommath/felconjecture/metadata.json"
+      }
+    },
+    {
+      "id": "amellendijk--lean-bombieri-vinogradov",
+      "name": "Bombieri–Vinogradov",
+      "domain": "Number theory",
+      "repo": "amellendijk/lean-bombieri-vinogradov",
+      "branch": "main",
+      "site": null,
+      "description": "Blueprint and Lean formalization project for Bombieri–Vinogradov.",
+      "head": "b1b0904cdaf0ddf03e410c86ae4bebdb0eace131",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1092520002",
+        "githubNodeId": "R_kgDOQR6IQg",
+        "githubApi": "https://api.github.com/repos/amellendijk/lean-bombieri-vinogradov",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-03T18:27:55Z"
+      },
+      "sources": {
+        "readme": "https://github.com/amellendijk/lean-bombieri-vinogradov/blob/b1b0904cdaf0ddf03e410c86ae4bebdb0eace131/README.md",
+        "readmeBlob": "77f2879f454889f203e038b54a63bf574aeb403f",
+        "toolchain": "https://github.com/amellendijk/lean-bombieri-vinogradov/blob/b1b0904cdaf0ddf03e410c86ae4bebdb0eace131/lean-toolchain",
+        "toolchainBlob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "toolchainValue": "leanprover/lean4:v4.35.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOQR6IQg",
+        "sourceId": "R_kgDOQR6IQg",
+        "packageId": "amellendijk/BV",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/amellendijk/bv/metadata.json"
+      }
+    },
+    {
+      "id": "hargonix--leanwuzla",
+      "name": "Leanwuzla",
+      "domain": "Proof tooling",
+      "repo": "hargoniX/Leanwuzla",
+      "branch": "main",
+      "site": null,
+      "description": "Bitwuzla solver frontend for Lean.",
+      "head": "b752f8b2f8f420aa95a106cc57dd5ea8e9794ab9",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "862221635",
+        "githubNodeId": "R_kgDOM2R1Qw",
+        "githubApi": "https://api.github.com/repos/hargoniX/Leanwuzla",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-10-19T07:42:12Z"
+      },
+      "sources": {
+        "readme": "https://github.com/hargoniX/Leanwuzla/blob/b752f8b2f8f420aa95a106cc57dd5ea8e9794ab9/README.md",
+        "readmeBlob": "a87fcbaa74971b4dddb360d7801e2de0f3a51655",
+        "toolchain": "https://github.com/hargoniX/Leanwuzla/blob/b752f8b2f8f420aa95a106cc57dd5ea8e9794ab9/lean-toolchain",
+        "toolchainBlob": "67763fde6d2f6274431260e9478cd179118dffaf",
+        "toolchainValue": "nightly-2026-10-17",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOM2R1Qw",
+        "sourceId": "R_kgDOM2R1Qw",
+        "packageId": "hargoniX/leanwuzla",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/hargonix/leanwuzla/metadata.json"
+      }
+    },
+    {
+      "id": "opencompl--fp-lean",
+      "name": "FP Lean",
+      "domain": "Formal verification",
+      "repo": "opencompl/fp-lean",
+      "branch": "main",
+      "site": null,
+      "description": "Lean bitblasting library for floating-point arithmetic.",
+      "head": "bf6fa4c4e981e9a18052517370f66699f2261cf4",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "924773462",
+        "githubNodeId": "R_kgDONx7sVg",
+        "githubApi": "https://api.github.com/repos/opencompl/fp-lean",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-04T21:05:23Z"
+      },
+      "sources": {
+        "readme": "https://github.com/opencompl/fp-lean/blob/bf6fa4c4e981e9a18052517370f66699f2261cf4/README.md",
+        "readmeBlob": "e6df26f812e3d6e61ed6212c13e7e92dd9165321",
+        "toolchain": "https://github.com/opencompl/fp-lean/blob/bf6fa4c4e981e9a18052517370f66699f2261cf4/lean-toolchain",
+        "toolchainBlob": "e261b9483d5d586e56d607778420d404e18002e2",
+        "toolchainValue": "leanprover/lean4:nightly-2026-06-30",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDONx7sVg",
+        "sourceId": "R_kgDONx7sVg",
+        "packageId": "opencompl/fp-lean",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/opencompl/fp-lean/metadata.json"
+      }
+    },
+    {
+      "id": "axiommath--stacks",
+      "name": "Stacks in Lean",
+      "domain": "Algebraic geometry",
+      "repo": "AxiomMath/Stacks",
+      "branch": "main",
+      "site": null,
+      "description": "Lean formalization project for the Stacks Project.",
+      "head": "d759079eeb1f37f8ae49e7c725b6b6838ac64a9e",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1445183526",
+        "githubNodeId": "R_kgDOViPAJg",
+        "githubApi": "https://api.github.com/repos/AxiomMath/Stacks",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-16T21:15:49Z"
+      },
+      "sources": {
+        "readme": "https://github.com/AxiomMath/Stacks/blob/d759079eeb1f37f8ae49e7c725b6b6838ac64a9e/README.md",
+        "readmeBlob": "20d0cfa98747a2bf3c831e2487cd6a4aa89759f7",
+        "toolchain": "https://github.com/AxiomMath/Stacks/blob/d759079eeb1f37f8ae49e7c725b6b6838ac64a9e/lean-toolchain",
+        "toolchainBlob": "27eb7cb9b55fe3ff08f63f01d77c471703db8820",
+        "toolchainValue": "leanprover/lean4:v4.37.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOViPAJg",
+        "sourceId": "R_kgDOViPAJg",
+        "packageId": "AxiomMath/Stacks",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/axiommath/stacks/metadata.json"
+      }
+    },
+    {
+      "id": "yaeldillies--gibbs-measure",
+      "name": "Gibbs Measure",
+      "domain": "Probability",
+      "repo": "YaelDillies/gibbs-measure",
+      "branch": "main",
+      "site": null,
+      "description": "Gibbs measure formalization project.",
+      "head": "8543dfaa222304a9e7f33601a587ccb46da225bc",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "801438661",
+        "githubNodeId": "R_kgDOL8T7xQ",
+        "githubApi": "https://api.github.com/repos/YaelDillies/gibbs-measure",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-20T13:29:09Z"
+      },
+      "sources": {
+        "readme": "https://github.com/YaelDillies/gibbs-measure/blob/8543dfaa222304a9e7f33601a587ccb46da225bc/README.md",
+        "readmeBlob": "ffcb2edd89ac099454e5165c12fa2c63e5cd414f",
+        "toolchain": "https://github.com/YaelDillies/gibbs-measure/blob/8543dfaa222304a9e7f33601a587ccb46da225bc/lean-toolchain",
+        "toolchainBlob": "7dde2f2883827dbc3a1d8da5a7dcc13fc1be4413",
+        "toolchainValue": "leanprover/lean4:v4.37.0-rc1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOL8T7xQ",
+        "sourceId": "R_kgDOL8T7xQ",
+        "packageId": "YaelDillies/GibbsMeasure",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/yaeldillies/gibbsmeasure/metadata.json"
+      }
+    },
+    {
+      "id": "b-mehta--primecert",
+      "name": "PrimeCert",
+      "domain": "Proof tooling",
+      "repo": "b-mehta/PrimeCert",
+      "branch": "master",
+      "site": null,
+      "description": "Kernel-checkable primality certificate generation.",
+      "head": "347146fc4086cc40987abbcb0f286d6d036154ca",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1076457766",
+        "githubNodeId": "R_kgDOQClxJg",
+        "githubApi": "https://api.github.com/repos/b-mehta/PrimeCert",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "master",
+        "pushedAt": "2026-12-18T20:55:07Z"
+      },
+      "sources": {
+        "readme": "https://github.com/b-mehta/PrimeCert/blob/347146fc4086cc40987abbcb0f286d6d036154ca/README.md",
+        "readmeBlob": "be97b52eefc0c9bb97e510baf60744ccbc2d0b59",
+        "toolchain": "https://github.com/b-mehta/PrimeCert/blob/347146fc4086cc40987abbcb0f286d6d036154ca/lean-toolchain",
+        "toolchainBlob": "fbbae7baf124259b957f99e7d105bf33df2337fa",
+        "toolchainValue": "leanprover/lean4:v4.37.0",
+        "githubReportedLicense": "MIT",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOQClxJg",
+        "sourceId": "R_kgDOQClxJg",
+        "packageId": "b-mehta/PrimeCert",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/b-mehta/primecert/metadata.json"
+      }
+    },
+    {
+      "id": "knowsys--certifyingdatalog",
+      "name": "Certifying Datalog",
+      "domain": "Formal verification",
+      "repo": "knowsys/CertifyingDatalog",
+      "branch": "main",
+      "site": null,
+      "description": "Lean proof checker for Datalog proof trees and DAGs.",
+      "head": "b82a6c0d7f7a62a65f74cc46bd43141acb8af8df",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "699559612",
+        "githubNodeId": "R_kgDOKbJuvA",
+        "githubApi": "https://api.github.com/repos/knowsys/CertifyingDatalog",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-17T08:16:26Z"
+      },
+      "sources": {
+        "readme": "https://github.com/knowsys/CertifyingDatalog/blob/b82a6c0d7f7a62a65f74cc46bd43141acb8af8df/README.md",
+        "readmeBlob": "476a9fad95964e960b6c59ae948abcb80aa70a16",
+        "toolchain": "https://github.com/knowsys/CertifyingDatalog/blob/b82a6c0d7f7a62a65f74cc46bd43141acb8af8df/lean-toolchain",
+        "toolchainBlob": "fbbae7baf124259b957f99e7d105bf33df2337fa",
+        "toolchainValue": "leanprover/lean4:v4.37.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOKbJuvA",
+        "sourceId": "R_kgDOKbJuvA",
+        "packageId": "knowsys/certifyingDatalog",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/knowsys/certifyingdatalog/metadata.json"
+      }
+    },
+    {
+      "id": "vca-epfl--graphiti",
+      "name": "Graphiti",
+      "domain": "Formal verification",
+      "repo": "VCA-EPFL/graphiti",
+      "branch": "main",
+      "site": null,
+      "description": "Dataflow-circuit graph rewriting verification project.",
+      "head": "6fde142e1ded3b7ff214f1ecaa816b140e4ecb9a",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "819343088",
+        "githubNodeId": "R_kgDOMNYu8A",
+        "githubApi": "https://api.github.com/repos/VCA-EPFL/graphiti",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-23T01:02:29Z"
+      },
+      "sources": {
+        "readme": "https://github.com/VCA-EPFL/graphiti/blob/6fde142e1ded3b7ff214f1ecaa816b140e4ecb9a/README.md",
+        "readmeBlob": "ca3d3aabd018e463298fecaf8d4a33140aa603d2",
+        "toolchain": "https://github.com/VCA-EPFL/graphiti/blob/6fde142e1ded3b7ff214f1ecaa816b140e4ecb9a/lean-toolchain",
+        "toolchainBlob": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+        "toolchainValue": "leanprover/lean4:v4.34.1",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOMNYu8A",
+        "sourceId": "R_kgDOMNYu8A",
+        "packageId": "VCA-EPFL/graphiti",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/vca-epfl/graphiti/metadata.json"
+      }
+    },
+    {
+      "id": "nethermindeth--certiplonk",
+      "name": "CertiPlonk",
+      "domain": "Formal verification",
+      "repo": "NethermindEth/CertiPlonk",
+      "branch": "main",
+      "site": null,
+      "description": "Framework for formal verification of proof-system constraint systems.",
+      "head": "3f04c97b67e2c42e6dbf0b38df8fa61977d3ae0d",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1062844555",
+        "githubNodeId": "R_kgDOP1m4iw",
+        "githubApi": "https://api.github.com/repos/NethermindEth/CertiPlonk",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-01-21T01:01:46Z"
+      },
+      "sources": {
+        "readme": "https://github.com/NethermindEth/CertiPlonk/blob/3f04c97b67e2c42e6dbf0b38df8fa61977d3ae0d/README.md",
+        "readmeBlob": "a9da1360cc094de3ad9aba3be3cd7d4efa15a811",
+        "toolchain": "https://github.com/NethermindEth/CertiPlonk/blob/3f04c97b67e2c42e6dbf0b38df8fa61977d3ae0d/lean-toolchain",
+        "toolchainBlob": "27770b571a3d2181cd6a321664e624cc0cc27e8d",
+        "toolchainValue": "leanprover/lean4:v4.23.0-rc2",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "promote-existing-record",
+        "discoveryId": "reservoir--R_kgDOP1m4iw",
+        "sourceId": "R_kgDOP1m4iw",
+        "packageId": "NethermindEth/plonky3-example",
+        "registrySource": "https://github.com/leanprover/reservoir-index/blob/393f50de41fe5562a3c5b6bfab4d05c781e0c0cd/nethermindeth/plonky3-example/metadata.json"
+      }
+    },
+    {
+      "id": "cslib-community--cslib-frontier",
+      "name": "CSLib Frontier",
+      "domain": "Computer science",
+      "repo": "cslib-community/cslib-frontier",
+      "branch": "main",
+      "site": null,
+      "description": "Lean computer science results building on CSLib.",
+      "head": "c3fa80e5d93cbca41c9e22ac8c89fd80acc96873",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1420662136",
+        "githubNodeId": "R_kgDOVK2VeA",
+        "githubApi": "https://api.github.com/repos/cslib-community/cslib-frontier",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-29T02:26:19Z"
+      },
+      "sources": {
+        "readme": "https://github.com/cslib-community/cslib-frontier/blob/c3fa80e5d93cbca41c9e22ac8c89fd80acc96873/README.md",
+        "readmeBlob": "9d1187265a616d588bb4a4c70b88581244f5f1de",
+        "toolchain": "https://github.com/cslib-community/cslib-frontier/blob/c3fa80e5d93cbca41c9e22ac8c89fd80acc96873/lean-toolchain",
+        "toolchainBlob": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+        "toolchainValue": "leanprover/lean4:v4.38.0-rc2",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "new-canonical-repository",
+        "source": "https://github.com/cslib-community/cslib-frontier"
+      }
+    },
+    {
+      "id": "leanmachinelearning--numeric",
+      "name": "Numeric",
+      "domain": "Scientific computing",
+      "repo": "LeanMachineLearning/Numeric",
+      "branch": "main",
+      "site": null,
+      "description": "Lean n-dimensional numerical array operations with mathematical specifications.",
+      "head": "887ec329b4a60a8b662d21dce8b2b8019b045d2a",
+      "status": "metadata-verified-not-crawled",
+      "role": "primary",
+      "scope": "Staged public repository; no PR history crawl, proof audit or leaderboard score.",
+      "links": [],
+      "identity": {
+        "githubRepositoryId": "1497741753",
+        "githubNodeId": "R_kgDOWUW5uQ",
+        "githubApi": "https://api.github.com/repos/LeanMachineLearning/Numeric",
+        "public": true,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-20T08:15:02Z"
+      },
+      "sources": {
+        "readme": "https://github.com/LeanMachineLearning/Numeric/blob/887ec329b4a60a8b662d21dce8b2b8019b045d2a/README.md",
+        "readmeBlob": "8fb2a13740176f59a59f1623e72499d5fa5e1713",
+        "toolchain": "https://github.com/LeanMachineLearning/Numeric/blob/887ec329b4a60a8b662d21dce8b2b8019b045d2a/lean-toolchain",
+        "toolchainBlob": "27eb7cb9b55fe3ff08f63f01d77c471703db8820",
+        "toolchainValue": "leanprover/lean4:v4.37.0",
+        "githubReportedLicense": "Apache-2.0",
+        "licenseIndependentlyAudited": false
+      },
+      "discovery": {
+        "disposition": "new-canonical-repository",
+        "source": "https://github.com/LeanMachineLearning/Numeric"
+      }
+    }
+  ]
+}
