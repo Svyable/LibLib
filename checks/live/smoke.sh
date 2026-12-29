@@ -8,6 +8,7 @@ cd "$tmp"
 python3 "$dir/build.py"
 lean -DwarningAsError=true -c Reader.c Reader.lean
 leanc -O1 -o reader Reader.c
+con-ron --verified --jobs=1 test.ndjson
 python3 "$dir/plan.py" test.ndjson
 ./reader test.ndjson
 ./reader test.ndjson test.ndjson.flags

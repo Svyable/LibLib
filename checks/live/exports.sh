@@ -17,6 +17,7 @@ fetch ForMathlib/Combinatorics/SymmDiffClosed 33827d45ee333493a625a8ea9fbba4c947
   echo 'import Mathlib.Data.Finset.SymmDiff'
   echo 'import Mathlib.Data.Finset.Card'
   echo 'import Mathlib.Data.Finset.Powerset'
+  echo "private theorem two_pos : 0 < (2 : Nat) := by decide"
   sed -n '5,23p' ForMathlib/Combinatorics/SymmDiffClosed.lean
 } > Cube.lean
 for file in Cube ForMathlib/Algebra/ProdZpow ForMathlib/Combinatorics/Relabelling; do
