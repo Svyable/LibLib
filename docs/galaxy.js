@@ -154,7 +154,29 @@ function historySelection(history,stamp,observedAt,key,period,expected){
  if(sum+item.undated!==expected)return {error:"History does not reconcile with dated and undated counts."};
  return {points,total:expected,dated:sum,undated:item.undated};
 }
-const api={historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
+function resolveHistoryRoute(search,reg,summary){
+ const q=new URLSearchParams(search),keys=["author","library","repo"],chosen=keys.filter(k=>q.has(k));
+ if(!chosen.length)return {none:true};
+ if(chosen.length!==1||[...keys,"role","period"].some(k=>q.getAll(k).length>1))return {error:"Ambiguous contribution history link."};
+ const kind=chosen[0],value=q.get(kind),period=q.get("period")||"all";let role=q.get("role")||"primary";
+ if(!["all","2027","30","90"].includes(period)||!["primary","fork"].includes(role)||!value||value.length>200)return {error:"Invalid contribution history link."};
+ if(kind==="author"){
+  const canonical=/^(?:id:[1-9]\d*|login:[A-Za-z0-9-]{1,39}(?:\[bot\])?)$/i.test(value),matches=arr(summary?.users).filter(u=>str(u.actorKey)&&(canonical?u.actorKey.toLowerCase()===value.toLowerCase():str(u.actor).toLowerCase()===value.toLowerCase()));
+  if(matches.length!==1)return {error:matches.length?"Ambiguous contributor login; use the stable author key.":"Contributor identity not found in the current snapshot."};
+  const u=matches[0];return {library:false,id:u.actorKey,name:u.actor,role,period};
+ }
+ const lower=value.toLowerCase(),matches=[...reg.values()].filter(l=>kind==="library"?l.id.toLowerCase()===lower:[l.repo,repoLink(l),...arr(l.identityAliases).map(a=>a.repo)].some(s=>repositorySlug(s)===repositorySlug(value)));
+ if(matches.length!==1)return {error:matches.length?"Ambiguous repository identity.":"Repository not found in the directory."};
+ const l=matches[0];if(l.catalogStatus!=="tracked")return {error:"Discovery-only repository: no tracked contribution history."};
+ const actualRole=roleOf(l);if(q.has("role")&&role!==actualRole)return {error:"Repository belongs to the other leaderboard role."};
+ return {library:true,id:l.id,name:l.name,role:actualRole,period};
+}
+function historyURL(href,route){
+ const u=new URL(href);for(const k of ["author","library","repo","role","period"])u.searchParams.delete(k);
+ if(route){u.searchParams.set(route.library?"library":"author",route.id);u.searchParams.set("role",route.role);u.searchParams.set("period",route.period);u.hash="leaderboards";}
+ return u.href;
+}
+const api={resolveHistoryRoute,historyURL,historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(!root.document)return;
 const $=id=>document.getElementById(id), el=(tag,t,cls)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e;};
 const link=(label,url)=>{const u=safeURL(url)||(/^[\w.-]+\/[\w.-]+$/.test(str(url))?safeURL("https://github.com/"+url):null);if(!u)return el("span",label);const a=el("a",label);a.href=u;return a};
@@ -222,7 +244,7 @@ function drawGalaxy(){
  text("mapcount",ls.length+" stars · "+es.length+" links");text("filterStatus",all.length+" matching repositories of "+registry.size+" · map shows "+ls.length+" tracked/selected stars (at most 50).");const p=pageRows(all,cardPage);cardPage=p.page;
  const cards=p.rows.map(l=>{const a=el("article",null,selection===l.id?"active":""),b=el("button",l.name);b.addEventListener("click",()=>{select(l.id);$(view==="network"?"detail":"catalogDetail").scrollIntoView({block:"nearest",behavior:"instant"})});a.append(el("span",l.catalogStatus==="discovered"?l.sourceLabel+" · not crawled":l.role==="fork"?"Fork · local history":l.domain||"Unclassified","badge"),el("h3").appendChild(b).parentElement,el("p",l.description||"Description unavailable"),el("p",repoOwner(l)+" · "+coverageOf(l,data.coverage)),link("Repository ↗",repoLink(l)));return a});if(view==="directory"&&p.rows.length){const wrap=el("div",null,"tablewrap directory"),t=el("table"),h=el("thead"),r=el("tr"),body=el("tbody");for(const k of ["Repository","Owner","Role","Domain","Coverage","Observed merges"])r.append(el("th",k));h.append(r);for(const l of p.rows){const tr=el("tr"),button=el("button",l.name);button.addEventListener("click",()=>select(l.id));const td=el("td");td.append(button,link(" ↗",repoLink(l)));tr.append(td,el("td",repoOwner(l)),el("td",roleOf(l)),el("td",l.domain||"—"),el("td",coverageOf(l,data.coverage)),el("td",observedCount(l.id,data.coverage,mergeCounts)==null?"—":String(observedCount(l.id,data.coverage,mergeCounts))+(coverageOf(l,data.coverage)==="partial"?"+":"")));body.append(tr)}t.append(h,body);wrap.append(t);replace("cards",wrap)}else replace("cards",...(cards.length?cards:[el("p","No matching entries.","empty")]));paginate($("cardPages"),p,n=>{cardPage=n;drawGalaxy();$("cardPages").scrollIntoView({block:"nearest"})});details(selection);
 }
-let historyCache=null,chartRequest=0,chartTrigger=null;
+let historyCache=null,chartRequest=0,chartTrigger=null,routeRequest=0,routeBooted=false,closingFromPop=false;
 const formatNum=n=>new Intl.NumberFormat().format(n);
 const svgEl=(tag,attrs={},value=null)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(value!==null)n.textContent=value;return n};
 function plotHistory(points,lines){
@@ -237,9 +259,10 @@ function plotHistory(points,lines){
  svg.append(svgEl("text",{x:62,y:264,fill:"#a8bbd1","font-size":12},points[0][0]),svgEl("text",{x:678,y:264,"text-anchor":"end",fill:"#a8bbd1","font-size":12},points.at(-1)[0]),svgEl("text",{x:678,y:18,"text-anchor":"end",fill:"#62e6ea","font-size":17,"font-weight":700},formatNum(peak)));
  return svg;
 }
-function historyDialog(row,library,trigger){
+function historyDialog(row,library,trigger,fromRoute=false){
  const role=$("boardRole").value,period=$("period").value,source=rawLoaded?data:summary,request=++chartRequest,d=$("historyDialog"),host=$("historyContent");
- chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();
+ const href=historyURL(location.href,{library,id:row.id,role,period});if(href!==location.href){if(fromRoute)history.replaceState(history.state,'',href);else history.pushState({...history.state,liblibChart:true},'',href)}$("historyShare").href=href;$("historyShare").hidden=false;$("historyCopy").hidden=false;text("historyCopy","Copy link");
+ closingFromPop=false;chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();
  (async()=>{try{
   if(!historyCache||historyCache.historyStamp!==source?.historyStamp){const r=await fetch("./history.json");if(!r.ok)throw Error("Unavailable");historyCache=await r.json()}
   if(request!==chartRequest||!d.open)return;
@@ -256,7 +279,27 @@ function historyDialog(row,library,trigger){
  }catch{if(request===chartRequest&&d.open)host.replaceChildren(el("p","Contribution history is unavailable. Missing data is not zero activity.","empty"))}})();
 }
 $("historyClose").addEventListener("click",()=>$("historyDialog").close());
-$("historyDialog").addEventListener("close",()=>{if($("historyDialog").open)return;chartRequest++;if(chartTrigger?.isConnected&&(document.activeElement===document.body||$("historyDialog").contains(document.activeElement)))chartTrigger.focus();chartTrigger=null;});
+$("historyDialog").addEventListener("close",()=>{if($("historyDialog").open)return;chartRequest++;routeRequest++;if(!closingFromPop){history.replaceState(history.state,"",historyURL(location.href,null))}closingFromPop=false;if(chartTrigger?.isConnected&&(document.activeElement===document.body||$("historyDialog").contains(document.activeElement)))chartTrigger.focus();chartTrigger=null;});
+
+$("historyCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("historyShare").href);text("historyCopy","Copied")}catch{text("historyCopy","Use share link")}});
+function routeError(message){
+ chartRequest++;chartTrigger=null;text("historyTitle","Contribution history");text("historySubtitle","Link unavailable");$("historyShare").hidden=true;$("historyCopy").hidden=true;$("historyContent").replaceChildren(el("p",message,"empty"));if(!$("historyDialog").open)$("historyDialog").showModal();$("historyClose").focus();
+}
+async function openRoute(){
+ const token=++routeRequest,r=resolveHistoryRoute(location.search,registry,summary);
+ if(r.none){if($("historyDialog").open){closingFromPop=true;$("historyDialog").close()}return}
+ if(r.error){routeError(r.error);return}
+ $("boardRole").value=r.role;$("period").value=r.period;$("metric").value="merge";
+ if(r.period!=="all"&&!rawLoaded){await loadRaw();if(token!==routeRequest)return;if(!rawLoaded){routeError("Full receipts unavailable for this range.");return}}
+ drawBoards();
+ let merge;
+ if(rawLoaded){const scoped=counts(scopedEvidence(data,r.role),r.period,"merge");const row=(r.library?scoped.libraries:scoped.users).find(u=>u.id===r.id);merge=row?.merge??(r.library?undefined:0)}
+ else if(r.library){merge=arr(summary?.libraries).find(u=>u.library===r.id)?.count}
+ else{const u=arr(summary?.users).find(u=>u.actorKey===r.id);merge=r.role==="fork"?u?.forkCount:u?.primaryCount}
+ if(!Number.isSafeInteger(merge)){routeError("Leaderboard row is unavailable for this exact snapshot.");return}
+ historyDialog({id:r.id,name:r.name,merge},r.library,null,true);
+}
+window.addEventListener("popstate",()=>{if(routeBooted)openRoute()});
 
 function drawBoards(){
  const metric=$("metric").value,period=$("period").value,q=$("evidenceSearch").value.toLowerCase(),role=$("boardRole").value,scoped=scopedEvidence(data,role);const forks=[...data.libs.values()].some(l=>roleOf(l)==="fork");let result=counts(scoped,period,metric);text("lineageNote",role==="fork"?"Fork-local merge history. Default-branch and other-branch landings are shown separately where evidence exists.":"Primary repositories only. Merge count is activity, not scientific acceptance.");
@@ -289,7 +332,7 @@ async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();
  text("libCount",good[0]&&discoveryLoaded?registry.size:"—");renderCoverage(good[1]);text("lineageStatus",good[0]?[...registry.values()].filter(l=>roleOf(l)==="primary").length+" primary · "+[...registry.values()].filter(l=>roleOf(l)==="fork").length+" registered forks · "+[...registry.values()].filter(l=>roleOf(l)==="discovered").length+" discovery-only"+(!discoveryLoaded?" (partial discovery feeds)":""): "Lineage not loaded");text("reuseCount",good[0]&&good[1]?(summary?.totals?.records??"—"):"—");text("peopleCount",good[0]&&good[1]?(summary?.totals?.users??"—"):"—");
  text("dataStatus",good[0]&&good[1]?"Observed "+(data.observedAt||"date unavailable")+" · "+"coverage status counts shown above; observed merged PRs are not a completeness claim"+discoveryFeeds.map((d,i)=>good[i+2]?"":" · "+d.label+" discovery unavailable").join("")+(!good[overlayIndex]?" · Identity observations unavailable":""):"Some public data could not be loaded. Missing data is not zero activity; open JSON links or retry online.");
  text("scope",(data.scope||"Coverage is limited to indexed records.")+" Absence of a receipt does not establish absence of activity.");
- options("domain",[...registry.values()].map(l=>l.domain));options("kind",edges().map(e=>e.kind));if([...$("kind").options].some(o=>o.value==="direct Lake dependency"))$("kind").value="direct Lake dependency";drawGalaxy();drawBoards();
+ options("domain",[...registry.values()].map(l=>l.domain));options("kind",edges().map(e=>e.kind));if([...$("kind").options].some(o=>o.value==="direct Lake dependency"))$("kind").value="direct Lake dependency";drawGalaxy();drawBoards();routeBooted=true;await openRoute();
 }
 for(const id of ["search","domain","kind","catalogStatus","ownerFilter","coverageFilter","catalogSort","catalogView"])$(id).addEventListener("input",()=>{cardPage=0;drawGalaxy()});
 for(const id of ["metric","period","evidenceSearch","pending","boardRole"])$(id).addEventListener("input",()=>{boardPages={library:0,user:0};if(!rawLoaded&&($("metric").value!=="merge"||$("period").value!=="all"||$("pending").checked))loadRaw();else drawBoards()});
