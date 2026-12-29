@@ -40,7 +40,7 @@ for pin in manifest['declarations']:
     assert (mod, name, pin['signatureSha256']) in entries
     assert pin['name'] not in seen
     seen.add(pin['name'])
-assert seen == expected_names and len(entries) == len(seen) == manifest['namedAudits'] == 25
+assert seen == expected_names and len(entries) == len(seen) == manifest['namedAudits'] == 38
 print(f"{len(seen)} exact declaration signatures at {revision}, including dependency pin")
 
 assert manifest['job'].startswith(manifest['verification'] + '/job/')
@@ -49,4 +49,4 @@ for axioms in manifest['axioms'].values():
     assert set(axioms) <= {'propext', 'Classical.choice', 'Quot.sound'}
 modules = list(dict.fromkeys(pin['module'] for pin in manifest['declarations']))
 assert manifest['replays'] == ['replaying ' + mod for mod in modules] + [
-    'replaying MathEconLibExamples.Decision.ExemplarPrivate with --fresh']
+    'replaying MathEconLibExamples.Decision.ExemplarOverlap with --fresh']

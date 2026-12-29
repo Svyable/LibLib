@@ -1,21 +1,22 @@
 {
   "repository": "Svyable/matheconlib",
-  "revision": "d37876326ca9b5c2621a6782eb97c4e8e6fbe2a2",
-  "tree": "38647a485a72531fca8bd850dd042e10716edfff",
+  "revision": "390e45bf946dae4c51833be3f706a4c8235e330f",
+  "tree": "a39995d7f72c7d6d9a6883ab79724648d65f3f2a",
   "submission": "https://github.com/matheconlib/matheconlib/pull/1988",
   "base": "2c0d693ea541630ad2179f0624014a202db31c18",
-  "verification": "https://github.com/Svyable/matheconlib/actions/runs/52596755851",
-  "verifierRevision": "3927471e0f82ce12e1bc23968ce385611eed19cc",
+  "verification": "https://github.com/Svyable/matheconlib/actions/runs/52600480191",
+  "verifierRevision": "d93c06092e940702bf3bc3c528700320a5b0d603",
   "sourceDate": "2026-12-29",
   "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
   "sources": {
     "MathEconLibExamples/Decision/ExemplarSharp.lean": "fb205a78c0aed8315cf47b1d1d7d1fc772918f2101cff164766e8283ad13eda7",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
-    "MathEconLibExamples.lean": "95ba71a48a98dee866d91d536c308413fe888068e39f66eab3bbf3f1562de524",
+    "MathEconLibExamples.lean": "f2a2c14b3432fa26181aac90b3e84799891819ad14d4ab285f55b33bf9591964",
     "MathEconLibExamples/Decision/Exemplar.lean": "399be093e2bfed9636f5903033b31c876bc97c4629ade5c37042e0af2f7d3e0d",
     "lake-manifest.json": "13c6a21db21494e3a6474f1fce9f2b2c440cf8fbe8d8612746829e1a5d03a232",
     "MathEconLibExamples/Decision/ExemplarPanel.lean": "30484084afe74569dab130df736bd003c53abd67e1957d70aff598016548f3ea",
-    "MathEconLibExamples/Decision/ExemplarPrivate.lean": "b0d5e0261d592a21ea8b7fbae4eb560aea43993082dd0642b95501e5fc066e10"
+    "MathEconLibExamples/Decision/ExemplarPrivate.lean": "b0d5e0261d592a21ea8b7fbae4eb560aea43993082dd0642b95501e5fc066e10",
+    "MathEconLibExamples/Decision/ExemplarOverlap.lean": "3822bb0cd6e67e92ecc6783c32ec47a9980311f69600b61b4007293a228ac77a"
   },
   "declarations": [
     {
@@ -167,17 +168,96 @@
       "name": "MathEconLib.Examples.Decision.Exemplar.hits_value",
       "signatureSha256": "6dc87585202cd31070f88797e0523661b8ea3818d99333675e4b292fa0ddfeaa",
       "start": 380
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_iff",
+      "signatureSha256": "9c87ea075552eb4019a199ff87e99bad4b8d412ccda5395bc6a94745f1b480e1",
+      "start": 41
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_score",
+      "signatureSha256": "5af417f8c9a9631e7d0da4470bbf080106966e86f3938382bb38fa9aa6f93807",
+      "start": 67
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_opposition",
+      "signatureSha256": "cc733e806497d776bdc6fdb8c24552f0f6edb2592c5f25cd16a4c7cf992c9599",
+      "start": 100
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_wins",
+      "signatureSha256": "8783917089ec9f2a975cee9698d2eeceba21128c0745e4fb866ada70f32d4cbc",
+      "start": 118
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_necessary",
+      "signatureSha256": "fa39df322ec48b5d97abfbd609eaa654006598474f0b38099c97ccedbe5c7ea7",
+      "start": 131
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.rival_ne",
+      "signatureSha256": "04895f5e258eca28a627f9366600436841d2735ffc20eca78a9ebd9498376e26",
+      "start": 193
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_feasible",
+      "signatureSha256": "1775e6583fcc7a2d3697e447d5bb582cce42fd344707ca9973ba91af4210e8b2",
+      "start": 204
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.score_term",
+      "signatureSha256": "192a4e87dba4949521d4dcf99af8739fef872c97782d0bc2c9a298ed5f86f207",
+      "start": 238
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.decisive_perfect",
+      "signatureSha256": "b8817ad4df2a9d5841cfd43dc1593ab1581c7d6ed356563456b76585e25630c2",
+      "start": 250
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.margin_slack",
+      "signatureSha256": "164fb33b2f2f23b536b305249542411c532c6276ec643705cf31be84f49be989",
+      "start": 258
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.decisive_sufficient",
+      "signatureSha256": "40d81ada9f343444c0adb55683f7783e952ea703502ad646220db0cf4cb56a04",
+      "start": 301
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_exact",
+      "signatureSha256": "e2bec65a329b5f763436b7fd3e9ebecc0d598956a62cc354ac48f5655d3b98a2",
+      "start": 416
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarOverlap",
+      "name": "MathEconLib.Examples.Decision.Exemplar.overlap_welfare",
+      "signatureSha256": "2ac2a390abaf8927cff45f93bf8a91d940ee90e505ae8a74ba790f340b88e515",
+      "start": 431
     }
   ],
-  "namedAudits": 25,
-  "job": "https://github.com/Svyable/matheconlib/actions/runs/52596755851/job/162752001950",
+  "namedAudits": 38,
+  "job": "https://github.com/Svyable/matheconlib/actions/runs/52600480191/job/162764781846",
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "replays": [
     "replaying MathEconLibExamples.Decision.Exemplar",
     "replaying MathEconLibExamples.Decision.ExemplarPanel",
     "replaying MathEconLibExamples.Decision.ExemplarSharp",
     "replaying MathEconLibExamples.Decision.ExemplarPrivate",
-    "replaying MathEconLibExamples.Decision.ExemplarPrivate with --fresh"
+    "replaying MathEconLibExamples.Decision.ExemplarOverlap",
+    "replaying MathEconLibExamples.Decision.ExemplarOverlap with --fresh"
   ],
   "axioms": {
     "MathEconLib.Examples.Decision.Exemplar.score_nonneg": [
@@ -301,6 +381,71 @@
       "Quot.sound"
     ],
     "MathEconLib.Examples.Decision.Exemplar.hits_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_opposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.rival_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.score_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.decisive_perfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.margin_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.decisive_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.overlap_welfare": [
       "propext",
       "Classical.choice",
       "Quot.sound"
