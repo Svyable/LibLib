@@ -57,8 +57,8 @@ trusted pinned source files, not a hostile-input parser or a streaming GLn tool.
 
 ## Measurements
 
-Two sequential passes (joint, left, right, right, left, joint), one job,
-verified con-ron. See [raw checker log](bench.log). Wall and CPU seconds are
+Four sequential passes in two runs (joint, left, right, right, left, joint), one job,
+verified con-ron. See [first log](bench.log) and [repeat](repeat.log). Wall and CPU seconds are
 sums within a plan, peak KiB is the maximum child RSS because checkers never
 overlap in a plan. Linux wait4, fresh lightweight launcher. No export or
 Python indexing cost included. Other work ran on this host.
@@ -69,13 +69,16 @@ Python indexing cost included. Other work ran on this host.
 |1|split|27.2371|19.4746|108088|
 |2|split|26.7847|19.2022|102676|
 |2|joint|17.7711|12.6942|98256|
+|3|joint|12.8836|10.4576|100308|
+|3|split|29.6808|21.4803|101764|
+|4|split|33.9420|21.7131|88580|
+|4|joint|10.1757|8.2477|88776|
 
 The joint export has 2,832 distinct declared names in 2,502 records.
 Left and right have 2,330 and 2,412 names, sharing 1,910.
 Expression counts are 116,303 and 137,244 against 152,222 joint.
 Thus 101,325 expressions repeat. In this graph model 137,244 is the
-minimum possible largest expression count for these roots. The reduction
-did not translate into a peak RSS win. Name/level retention and checker
+minimum possible largest expression count for these roots. Peak RSS was higher in three passes and 196 KiB lower in the fourth. Name/level retention and checker
 internals matter. No extrapolation to MIT.
 
 ## External calibration and limits
@@ -107,3 +110,5 @@ assigned names. These only certify assignment, never proofs or signatures.
   The missing experiment is to measure single-root closures on ABC first,
   then GLn, including generated proof obligations, and test checker capacity
   on the largest cones. The largest cone may already exceed capacity.
+
+See also the [semantic audit of genericTempered](Semantics.md).
