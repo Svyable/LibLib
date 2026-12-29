@@ -23,7 +23,7 @@ function counts(d,period="all",metric="merge"){
  const matched=d.records.filter(r=>{
   if(r.status!=="confirmed")return false;
   if(r.kind!=="merge"||period==="all")return true;
-  const date=Date.parse(r.mergedAt);return Number.isFinite(date)&&date>=start;
+  const date=Date.parse(r.mergedAt);return Number.isFinite(date)&&date>=start&&date<=now;
  });
  const byLib=new Map([...d.libs].map(([id,l])=>[id,{id,name:l.name,merge:0,native:0,canonical:0,defaultCount:0,otherBranchCount:0,unknownBaseCount:0,proof:0,review:0,reuse:0}]));
  const byUser=new Map();
@@ -147,10 +147,10 @@ function baseBucket(r,l){const base=str(r.baseRef),def=str(l.branch||l.defaultBr
 // The chart never silently substitutes a stale/mismatched snapshot or rank.
 function historySelection(history,stamp,observedAt,key,period,expected){
  if(history?.schemaVersion!==1||!stamp||history.historyStamp!==stamp||history.observedAt!==observedAt)return {error:"Contribution history is unavailable for this exact leaderboard snapshot."};
- const item=history.entries?.[key]?.[period]??{total:0,undated:0,points:[]};
+ const item=history.entries?.[key]?.[period];if(!item)return {error:"No history entry available for this exact scope and range."};
  if(!Number.isSafeInteger(expected)||item.total!==expected||!Number.isSafeInteger(item.undated)||item.undated<0||!Array.isArray(item.points))return {error:"History does not match the selected leaderboard count."};
- let sum=0,previous="",components=[0,0,0];const points=[];
- for(const p of item.points){if(!Array.isArray(p)||!/^\d{4}-\d{2}(?:-\d{2})?$/.test(p[0])||p[0]<=previous||!Number.isSafeInteger(p[1])||p[1]<=0)return {error:"Malformed history buckets."};if(p.length!==5||p.slice(2).some(n=>!Number.isSafeInteger(n)||n<0)||p.slice(2).reduce((a,b)=>a+b,0)!==p[1])return {error:"History components do not reconcile."};previous=p[0];sum+=p[1];components=p.slice(2).map((n,i)=>components[i]+n);points.push([p[0],sum,...components])}
+ let sum=0,previous="",components=[0,0,0,0,0];const points=[];
+ for(const p of item.points){if(!Array.isArray(p)||!/^\d{4}-\d{2}(?:-\d{2})?$/.test(p[0])||p[0]<=previous||!Number.isSafeInteger(p[1])||p[1]<=0)return {error:"Malformed history buckets."};if(p.length!==7||p.slice(2).some(n=>!Number.isSafeInteger(n)||n<0)||p.slice(2,5).reduce((a,b)=>a+b,0)!==p[1]||p[5]+p[6]!==p[1])return {error:"History components do not reconcile."};previous=p[0];sum+=p[1];components=p.slice(2).map((n,i)=>components[i]+n);points.push([p[0],sum,...components])}
  if(sum+item.undated!==expected)return {error:"History does not reconcile with dated and undated counts."};
  return {points,total:expected,dated:sum,undated:item.undated};
 }
@@ -225,14 +225,14 @@ function drawGalaxy(){
 let historyCache=null,chartRequest=0,chartTrigger=null;
 const formatNum=n=>new Intl.NumberFormat().format(n);
 const svgEl=(tag,attrs={},value=null)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(value!==null)n.textContent=value;return n};
-function plotHistory(points){
+function plotHistory(points,lines){
  const svg=svgEl("svg",{viewBox:"0 0 720 280",role:"img","aria-label":"Cumulative observed merged pull requests by date",class:"history-chart"});
  const vals=points.map(p=>Date.parse(p[0]+(p[0].length===7?"-01":"")+"T00:00:00Z")),min=vals[0],max=vals.at(-1),peak=points.at(-1)[1];
  const x=i=>min===max?678:62+616*(vals[i]-min)/(max-min),y=n=>238-202*n/Math.max(1,peak);
  for(let i=0;i<=4;i++){const n=Math.round(peak*i/4),yy=y(n);svg.append(svgEl("line",{x1:62,x2:678,y1:yy,y2:yy,stroke:"#263b52","stroke-width":1}),svgEl("text",{x:54,y:yy+4,"text-anchor":"end",fill:"#a8bbd1","font-size":12},formatNum(n)))}
  const pathFor=col=>{let line="M "+x(0)+" "+y(points[0][col]);for(let i=1;i<points.length;i++)line+=" H "+x(i)+" V "+y(points[i][col]);return line};const line=pathFor(1);
  const defs=svgEl("defs"),gradient=svgEl("linearGradient",{id:"historyFill",x1:"0",x2:"0",y1:"0",y2:"1"});gradient.append(svgEl("stop",{offset:"0%","stop-color":"#62e6ea","stop-opacity":".35"}),svgEl("stop",{offset:"100%","stop-color":"#62e6ea","stop-opacity":".02"}));defs.append(gradient);svg.append(defs);
- if(points.length>1)svg.append(svgEl("path",{d:line+" V 238 H "+x(0)+" Z",fill:"url(#historyFill)"}));for(const [col,color] of [[2,"#9cf7ac"],[3,"#eab7ff"],[4,"#ffce75"],[1,"#62e6ea"]])svg.append(svgEl("path",{d:pathFor(col),fill:"none",stroke:color,"stroke-width":col===1?3:2,"stroke-linejoin":"round","data-series":col,class:"history-line",pathLength:1}));
+ if(points.length>1)svg.append(svgEl("path",{d:line+" V 238 H "+x(0)+" Z",fill:"url(#historyFill)"}));for(const [col,label,color] of lines.slice().reverse()){svg.append(svgEl("path",{d:pathFor(col),fill:"none",stroke:color,"stroke-width":col===1?3:2,"stroke-linejoin":"round","data-series":col,class:"history-line",pathLength:1}));if(points.length===1)svg.append(svgEl("circle",{cx:x(0)-(col===1?0:(col%3+1)*7),cy:y(points[0][col]),r:4,fill:color,"data-series":col+"-point"}));}
  const endpoint=svgEl("circle",{cx:x(points.length-1),cy:y(peak),r:5,fill:"#fff",stroke:"#62e6ea","stroke-width":2});endpoint.append(svgEl("title",{},points.at(-1)[0]+": "+formatNum(peak)));svg.append(endpoint);
  svg.append(svgEl("text",{x:62,y:264,fill:"#a8bbd1","font-size":12},points[0][0]),svgEl("text",{x:678,y:264,"text-anchor":"end",fill:"#a8bbd1","font-size":12},points.at(-1)[0]),svgEl("text",{x:678,y:18,"text-anchor":"end",fill:"#62e6ea","font-size":17,"font-weight":700},formatNum(peak)));
  return svg;
@@ -248,13 +248,15 @@ function historyDialog(row,library,trigger){
   const stamp=el("p","Snapshot "+source.observedAt+" · "+(period==="30"||period==="90"?"UTC daily":"UTC monthly")+" buckets · "+(library?(data.coverage.get(row.id)?.status||"unknown")+" library coverage":"Observed across selected scope; coverage varies"),"status");
   const metrics=el("div",null,"history-metrics");for(const [label,value] of [["Dated merges",selection.dated],["Undated",selection.undated],["Leaderboard total",selection.total]]){const cell=el("div");cell.append(el("strong",formatNum(value)),el("span",label));metrics.append(cell)}
   host.replaceChildren(metrics,stamp,el("p","Cumulative observed confirmed merged PRs. Not stars, proof quality, or comprehensive historic activity. No invented pre-observation zero.","status"));
-  if(!selection.points.length){host.append(el("p","No dated merges in this snapshot and range.","empty"));return}
-  const plot=plotHistory(selection.points),legend=el("div",null,"history-legend");for(const [col,label,color] of [[1,"Total","#62e6ea"],[2,"Default branch","#9cf7ac"],[3,"Other branch","#eab7ff"],[4,"Unknown base","#ffce75"]]){const l=el("label"),input=el("input");input.type="checkbox";input.checked=true;input.addEventListener("change",()=>{for(const path of plot.querySelectorAll('[data-series="'+col+'"]'))path.style.visibility=input.checked?"visible":"hidden"});const swatch=el("span","●");swatch.style.color=color;l.append(input,swatch,label+" "+formatNum(selection.points.at(-1)[col]));legend.append(l)}host.append(legend,plot,el("p","Branch components partition dated total. Proof, review and reuse counts are not recorded by current ingestion; no additional score is assigned.","status"));const details=el("details"),heading=el("summary","View data table"),wrap=el("div",null,"tablewrap"),table=el("table"),thead=el("thead"),tr=el("tr"),tbody=el("tbody");tr.append(...["Date bucket","Total","Default branch","Other branch","Unknown base"].map(t=>el("th",t)));thead.append(tr);
+  if(!selection.points.length){host.append(el("p",selection.undated?"No dated merges; undated observed evidence is reported above.":library&&data.coverage.get(row.id)?.status!=="complete"?"No observations available for this library and range; coverage is incomplete.":"No observed receipts in this selected scope and range.","empty"));return}
+  const selector=el("select");selector.id="historyPartition";for(const [value,label] of [["branch","Branch destinations"],["evidence","Evidence path"]]){const op=el("option",label);op.value=value;selector.append(op)}const control=el("label","Chart components ");control.append(selector);const pane=el("div");host.append(control,pane);
+  function partition(){const lines=selector.value==="evidence"?[[1,"Total","#62e6ea"],[5,"Native merges","#9cf7ac"],[6,"Canonical history","#eab7ff"]]:[[1,"Total","#62e6ea"],[2,"Default branch","#9cf7ac"],[3,"Other branch","#eab7ff"],[4,"Unknown base","#ffce75"]];const plot=plotHistory(selection.points,lines),legend=el("div",null,"history-legend");for(const [col,label,color] of lines){const l=el("label"),input=el("input");input.type="checkbox";input.checked=true;input.addEventListener("change",()=>{for(const path of plot.querySelectorAll('[data-series="'+col+'"],[data-series="'+col+'-point"]'))path.style.visibility=input.checked?"visible":"hidden"});const swatch=el("span","●");swatch.style.color=color;l.append(input,swatch,label+" "+formatNum(selection.points.at(-1)[col]));legend.append(l)}pane.replaceChildren(legend,plot)}
+  selector.addEventListener("change",partition);partition();host.append(el("p","Each selected component partition sums to dated total; partitions overlap each other and are never added together. Proof, review and reuse are not recorded by current ingestion.","status"));const details=el("details"),heading=el("summary","View data table"),wrap=el("div",null,"tablewrap"),table=el("table"),thead=el("thead"),tr=el("tr"),tbody=el("tbody");tr.append(...["Date bucket","Total","Default branch","Other branch","Unknown base","Native merges","Canonical history"].map(t=>el("th",t)));thead.append(tr);
   for(const [date,...values] of selection.points){const row=el("tr");row.append(el("td",date),...values.map(n=>el("td",formatNum(n))));tbody.append(row)}table.append(thead,tbody);wrap.append(table);details.append(heading,wrap);host.append(details);
  }catch{if(request===chartRequest&&d.open)host.replaceChildren(el("p","Contribution history is unavailable. Missing data is not zero activity.","empty"))}})();
 }
 $("historyClose").addEventListener("click",()=>$("historyDialog").close());
-$("historyDialog").addEventListener("close",()=>{chartRequest++;if(chartTrigger?.isConnected)chartTrigger.focus();chartTrigger=null;});
+$("historyDialog").addEventListener("close",()=>{if($("historyDialog").open)return;chartRequest++;if(chartTrigger?.isConnected&&(document.activeElement===document.body||$("historyDialog").contains(document.activeElement)))chartTrigger.focus();chartTrigger=null;});
 
 function drawBoards(){
  const metric=$("metric").value,period=$("period").value,q=$("evidenceSearch").value.toLowerCase(),role=$("boardRole").value,scoped=scopedEvidence(data,role);const forks=[...data.libs.values()].some(l=>roleOf(l)==="fork");let result=counts(scoped,period,metric);text("lineageNote",role==="fork"?"Fork-local merge history. Default-branch and other-branch landings are shown separately where evidence exists.":"Primary repositories only. Merge count is activity, not scientific acceptance.");

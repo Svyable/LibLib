@@ -70,7 +70,7 @@ export function summarize(registry,records,coverage,observedAt,accepted=null){
  const lib=librariesBy.get(r.library),libCounts=counts.get(r.library),isFork=lib.role==='fork';
  libCounts.count++;totals.records++;
  if(r.mergeEvidence==='bors-canonical-history')libCounts.canonicalCount++;else libCounts.nativeCount++;
- const where=typeof r.baseRef!=='string'||!r.baseRef?'unknown':r.baseRef===lib.branch?'default':'other';
+ const def=lib.branch||lib.defaultBranch;const where=typeof r.baseRef!=='string'||!r.baseRef||!def?'unknown':r.baseRef===def?'default':'other';
  if(where==='default')libCounts.defaultCount++;else if(where==='other')libCounts.otherBranchCount++;else libCounts.unknownBaseCount++;
  if(!isFork)totals.primaryRecords++;else if(where==='default')totals.forkDefaultRecords++;else if(where==='other')totals.forkOtherBranchRecords++;else totals.forkUnknownBaseRecords++;
  if(r.actor==='[deleted]'){totals.deletedAuthorRecords++;continue}
@@ -90,8 +90,9 @@ export function snapshotArtifacts(registry,records,coverage,observedAt){
  summary.historyStamp=historyStamp;
  const now=ms(observedAt),starts={all:-Infinity,'2027':Date.UTC(2027,0,1),'30':now-30*86400000,'90':now-90*86400000};
  const libs=new Map(registry.libraries.map(l=>[l.id,l])),series=new Map();
+ function init(key){if(!series.has(key))series.set(key,new Map(Object.keys(starts).map(period=>[period,{total:0,undated:0,buckets:new Map()}])))}
  function add(key,r){
-  if(!series.has(key))series.set(key,new Map());
+  init(key);
   const periods=series.get(key),date=ms(r.mergedAt),dated=Number.isFinite(date)&&date<=now;
   for(const [period,start] of Object.entries(starts)){
    if(period!=='all'&&(!dated||date<start))continue;
@@ -99,11 +100,13 @@ export function snapshotArtifacts(registry,records,coverage,observedAt){
    const p=periods.get(period);p.total++;
    if(!dated){p.undated++;continue}
    const stamp=new Date(date).toISOString().slice(0,period==='30'||period==='90'?10:7);
-   const bucket=p.buckets.get(stamp)||[0,0,0,0],lib=libs.get(r.library);
-   const component=typeof r.baseRef!=='string'||!r.baseRef?3:r.baseRef===lib.branch?1:2;
-   bucket[0]++;bucket[component]++;p.buckets.set(stamp,bucket);
+   const bucket=p.buckets.get(stamp)||[0,0,0,0,0,0],lib=libs.get(r.library),def=lib.branch||lib.defaultBranch;
+   const component=typeof r.baseRef!=='string'||!r.baseRef||!def?3:r.baseRef===def?1:2;
+   bucket[0]++;bucket[component]++;bucket[r.mergeEvidence==='bors-canonical-history'?5:4]++;p.buckets.set(stamp,bucket);
   }
  }
+ for(const l of registry.libraries)init('library:'+l.id);
+ for(const a of summary.users){init('author:primary:'+a.actorKey);init('author:fork:'+a.actorKey)}
  for(const r of accepted){const role=libs.get(r.library).role==='fork'?'fork':'primary';add('library:'+r.library,r);if(r.actor!=='[deleted]')add('author:'+role+':'+actorKey(r),r)}
  const entries=Object.fromEntries([...series].map(([key,periods])=>[key,Object.fromEntries([...periods].map(([p,x])=>[p,{total:x.total,undated:x.undated,points:[...x.buckets].sort(([a],[b])=>a.localeCompare(b)).map(([date,counts])=>[date,...counts])}]))]));
  const history={schemaVersion:1,observedAt,historyStamp,scope:'Cumulative dated observed confirmed merged PRs only, not stars or scientific value. No pre-observation baseline; missing evidence is not zero activity.',entries};
