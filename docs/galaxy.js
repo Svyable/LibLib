@@ -84,7 +84,7 @@ function applyIdentityOverlay(c,overlay,trackedSnapshot=[]){
   const l={...raw},k=repositorySlug(l.repo),o=observed.get(k),snapshot=knownTracked.get(k)||{};
   const n0=numericRepositoryId(l),ns=numericRepositoryId(snapshot),prior=n0||ns||null;
   const valid=l.catalogStatus==="discovered"&&o&&arr(l.discoverySources).some(p=>p.source===o.indexMetadataSource)&&(!prior||prior===numericRepositoryId(o));
-  if(valid){l.identityObservation={...o,observedBetweenUTC:overlay.observedBetweenUTC};l.historicalRepo=l.repo;}
+  if(valid){l.identityObservation={...o,observedBetweenUTC:o.observedBetweenUTC||overlay.observedBetweenUTC};l.historicalRepo=l.repo;}
   const n=valid?numericRepositoryId(o):prior;
   const node=valid?(opaqueRepositoryNode(o)||opaqueRepositoryNode(l)):opaqueRepositoryNode(l)||opaqueRepositoryNode(snapshot);
   const byNumeric=n?ids.get(n):null,byNode=node?nodes.get(node):null;
