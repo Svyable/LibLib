@@ -27,12 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Test merge ingestion and interface
         run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
