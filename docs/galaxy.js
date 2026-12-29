@@ -183,7 +183,7 @@ function historyURL(href,route){
  if(route){u.searchParams.set(route.library?"library":"author",route.id);u.searchParams.set("role",route.role);u.searchParams.set("period",route.period);u.hash="leaderboards";}
  return u.href;
 }
-const api={resolveHistoryRoute,historyURL,historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,sourceLabels,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
+const api={monthlyEndpoints,nearestHistoryPoint,registrationPoints,resolveHistoryRoute,historyURL,historySelection,normalize,counts,safeURL,catalog,applyIdentityOverlay,numericRepositoryId,repoLink,pageRows,filterCatalog,sourceLabels,graphSubset,roleOf,sortCatalog,scopedEvidence,baseBucket,coverageOf,coverageFunnel};if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(!root.document)return;
 const $=id=>document.getElementById(id), el=(tag,t,cls)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e;};
 const link=(label,url)=>{const u=safeURL(url)||(/^[\w.-]+\/[\w.-]+$/.test(str(url))?safeURL("https://github.com/"+url):null);if(!u)return el("span",label);const a=el("a",label);a.href=u;return a};
@@ -270,18 +270,67 @@ function drawGalaxy(){
 let historyCache=null,chartRequest=0,chartTrigger=null,routeRequest=0,routeBooted=false,closingFromPop=false;
 const formatNum=n=>new Intl.NumberFormat().format(n);
 const svgEl=(tag,attrs={},value=null)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(value!==null)n.textContent=value;return n};
-function plotHistory(points,lines){
- const svg=svgEl("svg",{viewBox:"0 0 720 280",role:"img","aria-label":"Cumulative observed merged pull requests by date",class:"history-chart"});
- const vals=points.map(p=>Date.parse(p[0]+(p[0].length===7?"-01":"")+"T00:00:00Z")),min=vals[0],max=vals.at(-1),peak=points.at(-1)[1];
- const x=i=>min===max?678:62+616*(vals[i]-min)/(max-min),y=n=>238-202*n/Math.max(1,peak);
- for(let i=0;i<=4;i++){const n=Math.round(peak*i/4),yy=y(n);svg.append(svgEl("line",{x1:62,x2:678,y1:yy,y2:yy,stroke:"#263b52","stroke-width":1}),svgEl("text",{x:54,y:yy+4,"text-anchor":"end",fill:"#a8bbd1","font-size":12},formatNum(n)))}
- const pathFor=col=>{let line="M "+x(0)+" "+y(points[0][col]);for(let i=1;i<points.length;i++)line+=" H "+x(i)+" V "+y(points[i][col]);return line};const line=pathFor(1);
- const defs=svgEl("defs"),gradient=svgEl("linearGradient",{id:"historyFill",x1:"0",x2:"0",y1:"0",y2:"1"});gradient.append(svgEl("stop",{offset:"0%","stop-color":"#62e6ea","stop-opacity":".35"}),svgEl("stop",{offset:"100%","stop-color":"#62e6ea","stop-opacity":".02"}));defs.append(gradient);svg.append(defs);
- if(points.length>1)svg.append(svgEl("path",{d:line+" V 238 H "+x(0)+" Z",fill:"url(#historyFill)"}));for(const [col,label,color] of lines.slice().reverse()){svg.append(svgEl("path",{d:pathFor(col),fill:"none",stroke:color,"stroke-width":col===1?3:2,"stroke-linejoin":"round","data-series":col,class:"history-line",pathLength:1}));if(points.length===1)svg.append(svgEl("circle",{cx:x(0)-(col===1?0:(col%3+1)*7),cy:y(points[0][col]),r:4,fill:color,"data-series":col+"-point"}));}
- const endpoint=svgEl("circle",{cx:x(points.length-1),cy:y(peak),r:5,fill:"#fff",stroke:"#62e6ea","stroke-width":2});endpoint.append(svgEl("title",{},points.at(-1)[0]+": "+formatNum(peak)));svg.append(endpoint);
- svg.append(svgEl("text",{x:62,y:264,fill:"#a8bbd1","font-size":12},points[0][0]),svgEl("text",{x:678,y:264,"text-anchor":"end",fill:"#a8bbd1","font-size":12},points.at(-1)[0]),svgEl("text",{x:678,y:18,"text-anchor":"end",fill:"#62e6ea","font-size":17,"font-weight":700},formatNum(peak)));
- return svg;
+// Render from exact cumulative UTC observations. Connecting steps hold the last
+// observed count until the next recorded day, never infer prehistory.
+function monthlyEndpoints(points){
+ const months=new Map();for(const p of points)months.set(p[0].slice(0,7),p);return [...months.values()];
 }
+function nearestHistoryPoint(times,target){
+ let lo=0,hi=times.length-1;while(lo<hi){const m=(lo+hi)>>1;if(times[m]<target)lo=m+1;else hi=m}
+ return lo>0&&Math.abs(times[lo-1]-target)<=Math.abs(times[lo]-target)?lo-1:lo;
+}
+let historyVisualSerial=0;
+function plotHistory(points,lines,unit='observed merges'){
+ const suffix=++historyVisualSerial,fillId='historyFill'+suffix,glowId='historyGlow'+suffix;
+ const shell=el("div",null,"history-plot"),svg=svgEl("svg",{viewBox:"0 0 720 320",role:"img","aria-label":"Cumulative "+unit+" by recorded UTC date",class:"history-chart"});
+ const times=points.map(p=>Date.parse(p[0]+(p[0].length===7?"-01":"")+"T00:00:00Z")),min=times[0],max=times.at(-1),peak=points.at(-1)[1],left=64,right=684,top=34,bottom=272;
+ const x=i=>min===max?(left+right)/2:left+(right-left)*(times[i]-min)/(max-min),y=n=>bottom-(bottom-top)*n/Math.max(1,peak);
+ const defs=svgEl("defs"),gradient=svgEl("linearGradient",{id:fillId,x1:"0",x2:"0",y1:"0",y2:"1"}),glow=svgEl("filter",{id:glowId,x:"-30%",y:"-30%",width:"160%",height:"160%"});
+ gradient.append(svgEl("stop",{offset:"0%","stop-color":"#4ce8ff","stop-opacity":".19"}),svgEl("stop",{offset:"100%","stop-color":"#4ce8ff","stop-opacity":"0"}));glow.append(svgEl("feGaussianBlur",{stdDeviation:"2.4",result:"blur"}));const merge=svgEl("feMerge");merge.append(svgEl("feMergeNode",{in:"blur"}),svgEl("feMergeNode",{in:"SourceGraphic"}));glow.append(merge);defs.append(gradient,glow);svg.append(defs);
+ const ticks=[...new Set(Array.from({length:5},(_,i)=>Math.round(peak*i/4)))];for(const n of ticks){let yy=y(n);svg.append(svgEl("line",{x1:left,x2:right,y1:yy,y2:yy,stroke:"#26415b","stroke-dasharray":n?"3 5":"",opacity:n?0.7:1}),svgEl("text",{x:left-8,y:yy+4,"text-anchor":"end",fill:"#afc9e0","font-size":14},formatNum(n)))}
+ const xIndices=[...new Set(Array.from({length:5},(_,i)=>nearestHistoryPoint(times,min+(max-min)*i/4)))];const shown=[];for(const idx of xIndices){if(!shown.length||idx===points.length-1||x(idx)-x(shown.at(-1))>=100)shown.push(idx)}
+ if(shown.length>1&&x(shown.at(-1))-x(shown.at(-2))<84)shown.splice(shown.length-2,1);
+ for(const idx of shown){const xx=x(idx);svg.append(svgEl("line",{x1:xx,x2:xx,y1:top,y2:bottom,stroke:"#203950","stroke-dasharray":"3 5"}),svgEl("text",{x:xx,y:bottom+25,"text-anchor":idx===0?"start":idx===points.length-1?"end":"middle",fill:"#afc9e0","font-size":13},points[idx][0]))}
+ const pathFor=col=>{let d="M "+x(0)+" "+y(points[0][col]);for(let i=1;i<points.length;i++)d+=" H "+x(i)+" V "+y(points[i][col]);return d};
+ if(points.length>1)svg.append(svgEl("path",{d:pathFor(1)+" V "+bottom+" H "+x(0)+" Z",fill:"url(#"+fillId+")","aria-hidden":"true","data-series":"1-fill"}));
+ for(const [col,label,color] of lines.slice().reverse()){const line=svgEl("path",{d:pathFor(col),fill:"none",stroke:color,"stroke-width":col===1?3.5:2.6,"stroke-linejoin":"round","stroke-linecap":"round","data-series":col,class:"history-line",pathLength:1,filter:col===1?"url(#"+glowId+")":""});svg.append(line)}
+ const cross=svgEl("line",{x1:right,x2:right,y1:top,y2:bottom,stroke:"#e5f8ff","stroke-width":1.2,"stroke-dasharray":"4 5",opacity:.85}),markers=new Map();svg.append(cross);for(const [col,label,color] of lines){const dot=svgEl("circle",{r:col===1?5:4,fill:color,stroke:"#071321","stroke-width":1.5,"data-series":col+"-point"});markers.set(col,dot);svg.append(dot)}
+ const readout=el("div",null,"history-readout"),date=el("strong"),values=el("div",null,"history-readout-values"),range=el("input");range.type="range";range.min=0;range.max=points.length-1;range.step=1;range.value=points.length-1;range.setAttribute("aria-label","Explore recorded observation dates");range.disabled=points.length===1;
+ const vals=lines.map(([col,label,color])=>{const cell=el("span");cell.style.color=color;values.append(cell);return [col,label,cell]});readout.append(date,values);
+ function select(i){i=Math.max(0,Math.min(points.length-1,i));const p=points[i],xx=x(i);range.value=i;range.setAttribute("aria-valuetext",p[0]+": "+formatNum(p[1])+" "+unit);cross.setAttribute("x1",xx);cross.setAttribute("x2",xx);date.textContent=p[0]+" UTC";for(const [col,label,cell] of vals){cell.textContent=label+" "+formatNum(p[col]);const dot=markers.get(col);dot.setAttribute("cx",xx);dot.setAttribute("cy",y(p[col]))}}
+ const pointer=e=>{const rect=svg.getBoundingClientRect(),px=(e.clientX-rect.left)*720/Math.max(1,rect.width),target=min+(max-min)*Math.max(0,Math.min(1,(px-left)/(right-left)));select(nearestHistoryPoint(times,target))};
+ svg.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.pointerType==="pen")pointer(e)});svg.addEventListener("pointerdown",pointer);range.addEventListener("input",()=>select(Number(range.value)));select(points.length-1);
+ shell.append(readout,svg,range,el("p","Hover, tap or use arrow keys on the date slider. Each step uses the exact cumulative count on a recorded date.","status"));return shell;
+}
+
+// Independent registry unit: one distinct registered result ID per matching
+// original source or explicitly selected published author name. Never an account join.
+function registrationPoints(snapshot,{repo=null,author=null}={}){
+ if(snapshot?.schemaVersion!==1||(!repo&&!author)||repo&&author)return [];
+ const selected=new Map();
+ for(const e of arr(snapshot.entries)){
+  if(e.status!=="registered"||!str(e.id)||!Number.isFinite(Date.parse(e.publishedAt)))continue;
+  const matches=repo?repositorySlug(e.source?.repository)===repositorySlug(repo):arr(e.authors).includes(author);
+  if(!matches)continue;
+  const day=new Date(e.publishedAt).toISOString().slice(0,10),old=selected.get(e.id);
+  if(!old||day<old)selected.set(e.id,day);
+ }
+ const bins=new Map();for(const day of selected.values())bins.set(day,(bins.get(day)||0)+1);
+ let n=0;return [...bins].sort(([a],[b])=>a.localeCompare(b)).map(([day,count])=>[day,n+=count]);
+}
+let registrationCache=null;
+async function attachRegistryLane(host,row,library,request){
+ const panel=el("section",null,"history-registry");panel.append(el("h3","Palomar · registered results"),el("p","Independent unit: distinct registered result IDs, not merged PRs, versions, or a combined score. Bounded registry observation, not complete coverage.","status"));host.append(panel);
+ try{
+  if(!registrationCache){const r=await fetch("./registrations/registrations.json");if(!r.ok)throw Error("Unavailable");registrationCache=await r.json()}
+  if(request!==chartRequest||!$("historyDialog").open)return;
+  const snap=registrationCache,body=el("div");panel.append(el("p","Registry revision "+snap.revision+" · "+(snap.observedAtUTC||"observation date unavailable")+" · "+arr(snap.entries).length+" currently recorded result IDs.","status"),link("Registration cohort and sources ↗","https://svyable.github.io/LibLib/registrations/"));
+  function render(query){const points=registrationPoints(snap,query);body.replaceChildren();if(!points.length){body.append(el("p","No matching result in this bounded cohort. This is not evidence of zero registrations.","empty"));return}body.append(el("p",formatNum(points.at(-1)[1])+" registered result IDs matched in the observed cohort.","status"),plotHistory(points,[[1,"Registered result IDs","#ffb7f5"]],"registered result IDs"));}
+  if(library){const l=registry.get(row.id);if(l?.repo){panel.append(el("p","Exact original source repository: "+l.repo+". No attribution from preservation copies.","status"),body);render({repo:l.repo})}else panel.append(el("p","Original source repository unavailable.","empty"))}
+  else{panel.append(el("p","No verified registry-to-GitHub contributor account link is present. Explore a published name independently; this is not attribution to the displayed GitHub account.","status"));const selector=el("select");selector.setAttribute("aria-label","Independent published registry author name");let none=el("option","Select published name");none.value="";selector.append(none);for(const name of [...new Set(arr(snap.entries).flatMap(e=>arr(e.authors)))].sort()){const op=el("option",name);op.value=name;selector.append(op)}const label=el("label","Published attribution (not account-linked) ");label.append(selector);panel.append(label,body);selector.addEventListener("change",()=>{if(selector.value)render({author:selector.value});else body.replaceChildren()})}
+ }catch{if(request===chartRequest&&$("historyDialog").open)panel.append(el("p","Registry cohort unavailable; no registered-result count inferred.","empty"))}
+}
+
 function sameHistorySnapshot(a,b){return !!a?.historyStamp&&a.historyStamp===b?.historyStamp&&a.observedAt===b?.observedAt&&b.schemaVersion===1}
 async function fetchSnapshotJSON(path,query){const r=await fetch("./"+path+"?"+query,{cache:"no-store"});if(!r.ok)throw Error("Unavailable");return r.json()}
 function historyDialog(row,library,trigger,fromRoute=false){
@@ -313,14 +362,14 @@ function historyDialog(row,library,trigger,fromRoute=false){
   historyCache=hist;
   const selection=historySelection(hist,source?.historyStamp,source?.observedAt,key,period,expected);
   if(selection.error){host.replaceChildren(el("p",selection.error,"empty"));return}
-  const stamp=el("p","Snapshot "+source.observedAt+" · "+(period==="30"||period==="90"?"UTC daily":"UTC monthly")+" buckets · "+(library?(data.coverage.get(row.id)?.status||"unknown")+" library coverage":"Observed across selected scope; coverage varies"),"status");
+  const stamp=el("p","Snapshot "+source.observedAt+" · "+(selection.points.every(p=>p[0].length===10)?"UTC daily":"UTC monthly (older snapshot)")+" buckets · "+(library?(data.coverage.get(row.id)?.status||"unknown")+" library coverage":"Observed across selected scope; coverage varies"),"status");
   const metrics=el("div",null,"history-metrics");for(const [label,value] of [["Dated merges",selection.dated],["Undated",selection.undated],["Leaderboard total",selection.total]]){const cell=el("div");cell.append(el("strong",formatNum(value)),el("span",label));metrics.append(cell)}
   host.replaceChildren(metrics,stamp,el("p","Cumulative observed confirmed merged PRs. Not stars, proof quality, or comprehensive historic activity. No invented pre-observation zero.","status"));
-  if(!selection.points.length){host.append(el("p",selection.undated?"No dated merges; undated observed evidence is reported above.":library&&data.coverage.get(row.id)?.status!=="complete"?"No observations available for this library and range; coverage is incomplete.":"No observed receipts in this selected scope and range.","empty"));return}
-  const selector=el("select");selector.id="historyPartition";for(const [value,label] of [["branch","Branch destinations"],["evidence","Evidence path"]]){const op=el("option",label);op.value=value;selector.append(op)}const control=el("label","Chart components ");control.append(selector);const pane=el("div");host.append(control,pane);
-  function partition(){const lines=selector.value==="evidence"?[[1,"Total","#62e6ea"],[5,"Native merges","#9cf7ac"],[6,"Canonical history","#eab7ff"]]:[[1,"Total","#62e6ea"],[2,"Default branch","#9cf7ac"],[3,"Other branch","#eab7ff"],[4,"Unknown base","#ffce75"]];const plot=plotHistory(selection.points,lines),legend=el("div",null,"history-legend");for(const [col,label,color] of lines){const l=el("label"),input=el("input");input.type="checkbox";input.checked=true;input.addEventListener("change",()=>{for(const path of plot.querySelectorAll('[data-series="'+col+'"],[data-series="'+col+'-point"]'))path.style.visibility=input.checked?"visible":"hidden"});const swatch=el("span","●");swatch.style.color=color;l.append(input,swatch,label+" "+formatNum(selection.points.at(-1)[col]));legend.append(l)}pane.replaceChildren(legend,plot)}
-  selector.addEventListener("change",partition);partition();host.append(el("p","Each selected component partition sums to dated total; partitions overlap each other and are never added together. Proof, review and reuse are not recorded by current ingestion.","status"));const details=el("details"),heading=el("summary","View data table"),wrap=el("div",null,"tablewrap"),table=el("table"),thead=el("thead"),tr=el("tr"),tbody=el("tbody");tr.append(...["Date bucket","Total","Default branch","Other branch","Unknown base","Native merges","Canonical history"].map(t=>el("th",t)));thead.append(tr);
-  for(const [date,...values] of selection.points){const row=el("tr");row.append(el("td",date),...values.map(n=>el("td",formatNum(n))));tbody.append(row)}table.append(thead,tbody);wrap.append(table);details.append(heading,wrap);host.append(details);
+  if(!selection.points.length){host.append(el("p",selection.undated?"No dated merges; undated observed evidence is reported above.":library&&data.coverage.get(row.id)?.status!=="complete"?"No observations available for this library and range; coverage is incomplete.":"No observed receipts in this selected scope and range.","empty"));attachRegistryLane(host,row,library,request);return}
+  const selector=el("select");selector.id="historyPartition";for(const [value,label] of [["branch","Branch destinations"],["evidence","Evidence path"]]){const op=el("option",label);op.value=value;selector.append(op)}const control=el("label","Chart components ");control.append(selector);const resolution=el("select");resolution.id="historyResolution";const daily=selection.points.every(p=>p[0].length===10);for(const [value,label] of [["day","Daily observations"],["month","Monthly endpoints"]]){const op=el("option",label);op.value=value;op.disabled=value==="day"&&!daily;resolution.append(op)}resolution.value=daily?"day":"month";const units=el("label","Date resolution ");units.append(resolution);const controls=el("div",null,"history-controls");controls.append(control,units);const pane=el("div");host.append(controls,pane);
+  function partition(){const lines=selector.value==="evidence"?[[1,"Total","#62e6ea"],[5,"Native merges","#9cf7ac"],[6,"Canonical history","#eab7ff"]]:[[1,"Total","#62e6ea"],[2,"Default branch","#9cf7ac"],[3,"Other branch","#eab7ff"],[4,"Unknown base","#ffce75"]];const shown=resolution.value==='month'?monthlyEndpoints(selection.points):selection.points;const plot=plotHistory(shown,lines),legend=el("div",null,"history-legend");for(const [col,label,color] of lines){const l=el("label"),input=el("input");input.type="checkbox";input.checked=true;input.addEventListener("change",()=>{for(const path of plot.querySelectorAll('[data-series="'+col+'"],[data-series="'+col+'-point"],[data-series="'+col+'-fill"]'))path.style.visibility=input.checked?"visible":"hidden"});const swatch=el("span","●");swatch.style.color=color;l.append(input,swatch,label+" "+formatNum(selection.points.at(-1)[col]));legend.append(l)}pane.replaceChildren(legend,plot)}
+  selector.addEventListener("change",partition);resolution.addEventListener("change",partition);partition();host.append(el("p","Each selected component partition sums to dated total; partitions overlap each other and are never added together. Proof, review and reuse are not recorded by current ingestion.","status"));const details=el("details"),heading=el("summary","View exact date-bucket table"),wrap=el("div",null,"tablewrap"),table=el("table"),thead=el("thead"),tr=el("tr"),tbody=el("tbody");tr.append(...["Date bucket","Total","Default branch","Other branch","Unknown base","Native merges","Canonical history"].map(t=>el("th",t)));thead.append(tr);
+  for(const [date,...values] of selection.points){const row=el("tr");row.append(el("td",date),...values.map(n=>el("td",formatNum(n))));tbody.append(row)}table.append(thead,tbody);wrap.append(table);details.append(heading,wrap);host.append(details);attachRegistryLane(host,row,library,request);
  }catch{if(request===chartRequest&&d.open)host.replaceChildren(el("p","Contribution history is unavailable. Missing data is not zero activity.","empty"))}})();
 }
 $("historyClose").addEventListener("click",()=>$("historyDialog").close());

@@ -82,8 +82,7 @@ export function summarize(registry,records,coverage,observedAt,accepted=null){
  const users=[...actors].map(([actorKey,a])=>({actorKey,actor:a.actor,count:a.count,libraries:a.libs.size,primaryCount:a.primaryCount,primaryDefaultCount:a.primaryDefaultCount,primaryOtherBranchCount:a.primaryOtherBranchCount,primaryUnknownBaseCount:a.primaryUnknownBaseCount,forkCount:a.forkCount,forkDefaultCount:a.forkDefaultCount,forkOtherBranchCount:a.forkOtherBranchCount,forkUnknownBaseCount:a.forkUnknownBaseCount})).sort((a,b)=>b.count-a.count||a.actor.localeCompare(b.actor));totals.users=users.length;
  return {schemaVersion:1,observedAt,scope,coverage,libraries,users,totals};
 }
-// One accepted receipt stream supplies both rank and history. Monthly all-time
-// and calendar-year buckets bound size; exact rolling cutoffs use daily buckets.
+// One accepted receipt stream supplies both rank and history. Sparse UTC daily deltas preserve every recorded observation day across all periods.
 export function snapshotArtifacts(registry,records,coverage,observedAt){
  const accepted=[],summary=summarize(registry,records,coverage,observedAt,accepted);
  const historyStamp=createHash('sha256').update(JSON.stringify([observedAt,registry.libraries.map(l=>[l.id,l.role||'primary']),accepted])).digest('hex');
@@ -99,7 +98,7 @@ export function snapshotArtifacts(registry,records,coverage,observedAt){
    if(!periods.has(period))periods.set(period,{total:0,undated:0,buckets:new Map()});
    const p=periods.get(period);p.total++;
    if(!dated){p.undated++;continue}
-   const stamp=new Date(date).toISOString().slice(0,period==='30'||period==='90'?10:7);
+   const stamp=new Date(date).toISOString().slice(0,10);
    const bucket=p.buckets.get(stamp)||[0,0,0,0,0,0],lib=libs.get(r.library),def=lib.branch||lib.defaultBranch;
    const component=typeof r.baseRef!=='string'||!r.baseRef||!def?3:r.baseRef===def?1:2;
    bucket[0]++;bucket[component]++;bucket[r.mergeEvidence==='bors-canonical-history'?5:4]++;p.buckets.set(stamp,bucket);
@@ -109,7 +108,7 @@ export function snapshotArtifacts(registry,records,coverage,observedAt){
  for(const a of summary.users){init('author:primary:'+a.actorKey);init('author:fork:'+a.actorKey)}
  for(const r of accepted){const role=libs.get(r.library).role==='fork'?'fork':'primary';add('library:'+r.library,r);if(r.actor!=='[deleted]')add('author:'+role+':'+actorKey(r),r)}
  const entries=Object.fromEntries([...series].map(([key,periods])=>[key,Object.fromEntries([...periods].map(([p,x])=>[p,{total:x.total,undated:x.undated,points:[...x.buckets].sort(([a],[b])=>a.localeCompare(b)).map(([date,counts])=>[date,...counts])}]))]));
- const history={schemaVersion:1,observedAt,historyStamp,scope:'Cumulative dated observed confirmed merged PRs only, not stars or scientific value. No pre-observation baseline; missing evidence is not zero activity.',entries};
+ const history={schemaVersion:1,resolution:'utc-day',observedAt,historyStamp,scope:'Cumulative dated observed confirmed merged PRs only, not stars or scientific value. No pre-observation baseline; missing evidence is not zero activity.',entries};
  return {summary,history,snapshot:{schemaVersion:1,observedAt,historyStamp,scope,coverage,records}};
 }
 async function loadPrior(){
