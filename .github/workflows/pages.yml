@@ -37,6 +37,7 @@ jobs:
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
           python3 scripts/validate-lean-cohort.py
+          python3 scripts/validate-lean-source-batch2.py
           node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
       - name: Verify directory coverage in desktop and mobile browser
         if: github.event_name == 'pull_request'

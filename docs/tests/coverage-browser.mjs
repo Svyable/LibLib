@@ -9,16 +9,19 @@ const base='http://127.0.0.1:4173';
 const browser=await chromium.launch({headless:true});
 const count=async(p,id,n)=>{await p.waitForFunction(([id,n])=>document.getElementById(id)?.textContent===String(n),[id,n]);};
 try{
- const fallbackReg=read('registry.json'),fallbackSummary=read('leaderboard.json'),fallbackDiscovery=read('recon/reservoir-cohort-500.json'),agda=read('recon/agda-cohort.json'),rocq=read('recon/rocq-cohort.json'),lean=read('recon/lean-source-cohort.json'),registrations=read('registrations/registrations.json');
+ const fallbackReg=read('registry.json'),fallbackSummary=read('leaderboard.json'),fallbackDiscovery=read('recon/reservoir-cohort-500.json'),agda=read('recon/agda-cohort.json'),rocq=read('recon/rocq-cohort.json'),lean=read('recon/lean-source-cohort.json'),continuation=read('recon/lean-source-batch2.json'),registrations=read('registrations/registrations.json');
  const repoKey=s=>s.toLowerCase().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,'');
  const regKeys=new Set(fallbackReg.libraries.map(l=>repoKey(l.repo)));
- const discovery=new Set([...fallbackDiscovery.libraries,...agda.libraries,...rocq.libraries,...lean.libraries,...registrations.entries.map(e=>({repo:e.source.repository}))].map(l=>repoKey(l.repo||l.full_name||l.repository)).filter(k=>!regKeys.has(k)));
+ const discovery=new Set([...fallbackDiscovery.libraries,...agda.libraries,...rocq.libraries,...lean.libraries,...continuation.libraries,...registrations.entries.map(e=>({repo:e.source.repository}))].map(l=>repoKey(l.repo||l.full_name||l.repository)).filter(k=>!regKeys.has(k)));
  const states=new Map(fallbackSummary.coverage.map(c=>[c.library,c.status]));
  const f={complete:0,partial:0,unavailable:0,notRecorded:0};for(const l of fallbackReg.libraries){const st=states.get(l.id);f[["complete","partial","unavailable"].includes(st)?st:"notRecorded"]++;}
  // The explicit asset version is its git blob hash prefix. A stale version
  // would allow browsers to reuse old JavaScript after a Pages deployment.
  const asset=readFileSync(new URL('../galaxy.js',import.meta.url));
  const version=createHash('sha1').update('blob '+asset.length+'\0').update(asset).digest('hex').slice(0,12);
+ const adapterBytes=readFileSync(new URL('../discovery-feeds.mjs',import.meta.url));
+ const adapterVersion=createHash('sha1').update('blob '+adapterBytes.length+'\0').update(adapterBytes).digest('hex').slice(0,12);
+ assert(asset.toString().includes('discovery-feeds.mjs?v='+adapterVersion),'Refresh adapter hash to avoid stale cached source filters');
  const p=await browser.newPage({viewport:{width:1280,height:900}});await p.goto(base+'/');
  assert.equal(await p.locator('script[src^="./galaxy.js"]').getAttribute('src'),'./galaxy.js?v='+version,'Refresh the galaxy.js version in index.html when its content changes');
  await count(p,'coverageTracked',fallbackReg.libraries.length);await count(p,'coverageComplete',f.complete);await count(p,'coveragePartial',f.partial);await count(p,'coverageUnavailable',f.unavailable);await count(p,'coverageNotRecorded',f.notRecorded);await count(p,'coverageDiscovery',discovery.size);
@@ -41,13 +44,22 @@ try{
  const identityFailure=await browser.newPage();await identityFailure.route('**/identity-observations.json',r=>r.fulfill({status:503,body:'unavailable'}));await identityFailure.goto(base+'/');await identityFailure.waitForFunction(()=>document.getElementById('dataStatus').textContent.includes('Identity observations unavailable'));await count(identityFailure,'libCount',fallbackReg.libraries.length+discovery.size);await identityFailure.close();
 
  // Discovery source filter is independent of tracked history and source receipts.
- await p.selectOption('#sourceFilter','GigaLean');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('72 matching'));
+ await p.selectOption('#sourceFilter','GigaLean');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('571 matching'));
  await p.locator('#search').fill('cslib-frontier');await p.locator('#cards').getByRole('button',{name:'cslib-frontier',exact:true}).click();
  assert.ok(await p.getByText(/Live repository identity observation unavailable/).first().count());
  assert.ok(await p.getByRole('link',{name:'GigaLean source ↗'}).first().count());
  await p.locator('#search').fill('fictionet-sdk');await p.locator('#cards').getByRole('button',{name:'fictionet-sdk',exact:true}).click();
  assert.ok(await p.getByRole('link',{name:'GigaLean source ↗'}).first().count());assert.ok(await p.getByRole('link',{name:'Reservoir source ↗'}).first().count());
  assert.ok(await p.getByText(/GitHub ID: 1398378063/).first().count());
+ await p.locator('#search').fill('');await p.selectOption('#domain','Lean · Unknown Lean source');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('204 matching'));
+ await p.selectOption('#domain','Lean · Package or dependency candidate');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('26 matching'));
+ await p.selectOption('#domain','');await p.selectOption('#sourceFilter','Direct source');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('1 matching'));
+ await p.locator('#cards').getByRole('button',{name:'sets-of-uniqueness',exact:true}).click();
+ assert.ok(await p.getByText(/72 Lean files in the non-truncated source tree \(including 32 BorelDet port files\)/).first().count());
+ assert.ok(await p.getByText(/GitHub ID: 1515850928/).first().count());
+ assert.equal(await p.getByRole('link',{name:'Exact source revision ↗',exact:true}).first().getAttribute('href'),'https://github.com/peterburton1728/sets-of-uniqueness/commit/762cddb5aaeb65099762cb79339ad09fcd1a2565');
+ assert.equal(await p.getByRole('link',{name:'Source attribution NOTICE ↗',exact:true}).first().getAttribute('href'),'https://github.com/peterburton1728/sets-of-uniqueness/blob/762cddb5aaeb65099762cb79339ad09fcd1a2565/NOTICE');
+ assert.ok(await p.getByText(/build and proof audits not assessed/).first().count());
  await p.locator('#search').fill('');await p.selectOption('#sourceFilter','Mathlib downstream');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('2 matching'));
  await p.selectOption('#sourceFilter','Palomar');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('25 matching'));
  await p.selectOption('#catalogStatus','tracked');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('2 matching'));
@@ -56,16 +68,17 @@ try{
  assert.ok(await p.getByText(/3 distinct registered result ID\(s\) · 3 exact observed version/).first().count());
  assert.equal(await p.getByRole('link',{name:/Original source .* ↗/}).count(),3);
  assert.ok(await p.getByText(/Only public repository ID observed/).first().count());
- await p.locator('#reset').click();await count(p,'coverageTracked',59);await count(p,'libCount',1222);await count(p,'coverageDiscovery',1163);
- for(const [path,label] of [['lean-source-cohort.json','Lean source cohort'],['registrations.json','Palomar']]){
+ await p.locator('#reset').click();await count(p,'coverageTracked',59);await count(p,'libCount',1722);await count(p,'coverageDiscovery',1663);
+ for(const [path,label] of [['lean-source-cohort.json','Lean source cohort'],['lean-source-batch2.json','Lean source continuation'],['registrations.json','Palomar']]){
   const failed=await browser.newPage();await failed.route('**/'+path,r=>r.fulfill({status:503,body:'unavailable'}));await failed.goto(base+'/');
   await failed.waitForFunction(label=>document.getElementById('dataStatus').textContent.includes(label+' discovery unavailable'),label);
   await count(failed,'coverageDiscovery','—');await count(failed,'libCount','—');await count(failed,'coverageTracked',59);await failed.close();
  }
  const sourceMobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
- await sourceMobile.goto(base+'/');await count(sourceMobile,'libCount',1222);
+ await sourceMobile.goto(base+'/');await count(sourceMobile,'libCount',1722);
  await sourceMobile.selectOption('#sourceFilter','Palomar');await sourceMobile.selectOption('#catalogView','cards');await sourceMobile.locator('#search').fill('svyable/500');await sourceMobile.locator('#cards').getByRole('button',{name:'500',exact:true}).click();
  assert.ok(await sourceMobile.locator('#catalogDetail').getByText(/3 distinct registered result ID/).count());
+ await sourceMobile.locator('#search').fill('');await sourceMobile.selectOption('#sourceFilter','Direct source');await sourceMobile.locator('#cards').getByRole('button',{name:'sets-of-uniqueness',exact:true}).click();assert.ok(await sourceMobile.locator('#catalogDetail').getByRole('link',{name:'Source attribution NOTICE ↗',exact:true}).count());assert.ok(await sourceMobile.locator('#catalogDetail').getByText(/not verified by LibLib/).count());
  assert.ok(await sourceMobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await sourceMobile.close();
  for(const v of [{width:1280,height:900},{width:390,height:844}]){
@@ -78,7 +91,7 @@ try{
   assert.equal(await rp.getByRole('link',{name:'Exact source 51f09fd8',exact:true}).getAttribute('href'),'https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity/commit/51f09fd8df783bfd1afd2a43a8fe0cf8db8535eb');
   assert.ok(await rp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await rp.close();
  }
- console.log('LIBLIB_SOURCE_FEEDS_PASS 1222 entries, separate filters and provenance, 34 exact registered results, desktop/mobile entrypoint and failure controls');
+ console.log('LIBLIB_SOURCE_FEEDS_PASS 1722 entries, separate filters and provenance, 34 exact registered results, desktop/mobile entrypoint and failure controls');
  // A compact snapshot generated by the same ingest collector/summarizer, using synthetic API pages.
  const observedAt='2026-12-29T02:00:00Z', priorAt='2026-12-28T01:00:00Z';
  const reg={schemaVersion:1,libraries:['a','b','c','d'].map(x=>({id:x,name:x.toUpperCase(),repo:'test/'+x,branch:'main',domain:'Fixture',links:[]}))};
@@ -97,6 +110,7 @@ try{
  await mobile.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
  await mobile.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await mobile.route('**/lean-source-cohort.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-pilot",libraries:[]}}));
+  await mobile.route('**/lean-source-batch2.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-continuation",libraries:[]}}));
   await mobile.route('**/registrations.json',r=>r.fulfill({json:{schemaVersion:1,entries:[]}}));
  await mobile.route('**/history.json*',r=>r.fulfill({json:artifacts.history}));await mobile.route('**/receipts.json',r=>r.fulfill({json:artifacts.snapshot}));
  await mobile.goto(base+'/');await count(mobile,'coverageTracked',4);await count(mobile,'coverageComplete',1);await count(mobile,'coveragePartial',1);await count(mobile,'coverageUnavailable',1);await count(mobile,'coverageNotRecorded',1);await count(mobile,'coverageDiscovery',1);
@@ -120,6 +134,7 @@ try{
   await attention.route('**/history.json*',r=>r.fulfill({json:attentionArtifacts.history}));
   await attention.route('**/receipts.json',r=>r.fulfill({json:attentionArtifacts.snapshot}));
   for(const path of ['reservoir-cohort-500.json','agda-cohort.json','rocq-cohort.json','lean-source-cohort.json'])await attention.route('**/'+path,r=>r.fulfill({json:{schemaVersion:1,libraries:[],kind:'lean-source-metadata-pilot'}}));
+  await attention.route('**/lean-source-batch2.json',r=>r.fulfill({json:{schemaVersion:1,kind:'lean-source-metadata-continuation',libraries:[]}}));
   await attention.route('**/registrations.json',r=>r.fulfill({json:{schemaVersion:1,entries:[]}}));
   // social/signals.json is generated by the offline assembler from the actual checked day.
   await attention.goto(base+'/?repo=leanprover-community%2Fmathlib4#leaderboards');
@@ -151,6 +166,7 @@ try{
   await skew.route('**/receipts.json',r=>{rawFetch++;return r.fulfill({json:artifacts.snapshot})});
   await skew.route('**/reservoir-cohort-500.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));await skew.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));await skew.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await skew.route('**/lean-source-cohort.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-pilot",libraries:[]}}));
+  await skew.route('**/lean-source-batch2.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-continuation",libraries:[]}}));
   await skew.route('**/registrations.json',r=>r.fulfill({json:{schemaVersion:1,entries:[]}}));
   await skew.goto(base+'/?author=id%3A1&role=primary&period=all#leaderboards');
   if(persistent){await skew.waitForFunction(()=>document.getElementById('historyContent').textContent.includes('Try again after deployment settles'));assert.equal(await skew.locator('#historyContent svg').count(),0)}
@@ -171,6 +187,7 @@ try{
   await page.route('**/agda-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await page.route('**/rocq-cohort.json',r=>r.fulfill({json:{schemaVersion:1,libraries:[]}}));
   await page.route('**/lean-source-cohort.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-pilot",libraries:[]}}));
+  await page.route('**/lean-source-batch2.json',r=>r.fulfill({json:{schemaVersion:1,kind:"lean-source-metadata-continuation",libraries:[]}}));
   await page.route('**/registrations.json',r=>r.fulfill({json:{schemaVersion:1,entries:[]}}));
   let releaseRaw,rawRequested;const rawReady=new Promise(resolve=>{rawRequested=resolve}),rawGate=new Promise(resolve=>{releaseRaw=resolve});
   await page.route('**/receipts.json',async r=>{rawRequested();await rawGate;await r.fulfill({json:{schemaVersion:1,observedAt,records:pagingRecords,coverage:pagingCoverage}})});

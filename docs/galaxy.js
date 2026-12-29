@@ -227,6 +227,7 @@ function details(id){
    ds.push(link(p.label+" source ↗",p.source),link(p.label+" cohort ↗",p.cohortURL));
    if(p.detail)ds.push(el("p",p.detail));
    if(p.head)ds.push(el("p","Source-specific pin: "+p.head),link("Exact source revision ↗",p.headURL));
+   for(const item of arr(p.extraLinks))ds.push(link(item.label,item.url));
   }
  }
  if(arr(l.registrationEvidence).length){
@@ -495,8 +496,8 @@ function drawBoards(){
 }
 async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;renderCoverage(true);drawGalaxy();drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
  async function boot(){
- const discoveryFeeds=[{path:"recon/reservoir-cohort-500.json",label:"Reservoir"},{path:"recon/agda-cohort.json",label:"Agda"},{path:"recon/rocq-cohort.json",label:"Rocq OPAM"},{path:"recon/lean-source-cohort.json",label:"Lean source cohort",adapter:"leanSourceFeed"},{path:"registrations/registrations.json",label:"Palomar",adapter:"registrationFeed"}];
- const adapters=await import("./discovery-feeds.mjs?v=37e2996ec9d9").catch(()=>null);
+ const discoveryFeeds=[{path:"recon/reservoir-cohort-500.json",label:"Reservoir"},{path:"recon/agda-cohort.json",label:"Agda"},{path:"recon/rocq-cohort.json",label:"Rocq OPAM"},{path:"recon/lean-source-cohort.json",label:"Lean source cohort",adapter:"leanSourceFeed"},{path:"recon/lean-source-batch2.json",label:"Lean source continuation",adapter:"leanSourceFeed"},{path:"registrations/registrations.json",label:"Palomar",adapter:"registrationFeed"}];
+ const adapters=await import("./discovery-feeds.mjs?v=e1b40cebe823").catch(()=>null);
  const loaded=await Promise.allSettled(["registry.json","leaderboard.json",...discoveryFeeds.map(d=>d.path),"recon/identity-observations.json"].map(async f=>{let r=await fetch("./"+f+(f==="leaderboard.json"?"?view="+Date.now():""),f==="leaderboard.json"?{cache:"no-store"}:undefined);if(!r.ok)throw Error(r.status);const data=await r.json(),descriptor=discoveryFeeds.find(d=>d.path===f);if(descriptor?.adapter){if(!adapters)throw Error("Discovery adapter unavailable");return adapters[descriptor.adapter](data)}return data}));
  const good=loaded.map(x=>x.status==="fulfilled"&&x.value?.schemaVersion===1);
  summary=good[1]?loaded[1].value:null;const reg=good[0]?loaded[0].value:{};const overlayIndex=2+discoveryFeeds.length;registry=applyIdentityOverlay(catalog(reg,...discoveryFeeds.map((_,i)=>good[i+2]?loaded[i+2].value:{})),good[overlayIndex]?loaded[overlayIndex].value:{},good[2]?loaded[2].value?.extension?.trackedIdentities:[]);data=normalize(reg,summary||{});directoryLoaded=good[0];discoveryLoaded=discoveryFeeds.every((_,i)=>good[i+2]);
