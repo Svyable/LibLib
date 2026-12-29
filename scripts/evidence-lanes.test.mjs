@@ -2,9 +2,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {starLane,roleLanes,activityLane} from "../docs/evidence-lanes.mjs";
+import {starLane,roleLanes,activityLane,reuseLane} from "../docs/evidence-lanes.mjs";
 const read=async p=>JSON.parse(await readFile(new URL("../docs/"+p,import.meta.url),"utf8"));
-const [seed,star,badges,activity]=await Promise.all(["social/observations/2026-12-29.json","star-history/history.json","badges/evidence.json","recon/activity-metrics-pilot.json"].map(read));
+const [seed,star,badges,activity,reuse]=await Promise.all(["social/observations/2026-12-29.json","star-history/history.json","badges/evidence.json","recon/activity-metrics-pilot.json","reuse/pilot.json"].map(read));
 const mathlib={library:true,key:"mathlib",repo:"leanprover-community/mathlib4",githubId:"365697493",role:"primary"};
 const sven={library:false,key:"id:129682319",role:"primary"};
 test("star creation bounded provider buckets and no fabricated account/young-repo history",()=>{
@@ -49,4 +49,12 @@ test("missing metrics and days remain unknown; duplicate or stale proof refuses"
  let bad=structuredClone(activity);bad.rows.push(bad.rows[0]);assert.throws(()=>activityLane(bad,sven),/duplicate/);
  bad=structuredClone(activity);bad.proofSamples.records[0].sourceMatches[0].blobs[0].blob="0".repeat(40);assert.throws(()=>activityLane(bad,sven),/audit evidence invalid/);
  assert.equal(activityLane(activity,{library:true,key:"agri",repo:"Svyable/Other",role:"primary"}).totals,null);
+});
+test("reuse relationship attaches only to exact scoped provider/client identities, not generic builders",()=>{
+ const r=reuseLane(reuse,sven);assert.equal(r.length,1);assert.equal(r[0].provider.id,"129682319");assert.equal(r[0].consumer.id,"1121490");assert.equal(r[0].draftClients,2);assert.equal(r[0].landedClients,0);assert.equal(r[0].invocations,6);assert.equal(r[0].distinctUses,6);
+ assert.equal(reuseLane(reuse,{library:false,key:"id:1121490"}).length,1);
+ assert.deepEqual(reuseLane(reuse,{library:false,key:"id:477956"}),[]);
+ assert.deepEqual(reuseLane(reuse,mathlib),[]);
+ assert.equal(reuseLane(reuse,{library:true,key:"mel",repo:"matheconlib/matheconlib",githubId:"1161314259"}).length,1);
+ assert.deepEqual(reuseLane(reuse,{library:true,key:"mel",repo:"matheconlib/matheconlib",githubId:"365697493"}),[]);
 });

@@ -413,7 +413,7 @@ function attachExtendedEvidence(row,library,role,request){
  const host=$("extendedEvidence"), l=library?registry.get(row.id):null, current=()=>request===chartRequest&&$("historyDialog").open;
  host.replaceChildren(el("p","Loading independent evidence layers…","status"));
  const selector={library,key:row.id,repo:l?.repo??null,githubId:l?numericRepositoryId(l):null,role};
- import("./evidence-lanes.mjs?v=396b980aa75a").then(m=>{if(current())return m.renderExtended(host,selector,current)}).catch(()=>{if(current())host.replaceChildren(el("p","Independent evidence layers unavailable; no zero or role inferred.","empty"))});
+ import("./evidence-lanes.mjs?v=ebdfebecd248").then(m=>{if(current())return m.renderExtended(host,selector,current)}).catch(()=>{if(current())host.replaceChildren(el("p","Independent evidence layers unavailable; no zero or role inferred.","empty"))});
 }
 function sameHistorySnapshot(a,b){return !!a?.historyStamp&&a.historyStamp===b?.historyStamp&&a.observedAt===b?.observedAt&&b.schemaVersion===1}
 async function fetchSnapshotJSON(path,query){const r=await fetch("./"+path+"?"+query,{cache:"no-store"});if(!r.ok)throw Error("Unavailable");return r.json()}

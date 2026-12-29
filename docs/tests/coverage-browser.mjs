@@ -167,6 +167,9 @@ try{
   assert.match(await roles.textContent(),/Core contributor proposed \(draft\)/);
   assert.match(await roles.textContent(),/Submitted nonblocking comment review/);
   assert.match(await roles.textContent(),/No GitHub association reported on this record/);
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('2 sampled draft clients, 6 explicit invocations'));
+  assert.match(await roles.textContent(),/Svyable → bocowgill: 2 sampled draft clients, 6 explicit invocations.*0 landed clients at observation/s);
+  assert.equal(await extra.locator('[data-lane="star-history"]').count(),0);
   await attention.waitForFunction(()=>document.querySelector('[data-lane="change-volume"]')?.textContent.includes('PR commit occurrences: 28'));
   const output=extra.locator('[data-lane="change-volume"]');
   assert.match(await output.textContent(),/11 matched of 27 sample receipts/);
@@ -287,17 +290,21 @@ try{
  }
  console.log('LIBLIB_VERSION_ENTRYPOINT_PASS desktop and narrow mobile; nav, static snapshot filter, release tag source, same-toolchain lock mismatch and scoped table overflow');
  // Source-observed builder relationships are a separate evidence route.
- for(const [page,label] of [[p,'Builders'],[mobile,'Source-observed builder relationships']]){
+ for(const page of [p,mobile]){
+  const builders=page.getByRole('link',{name:'Builders',exact:true});assert.equal(await builders.getAttribute('href'),'#builders');await builders.click();await page.waitForFunction(()=>location.hash==='#builders');assert.ok(await page.getByRole('heading',{name:'Contributor leaderboard',exact:true}).count());
+  const label='Reuse evidence';
   const link=page.getByRole('link',{name:label,exact:true});
   assert.equal(await link.getAttribute('href'),'./reuse/');
   await link.click();await page.waitForURL(base+'/reuse/');
-  await page.getByRole('heading',{name:'Who builds on whose work?',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Reuse evidence',exact:true}).waitFor();
   await page.locator('.metrics').waitFor();
   assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['2','6','1','0']);
-  assert.deepEqual(await page.locator('.metrics span').allTextContents(),['Open draft clients','Declaration edges','Account relationships','Merged clients']);
+  assert.deepEqual(await page.locator('.metrics span').allTextContents(),['Open draft clients','Distinct declaration uses','Observed account pairs','Merged clients']);
   assert.equal(await page.locator('.relation').count(),1);assert.equal(await page.locator('.status').filter({hasText:'Open draft'}).count(),2);
   assert.equal(await page.locator('.edges li').count(),6);assert.equal(await page.locator('.sourcelinks a').count(),18);
   assert.match(await page.locator('.relation').textContent(),/Svyable.*129682319.*bocowgill.*1121490/s);
+  assert.equal(await page.locator('.relation').getByRole('link',{name:'Svyable',exact:true}).getAttribute('href'),'../?author=id%3A129682319&role=primary&period=all#leaderboards');
+  assert.match(await page.locator('.hero').textContent(),/Two sampled MathEconLib draft clients.*neither client was merged at observation/s);
   assert.equal(await page.getByRole('link',{name:'MEL #1920',exact:true}).getAttribute('href'),'https://github.com/matheconlib/matheconlib/pull/1920');
   assert.equal(await page.getByRole('link',{name:'Proof invocation · 0b6ff707:L166',exact:true}).getAttribute('href'),'https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLibExamples/ComparativeStatics/Topkis.lean#L166');
   assert.equal(await page.locator('.controls li').count(),3);assert.match(await page.locator('.controls').textContent(),/no observed downstream invocation.*Not counted.*not an independent-author edge/s);
@@ -309,6 +316,6 @@ try{
  const noReuse=await browser.newPage({viewport:{width:390,height:844}});
  await noReuse.route('**/reuse/pilot.json',r=>r.fulfill({status:503,body:'unavailable'}));await noReuse.goto(base+'/reuse/');
  await noReuse.getByRole('alert').waitFor();assert.match(await noReuse.getByRole('alert').textContent(),/No counts are shown/);assert.equal(await noReuse.locator('.metrics').count(),0);await noReuse.close();
- console.log('LIBLIB_BUILDER_ENTRYPOINT_PASS desktop and narrow mobile; exact source relationships, draft status, controls, back navigation and missing evidence refusal');
+ console.log('LIBLIB_REUSE_ENTRYPOINT_PASS actual Builders contributor anchor; separate reuse page, stable profile links, exact sampled drafts, mobile and missing evidence refusal');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
 }finally{await browser.close()}

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 import {validateSnapshot as validateStar,historyFor} from "./star-history/model.mjs";
 import {validateSnapshot as validateRoles,badgesFor} from "./badges/model.mjs";
+import {summarizePilot as summarizeReuse} from "./reuse/model.mjs";
 const slug=s=>typeof s==="string"?s.replace(/^https:\/\/github\.com\//i,"").replace(/\/$/,"").toLowerCase():"";
 const id=s=>typeof s==="string"&&/^[1-9]\d*$/.test(s);
 const count=x=>Number.isSafeInteger(x)&&x>=0;
@@ -32,6 +33,24 @@ export function roleLanes(snapshot,seed,selector){
   pairs.set(r.repositoryId+":"+r.actorId,{repositoryId:r.repositoryId,actorId:r.actorId,login:r.login});
  }
  return [...pairs.values()].map(p=>({...p,...badgesFor(snapshot,seed,p)})).sort((a,b)=>a.repository.localeCompare(b.repository)||a.login.localeCompare(b.login));
+}
+export function reuseLane(snapshot,selector){
+ const stats=summarizeReuse(snapshot);
+ if(selector.library&&(selector.key!=="mel"||slug(selector.repo)!=="matheconlib/matheconlib"||(selector.githubId&&selector.githubId!=="1161314259")))return [];
+ if(!selector.library&&!/^id:[1-9]\d*$/.test(selector.key))return [];
+ const actor=selector.library?null:selector.key.slice(3),out=[];
+ for(const rel of stats.relationships){
+  if(!selector.library&&![rel.provider.id,rel.consumer.id].includes(actor))continue;
+  const groups=snapshot.groups.filter(g=>(!selector.library||slug(g.client.repository)===slug(selector.repo))&&g.client.actor.id===rel.consumer.id&&g.edges.some(e=>e.provider.actor.id===rel.provider.id));
+  if(!groups.length)continue;
+  const clients=new Map(),uses=new Map();
+  for(const g of groups){
+   clients.set(slug(g.client.repository)+"#"+g.client.number,g.client);
+   for(const e of g.edges)if(e.provider.actor.id===rel.provider.id)uses.set(slug(e.provider.repository)+"#"+e.provider.number+":"+e.declaration+":"+slug(g.client.repository)+"#"+g.client.number,e.occurrences.length);
+  }
+  out.push({provider:rel.provider,consumer:rel.consumer,clients:[...clients.values()],draftClients:[...clients.values()].filter(c=>c.state==="open"&&c.draft&&!c.merged).length,landedClients:[...clients.values()].filter(c=>c.merged).length,distinctUses:uses.size,invocations:[...uses.values()].reduce((a,b)=>a+b,0),observedAt:snapshot.observedAt});
+ }
+ return out;
 }
 export function activityLane(snapshot,selector){
  if(snapshot?.schemaVersion!==1||!Array.isArray(snapshot.rows)||!Number.isFinite(Date.parse(snapshot.observedAt)))throw Error("Bad activity pilot");
@@ -104,8 +123,19 @@ function showBadges(panel,groups){
   panel.append(card);
  }
 }
+function showReuse(panel,relationships){
+ if(!relationships.length)return;
+ const group=node("div",null,"badge-evidence-card");group.append(node("h4","Observed theorem reuse"),para("Small source-inspected pilot, not complete adoption or a ranking."));
+ for(const r of relationships){
+  const p=node("p");p.append(node("strong",r.provider.login+" → "+r.consumer.login),document.createTextNode(": "+r.draftClients+" sampled draft client"+(r.draftClients===1?"":"s")+", "+r.invocations+" explicit invocations ("+r.distinctUses+" distinct declaration uses), "+r.landedClients+" landed clients at observation."));
+  group.append(p);
+  for(const c of r.clients)group.append(urlLink("MEL #"+c.number+" ↗",c.url));
+  group.append(para("Observed "+r.observedAt+"; PR account relationship, not sole human authorship."));
+ }
+ group.append(urlLink("Explore the exact reuse evidence ↗","https://svyable.github.io/LibLib/reuse/"));panel.append(group);
+}
 function showActivity(panel,result){
- panel.append(para("Three returned recently updated merged PRs per nine tracked repositories, 27 native details, not random or exhaustive. Dates are merges, not individual commit authorship. Primary and fork tracks separate."));
+ panel.append(para("Three returned recently updated merged PRs per nine tracked repositories, 27 native details, not random or exhaustive. Dates are UTC merge dates, not individual commit dates or authorship. Primary and fork tracks separate."));
  if(!result.rows.length){panel.append(para("No sampled change-detail receipt for this selection; no zero inferred.","empty"));return}
  panel.append(para(result.rows.length+" matched of "+result.scopeCount+" sample receipts · observed "+result.observedAt+"."));
  const summary=node("p",metrics.map(m=>labels[m]+": "+num(result.totals[m])).join(" · "),"status");panel.append(summary);
@@ -125,14 +155,16 @@ function showActivity(panel,result){
 const cached=new Map();
 function get(path){if(!cached.has(path))cached.set(path,fetch(path,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).catch(e=>{cached.delete(path);throw e}));return cached.get(path)}
 export async function renderExtended(host,selector,current){
- const star=section("GitHub · historical star creations","star-history"),badge=section("Repository badges · public evidence","badges"),activity=section("Sampled PR change volume","change-volume");
- host.replaceChildren(star,badge,activity);
+ const star=section("GitHub star-creation history","star-history"),badge=section("Repository badges and relationships","badges"),activity=section("Sampled PR changes","change-volume");
+ host.replaceChildren(...(selector.library?[badge,star,activity]:[badge,activity]));
  const seed=get("./social/observations/2026-12-29.json");
+ const badgeTask=Promise.all([get("./badges/evidence.json"),seed]).then(([d,s])=>{if(current())showBadges(badge,roleLanes(d,s,selector))}).catch(()=>{if(current())badge.append(para("Badge evidence unavailable; no role inferred.","empty"))});
  const tasks=[
-  Promise.all([get("./star-history/history.json"),seed]).then(([d,s])=>{if(current())showStars(star,starLane(d,s,selector))}).catch(()=>{if(current())star.append(para("Star-creation sample unavailable; no zero inferred.","empty"))}),
-  Promise.all([get("./badges/evidence.json"),seed]).then(([d,s])=>{if(current())showBadges(badge,roleLanes(d,s,selector))}).catch(()=>{if(current())badge.append(para("Badge evidence unavailable; no role inferred.","empty"))}),
+  ...(selector.library?[Promise.all([get("./star-history/history.json"),seed]).then(([d,s])=>{if(current())showStars(star,starLane(d,s,selector))}).catch(()=>{if(current())star.append(para("Star-creation sample unavailable; no zero inferred.","empty"))})]:[]),
+  badgeTask,
+  Promise.all([badgeTask,get("./reuse/pilot.json")]).then(([,d])=>{if(current())showReuse(badge,reuseLane(d,selector))}).catch(()=>{if(current()&&(selector.library&&slug(selector.repo)==="matheconlib/matheconlib"||!selector.library&&["id:129682319","id:1121490"].includes(selector.key)))badge.append(para("Reuse sample unavailable; no relationship inferred.","empty"))}),
   get("./recon/activity-metrics-pilot.json").then(d=>{if(current())showActivity(activity,activityLane(d,selector))}).catch(()=>{if(current())activity.append(para("Change-volume sample unavailable; no zero inferred.","empty"))})
  ];
  await Promise.all(tasks);
- if(current()){star.append(urlLink("Pilot JSON and provenance ↗","https://svyable.github.io/LibLib/star-history/history.json"));badge.append(urlLink("Badge evidence sources ↗","https://svyable.github.io/LibLib/badges/evidence.json"));activity.append(urlLink("Sampled PR/source audit evidence ↗","https://svyable.github.io/LibLib/recon/activity-metrics-pilot.json"))}
+ if(current()){if(selector.library)star.append(urlLink("Pilot JSON and provenance ↗","https://svyable.github.io/LibLib/star-history/history.json"));badge.append(urlLink("Badge evidence sources ↗","https://svyable.github.io/LibLib/badges/evidence.json"));activity.append(urlLink("Sampled PR/source audit evidence ↗","https://svyable.github.io/LibLib/recon/activity-metrics-pilot.json"))}
 }
