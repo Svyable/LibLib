@@ -3,4 +3,5 @@ import LibLibTest.Registry
 import LibLibTest.Irrigation
 
 import LibLibTest.ConsumerLock
+import LibLibTest.PromotionSummary
 import LibLibTest.FailureDomains
