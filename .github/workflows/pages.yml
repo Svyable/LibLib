@@ -6,6 +6,8 @@ on:
   pull_request:
   schedule:
     - cron: '17 * * * *'
+    # Dedicated lightweight daily metadata persistence; it skips heavy build/deploy.
+    - cron: '47 0 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'schedule' || github.event.schedule != '47 0 * * *'
     # Playwright 1.56.1 supports Ubuntu 24.04, not the new ubuntu-latest 26.04.
     runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: 20
@@ -30,7 +33,7 @@ jobs:
           node-version: '22'
       - name: Test merge ingestion and interface
         run: |
-          node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
+          node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
           python3 scripts/validate-lean-cohort.py
@@ -39,6 +42,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           set -euo pipefail
+          node scripts/social-observations.mjs --assemble docs/social/observations docs/social
           npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
           python3 -m http.server 4173 --directory docs > "$RUNNER_TEMP/liblib-browser.log" 2>&1 &
@@ -69,6 +73,18 @@ jobs:
           MATHLIB_HISTORY: ${{ runner.temp }}/mathlib-history.tsv
           PREVIOUS_RECEIPTS_URL: https://svyable.github.io/LibLib/receipts.json
         run: node scripts/ingest.mjs docs/registry.json _site
+      - name: Read immutable social-observation branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v4
+        with:
+          ref: social-observations
+          path: .social-data
+          persist-credentials: false
+      - name: Assemble observed attention metadata (offline)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          node scripts/social-observations.mjs --assemble .social-data/docs/social/observations _site/social
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
@@ -90,3 +106,59 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  persist-social:
+    # Only this narrowly scoped job can append a new day; never runs for PRs.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '47 0 * * *'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: liblib-social-append
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: social-observations
+          path: .social-data
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Append one UTC day, never rewrite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day="$(date -u +%F)"
+          data=".social-data"
+          archive="docs/social/observations"
+          expected="$(git -C "$data" rev-parse HEAD)"
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          # Validate old data even if no new day is needed.
+          node scripts/social-observations.mjs --assemble "$data/$archive" "$temp/checked"
+          if [ -f "$data/$archive/$day.json" ]; then
+            echo "UTC day already recorded; no API calls"
+            exit 0
+          fi
+          curl -fsS --retry 2 --max-time 30 'https://svyable.github.io/LibLib/leaderboard.json' -o "$temp/leaderboard.json"
+          node scripts/social-observations.mjs docs/registry.json "$temp/leaderboard.json" "$(git rev-parse HEAD)" "$data/$archive" "$temp/new"
+          test -f "$temp/new/$day.json"
+          test ! -e "$data/$archive/$day.json"
+          test -z "$(git -C "$data" status --porcelain)"
+          # Check that branch did not advance since checkout; normal push is also CAS.
+          test "$(git -C "$data" ls-remote origin refs/heads/social-observations | cut -f1)" = "$expected"
+          cp "$temp/new/$day.json" "$data/$archive/$day.json"
+          node scripts/social-observations.mjs --assemble "$data/$archive" "$temp/final"
+          git -C "$data" add -- "$archive/$day.json"
+          test "$(git -C "$data" diff --cached --name-only)" = "$archive/$day.json"
+          git -C "$data" config user.name 'github-actions[bot]'
+          git -C "$data" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$data" commit -m "Observe public social counters for $day"
+          git -C "$data" push origin HEAD:refs/heads/social-observations

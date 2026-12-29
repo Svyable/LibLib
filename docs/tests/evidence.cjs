@@ -102,3 +102,16 @@ const {monthlyEndpoints,nearestHistoryPoint,registrationPoints}=require('../gala
 assert.deepEqual(monthlyEndpoints(days),[days[1],days[2]]);assert.equal(monthlyEndpoints(days).at(-1)[1],days.at(-1)[1]);assert.equal(nearestHistoryPoint([10,20,50],25),1);assert.equal(nearestHistoryPoint([10,20,50],45),2);
 const registration=read('registrations/registrations.json');assert.equal(registrationPoints(registration,{author:'Sven Hardy Benson'}).at(-1)[1],8);assert.equal(registrationPoints(registration,{repo:'google-deepmind/formal-conjectures'}).at(-1)[1],1);assert.equal(registrationPoints(registration,{repo:'Svyable/formal-conjectures'}).at(-1)[1],1);assert.deepEqual(registrationPoints(registration,{repo:'matheconlib/matheconlib'}),[]);assert.deepEqual(registrationPoints(registration,{author:'Svyable'}),[]);
 console.log('Daily cumulative month endpoints, nearest exact date and independent bounded Palomar registry units passed');
+
+const {attentionSeries}=require('../galaxy.js');const socialSeed=read('social/observations/2026-12-29.json'),socialSnapshot={schemaVersion:1,days:[socialSeed]};
+const mathAttention=attentionSeries(socialSnapshot,{kind:'repo',key:'mathlib',repo:'leanprover-community/mathlib4'});
+assert.equal(mathAttention.githubId,'365697493');assert.equal(mathAttention.known,1);assert.deepEqual(mathAttention.points[0].values,{stars:4939,forks:2156});
+const svenAttention=attentionSeries(socialSnapshot,{kind:'user',key:'id:129682319'});assert.deepEqual(svenAttention.points[0].values,{followers:6,following:32});
+assert(attentionSeries(socialSnapshot,{kind:'user',key:'login:Svyable'}).error);assert(attentionSeries(socialSnapshot,{kind:'repo',key:'mathlib',repo:'Svyable/mathlib4'}).error);
+assert(attentionSeries(socialSnapshot,{kind:'repo',key:'teorth--analysis',repo:'teorth/analysis'}).error.includes('Missing is not zero'));
+const mathSeedRow=socialSeed.rows.find(r=>r.key==='mathlib');const socialLater={...socialSeed,day:'2026-12-31',rows:[{...mathSeedRow,observedAt:'2026-12-31T00:00:00Z',metrics:{stars:4938,forks:2156}}]};
+const declining=attentionSeries({schemaVersion:1,days:[socialSeed,socialLater]},{kind:'repo',key:'mathlib',repo:'leanprover-community/mathlib4'});
+assert.deepEqual(declining.points.map(p=>p.values?.stars??null),[4939,null,4938]);assert.equal(declining.known,2);
+assert(attentionSeries({schemaVersion:1,days:[socialSeed,socialSeed]},{kind:'repo',key:'mathlib',repo:'leanprover-community/mathlib4'}).error);
+assert(attentionSeries({schemaVersion:1,days:[socialSeed,{...socialLater,rows:[{...socialLater.rows[0],githubId:'999'}]}]},{kind:'repo',key:'mathlib',repo:'leanprover-community/mathlib4'}).error);
+console.log('Actual attention seed, stable account and repository IDs, one observation, declining series, null gap, duplicate and mismatched identity controls passed');
