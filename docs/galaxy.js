@@ -409,12 +409,18 @@ async function attachAttentionLane(row,library,request){
  }catch{if(request===chartRequest&&$("historyDialog").open)panel.append(el("p","Attention observation data unavailable; no zero counts inferred.","empty"))}
 }
 
+function attachExtendedEvidence(row,library,role,request){
+ const host=$("extendedEvidence"), l=library?registry.get(row.id):null, current=()=>request===chartRequest&&$("historyDialog").open;
+ host.replaceChildren(el("p","Loading independent evidence layers…","status"));
+ const selector={library,key:row.id,repo:l?.repo??null,githubId:l?numericRepositoryId(l):null,role};
+ import("./evidence-lanes.mjs?v=396b980aa75a").then(m=>{if(current())return m.renderExtended(host,selector,current)}).catch(()=>{if(current())host.replaceChildren(el("p","Independent evidence layers unavailable; no zero or role inferred.","empty"))});
+}
 function sameHistorySnapshot(a,b){return !!a?.historyStamp&&a.historyStamp===b?.historyStamp&&a.observedAt===b?.observedAt&&b.schemaVersion===1}
 async function fetchSnapshotJSON(path,query){const r=await fetch("./"+path+"?"+query,{cache:"no-store"});if(!r.ok)throw Error("Unavailable");return r.json()}
 function historyDialog(row,library,trigger,fromRoute=false){
  const role=$("boardRole").value,period=$("period").value,request=++chartRequest,d=$("historyDialog"),host=$("historyContent");let source=rawLoaded?data:summary,expected=row.merge;
  const href=historyURL(location.href,{library,id:row.id,role,period});if(href!==location.href){if(fromRoute)history.replaceState(history.state,'',href);else history.pushState({...history.state,liblibChart:true},'',href)}$("historyShare").href=href;$("historyShare").hidden=false;$("historyCopy").hidden=false;text("historyCopy","Copy link");
- closingFromPop=false;chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();attachAttentionLane(row,library,request);
+ closingFromPop=false;chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();attachAttentionLane(row,library,request);attachExtendedEvidence(row,library,role,request);
  (async()=>{try{
   let hist=historyCache;
   if(!sameHistorySnapshot(source,hist))hist=await fetchSnapshotJSON("history.json","snapshot="+encodeURIComponent(source?.historyStamp||"unknown"));
@@ -455,7 +461,7 @@ $("historyDialog").addEventListener("close",()=>{if($("historyDialog").open)retu
 
 $("historyCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("historyShare").href);text("historyCopy","Copied")}catch{text("historyCopy","Use share link")}});
 function routeError(message){
- $("socialHistory").replaceChildren();chartRequest++;chartTrigger=null;text("historyTitle","Contribution history");text("historySubtitle","Link unavailable");$("historyShare").hidden=true;$("historyCopy").hidden=true;$("historyContent").replaceChildren(el("p",message,"empty"));if(!$("historyDialog").open)$("historyDialog").showModal();$("historyClose").focus();
+ $("socialHistory").replaceChildren();$("extendedEvidence").replaceChildren();chartRequest++;chartTrigger=null;text("historyTitle","Contribution history");text("historySubtitle","Link unavailable");$("historyShare").hidden=true;$("historyCopy").hidden=true;$("historyContent").replaceChildren(el("p",message,"empty"));if(!$("historyDialog").open)$("historyDialog").showModal();$("historyClose").focus();
 }
 async function openRoute(){
  const token=++routeRequest,r=resolveHistoryRoute(location.search,registry,summary);
