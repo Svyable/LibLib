@@ -1,20 +1,21 @@
 {
   "repository": "Svyable/matheconlib",
-  "revision": "98897c6c397a2b0b6e244d24bae380c08caa5220",
-  "tree": "c22c151169a83d4ded50a980fd01ca1db2d3ae66",
+  "revision": "d37876326ca9b5c2621a6782eb97c4e8e6fbe2a2",
+  "tree": "38647a485a72531fca8bd850dd042e10716edfff",
   "submission": "https://github.com/matheconlib/matheconlib/pull/1988",
   "base": "2c0d693ea541630ad2179f0624014a202db31c18",
-  "verification": "https://github.com/Svyable/matheconlib/actions/runs/52588151836",
-  "verifierRevision": "b815bddd1f46e225b43a3f7c90c4081cad7f5d80",
+  "verification": "https://github.com/Svyable/matheconlib/actions/runs/52596755851",
+  "verifierRevision": "3927471e0f82ce12e1bc23968ce385611eed19cc",
   "sourceDate": "2026-12-29",
   "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
   "sources": {
     "MathEconLibExamples/Decision/ExemplarSharp.lean": "fb205a78c0aed8315cf47b1d1d7d1fc772918f2101cff164766e8283ad13eda7",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
-    "MathEconLibExamples.lean": "e6bb62411e67a488455cac6475d448ad65b916c6822519f2a50da637adee7991",
+    "MathEconLibExamples.lean": "95ba71a48a98dee866d91d536c308413fe888068e39f66eab3bbf3f1562de524",
     "MathEconLibExamples/Decision/Exemplar.lean": "399be093e2bfed9636f5903033b31c876bc97c4629ade5c37042e0af2f7d3e0d",
     "lake-manifest.json": "13c6a21db21494e3a6474f1fce9f2b2c440cf8fbe8d8612746829e1a5d03a232",
-    "MathEconLibExamples/Decision/ExemplarPanel.lean": "30484084afe74569dab130df736bd003c53abd67e1957d70aff598016548f3ea"
+    "MathEconLibExamples/Decision/ExemplarPanel.lean": "30484084afe74569dab130df736bd003c53abd67e1957d70aff598016548f3ea",
+    "MathEconLibExamples/Decision/ExemplarPrivate.lean": "b0d5e0261d592a21ea8b7fbae4eb560aea43993082dd0642b95501e5fc066e10"
   },
   "declarations": [
     {
@@ -106,16 +107,77 @@
       "module": "MathEconLibExamples.Decision.ExemplarSharp",
       "signatureSha256": "9f0e63162c9fc7167cc0a04506f9dc99b84aff28556c3f0c3c7a44490a0563d1",
       "start": 138
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.coupled_private",
+      "signatureSha256": "3081fd9ba3e6cdda5c22bd989429c4dd5a82cb122f74f4e85690b2465b20d5ee",
+      "start": 38
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.coupled_iff",
+      "signatureSha256": "311bb1ea7f998b3f38cdff0b00d1a0734ae6bb606ebde4a18f28abf74b1d75a5",
+      "start": 56
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.coupled_score",
+      "signatureSha256": "e54d2c11d3045ab8cf33c7ee652c2425417ba05598e8804e2a698318c67d8fbc",
+      "start": 71
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.private_full",
+      "signatureSha256": "863be95fcff06cca67798f2647bcff9f33a4129e63211434e98370fdbb526bb2",
+      "start": 93
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.missed_diagonal",
+      "signatureSha256": "d9a1245024e4b413c4f0f77dc33f121c468c62e939381d7cec4e12a7e62d1752",
+      "start": 121
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.coupled_bound",
+      "signatureSha256": "293852e0af5c0b2e41a4b5cf4860f4191ea2017568e9e205e11eec9a4852259e",
+      "start": 188
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.protect",
+      "signatureSha256": "d92b85bc542ddaa6ef541c588432d7278acbbc8f566c47129c357ac62912a572",
+      "start": 250
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.private_bound",
+      "signatureSha256": "af35bccb42de212caf4ee48d8109e42c277eebc6058d911e2c3a508f6adc2682",
+      "start": 327
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.coupled_exact",
+      "signatureSha256": "71e4c1e81c467c5d372ebeed5c061b4e4b8c3eb0db40594e9ddc6a1cc79e5faa",
+      "start": 364
+    },
+    {
+      "module": "MathEconLibExamples.Decision.ExemplarPrivate",
+      "name": "MathEconLib.Examples.Decision.Exemplar.hits_value",
+      "signatureSha256": "6dc87585202cd31070f88797e0523661b8ea3818d99333675e4b292fa0ddfeaa",
+      "start": 380
     }
   ],
-  "namedAudits": 15,
-  "job": "https://github.com/Svyable/matheconlib/actions/runs/52588151836/job/162722331671",
+  "namedAudits": 25,
+  "job": "https://github.com/Svyable/matheconlib/actions/runs/52596755851/job/162752001950",
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "replays": [
     "replaying MathEconLibExamples.Decision.Exemplar",
     "replaying MathEconLibExamples.Decision.ExemplarPanel",
     "replaying MathEconLibExamples.Decision.ExemplarSharp",
-    "replaying MathEconLibExamples.Decision.ExemplarSharp with --fresh"
+    "replaying MathEconLibExamples.Decision.ExemplarPrivate",
+    "replaying MathEconLibExamples.Decision.ExemplarPrivate with --fresh"
   ],
   "axioms": {
     "MathEconLib.Examples.Decision.Exemplar.score_nonneg": [
@@ -189,6 +251,56 @@
       "Quot.sound"
     ],
     "MathEconLib.Examples.Decision.Exemplar.expected_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.coupled_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.coupled_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.coupled_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.private_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.missed_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.coupled_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.protect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.private_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.coupled_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathEconLib.Examples.Decision.Exemplar.hits_value": [
       "propext",
       "Classical.choice",
       "Quot.sound"

@@ -50,3 +50,47 @@ if __name__ == "__main__":
     for parameters in cases:
         verify(*parameters)
     print(f"{len(cases)} unit-tolerance panels passed")
+
+
+def coupled_check(k, m):
+    pairs = list(product(range(k), range(m)))
+    active = {}
+    for c, i in pairs:
+        active[c, i] = []
+        for d, e in pairs:
+            for a, j in pairs:
+                train = (0 if j == e else -2) if a == d else 2
+                query = (1 if j == i else 5) if a == c else -3
+                match = abs(train - query) <= 1
+                diag = d == c and j == i and e == i
+                off = d != c and j != e
+                assert match == ((a == d and (diag or off)) or
+                                 ((a, j) == (c, i) and d != c))
+                if match:
+                    active[c, i].append(((d, e), (a, j)))
+
+    def success(table):
+        count = 0
+        for c, i in pairs:
+            scores = [0] * k
+            for row, feature in active[c, i]:
+                scores[row[0]] += table[row, feature]
+            count += 2 * scores[c] > sum(scores)
+        return count
+
+    ident = {(u, v): int(u == v) for u in pairs for v in pairs}
+    assert success(ident) == k * m
+    # First product has unit values throughout class zero. Every extra
+    # product adds a single protected diagonal with a strict margin.
+    table = {(u, v): int(u[0] == 0) for u in pairs for v in pairs}
+    for r in range(1, k * m + 2):
+        if r > 1:
+            z = pairs[m + r - 2] if m + r - 2 < k * m else pairs[0]
+            table[z, z] += k * m * m + 1
+        assert success(table) == min(k * m, m + r - 1)
+    return k * m + 1
+
+
+if __name__ == "__main__":
+    budgets = sum(coupled_check(k, m) for k in range(1, 6) for m in range(1, 9))
+    print(f"{budgets} coupled panel budgets passed, including saturation")
