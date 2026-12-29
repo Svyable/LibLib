@@ -63,3 +63,14 @@ assert.equal(shared.get('discovery:agda/cubical').discoverySources[1].label,'Agd
 assert.equal(catalog({libraries:[]},agda).get('discovery:agda/cubical').sourceLabel,'Agda package-index');
 assert.equal(catalog({libraries:[{repo:'agda/cubical',id:'tracked'}]},agda).size,22);
 console.log('Adjacent Agda source provenance, cross-feed dedup, 1076 directory and 1017 discovery, 59 tracked passed');
+
+const rocq=read('recon/rocq-cohort.json');assert.equal(rocq.libraries.length,50);assert.equal(rocq.sourceRevision,'39ff49be3a18fbb4e1b482004f793b3d7c026a0d');assert.equal(rocq.selection.versionMetadataVerified,3739);assert.equal(rocq.selection.eligibleSourceSlugs,177);assert.equal(rocq.libraries.flatMap(l=>l.packages).length,64);assert.equal(rocq.libraries.flatMap(l=>l.metadata).length,231);
+const rocqAllow=/^(?:MIT|BSD-[23]-Clause|ISC|Apache-2\.0|LGPL-[23](?:\.0|\.1)?-(?:only|or-later)|GPL-[23](?:\.0)?-(?:only|or-later)|MPL-2\.0|CC0-1\.0|CECILL-[BC])$/i;
+assert(rocq.libraries.every(l=>l.visibility==='unknown'&&l.githubRepositoryId===null&&l.metadata.every(m=>/^[a-f0-9]{40}$/.test(m.metadataBlob)&&m.path.startsWith('released/packages/')&&m.licenseLabels.length&&m.licenseLabels.every(x=>rocqAllow.test(x)))));
+assert(rocq.selection.explicitRestrictedSourceSlugs.includes('absint/compcert'));assert(!rocq.libraries.some(l=>rocq.selection.explicitRestrictedSourceSlugs.includes(l.repo)||rocq.selection.possibleRenamePairExcluded.includes(l.repo)));
+const triple=catalog(fallbackReg,fallbackDiscovery,agda,rocq);assert.equal(triple.size,1126);assert.equal(filterCatalog(triple,'','Rocq ecosystem','discovered').length,50);assert.equal(coverageFunnel(triple,normalize(fallbackReg,fallbackSummary).coverage).discoveryOnly,1067);assert.equal(filterCatalog(triple,'','','tracked').length,59);assert.equal(pageRows(filterCatalog(triple),999).pages,47);
+assert.equal(catalog({libraries:[]},agda,rocq,{...rocq,libraries:[rocq.libraries[0]]}).size,72);
+console.log('Rocq exact metadata controls, 1126 combined directory / 1067 discovery / 59 tracked, 3-feed identity and license boundary passed');
+
+// Execute the standalone version/provenance validator through the existing cheap Node gate.
+require("node:test").test("version observatory snapshots and reproducible static page", async () => { await import("../versions/validate.mjs"); });
