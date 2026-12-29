@@ -4,7 +4,7 @@ set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$HERE"
 lake build LibLib LibLibTest
-for file in checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
+for file in checks/batch/Index.lean LibLib/Batch.lean LibLibTest/Batch.lean checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
   lake env lean -DwarningAsError=true "$file"
 done
 out="$(mktemp)"
@@ -39,3 +39,6 @@ lake env leanchecker --verbose LibLibTest.Policy
 
 lake env leanchecker --verbose LibLib.Antichain
 lake env leanchecker --verbose LibLibTest.Antichain
+
+lake env leanchecker --verbose LibLib.Batch
+lake env leanchecker --verbose LibLibTest.Batch
