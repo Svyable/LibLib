@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {validateRegistry,receipt,collectRepo,summarize} from './ingest.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {validateRegistry,receipt,collectRepo,summarize,snapshotArtifacts} from './ingest.mjs';
 const l={id:'mel',repo:'matheconlib/matheconlib'},other={id:'a',repo:'Svyable/AgriLib'},registry={schemaVersion:1,libraries:[l,other]},at='2026-12-28T00:00:00Z',before='2026-12-25T00:00:00Z';
 const p={number:12,merged_at:before,updated_at:before,user:{login:'Svyable',id:1},head:{sha:'a'.repeat(40)},merge_commit_sha:'b'.repeat(40)};
 test('registry rejects duplicate repositories irrespective of case',()=>{assert.throws(()=>validateRegistry({...registry,libraries:[l,{...l,id:'x',repo:l.repo.toUpperCase()}]}));assert.equal(validateRegistry(registry),registry)});
@@ -31,4 +31,16 @@ test('fork default, branch integration and canonical primary events stay distinc
  assert.deepEqual([x.count,x.defaultCount,x.otherBranchCount,x.unknownBaseCount],[3,1,1,1]);
  assert.deepEqual([s.totals.records,s.totals.primaryRecords,s.totals.forkDefaultRecords,s.totals.forkOtherBranchRecords,s.totals.forkUnknownBaseRecords],[4,1,1,1,1]);
  assert.deepEqual([s.users[0].primaryCount,s.users[0].forkDefaultCount,s.users[0].forkOtherBranchCount,s.users[0].forkUnknownBaseCount],[1,1,1,1]);
+});
+
+test('history uses the same accepted merge stream, role, stable actor namespace and branch partition',()=>{
+ const g={schemaVersion:1,libraries:[{...l,branch:'main'},{...other,branch:'main',role:'fork'}]},now='2027-02-01T12:00:00Z';
+ const mk=(lib,num,actor,id,date,base)=>({id:lib.repo.toLowerCase()+'#'+num,library:lib.id,kind:'merge',status:'confirmed',actor,actorId:id,mergedAt:date,baseRef:base,url:'https://github.com/'+lib.repo+'/pull/'+num});
+ const [a,f]=g.libraries,old=mk(a,1,'Old',1,'2027-01-01T00:00:00Z','main'),renamed=mk(a,2,'New',1,'2027-01-02T13:00:00Z','topic'),otherId=mk(a,3,'New',2,'2027-01-02T12:00:00Z',null),bot=mk(a,4,'bot[bot]',3,'2027-01-03T00:00:00Z','main'),deleted=mk(a,5,'[deleted]',null,'2027-01-04T00:00:00Z','main'),undated=mk(a,6,'New',1,null,'main'),fork=mk(f,1,'New',1,'2027-01-05T00:00:00Z','main'),fallback=mk(a,7,'New',null,'2027-01-06T00:00:00Z','main');
+ const {summary,history,snapshot}=snapshotArtifacts(g,[old,old,renamed,otherId,bot,deleted,undated,fork,fallback],[],now);
+ assert.equal(summary.totals.records,8);assert.equal(summary.historyStamp,history.historyStamp);assert.equal(snapshot.historyStamp,history.historyStamp);
+ const e=history.entries;assert.deepEqual(e['library:mel'].all,{total:7,undated:1,points:[['2027-01',6,4,1,1]]});
+ assert.equal(e['author:primary:id:1'].all.total,3);assert.equal(e['author:primary:id:1']['30'].total,1);assert.equal(e['author:primary:id:2'].all.total,1);assert.equal(e['author:primary:login:new'].all.total,1);assert.equal(e['author:fork:id:1'].all.total,1);assert(e['author:primary:id:3']);assert(!e['author:primary:login:[deleted]']);
+ assert.equal(summary.users.filter(u=>u.actorKey==='id:1').length,1);assert.equal(summary.users.find(u=>u.actorKey==='id:1').primaryCount,3);
+ for(const groups of Object.values(e))for(const v of Object.values(groups)){assert.equal(v.points.reduce((n,p)=>n+p[1],v.undated),v.total);assert(v.points.every(p=>p[1]===p.slice(2).reduce((a,b)=>a+b,0)))}
 });
