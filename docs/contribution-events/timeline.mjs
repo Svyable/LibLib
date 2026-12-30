@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: 0BSD
-const kinds={"pr-opened":"PR opened","pr-closed":"PR closed","pr-merged":"PR merged","issue-opened":"Issue opened","issue-closed":"Issue closed","pr-comment":"PR comment","pr-inline-comment":"PR comment","issue-comment":"Issue comment","pr-review":"PR review","substantive-comment":"PR comment","review":"PR review"};
+const kinds={"pr-opened":"PR opened","pr-closed":"PR closed","pr-merged":"PR merged","pr-reopened":"PR reopened","issue-opened":"Issue opened","issue-closed":"Issue closed","issue-reopened":"Issue reopened","pr-comment":"PR comment","pr-inline-comment":"PR comment","issue-comment":"Issue comment","pr-review":"PR review","substantive-comment":"PR comment","review":"PR review"};
 const labels=[...new Set(Object.values(kinds))];
 export const graphSubjects=new Map([[129682319,"svyable"],[1121490,"bocowgill"],[98733450,"zianyan233"]]);
 export function activityRows(id,projection,graph){
@@ -10,7 +10,7 @@ export function activityRows(id,projection,graph){
  return {live:sort(live),audited:sort(audited)};
 }
 const el=(tag,s="",cls="")=>{const n=document.createElement(tag);n.textContent=s;n.className=cls;return n};
-function link(title,url){const a=el("a",title);const u=new URL(url,location.href);if(u.origin!==location.origin&&(u.protocol!=="https:"||u.hostname!=="github.com"))throw Error("Unexpected evidence origin");a.href=u.href;return a}
+function link(title,url){const a=el("a",title);const u=new URL(url,location.href);if(u.origin!==location.origin&&(u.protocol!=="https:"||!["github.com","api.github.com"].includes(u.hostname)))throw Error("Unexpected evidence origin");a.href=u.href;return a}
 async function json(path){const r=await fetch(new URL(path,import.meta.url));if(!r.ok)throw Error("Source unavailable");return r.json()}
 export function mountActivityTimeline(id){
  const root=el("section","","panel");root.id="observed-activity";root.style.overflowWrap="anywhere";
