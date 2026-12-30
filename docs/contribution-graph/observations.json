@@ -14,9 +14,9 @@
     "primaryAuthors": 2073
   },
   "reuseSnapshot": {
-    "url": "https://github.com/Svyable/LibLib/blob/fe2c0af516211072a0519cc346a5f4563fd20625/docs/reuse/pilot.json",
-    "observedAt": "2026-12-29T04:51:03.590Z",
-    "blob": "5b03236063dfa493e48cedd9b7f6dbda3ec7da33"
+    "url": "https://github.com/Svyable/LibLib/blob/e5d74b421526d68022611911de587551db20c3cf/docs/reuse/pilot.json",
+    "observedAt": "2026-12-30T18:33:00Z",
+    "blob": "cc0120b8b720b3fe44cceb1139f524b44333526b"
   },
   "subjects": [
     "gh:129682319",
@@ -493,6 +493,90 @@
       "slug": "zianyan233/mathlib4",
       "role": "fork",
       "url": "https://github.com/zianyan233/mathlib4"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#1929",
+      "type": "work",
+      "label": "MEL #1929 · Lorenz bottom-mass shortfall",
+      "number": 1929,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:1121490",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1929",
+      "head": "3032f58657327ae05bbe119af24a29f5fc602f74",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#1704",
+      "type": "work",
+      "label": "MEL #1704 · Finite shortfall slack (Li and Benson)",
+      "number": 1704,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1704",
+      "head": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+      "status": "merged-at-observation",
+      "ci": null,
+      "mergeCommit": "8532720f9c94542cc0f921f96a712f0512816049",
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#2003",
+      "type": "work",
+      "label": "MEL #2003 · Tight expansion-group certificate",
+      "number": 2003,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:1121490",
+      "url": "https://github.com/matheconlib/matheconlib/pull/2003",
+      "head": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#1487",
+      "type": "work",
+      "label": "MEL #1487 · Optimal serial thresholds",
+      "number": 1487,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1487",
+      "head": "3501c71786d686dc28538a5cde6a891188fec414",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#2025",
+      "type": "work",
+      "label": "MEL #2025 · Optimal fixed-size production packs",
+      "number": 2025,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:1121490",
+      "url": "https://github.com/matheconlib/matheconlib/pull/2025",
+      "head": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#1439",
+      "type": "work",
+      "label": "MEL #1439 · Optimal integer production lots",
+      "number": 1439,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1439",
+      "head": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+      "status": "merged-at-observation",
+      "ci": null,
+      "mergeCommit": "c2af96a281c6a25c58bf29ff8fd49128088c50a0",
+      "objectKind": "pr"
     }
   ],
   "edges": [
@@ -1694,6 +1778,148 @@
         }
       ],
       "status": "documented"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#1929",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:1121490",
+        "pr:matheconlib/matheconlib#1929",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1929"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#1704",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1704",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1704"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "landed:pr:matheconlib/matheconlib#1704",
+      "kind": "upstream-merge",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Merged upstream at observation",
+      "detail": "Separate from authorship, proof validity and independent reuse.",
+      "sources": [
+        {
+          "label": "Merge commit",
+          "url": "https://github.com/matheconlib/matheconlib/commit/8532720f9c94542cc0f921f96a712f0512816049"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#2003",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:1121490",
+        "pr:matheconlib/matheconlib#2003",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2003"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#1487",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1487",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1487"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#2025",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:1121490",
+        "pr:matheconlib/matheconlib#2025",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2025"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#1439",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1439",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1439"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "landed:pr:matheconlib/matheconlib#1439",
+      "kind": "upstream-merge",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1439",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Merged upstream at observation",
+      "detail": "Separate from authorship, proof validity and independent reuse.",
+      "sources": [
+        {
+          "label": "Merge commit",
+          "url": "https://github.com/matheconlib/matheconlib/commit/c2af96a281c6a25c58bf29ff8fd49128088c50a0"
+        }
+      ],
+      "status": "merged-at-observation"
     }
   ]
 }

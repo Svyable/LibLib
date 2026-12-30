@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {summarizePilot} from "./model.mjs";
 const d=JSON.parse(readFileSync(new URL("./pilot.json",import.meta.url)));
 const s=summarizePilot(d);
-assert.equal(s.clients,2);assert.equal(s.mergedClients,0);assert.equal(s.openClients,2);assert.equal(s.draftClients,2);assert.equal(s.providerPRs,4);assert.equal(s.declarationEdges,6);assert.equal(s.relationships.length,1);assert.equal(s.relationships[0].declarationEdges,6);
+assert.equal(s.clients,5);assert.equal(s.mergedClients,0);assert.equal(s.openClients,5);assert.equal(s.draftClients,5);assert.equal(s.providerPRs,7);assert.equal(s.declarationEdges,12);assert.equal(s.relationships.length,1);assert.equal(s.relationships[0].declarationEdges,12);
 const edit=(f)=>{const c=structuredClone(d);f(c);return c};
 assert.deepEqual(summarizePilot(edit(c=>c.groups.push(structuredClone(c.groups[0])))),s);
 for(const [name,f] of [
@@ -17,4 +17,4 @@ for(const [name,f] of [
   ["failed CI",c=>c.groups[0].verification.conclusion="failure"],
   ["same-repo boundary",c=>{const p=c.groups[0].edges[0].provider;p.repository="other/repo";p.url="https://github.com/other/repo/pull/"+p.number}]
 ])assert.throws(()=>summarizePilot(edit(f)),undefined,name);
-console.log("Reuse pilot: 2 independent-author draft clients, 6 declaration edges, 4 provider PRs, 1 relationship; duplicate and 9 mutation controls passed.");
+console.log("Reuse pilot: 5 independent-author draft clients, 12 declaration edges, 7 provider PRs, 1 relationship; duplicate and 9 mutation controls passed.");

@@ -178,8 +178,8 @@ try{
   assert.match(await roles.textContent(),/Project-listed Core contributor/);
   assert.match(await roles.textContent(),/Submitted nonblocking comment review/);
   assert.match(await roles.textContent(),/No GitHub association reported on this record/);
-  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('2 sampled draft clients, 6 explicit invocations'));
-  assert.match(await roles.textContent(),/Svyable → bocowgill: 2 sampled draft clients, 6 explicit invocations.*0 landed clients at observation/s);
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('5 sampled draft clients, 12 explicit invocations'));
+  assert.match(await roles.textContent(),/Svyable → bocowgill: 5 sampled draft clients, 12 explicit invocations.*0 landed clients at observation/s);
   assert.equal(await extra.locator('[data-lane="star-history"]').count(),0);
   await attention.waitForFunction(()=>document.querySelector('[data-lane="change-volume"]')?.textContent.includes('PR commit occurrences: 28'));
   const output=extra.locator('[data-lane="change-volume"]');
@@ -309,13 +309,13 @@ try{
   await link.click();await page.waitForURL(base+'/reuse/');
   await page.getByRole('heading',{name:'Reuse evidence',exact:true}).waitFor();
   await page.locator('.metrics').waitFor();
-  assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['2','6','1','0']);
+  assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['5','12','1','0']);
   assert.deepEqual(await page.locator('.metrics span').allTextContents(),['Open draft clients','Distinct declaration uses','Observed account pairs','Merged clients']);
-  assert.equal(await page.locator('.relation').count(),1);assert.equal(await page.locator('.status').filter({hasText:'Open draft'}).count(),2);
-  assert.equal(await page.locator('.edges li').count(),6);assert.equal(await page.locator('.sourcelinks a').count(),18);
+  assert.equal(await page.locator('.relation').count(),1);assert.equal(await page.locator('.status').filter({hasText:'Open draft'}).count(),5);
+  assert.equal(await page.locator('.edges li').count(),12);assert.equal(await page.locator('.sourcelinks a').count(),36);
   assert.match(await page.locator('.relation').textContent(),/Svyable.*129682319.*bocowgill.*1121490/s);
   assert.equal(await page.locator('.relation').getByRole('link',{name:'Svyable',exact:true}).getAttribute('href'),'../?author=id%3A129682319&role=primary&period=all#leaderboards');
-  assert.match(await page.locator('.hero').textContent(),/Two sampled MathEconLib draft clients.*neither client was merged at observation/s);
+  assert.match(await page.locator('.hero').textContent(),/sampled MathEconLib clients.*draft and merged clients counted separately/s);
   assert.equal(await page.getByRole('link',{name:'MEL #1920',exact:true}).getAttribute('href'),'https://github.com/matheconlib/matheconlib/pull/1920');
   assert.equal(await page.getByRole('link',{name:'Proof invocation · 0b6ff707:L166',exact:true}).getAttribute('href'),'https://github.com/matheconlib/matheconlib/blob/0b6ff7073e498e75365acfdea4dd6e78e67e65fd/MathEconLibExamples/ComparativeStatics/Topkis.lean#L166');
   assert.equal(await page.locator('.controls li').count(),3);assert.match(await page.locator('.controls').textContent(),/no observed downstream invocation.*Not counted.*not an independent-author edge/s);
