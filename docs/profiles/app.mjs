@@ -322,6 +322,7 @@ function display(a,d){
   const id=a.id,info=box('',node('span','Contributor / GitHub '+id,'eyebrow'),node('h1',a.login),
     para((a.place?'#'+fmt(a.place)+' of '+fmt(d.primary)+' by primary PRs · ':'')+fmt(a.main)+' primary merges · '+fmt(a.fork)+' fork merges'))
   const actions=box('actions',link('Find projects','../finder/?q='+encodeURIComponent(a.login+'/'),'action'))
+  if(id===129682319)actions.append(link('Explore a documented declaration','../declarations/?repo=matheconlib%2Fmatheconlib&q=%22poisson_variance_eq%22','action'))
   if(graphSubjects.has(id))actions.append(link('Contribution graph','../contribution-graph/?id='+id,'action'))
   if(a.giga)actions.append(link('GigaLean ↗',gigaURL(a.giga.handle),'action primary'))
   actions.append(link('GitHub ↗',github(a.login),'action'),button('Share',async()=>{
