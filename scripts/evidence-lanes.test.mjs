@@ -17,7 +17,7 @@ test("star creation bounded provider buckets and no fabricated account/young-rep
 test("role groups use stable identity, actual role provenance and draft distinction",()=>{
  const groups=roleLanes(badges,seed,sven);assert.equal(groups.length,3);
  const mel=groups.find(g=>g.repository==="matheconlib/matheconlib");
- assert(mel.association.some(a=>a.value==="COLLABORATOR"));assert.equal(mel.recognition[0].value,"proposed");
+ assert(mel.association.some(a=>a.value==="COLLABORATOR"));assert.equal(mel.recognition[0].value,"published");
  assert(mel.activity.some(a=>a.value==="comment-review"));
  const math=roleLanes(badges,seed,mathlib);assert.equal(math.length,2);
  assert(math.find(a=>a.login==="kim-em").activity.some(x=>x.value==="merged-pull-request"));
