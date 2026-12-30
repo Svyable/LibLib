@@ -1,0 +1,629 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/liblib/contributions/v1/schema.json",
+  "title": "LibLib universal contribution illustrative ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mode": {
+      "const": "synthetic"
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/account"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "identityLinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identity"
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contribution"
+      }
+    },
+    "reuse": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reuse"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "mode",
+    "snapshotId",
+    "observedAt",
+    "label",
+    "accounts",
+    "sources",
+    "identityLinks",
+    "contributions",
+    "reuse"
+  ],
+  "$defs": {
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*:[^\\s:]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "assertion": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "representation"
+                },
+                "contribution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "relation": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "contribution",
+                "relation"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "equivalence"
+                },
+                "contribution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "primary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "representation": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "contribution",
+                "primary",
+                "representation"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "credit"
+                },
+                "contribution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "account": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "contribution",
+                "account",
+                "role"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "identity"
+                },
+                "a": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "b": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "consentA": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "consentB": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "a",
+                "b",
+                "consentA",
+                "consentB"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "check"
+                },
+                "contribution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "by": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "independence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "contribution",
+                "by",
+                "method",
+                "independence"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "resolution"
+                },
+                "contribution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "contribution",
+                "value"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "reuse"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "from",
+                "to"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "namespace",
+        "recordId",
+        "version",
+        "digest",
+        "url",
+        "observedAt",
+        "assertion"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*:[^\\s:]+$"
+        },
+        "b": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*:[^\\s:]+$"
+        },
+        "consentA": {
+          "enum": [
+            "voluntary",
+            "unknown"
+          ]
+        },
+        "consentB": {
+          "enum": [
+            "voluntary",
+            "unknown"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "pending"
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "consentA",
+        "consentB",
+        "verification",
+        "evidence"
+      ]
+    },
+    "contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "discovery",
+            "reproduction",
+            "tool",
+            "formal-proof",
+            "correction",
+            "exoneration",
+            "reuse",
+            "explanation",
+            "data-curation"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "enum": [
+            "pinned",
+            "missing",
+            "unknown"
+          ]
+        },
+        "resolution": {
+          "enum": [
+            "unknown",
+            "unresolved",
+            "supported",
+            "corrected",
+            "withdrawn",
+            "cleared"
+          ]
+        },
+        "resolutionEvidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "representations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/representation"
+          }
+        },
+        "credits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/credit"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "summary",
+        "provenance",
+        "resolution",
+        "resolutionEvidence",
+        "representations",
+        "credits",
+        "checks"
+      ]
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "relation": {
+          "enum": [
+            "primary",
+            "version",
+            "crosspost"
+          ]
+        },
+        "equivalence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "relation",
+        "equivalence"
+      ]
+    },
+    "credit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*:[^\\s:]+$"
+        },
+        "role": {
+          "enum": [
+            "originator",
+            "reproducer",
+            "tool-builder",
+            "formalizer",
+            "corrector",
+            "exonerator",
+            "reuser",
+            "reviewer",
+            "explainer",
+            "curator"
+          ]
+        },
+        "state": {
+          "enum": [
+            "unknown",
+            "asserted",
+            "supported"
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "account",
+        "role",
+        "state",
+        "evidence"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*:[^\\s:]+$"
+        },
+        "method": {
+          "enum": [
+            "source-review",
+            "reproduction",
+            "kernel-replay",
+            "field-validation"
+          ]
+        },
+        "independence": {
+          "enum": [
+            "unknown",
+            "supported"
+          ]
+        },
+        "state": {
+          "enum": [
+            "unknown",
+            "asserted",
+            "supported"
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "by",
+        "method",
+        "independence",
+        "state",
+        "evidence"
+      ]
+    },
+    "reuse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "state": {
+          "enum": [
+            "unknown",
+            "asserted",
+            "supported"
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "state",
+        "evidence"
+      ]
+    }
+  }
+}

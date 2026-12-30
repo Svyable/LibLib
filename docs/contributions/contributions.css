@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: 0BSD */
+.contribution-hero{padding:clamp(2rem,6vw,4.5rem) 0 1.6rem}
+.demo-label{border:1px solid #a8864d;border-radius:12px;padding:.8rem;background:#231f28;color:#ffe3a9!important}
+.contribution-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));gap:.75rem;margin:1rem 0}
+.contribution-metric{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:.85rem;min-width:0}
+.contribution-metric strong{display:block;color:var(--teal);font-size:clamp(1.3rem,5vw,2rem)}
+.contribution-metric span,.status{color:var(--muted);font-size:.9rem}
+.contribution-filters label{min-width:min(100%,160px)}
+.contribution-filters select{min-width:0;max-width:100%}
+.contribution-list{display:grid;gap:1rem}
+.contribution-card{min-width:0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#142847,#101d34);padding:clamp(.9rem,3vw,1.5rem);overflow-wrap:anywhere}
+.contribution-card h3{margin:.35rem 0 0;letter-spacing:-.02em;font-size:clamp(1.2rem,4vw,1.55rem)}
+.contribution-card p{color:var(--muted);margin:.5rem 0}
+.badges{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.badges .badge{border-radius:8px;padding:.3rem .55rem}
+.badge.kind{border-color:#82c6dc;color:#9fe1f1}
+.badge.provenance{border-color:#6e9c87;color:#a9f0c2}
+.badge.evidence{border-color:#9c8bce;color:#cbbdff}
+.badge.resolution{border-color:#ba9651;color:#ffdc96}
+.contribution-card details{margin-top:.75rem;border-top:1px solid var(--line);padding-top:.65rem}
+.contribution-card summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem .15rem;color:var(--teal)}
+.contribution-card ul{padding-left:1.2rem}
+.contribution-card li{margin:.5rem 0}
+.contribution-card small,.contribution-card code{display:block;overflow-wrap:anywhere;color:var(--muted);font-size:.8rem}
+.method-panel{margin-top:2rem}.method-panel p{overflow-wrap:anywhere}
+.nav nav a,footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:480px){.contribution-filters label{flex:1 1 100%}.contribution-filters button{width:100%}.badges .badge{max-width:100%;overflow-wrap:anywhere}}

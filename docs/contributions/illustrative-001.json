@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "mode": "synthetic",
+  "snapshotId": "illustrative-001",
+  "observedAt": "2026-12-30T00:00:00Z",
+  "label": "Illustrative contribution ledger — not actual people or results",
+  "accounts": [
+    {
+      "key": "local:field-a",
+      "label": "Researcher A"
+    },
+    {
+      "key": "orcid:fixture-a",
+      "label": "Researcher A (illustrative account)"
+    },
+    {
+      "key": "local:lab-b",
+      "label": "Lab participant B"
+    },
+    {
+      "key": "local:tool-c",
+      "label": "Tool maker C"
+    },
+    {
+      "key": "github:fixture-dev",
+      "label": "Formalizer D"
+    },
+    {
+      "key": "local:review-d",
+      "label": "Independent reviewer E"
+    },
+    {
+      "key": "local:teacher-e",
+      "label": "Educator F"
+    },
+    {
+      "key": "local:other-a",
+      "label": "Researcher A"
+    }
+  ],
+  "sources": [
+    {
+      "id": "assertion-001",
+      "namespace": "illustrative",
+      "recordId": "assertion-001",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000001",
+      "url": "https://example.invalid/ledger/assertion-001",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "identity",
+        "a": "local:field-a",
+        "b": "orcid:fixture-a",
+        "consentA": "voluntary",
+        "consentB": "voluntary"
+      }
+    },
+    {
+      "id": "assertion-002",
+      "namespace": "illustrative",
+      "recordId": "field-discovery",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000002",
+      "url": "https://example.invalid/ledger/assertion-002",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "field-discovery",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-003",
+      "namespace": "illustrative",
+      "recordId": "assertion-003",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000003",
+      "url": "https://example.invalid/ledger/assertion-003",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "field-discovery",
+        "account": "local:field-a",
+        "role": "originator"
+      }
+    },
+    {
+      "id": "assertion-004",
+      "namespace": "illustrative",
+      "recordId": "assertion-004",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000004",
+      "url": "https://example.invalid/ledger/assertion-004",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "field-discovery",
+        "account": "orcid:fixture-a",
+        "role": "originator"
+      }
+    },
+    {
+      "id": "assertion-005",
+      "namespace": "illustrative",
+      "recordId": "field-discovery",
+      "version": "v2",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000005",
+      "url": "https://example.invalid/ledger/assertion-005",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "field-discovery",
+        "relation": "version"
+      }
+    },
+    {
+      "id": "assertion-006",
+      "namespace": "illustrative-discussion",
+      "recordId": "crossposted-field-note",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000006",
+      "url": "https://example.invalid/ledger/assertion-006",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "field-discovery",
+        "relation": "crosspost"
+      }
+    },
+    {
+      "id": "assertion-007",
+      "namespace": "illustrative",
+      "recordId": "assertion-007",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000007",
+      "url": "https://example.invalid/ledger/assertion-007",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "equivalence",
+        "contribution": "field-discovery",
+        "primary": "assertion-002",
+        "representation": "assertion-006"
+      }
+    },
+    {
+      "id": "assertion-008",
+      "namespace": "illustrative",
+      "recordId": "assertion-008",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000008",
+      "url": "https://example.invalid/ledger/assertion-008",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "check",
+        "contribution": "field-discovery",
+        "by": "orcid:fixture-a",
+        "method": "source-review",
+        "independence": "supported"
+      }
+    },
+    {
+      "id": "assertion-009",
+      "namespace": "illustrative",
+      "recordId": "assertion-009",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000009",
+      "url": "https://example.invalid/ledger/assertion-009",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "check",
+        "contribution": "field-discovery",
+        "by": "local:lab-b",
+        "method": "reproduction",
+        "independence": "supported"
+      }
+    },
+    {
+      "id": "assertion-010",
+      "namespace": "illustrative",
+      "recordId": "lab-reproduction",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000000a",
+      "url": "https://example.invalid/ledger/assertion-010",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "lab-reproduction",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-011",
+      "namespace": "illustrative",
+      "recordId": "assertion-011",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000000b",
+      "url": "https://example.invalid/ledger/assertion-011",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "resolution",
+        "contribution": "lab-reproduction",
+        "value": "supported"
+      }
+    },
+    {
+      "id": "assertion-012",
+      "namespace": "illustrative",
+      "recordId": "assertion-012",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000000c",
+      "url": "https://example.invalid/ledger/assertion-012",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "lab-reproduction",
+        "account": "local:lab-b",
+        "role": "reproducer"
+      }
+    },
+    {
+      "id": "assertion-013",
+      "namespace": "illustrative",
+      "recordId": "assertion-013",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000000d",
+      "url": "https://example.invalid/ledger/assertion-013",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "check",
+        "contribution": "lab-reproduction",
+        "by": "local:lab-b",
+        "method": "reproduction",
+        "independence": "unknown"
+      }
+    },
+    {
+      "id": "assertion-014",
+      "namespace": "illustrative",
+      "recordId": "open-tool",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000000e",
+      "url": "https://example.invalid/ledger/assertion-014",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "open-tool",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-015",
+      "namespace": "illustrative",
+      "recordId": "assertion-015",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000000f",
+      "url": "https://example.invalid/ledger/assertion-015",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "open-tool",
+        "account": "local:tool-c",
+        "role": "tool-builder"
+      }
+    },
+    {
+      "id": "assertion-016",
+      "namespace": "illustrative",
+      "recordId": "formal-certificate",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000010",
+      "url": "https://example.invalid/ledger/assertion-016",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "formal-certificate",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-017",
+      "namespace": "illustrative",
+      "recordId": "assertion-017",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000011",
+      "url": "https://example.invalid/ledger/assertion-017",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "formal-certificate",
+        "account": "github:fixture-dev",
+        "role": "formalizer"
+      }
+    },
+    {
+      "id": "assertion-018",
+      "namespace": "illustrative",
+      "recordId": "assertion-018",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000012",
+      "url": "https://example.invalid/ledger/assertion-018",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "check",
+        "contribution": "formal-certificate",
+        "by": "local:review-d",
+        "method": "kernel-replay",
+        "independence": "supported"
+      }
+    },
+    {
+      "id": "assertion-019",
+      "namespace": "illustrative",
+      "recordId": "assertion-019",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000013",
+      "url": "https://example.invalid/ledger/assertion-019",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "check",
+        "contribution": "formal-certificate",
+        "by": "local:lab-b",
+        "method": "reproduction",
+        "independence": "supported"
+      }
+    },
+    {
+      "id": "assertion-020",
+      "namespace": "illustrative",
+      "recordId": "corrected-record",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000014",
+      "url": "https://example.invalid/ledger/assertion-020",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "corrected-record",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-021",
+      "namespace": "illustrative",
+      "recordId": "assertion-021",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000015",
+      "url": "https://example.invalid/ledger/assertion-021",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "resolution",
+        "contribution": "corrected-record",
+        "value": "corrected"
+      }
+    },
+    {
+      "id": "assertion-022",
+      "namespace": "illustrative",
+      "recordId": "assertion-022",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000016",
+      "url": "https://example.invalid/ledger/assertion-022",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "corrected-record",
+        "account": "local:review-d",
+        "role": "corrector"
+      }
+    },
+    {
+      "id": "assertion-023",
+      "namespace": "illustrative",
+      "recordId": "cleared-discrepancy",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000017",
+      "url": "https://example.invalid/ledger/assertion-023",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "cleared-discrepancy",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-024",
+      "namespace": "illustrative",
+      "recordId": "assertion-024",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000018",
+      "url": "https://example.invalid/ledger/assertion-024",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "resolution",
+        "contribution": "cleared-discrepancy",
+        "value": "cleared"
+      }
+    },
+    {
+      "id": "assertion-025",
+      "namespace": "illustrative",
+      "recordId": "assertion-025",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000019",
+      "url": "https://example.invalid/ledger/assertion-025",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "cleared-discrepancy",
+        "account": "local:review-d",
+        "role": "exonerator"
+      }
+    },
+    {
+      "id": "assertion-026",
+      "namespace": "illustrative",
+      "recordId": "downstream-use",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000001a",
+      "url": "https://example.invalid/ledger/assertion-026",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "downstream-use",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-027",
+      "namespace": "illustrative",
+      "recordId": "assertion-027",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000001b",
+      "url": "https://example.invalid/ledger/assertion-027",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "downstream-use",
+        "account": "local:tool-c",
+        "role": "reuser"
+      }
+    },
+    {
+      "id": "assertion-028",
+      "namespace": "illustrative",
+      "recordId": "plain-language-guide",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000001c",
+      "url": "https://example.invalid/ledger/assertion-028",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "representation",
+        "contribution": "plain-language-guide",
+        "relation": "primary"
+      }
+    },
+    {
+      "id": "assertion-029",
+      "namespace": "illustrative",
+      "recordId": "assertion-029",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000001d",
+      "url": "https://example.invalid/ledger/assertion-029",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "credit",
+        "contribution": "plain-language-guide",
+        "account": "local:teacher-e",
+        "role": "explainer"
+      }
+    },
+    {
+      "id": "assertion-030",
+      "namespace": "illustrative",
+      "recordId": "assertion-030",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000001e",
+      "url": "https://example.invalid/ledger/assertion-030",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "reuse",
+        "from": "field-discovery",
+        "to": "lab-reproduction"
+      }
+    },
+    {
+      "id": "assertion-031",
+      "namespace": "illustrative",
+      "recordId": "assertion-031",
+      "version": "v1",
+      "digest": "000000000000000000000000000000000000000000000000000000000000001f",
+      "url": "https://example.invalid/ledger/assertion-031",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "reuse",
+        "from": "field-discovery",
+        "to": "open-tool"
+      }
+    },
+    {
+      "id": "assertion-032",
+      "namespace": "illustrative",
+      "recordId": "assertion-032",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000020",
+      "url": "https://example.invalid/ledger/assertion-032",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "reuse",
+        "from": "field-discovery",
+        "to": "open-tool"
+      }
+    },
+    {
+      "id": "assertion-033",
+      "namespace": "illustrative",
+      "recordId": "assertion-033",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000021",
+      "url": "https://example.invalid/ledger/assertion-033",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "reuse",
+        "from": "lab-reproduction",
+        "to": "plain-language-guide"
+      }
+    },
+    {
+      "id": "assertion-034",
+      "namespace": "illustrative",
+      "recordId": "assertion-034",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000022",
+      "url": "https://example.invalid/ledger/assertion-034",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "reuse",
+        "from": "open-tool",
+        "to": "plain-language-guide"
+      }
+    },
+    {
+      "id": "assertion-035",
+      "namespace": "illustrative",
+      "recordId": "assertion-035",
+      "version": "v1",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000023",
+      "url": "https://example.invalid/ledger/assertion-035",
+      "observedAt": "2026-12-30T00:00:00Z",
+      "assertion": {
+        "kind": "reuse",
+        "from": "plain-language-guide",
+        "to": "downstream-use"
+      }
+    }
+  ],
+  "identityLinks": [
+    {
+      "a": "local:field-a",
+      "b": "orcid:fixture-a",
+      "consentA": "voluntary",
+      "consentB": "voluntary",
+      "verification": "verified",
+      "evidence": "assertion-001"
+    },
+    {
+      "a": "local:other-a",
+      "b": "orcid:fixture-a",
+      "consentA": "unknown",
+      "consentB": "unknown",
+      "verification": "pending",
+      "evidence": null
+    }
+  ],
+  "contributions": [
+    {
+      "id": "field-discovery",
+      "kind": "discovery",
+      "title": "Field observation",
+      "summary": "A non-coding field observer records a repeatable measurement and publishes a versioned notebook.",
+      "provenance": "pinned",
+      "resolution": "unresolved",
+      "resolutionEvidence": null,
+      "representations": [
+        {
+          "source": "assertion-002",
+          "relation": "primary",
+          "equivalence": null
+        },
+        {
+          "source": "assertion-005",
+          "relation": "version",
+          "equivalence": null
+        },
+        {
+          "source": "assertion-006",
+          "relation": "crosspost",
+          "equivalence": "assertion-007"
+        }
+      ],
+      "credits": [
+        {
+          "account": "local:field-a",
+          "role": "originator",
+          "state": "supported",
+          "evidence": "assertion-003"
+        },
+        {
+          "account": "orcid:fixture-a",
+          "role": "originator",
+          "state": "supported",
+          "evidence": "assertion-004"
+        }
+      ],
+      "checks": [
+        {
+          "by": "orcid:fixture-a",
+          "method": "source-review",
+          "independence": "supported",
+          "state": "supported",
+          "evidence": "assertion-008"
+        },
+        {
+          "by": "local:lab-b",
+          "method": "reproduction",
+          "independence": "supported",
+          "state": "supported",
+          "evidence": "assertion-009"
+        }
+      ]
+    },
+    {
+      "id": "lab-reproduction",
+      "kind": "reproduction",
+      "title": "Independent laboratory reproduction",
+      "summary": "A laboratory participant repeats the observation using a separately documented protocol.",
+      "provenance": "pinned",
+      "resolution": "supported",
+      "resolutionEvidence": "assertion-011",
+      "representations": [
+        {
+          "source": "assertion-010",
+          "relation": "primary",
+          "equivalence": null
+        }
+      ],
+      "credits": [
+        {
+          "account": "local:lab-b",
+          "role": "reproducer",
+          "state": "supported",
+          "evidence": "assertion-012"
+        }
+      ],
+      "checks": [
+        {
+          "by": "local:lab-b",
+          "method": "reproduction",
+          "independence": "unknown",
+          "state": "supported",
+          "evidence": "assertion-013"
+        }
+      ]
+    },
+    {
+      "id": "open-tool",
+      "kind": "tool",
+      "title": "Reusable measurement tool",
+      "summary": "A public instrument turns the protocol into a reusable tool.",
+      "provenance": "pinned",
+      "resolution": "unresolved",
+      "resolutionEvidence": null,
+      "representations": [
+        {
+          "source": "assertion-014",
+          "relation": "primary",
+          "equivalence": null
+        }
+      ],
+      "credits": [
+        {
+          "account": "local:tool-c",
+          "role": "tool-builder",
+          "state": "supported",
+          "evidence": "assertion-015"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "formal-certificate",
+      "kind": "formal-proof",
+      "title": "Formal constraint certificate",
+      "summary": "An illustrative proof formalizes a finite constraint; this is not an actual verified Lean result.",
+      "provenance": "pinned",
+      "resolution": "unresolved",
+      "resolutionEvidence": null,
+      "representations": [
+        {
+          "source": "assertion-016",
+          "relation": "primary",
+          "equivalence": null
+        }
+      ],
+      "credits": [
+        {
+          "account": "github:fixture-dev",
+          "role": "formalizer",
+          "state": "supported",
+          "evidence": "assertion-017"
+        }
+      ],
+      "checks": [
+        {
+          "by": "local:review-d",
+          "method": "kernel-replay",
+          "independence": "supported",
+          "state": "supported",
+          "evidence": "assertion-018"
+        },
+        {
+          "by": "local:lab-b",
+          "method": "reproduction",
+          "independence": "supported",
+          "state": "supported",
+          "evidence": "assertion-019"
+        }
+      ]
+    },
+    {
+      "id": "corrected-record",
+      "kind": "correction",
+      "title": "Published correction",
+      "summary": "An editor documents a corrected unit in the hypothetical record.",
+      "provenance": "pinned",
+      "resolution": "corrected",
+      "resolutionEvidence": "assertion-021",
+      "representations": [
+        {
+          "source": "assertion-020",
+          "relation": "primary",
+          "equivalence": null
+        }
+      ],
+      "credits": [
+        {
+          "account": "local:review-d",
+          "role": "corrector",
+          "state": "supported",
+          "evidence": "assertion-022"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "cleared-discrepancy",
+      "kind": "exoneration",
+      "title": "Documented resolution of discrepancy",
+      "summary": "An independent review documents that an apparent discrepancy had an innocent explanation. No real allegation is involved.",
+      "provenance": "pinned",
+      "resolution": "cleared",
+      "resolutionEvidence": "assertion-024",
+      "representations": [
+        {
+          "source": "assertion-023",
+          "relation": "primary",
+          "equivalence": null
+        }
+      ],
+      "credits": [
+        {
+          "account": "local:review-d",
+          "role": "exonerator",
+          "state": "supported",
+          "evidence": "assertion-025"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "downstream-use",
+      "kind": "reuse",
+      "title": "Downstream application",
+      "summary": "A later practitioner uses the documented method and its teaching guide in a new setting.",
+      "provenance": "pinned",
+      "resolution": "unresolved",
+      "resolutionEvidence": null,
+      "representations": [
+        {
+          "source": "assertion-026",
+          "relation": "primary",
+          "equivalence": null
+        }
+      ],
+      "credits": [
+        {
+          "account": "local:tool-c",
+          "role": "reuser",
+          "state": "supported",
+          "evidence": "assertion-027"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "plain-language-guide",
+      "kind": "explanation",
+      "title": "Plain-language educational guide",
+      "summary": "An educator explains the measurement and tool with a worked example, without writing code.",
+      "provenance": "pinned",
+      "resolution": "unresolved",
+      "resolutionEvidence": null,
+      "representations": [
+        {
+          "source": "assertion-028",
+          "relation": "primary",
+          "equivalence": null
+        }
+      ],
+      "credits": [
+        {
+          "account": "local:teacher-e",
+          "role": "explainer",
+          "state": "supported",
+          "evidence": "assertion-029"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "pending-observation",
+      "kind": "data-curation",
+      "title": "Pending source observation",
+      "summary": "A proposed data-curation contribution awaiting a pinned artifact and verification.",
+      "provenance": "unknown",
+      "resolution": "unknown",
+      "resolutionEvidence": null,
+      "representations": [],
+      "credits": [
+        {
+          "account": "local:other-a",
+          "role": "curator",
+          "state": "asserted",
+          "evidence": null
+        }
+      ],
+      "checks": []
+    }
+  ],
+  "reuse": [
+    {
+      "from": "field-discovery",
+      "to": "lab-reproduction",
+      "state": "supported",
+      "evidence": "assertion-030"
+    },
+    {
+      "from": "field-discovery",
+      "to": "open-tool",
+      "state": "supported",
+      "evidence": "assertion-031"
+    },
+    {
+      "from": "field-discovery",
+      "to": "open-tool",
+      "state": "supported",
+      "evidence": "assertion-032"
+    },
+    {
+      "from": "lab-reproduction",
+      "to": "plain-language-guide",
+      "state": "supported",
+      "evidence": "assertion-033"
+    },
+    {
+      "from": "open-tool",
+      "to": "plain-language-guide",
+      "state": "supported",
+      "evidence": "assertion-034"
+    },
+    {
+      "from": "plain-language-guide",
+      "to": "downstream-use",
+      "state": "supported",
+      "evidence": "assertion-035"
+    },
+    {
+      "from": "field-discovery",
+      "to": "pending-observation",
+      "state": "asserted",
+      "evidence": null
+    }
+  ]
+}

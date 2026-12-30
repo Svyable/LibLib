@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1428">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Human knowledge contributions · LibLib</title>
+<meta name="description" content="Illustrative universal contribution ledger for knowledge across formats, disciplines and skill sets.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../galaxy.css"><link rel="stylesheet" href="./contributions.css">
+<script type="module" src="./view.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#contributions">Skip to contributions</a>
+<header class="nav"><a class="brand" href="../"><img src="../mark.svg" alt="">LibLib <span>2027</span></a><nav aria-label="Other evidence lanes"><a href="../">Galaxy</a><a href="../registrations/">Registered results</a><a href="../contribute.html">Contribute</a></nav></header>
+<main>
+<section class="hero contribution-hero"><div class="eyebrow"><span class="pulse"></span> Knowledge beyond code · illustrative pilot</div><h1>Knowledge has<br><em>many builders.</em></h1><p>Discoveries, replications, tools, formal proofs, corrections, clearing evidence, teaching and reuse all deserve distinct forms of recognition. No code, Lean or GitHub account is required by the ledger model.</p><p class="demo-label" id="syntheticNotice">Synthetic example only — no actual contributors, results, verified identities or rankings are shown. The existing library directory and GitHub activity leaderboard are unchanged.</p></section>
+<section aria-labelledby="summaryTitle"><h2 id="summaryTitle">Illustrative snapshot</h2><p id="snapshot" class="status"></p><div id="metrics" class="contribution-metrics"></div><p class="status">These are separate measures with separate units, not a score. The same contribution may support several roles; downstream reach counts distinct contributions, not paths or credit points.</p></section>
+<section id="contributions" aria-labelledby="contributionTitle">
+<div class="sectionhead"><div><div class="eyebrow">Explore the evidence lanes</div><h2 id="contributionTitle">Contribution ledger</h2></div><p>Filter by work, role, provenance, verification method or disposition. A source assertion is not a determination of truth or quality.</p></div>
+<div class="toolbar contribution-filters">
+<label>Search<input id="search" type="search" autocomplete="off" placeholder="Title, contribution ID, account key…"></label>
+<label>Contribution kind<select id="kind"></select></label>
+<label>Supported role<select id="role"></select></label>
+<label>Provenance<select id="provenance"></select></label>
+<label>Verification lane<select id="evidence"></select></label>
+<label>Resolution<select id="resolution"></select></label>
+<button type="button" id="reset">Reset filters</button>
+</div>
+<p id="visible" role="status" aria-live="polite">Loading illustrative ledger…</p>
+<div id="cards" class="contribution-list"></div>
+</section>
+<section class="method-panel">
+<h2>Recognition without a composite score</h2>
+<div class="method"><article><h3>Source-local identity</h3><p>Canonical contributions retain each exact source version. Crossposts and verified equivalent copies do not multiply the underlying work.</p></article><article><h3>Voluntary identity links</h3><p>Accounts are namespace-specific. Only explicit source-supported, voluntary account links join credit; equal names never suffice. Earlier snapshot credit remains tied to its original observations.</p></article><article><h3>Independent evidence</h3><p>Self-checks do not count as independent checks. Unknown independence stays unknown. Verified reuse is counted by unique downstream work, separately from role credit and disposition.</p></article></div>
+<p><a href="./illustrative-001.json">Download illustrative snapshot JSON</a> · <a href="./schema.json">Machine-readable record schema</a> · <a href="https://github.com/Svyable/LibLib">Project repository</a></p>
+</section>
+</main>
+<footer><img src="../mark.svg" alt="">LibLib · Illustrative knowledge ledger <a href="../">Return to LibLib</a></footer>
+</body></html>
