@@ -1,0 +1,35 @@
+name: Verify declaration explorer
+on: push
+permissions:
+  contents: read
+jobs:
+  explorer:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and declaration client tests
+        run: |
+          test "$(git hash-object docs/declarations/model.mjs)" = fce09d6ce908b6ffeb3c8b1c606b2f212e448aac
+          test "$(git hash-object docs/declarations/app.mjs)" = a060432e4a4d54c1d340c2a28e5ff74df28bbe87
+          test "$(git hash-object docs/declarations/index.html)" = fb7ea1fdb840beb5aa4b9d8a48de4e4d8f4d572f
+          test "$(git hash-object docs/declarations/style.css)" = 2658d6ed3552cfe24d732c18b44a8dce262ab711
+          test "$(git hash-object docs/declarations/README.md)" = 65d842441002dacf7e1e8bc3792d134de3e1aa14
+          test "$(git hash-object docs/tests/declaration-fixture.json)" = 3b41fb07f28ff9cc32f10d235314fcf4189719ea
+          test "$(git hash-object scripts/declaration-explorer.test.mjs)" = d453c474dcec2d95cc0a69d008989ad60dafaa0a
+          test "$(git hash-object docs/tests/declaration-browser.mjs)" = e58cff203f5e65c1dbf98f60065483feca5b4305
+          test "$(git hash-object docs/finder/app.mjs)" = 328cc7866ca1fa7b7cbe04c2d73316e1067d732a
+          test "$(git hash-object docs/finder/index.html)" = 059274c45532d25635b27cf5be179804084d3e7b
+          test "$(git hash-object docs/profiles/app.mjs)" = d412204763df8e010de3debea947c9d884578401
+          node --test scripts/declaration-explorer.test.mjs
+          node --check docs/declarations/app.mjs
+          node --check docs/finder/app.mjs
+          node --check docs/profiles/app.mjs
+      - name: Browser entry and exact header evidence
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --directory docs >/tmp/decl-explorer.log 2>&1 &
+          node docs/tests/declaration-browser.mjs
