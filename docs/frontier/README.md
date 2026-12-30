@@ -34,6 +34,10 @@ bash scripts/frontier-verify.sh docs
 
 A live rerun selects new heads and a new cutoff. To audit one comparison use the recorded SHA pair with the snapshot and changes functions in [the scanner](../../scripts/frontier.py). The audit reads bounded tar streams and never executes repository contents. [index.json](https://svyable.github.io/LibLib/frontier/index.json) records project coverage, pins and relative data paths. Each declaration row is name, path, line, kind, source status, change, prior line and prior status. A removed row uses the old source. A filtered JSON export adds the repository as column one and includes the snapshot metadata.
 
+## Work still in review
+
+Open proposals are sampled separately from default branches. For each project GitHub GraphQL returns up to 20 recently updated open PRs with at most 100 changed files per PR. A REST fallback checks up to two proposals and records a null available total. The snapshot exposes partial file pages and missing feeds. Inclusion requires a Lean path outside common dependency directories. The PR author and title are upstream metadata, not verification of the claim. Titles, heads and states can change after collection. The dashboard never counts proposed changes as landed results.
+
 ## Three complementary sources
 
 - **Targets.** [GigaLean](https://github.com/ricfulop/mit-cba-gigalean) provides an older ranked snapshot. Downstream counts reflect its own estimates. The collector looks for each exact lexical name at the original path on a fresh default-branch revision. A unique name match does not ensure an unchanged statement. Missing names and unavailable files stay distinct. A megatheorem label records the source command. A mathematical problem can be solved even though a Lean file has an explicit gap.

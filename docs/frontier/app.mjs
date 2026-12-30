@@ -60,7 +60,7 @@ function overview(){
     row.append(name,track,delta,rev)
     $('projects').append(row)
   }
-  for(const x of d.errors||[]){
+  for(const x of [...d.errors,...d.proposals.missing.map(repo=>({repo,error:'Proposals unavailable'}))]){
     $('errors').hidden=false
     $('errors').append(el('p',x.repo+' · '+x.error))
   }
@@ -77,6 +77,13 @@ function article(x){
     links.append(aLocal('Find project','../finder/?repo='+encodeURIComponent(p.repo)))
     if(delta!=='removed')links.append(link('Source L'+line,source(p.repo,p.sha,path,line)))
     if(p.base&&(oldLine||delta==='removed'))links.append(link('Earlier '+(statuses[oldStatus]||'source')+' ↗',source(p.repo,p.base,path,oldLine||line)))
+  }else if(tab==='proposals'){
+    const url=repoURL(x.repo)+'/pull/'+x.number
+    heading.textContent=x.title
+    tag.append(el('small',x.repo+' #'+x.number),el('span',x.draft?'Draft':'Open','caution'))
+    text.textContent=(x.author?'@'+x.author+' · ':'')+date(x.updated)+' · '+x.paths.length+' Lean paths'+(x.partial?' (partial sample)':'')
+    text.append(el('code',x.paths.slice(0,3).map(y=>y[0]).join(' · '),'block'))
+    links.append(link('Proposal ↗',url),link('Head '+x.sha.slice(0,9),repoURL(x.repo)+'/commit/'+x.sha),link('Review changes ↗',url+'/files'))
   }else if(tab==='catalogs'){
     const [repo,id,title,domain,status,path,n,caveat]=x
     tag.append(el('small',repo+' · '+(domain||'Catalog')),el('span',status))
@@ -163,13 +170,14 @@ async function search(reset=true,all=null){
     show()
   }catch{if(v===version)$('count').textContent='Unable to load this collection. Retry with Search.'}
 }
-const owner=x=>tab==='targets'?x.repo:x[tab==='papers'?1:0]
+const owner=x=>tab==='targets'||tab==='proposals'?x.repo:x[tab==='papers'?1:0]
 async function switchTab(next,repo='',first=false){
   const v=++version
   tab=next
   const lean=tab==='statements'
   const info={
     statements:['Name, module, project or field','Current declarations include source bodies and open gaps. Select All changes to include removed declarations.'],
+    proposals:['Title, path, author or project',fmt(d.proposals.count)+' open PRs with Lean paths across a bounded sample. Up to 20 recent proposals and 100 files per proposal. Pending work is excluded from the revision totals. '+d.proposals.missing.length+' project feeds unavailable.'],
     catalogs:['Catalog title, ID or domain','The upstream projects report these statuses. Read the caveats and source before reusing a result.'],
     papers:['Paper identifier, project, path or domain',fmt(d.paperCount)+' GigaLean links for '+fmt(d.paperIDs)+' distinct IDs · '+date(d.paperAt)+'. A project link alone does not establish that the paper is fully formalized.'],
     targets:['Target name, type signature or domain',fmt(d.targetCount)+' historical GigaLean targets · '+date(d.targetAt)+'. Downstream counts reflect that snapshot. Current labels use the same path and exact scanned name on '+date(d.at)+'. The statement or assumptions may have changed.']
@@ -223,6 +231,6 @@ async function init(){
   }
   if(location.hash==='#browse')$('overview').open=false
   const requested=params.get('tab')
-  await switchTab(['statements','catalogs','papers','targets'].includes(requested)?requested:'statements',params.get('repo')||'',true)
+  await switchTab(['statements','catalogs','papers','targets','proposals'].includes(requested)?requested:'statements',params.get('repo')||'',true)
 }
 init().catch(()=>{$('status').textContent='Snapshot unavailable. Reload to retry.'})

@@ -49,6 +49,18 @@ theorem v : True
             seen=f.recheck(Path(td),[dict(repo='A/B',sha='a'*40)])
             self.assertEqual(seen,dict(megatheorem=1,axiom=1,gap=1,unmatched=1))
 
+    def test_proposed_files_only(self):
+        from frontier_proposals import extract
+        pr=dict(number=1,title='Pending',isDraft=True,author=None,updatedAt='2026',
+                headRefOid='f'*40,files=dict(totalCount=4,nodes=[
+                  dict(path='lakefile.lean',changeType='MODIFIED'),
+                  dict(path='vendor/Foo.lean',changeType='ADDED'),
+                  dict(path='A/B.lean',changeType='ADDED')]))
+        rows,summary=extract('A/B',dict(nodes=[pr],totalCount=40))
+        self.assertEqual(summary,dict(open=40,read=1,partial=1))
+        self.assertEqual(rows[0]['paths'],[['A/B.lean','ADDED']])
+        self.assertTrue(rows[0]['draft'])
+
     def test_missing_and_ambiguous(self):
         path='X.lean'
         src=collect('lemma x : True := by sorry\nlemma y : True := by sorry')

@@ -283,6 +283,9 @@ def recheck(out,projects):
         t['nowSha']=pins.get(t['repo'])
     counts=Counter(t['observed'] for t in targets)
     print('Science target check',dict(counts),flush=True)
+    bodies=[(t['name'],t['repo'],t['nowSha'],t['path'],t['nowLine']) for t in targets if t['observed']=='body']
+    print('Recheck examples',json.dumps(bodies[:6]))
+    print('Gap transition examples',json.dumps([(p['repo'],r[0],r[1],r[2],r[6]) for p in projects if p.get('closed') for r in json.loads((out/p['records']).read_text()) if r[5]=='closed'][:5]))
     write(out/'targets.json',targets)
     return dict(counts)
 
@@ -312,6 +315,10 @@ def main(root):
     print('Science totals',{k:sum(p[k] or 0 for p in projects) for k in ('files','current','added','removed','changed','closed','reopened','gaps','bodies','axioms','statements','omitted')})
     if len(projects)<15 or len(catalogs)<500:
         raise ValueError('Insufficient coverage')
+    from frontier_proposals import proposals
+    pending,extra['proposals']=proposals(PROJECTS,get)
+    write(out/'proposals.json',pending)
+    print('Proposed Lean changes',Counter(p['repo'] for p in pending))
     extra['observed']=recheck(out,projects)
     write(out/'catalogs.json',catalogs)
     write(out/'index.json',dict(at=now.isoformat(),cutoff=cutoff,days=7,pin=pin,projects=projects,errors=errors,**extra))

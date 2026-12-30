@@ -198,7 +198,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: _site/frontier/**/*.json
-          key: science-${{ steps.sciencekey.outputs.id }}-${{ hashFiles('scripts/frontier.py', 'scripts/llchem.py', 'scripts/llgiga.py') }}
+          key: science-${{ steps.sciencekey.outputs.id }}-${{ hashFiles('scripts/frontier*.py', 'scripts/llchem.py', 'scripts/llgiga.py') }}
       - name: Build daily scientific comparison
         if: steps.sciencekey.outputs.id != '' && steps.sciencecache.outputs.cache-hit != 'true'
         env:
