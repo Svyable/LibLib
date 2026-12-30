@@ -18,7 +18,7 @@ try{for(const width of [320,390,1280]){
    return r.fulfill({json:data,headers:{'Access-Control-Allow-Origin':'*'}});
  });
  await p.goto(base+'profiles/?id=129682319');await p.getByRole('link',{name:'Explore a documented declaration'}).click();
- assert.equal(await p.inputValue('#q'),'"poisson_variance_eq"');assert.equal(await p.inputValue('#repo'),'matheconlib/matheconlib');assert.equal(calls.length,0);
+ await p.waitForFunction(()=>document.getElementById('q')?.value==='"poisson_variance_eq"');assert.equal(await p.inputValue('#q'),'"poisson_variance_eq"');assert.equal(await p.inputValue('#repo'),'matheconlib/matheconlib');assert.equal(calls.length,0);
  await p.getByRole('button',{name:'Search GigaLean'}).click();await p.getByRole('button',{name:'Inspect exact header'}).waitFor();
  assert.equal(calls[0].searchParams.get('include_upstream'),'false');
  await p.getByRole('button',{name:'Inspect exact header'}).click();await p.locator('#header pre').waitFor();
