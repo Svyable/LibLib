@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 // Public issue search, held apart from confirmed merge receipts and rankings.
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 const actor={id:129682319,login:'Svyable'}
 const cache='https://svyable.github.io/LibLib/profiles/submissions.json'
@@ -50,14 +50,17 @@ export async function collectSubmissions({request=fetch,token=process.env.GH_TOK
   const data={version:1,actor,observedAt:now,attemptedAt:now,stale:false,complete:false,
     errors:[],reported:{prs:null,issues:null},prs:[],issues:[]}
   const seen=new Set()
-  const headers={Accept:'application/vnd.github+json'}
-  if(token)headers.Authorization='Bearer '+token
   let calls=0,stop=false
   for(const kind of Object.keys(kinds)){
+    // Match the public issue query used for the independent baseline. An installation
+    // token can return a different search projection. Keep the public request paced.
+    const authenticated=kind==='prs'&&token
+    const headers={Accept:'application/vnd.github+json'}
+    if(authenticated)headers.Authorization='Bearer '+token
     const fail=reason=>data.errors.push(kind+' · '+reason)
     if(stop){fail('request limit');continue}
     for(let page=1;page<=10;page++){
-      if(calls++)await delay(token?1200:6200)
+      if(calls++)await delay(authenticated?1200:6200)
       let result
       try{
         const response=await request(query(kind,page),{headers,redirect:'error',signal:AbortSignal.timeout(15000)})
@@ -121,7 +124,12 @@ export async function submissionsForDay(opts={}){
       if(validSubmissions(d,now))old=d
     }
   }catch{}
-  if(old?.attemptedAt.slice(0,10)===now.slice(0,10))return old
+  // Same-day partial responses must not mask a verified complete baseline.
+  const seed=opts.baseline
+  if(old?.attemptedAt.slice(0,10)===now.slice(0,10)&&
+      (old.complete||old.stale||!seed))return old
+  if(seed&&seed.complete&&validSubmissions(seed,now)&&(!old||!old.complete&&old.observedAt<=seed.observedAt||
+      !old.complete&&!old.stale&&(!old.issues.length||!old.prs.length)))old=seed
   const fresh=await collectSubmissions({...opts,now})
   const size=d=>d.prs.length+d.issues.length
   if(!fresh.complete&&old&&size(old)>0&&(old.complete||size(old)>size(fresh)))
@@ -131,7 +139,8 @@ export async function submissionsForDay(opts={}){
 
 export async function refreshSubmissions(site,mode){
   try{
-    const data=await submissionsForDay()
+    const baseline=JSON.parse(await readFile(new URL('./profile-submissions-baseline.json',import.meta.url),'utf8'))
+    const data=await submissionsForDay({baseline})
     if(!validSubmissions(data))throw Error('Invalid submission metadata')
     await mkdir(join(site,'profiles'),{recursive:true})
     await writeFile(join(site,'profiles','submissions.json'),JSON.stringify(data)+'\n')

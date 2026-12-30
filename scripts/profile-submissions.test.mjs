@@ -40,7 +40,7 @@ test('cap each search at 10 ascending pages, keep partial data and never retain 
     assert.equal(p.get('per_page'),'100')
     assert.equal(p.get('sort'),'created');assert.equal(p.get('order'),'asc')
     assert.match(p.get('q'),/^is:public is:(pr|issue) author:Svyable -user:Svyable$/)
-    assert.equal(headers.Authorization,'Bearer fake')
+    assert.equal(headers.Authorization,p.get('q').includes('is:pr')?'Bearer fake':undefined)
     const start=100*calls++
     return page(Array.from({length:100},(_,i)=>item(1+start+i,p.get('q').includes('is:pr'))),1100)
   }
@@ -81,4 +81,27 @@ test('cache binds the identity and source, preserves dates and keeps tokens off 
   for(const broken of [{actor:{...old.actor,id:2}},{prs:[{...old.prs[0],url:'https://attacker.invalid/'}]},
     {prs:[{...old.prs[0],body:'no'}]},{issues:[old.prs[0]]},{prs:[]}])
     assert(!validSubmissions({...old,...broken},now))
+})
+
+test('recheck a same-day partial search, preserving the complete baseline on repeated failure',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const baseline=JSON.parse(readFileSync(new URL('./profile-submissions-baseline.json',import.meta.url)))
+  const now='2026-12-30T19:00:00Z'
+  assert(validSubmissions(baseline,now)&&baseline.complete)
+  assert.deepEqual(baseline.reported,{prs:532,issues:416})
+  const partial={...baseline,observedAt:now,attemptedAt:now,issues:[],complete:false,errors:['issues · partial results']}
+  assert(validSubmissions(partial,now))
+  const calls=[]
+  const result=await submissionsForDay({...opts,now,baseline,request:async (url,{headers})=>{
+    if(url.includes('github.io'))return ok(partial)
+    calls.push(headers.Authorization)
+    return page([item(1)])
+  }})
+  assert.deepEqual(calls,['Bearer fake',undefined])
+  assert(result.stale&&!result.complete&&validSubmissions(result,now))
+  assert.equal(result.issues.length,416)
+  assert.equal(result.observedAt,baseline.observedAt)
+  const fresh=await submissionsForDay({...opts,now,baseline,request:async (url,options)=>
+    url.includes('github.io')?ok(partial):mock(url,options)})
+  assert(fresh.complete&&!fresh.stale&&fresh.issues.length===1)
 })

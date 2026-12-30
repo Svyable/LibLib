@@ -31,7 +31,7 @@ export function research(a,data,{node,box,para,line,link,kpi,control,paginate,fm
   const row=(heading,body,...links)=>box('entry',heading,body,box('entry-links',...links))
   function tile(tab,n,label,caption,make){
     const t=link('',jump(tab),'work-tile')
-    t.append(node('span',label),node('b',fmt(n)),node('small',caption))
+    t.append(node('span',label),node('b',n===null?'—':fmt(n)),node('small',caption))
     tiles.append(t)
     views[tab]=make
   }
@@ -141,11 +141,13 @@ export function research(a,data,{node,box,para,line,link,kpi,control,paginate,fm
     const seen=x=>merged.has(lower(x.repo)+'#'+x.number)
     const prRows=q.prs.map(x=>({...x,pr:true}))
     const other=prRows.filter(x=>x.state==='merged'&&!seen(x))
-    tile('Submissions',q.prs.length,'External PRs',fmt(q.issues.length)+' issues filed'+(q.stale?' · cached':q.complete?'':' · partial'),()=>{
+    const missing=kind=>!q.complete&&!q[kind].length&&q.reported[kind]!==0
+    const caption=missing('issues')?'Issues unavailable':fmt(q.issues.length)+' issues filed'
+    tile('Submissions',missing('prs')?null:q.prs.length,'External PRs',caption+(q.stale?' · cached':q.complete?'':' · partial'),()=>{
       const p=panel('Public submissions outside this namespace',q.observedAt,
         'A daily GitHub search covers public projects in all languages. Search can lag the PR records. Drafts, open work, closed issues and untracked merges earn no extra PR points.','submissions')
       if(!q.complete||q.stale)p.append(node('p',(q.stale?'Previous snapshot':'Partial search')+' · '+q.errors.join(' · '),'status'))
-      p.append(stats([count(prRows,'merged'),'Merged in search'],[count(prRows,'open'),'Open, excluding drafts'],[count(prRows,'draft'),'Open drafts'],[other.length,'Merged outside profile records']))
+      if(!missing('prs'))p.append(stats([count(prRows,'merged'),'Merged in search'],[count(prRows,'open'),'Open, excluding drafts'],[count(prRows,'draft'),'Open drafts'],[other.length,'Merged outside profile records']))
       const labels={open:'Open',closed:'Closed',draft:'Open draft',merged:'Merged','closed-unknown':'Closed, merge unknown'}
       const types={PRs:x=>x.pr,Issues:x=>!x.pr,Drafts:x=>x.state==='draft',Open:x=>x.state==='open',
         Merged:x=>x.state==='merged',Closed:x=>x.state.startsWith('closed'),'Missing from merges':x=>x.pr&&x.state==='merged'&&!seen(x)}
