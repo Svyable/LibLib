@@ -93,7 +93,7 @@ function route() {
   options('scope',[['Featured',quick],['More projects',ordered.filter(p=>!quick.includes(p)).sort((a,b)=>compareText(a[0].toLowerCase(),b[0].toLowerCase()))]]);
   $('scope').value=itemMode?data.find(i=>slugKey(i.repo)===slugKey(repo))?.repo||'':'';
   const kind=tab==='declarations'?args.get('kind')||'':'';
-  updateKinds(kind?[kind]:[]);
+  updateKinds(kind?[kind]:[],kind);
   page=Math.max(0,Math.min(15000,Math.floor(Number(args.get('page'))||1)-1));
   for(const a of $('tabs').children) {
     if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
