@@ -253,7 +253,7 @@ function repositories(a){
     const visible=rows.filter(r=>r.name.toLowerCase().includes(search.value.toLowerCase().trim())&&
       (mode==='All'||(mode==='GigaLean'?r.f!==undefined:r.f===undefined)))
     paginate(host,visible,page=>table(['Repository','Formal files','Declarations',...(inv?['GitHub scan']:[])],page.map(r=>[
-      slug(r.name)?link(r.name,github(r.name)):r.name,
+      slug(r.name)?box('line',link(r.name,github(r.name)),link('Find files','../finder/?repo='+encodeURIComponent(r.name))):r.name,
       r.f===undefined?'—':fmt(r.f),r.c===undefined?'—':fmt(r.c),
       ...(inv?[r.sha?link(fmt(r.files)+' ↗',github(r.name)+'/tree/'+r.sha):'—']:[])
     ]),[1,2,3]))
@@ -320,7 +320,7 @@ function display(a,d){
   document.title=a.login+' · LibLib profile'
   const id=a.id,info=box('',node('span','Contributor / GitHub '+id,'eyebrow'),node('h1',a.login),
     para((a.place?'#'+fmt(a.place)+' of '+fmt(d.primary)+' by primary PRs · ':'')+fmt(a.main)+' primary merges · '+fmt(a.fork)+' fork merges'))
-  const actions=box('actions')
+  const actions=box('actions',link('Find projects','../finder/?q='+encodeURIComponent(a.login+'/'),'action'))
   if(a.giga)actions.append(link('GigaLean ↗',gigaURL(a.giga.handle),'action primary'))
   actions.append(link('GitHub ↗',github(a.login),'action'),button('Share',async()=>{
     const url=new URL('?id='+id,location.href).href
