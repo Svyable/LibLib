@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: 0BSD
+import {featured, words as aliases, relevance} from '../search/order.mjs'
 const $=id=>document.getElementById(id)
 const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls})
 const a=(title,href)=>Object.assign(el('a',title),{href})
@@ -73,7 +74,12 @@ async function display(){
     $('note').textContent='Featured paths include two separate snapshots when a project appears in both. For other projects, select a repository and search its file index.'
   }else{
     const filtered=rows.filter(r=>allowed(r)&&hit(r.search,words))
-    filtered.sort((x,y)=>(k==='name'?0:(y[k]??-1)-(x[k]??-1))||x.repo.localeCompare(y.repo))
+    const match=new Map()
+    if(words.length && k==='authors'){
+      for(const r of filtered)match.set(r,relevance(r.repo,$('q').value))
+    }
+    filtered.sort((x,y)=>((match.get(y)||0)-(match.get(x)||0))||
+      (k==='name'?0:(y[k]??-1)-(x[k]??-1))||x.repo.localeCompare(y.repo))
     found=filtered.length
     items=filtered.slice(page*size,(page+1)*size).map(item)
   }
@@ -95,6 +101,8 @@ async function detail(r){
   const box=$('focus'),nav=el('nav'),summary=el('div','','metrics')
   box.hidden=false
   nav.append(a('Close',url()),a('GitHub ↗',gh+r.repo))
+  if(featured(r.repo)||r.lang==='lean4' && r.files!=null)
+    nav.append(a('Lean Search','../search/?repo='+encodeURIComponent(r.repo)))
   if(r.sha)nav.append(a('Source '+r.sha.slice(0,10),gh+r.repo+'/tree/'+r.sha))
   if(r.files!=null)nav.append(a('GigaLean record ↗',gh+up+'/blob/'+data.revision+'/directory/by-repo/'+r.repo.replace('/','__')+'.md'))
   if(r.pr)nav.append(a('Latest indexed PR · '+r.last,gh+r.repo+'/pull/'+r.pr))
@@ -159,12 +167,12 @@ async function start(){
   data=await read('index.json')
   rows=data.repos
   byName=new Map(rows.map(r=>[r.repo.toLowerCase(),r]))
-  for(const r of rows)r.search=[r.repo,r.lang,r.domain,r.description,r.toolchain].join(' ').toLowerCase()
+  for(const r of rows)r.search=[r.repo,aliases(r.repo),r.lang,r.domain,r.description,r.toolchain].join(' ').toLowerCase()
   $('status').textContent=fmt(data.catalogSize)+' GigaLean repositories · '+fmt(data.additional)+' LibLib additions · '+fmt(data.bundled)+' featured path records'
   $('source').href=gh+up+'/blob/'+data.revision+'/api/repos.json'
   $('dates').textContent='GigaLean '+data.asOf+' · Merge receipts '+data.at+' · GitHub inventory '+data.inventoryAt+(data.stale?' (stale)':'')
   for(const name of [...new Set(rows.map(r=>r.domain))].sort())$('domain').add(new Option(name,name))
-  for(const [title,repo] of [['Mathlib','leanprover-community/mathlib4'],['Physlib','leanprover-community/physlib'],['MEL','matheconlib/matheconlib'],['TauCeti','TauCetiProject/TauCeti'],['Proof Atlas','Svyable/500'],['FraudLib','Svyable/FraudLib']])
+  for(const [title,repo] of [['Mathlib','leanprover-community/mathlib4'],['Physlib','leanprover-community/physlib'],['MEL','matheconlib/matheconlib'],['Tau Ceti','TauCetiProject/TauCeti'],['Proof Atlas','Svyable/500'],['FraudLib','Svyable/FraudLib']])
     $('examples').append(a(title,'?repo='+encodeURIComponent(repo)))
   $('examples').append(a('Palomar','../registrations/'),a('Svyable','?q=Svyable%2F'))
   const p=new URLSearchParams(location.search)

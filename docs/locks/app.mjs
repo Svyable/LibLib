@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {graph, certify, differences, bounds, twoChoices} from './solver.mjs';
+import {orderRepos, nameOf, matches, featured} from '../search/order.mjs';
 
 const $ = id => document.getElementById(id);
 const show = (id, text) => { $(id).textContent = text; };
@@ -22,6 +23,60 @@ async function read(file) {
 }
 const scopes = ['full','direct'];
 const tabs = ['cohort','cliques','environments','obstruction'];
+const examples = [
+  ['mathlib','Mathlib + Tau Ceti','leanprover-community/mathlib4','TauCetiProject/TauCeti'],
+  ['physlib','Physlib + MEL','leanprover-community/physlib','matheconlib/matheconlib'],
+  ['mel','MEL + Formal Conjectures','matheconlib/matheconlib','google-deepmind/formal-conjectures'],
+  ['agri','AgriLib + FormalChem','Svyable/AgriLib','FormalChem/FormalChem'],
+  ['example','Same Mathlib, different Tau Ceti','vlad902/dart-lean','kim-em/exotic-s4']
+];
+
+// Search suggestions are separate from the native picker. Typing or dismissing
+// the search never changes the active pair, certificate order or permalink.
+function setupPicker(select, slugs, index) {
+  const input = $(select.id + 'Search');
+  const results = $(select.id + 'Results');
+  const status = $(select.id + 'Count');
+  const label = slug => nameOf(slug) === slug ? slug : nameOf(slug) + ' · ' + slug;
+  for (const [title,major] of [['Featured projects',true],['Other projects',false]]) {
+    const group = el('optgroup');
+    group.label = title;
+    for (const slug of slugs.filter(s => featured(s) === major)) {
+      group.append(new Option(label(slug),index(slug)));
+    }
+    if (group.children.length) select.append(group);
+  }
+  function clear() {
+    input.value = '';
+    results.replaceChildren();
+    status.textContent = '';
+  }
+  input.oninput = () => {
+    const q = input.value.trim();
+    const found = q ? orderRepos(slugs.filter(slug => matches(slug,q)),q) : [];
+    results.replaceChildren();
+    status.textContent = !q ? '' : !found.length ? 'No matches in this snapshot.' :
+      found.length + (found.length === 1 ? ' match.' : ' matches.') + ' Enter selects the first.';
+    for (const slug of found) {
+      const button = el('button',label(slug));
+      button.onclick = () => {
+        select.value = index(slug);
+        select.focus();
+        select.dispatchEvent(new Event('change'));
+      };
+      results.append(button);
+    }
+  };
+  input.onkeydown = event => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape') clear();
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      results.firstElementChild?.click();
+    }
+  };
+  return clear;
+}
 
 function start(tracked, discovered, all, direct) {
   const rows = [...tracked.libraries, ...discovered.libraries];
@@ -44,13 +99,21 @@ function start(tracked, discovered, all, direct) {
   let order, selected;
   const canvas = $('matrix');
   const a = $('left'), b = $('right');
-  const alphabetical = [...ids].sort((i,j) => rows[i].repo.localeCompare(rows[j].repo));
-  for (const i of alphabetical) {
-    for (const select of [a,b]) select.add(new Option(rows[i].repo, i));
+  const slugs = orderRepos(rows.map(row => row.repo));
+  const clearSearch = [a,b].map(select => setupPicker(select,slugs,index));
+  const presets = [];
+  for (const [id,label,left,right] of examples) {
+    const pair = [index(left),index(right)];
+    if (pair.includes(-1)) continue;
+    const button = el('button',label);
+    button.id = id;
+    button.onclick = () => selectPair(...pair);
+    $('examples').append(button);
+    presets.push({button,pair});
   }
-  const sample = [index('vlad902/dart-lean'),index('kim-em/exotic-s4')];
   const query = [index(params.get('a')),index(params.get('b'))];
-  [a.value,b.value] = query.includes(-1) ? sample : query;
+  const defaults = presets[0]?.pair ?? ids.slice(0,2);
+  [a.value,b.value] = query.map((id,k) => id < 0 ? defaults[k] : id);
 
   function draw() {
     const ctx = canvas.getContext('2d');
@@ -162,7 +225,10 @@ function start(tracked, discovered, all, direct) {
 
   function renderPair() {
     clearChoice();
+    for (const reset of clearSearch) reset();
     const i = +a.value, j = +b.value;
+    for (const {button,pair} of presets)
+      button.setAttribute('aria-pressed',String(pair[0] === i && pair[1] === j));
     const {table,adj} = graphs[scope];
     const x = table[i], y = table[j];
     const keys = [...x.keys()].filter(k => y.has(k));
@@ -196,9 +262,9 @@ function start(tracked, discovered, all, direct) {
     } else if (i !== j) {
       pair.append(el('p','With no shared keys there is no recorded conflict. This comparison gives no evidence of a successful build.'));
     }
-    const source = (n,label) => link(label + ' · ' + rows[n].head.slice(0,8) + ' ↗',
+    const source = n => link(rows[n].repo + ' · ' + rows[n].head.slice(0,8) + ' ↗',
       'https://github.com/' + rows[n].repo + '/blob/' + rows[n].head + '/lake-manifest.json');
-    $('sourceLinks').replaceChildren(source(i,'First manifest'),source(j,'Second manifest'));
+    $('sourceLinks').replaceChildren(el('strong','Pinned manifests'),source(i),source(j));
     const options = ids.filter(v => !adj[i].has(v));
     const bound = bounds(adj,options,false);
     const count = bound.exact ? bound.witness.length : bound.witness.length + '–' + bound.blocks.length;
@@ -247,8 +313,6 @@ function start(tracked, discovered, all, direct) {
   $('groupLink').onclick = () => { tab = 'cohort'; renderProof(); };
   $('planLink').onclick = () => { tab = 'environments'; renderProof(); };
   a.onchange = b.onchange = renderPair;
-  $('example').onclick = () => selectPair(...sample);
-  $('agri').onclick = () => selectPair(index('Svyable/AgriLib'),index('FormalChem/FormalChem'));
   changeScope(scope);
   $('atlas').hidden = false;
   if (['#compare','#proof'].includes(location.hash)) $(location.hash.slice(1)).scrollIntoView();

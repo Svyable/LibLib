@@ -14,7 +14,7 @@
 <header><nav aria-label="LibLib">
 <a class="home" href="../"><img src="../mark.svg" alt="" width="29" height="29">LibLib</a>
 <span class="divider"></span> Lock Atlas
-<a class="right" href="../versions/">Versions</a><a href="#method">Method</a>
+<a class="right" href="../search/">Find a library</a><a href="../versions/">Versions</a><a href="#method">Method</a>
 <a href="https://github.com/Svyable/LibLib/tree/main/checks/locks">Source ↗</a>
 </nav></header>
 <main>
@@ -48,12 +48,30 @@
 </div>
 <div class="panel detail">
 <div class="line"><p class="eyebrow">02 &nbsp; / &nbsp; Compare</p><a id="share" href="#compare">Pair permalink ↗</a></div>
+<h2>Choose two projects</h2>
+<div class="presets" id="examples" role="group" aria-label="Example pairs"></div>
 <div class="selects">
-<label>First project<select id="left"></select></label>
-<label>Second project<select id="right"></select></label>
+<div class="picker">
+<div class="searchLine">
+<label for="left">First project</label>
+<input type="search" id="leftSearch" aria-label="Search for the first project" aria-controls="leftResults" placeholder="Name, owner or alias" autocomplete="off" spellcheck="false">
+</div>
+<p id="leftCount" role="status"></p>
+<div id="leftResults" class="results"></div>
+<select id="left"></select>
+</div>
+<div class="picker">
+<div class="searchLine">
+<label for="right">Second project</label>
+<input type="search" id="rightSearch" aria-label="Search for the second project" aria-controls="rightResults" placeholder="Name, owner or alias" autocomplete="off" spellcheck="false">
+</div>
+<p id="rightCount" role="status"></p>
+<div id="rightResults" class="results"></div>
+<select id="right"></select>
+</div>
 </div>
 <div class="line" id="sourceLinks"></div>
-<div class="presets"><button id="example">Same Mathlib, different TauCeti</button><button id="agri">AgriLib + FormalChem</button></div>
+<p class="related">Looking for registered results? Browse the separate <a href="../registrations/">Palomar registry</a>.</p>
 <div id="pair" aria-live="polite"></div>
 <div class="anchor">
 <h3 id="anchorTitle">Keep the first project</h3>
@@ -82,7 +100,7 @@
 <p class="eyebrow">04 &nbsp; / &nbsp; Scope &amp; sources</p>
 <h2>What the certificate checks</h2>
 <div class="notes">
-<article><h3>Scope</h3><p>41 tracked and 61 discovery snapshots have nonempty all-Git manifests. Of 193 candidates, 91 had unavailable, empty or local-path manifests. Forks count separately. These historical samples do not affect rankings.</p><a href="tracked.json">Tracked pins</a> · <a href="discovery.json">Discovery pins</a></article>
+<article><h3>Scope</h3><p>41 tracked and 61 discovery snapshots have nonempty all-Git manifests. Of 193 candidates, 91 had unavailable, empty or local-path manifests. Forks count separately. These historical samples do not affect rankings.</p><p>Featured projects are shortcuts. Lines of code play no role in their order or the calculations.</p><a href="tracked.json">Tracked pins</a> · <a href="discovery.json">Discovery pins</a></article>
 <article><h3>Source identity</h3><p>Each key combines a case-insensitive GitHub slug and the exact package subdirectory. Revisions are full Git commit IDs. Agreement can be vacuous when two projects share no keys. Root commits identify manifests and are excluded as constraints.</p><a href="README.md">Full method and limits</a></article>
 <article><h3>Verification</h3><p>Two independent programs build the conflict graphs. Lean checks that the selected groups and the opposite bounds match on the generated graphs. The source observations and translation into graphs are outside that proof.</p><a href="https://github.com/Svyable/LibLib/blob/main/LibLibTest/LockSnapshot.lean">Lean certificates ↗</a></article>
 </div>

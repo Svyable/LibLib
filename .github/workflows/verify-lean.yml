@@ -10,6 +10,11 @@ on:
       - 'checks/**'
       - 'docs/locks/**'
       - 'docs/tests/locks.mjs'
+      - 'docs/search/**'
+      - 'docs/index.html'
+      - 'docs/galaxy.js'
+      - 'docs/tests/lean-search.mjs'
+      - 'scripts/lean-search*.mjs'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - '.github/workflows/verify-lean.yml'
@@ -97,6 +102,14 @@ jobs:
           node --test checks/locks/solver.test.mjs
           node checks/locks/generate.mjs
           python3 checks/locks/replay.py --sources .lock-sources/docs
+      - name: Check Lean Search data, project ranking and source links
+        run: |
+          set -euo pipefail
+          node scripts/lean-search-breadth.mjs --check
+          node scripts/lean-search-quick.mjs
+          node scripts/lean-search-build.mjs --check
+          node scripts/lean-search-declarations.mjs --check
+          node --test scripts/lean-search.test.mjs
       - name: Check matrix, proof witnesses, navigation and failure handling
         run: |
           set -euo pipefail
@@ -107,3 +120,4 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/locks/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/locks.mjs
+          node docs/tests/lean-search.mjs

@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "ricfulop/mit-cba-gigalean",
+    "revision": "f93da79ad0e0a372f30e41940da80744e41315c9",
+    "manifest": "a677157053e6b047d259637f71bc9cca6a5aaf95",
+    "inventory": "d0f626e74e11cdfcffc5b467d629a1817a4af80e"
+  },
+  "observedAt": "2026-12-30T01:22:40Z",
+  "sha256": "794d50a17afbd7844902b4b1605ea1a4a1c0a4a5d43349804751ec6ef295a2e5",
+  "columns": [
+    "repo",
+    "head",
+    "files",
+    "domainCounts",
+    "truncated",
+    "primary",
+    "toolchain",
+    "cached",
+    "tier",
+    "discovery"
+  ],
+  "modules": [
+    {
+      "repo": "leanprover-community/mathlib4",
+      "head": "366308a354b211e62779aa11011c3f9021ec3d88",
+      "count": 9432,
+      "file": "modules/leanprover-community__mathlib4.bin",
+      "blobs": [
+        "45f5c3325aa3ce4b0a550cbecef71e8e1e425492"
+      ],
+      "sha256": "e15718f9e0d945b4089559176aedf5f6eeda2ad00d96c07a6b24bdb600b5a127",
+      "jsonSha256": "30a9629d6613cec8c514f1c93474326b20127dbc4df80890e6437f0ebe14168a"
+    },
+    {
+      "repo": "leanprover-community/physlib",
+      "head": "b0285e50a1a074bc7e65040a1772118d915379a3",
+      "count": 2014,
+      "file": "modules/leanprover-community__physlib.bin",
+      "blobs": [
+        "d7f7d53e997d45b7aac457b754c446342972e6ad"
+      ],
+      "sha256": "628b1ce2ee977e06db4cffb0ff3d000ec1ad501e6124d7be4f9244f934e78846",
+      "jsonSha256": "0981a2aa7aa555e105d4b1fc21913b6e3b36b90014ca3507e2f3cdf848387aa3"
+    },
+    {
+      "repo": "matheconlib/matheconlib",
+      "head": "aca55a5f3b99acce6c22ef64f3a56c278854c041",
+      "count": 598,
+      "file": "modules/matheconlib__matheconlib.bin",
+      "blobs": [
+        "3f5e94bda78ae941d17bb687b515d36c64a839b0"
+      ],
+      "sha256": "e48aebeabbc32003c35ee114482ec121e6201497068f23e15cda6f730d96fe2a",
+      "jsonSha256": "79fc637c1093e846e53170b015f06212b38e97ef970752a08733fda1514e19fb"
+    },
+    {
+      "repo": "TauCetiProject/TauCeti",
+      "head": "e2c8ac2987a2e87e2003d6742532d36824f7ad20",
+      "count": 103354,
+      "file": "modules/TauCetiProject__TauCeti.bin",
+      "blobs": [
+        "8c215de8809ffd104a20658562f7632f803cc61d",
+        "48b5095de903e4db4ab24181cf834df4749b1e2d",
+        "45b1da69249962c3e495c5253d9b69bb6db9b722",
+        "39e43c39fd6bfd5100944542cc09f2cfb38933e5",
+        "35480d691e6d952a3e703a49c518eb6903efe8e0"
+      ],
+      "sha256": "25ab754c75cec6a53f3370564f3a5a5645ed72e5ca2741e8b08d7a8c9108029a",
+      "jsonSha256": "361d7f60cd19511e4ed5bb8f94eeb35d6275e8bc6780859a0fbcfc3ebf4118b9"
+    },
+    {
+      "repo": "google-deepmind/formal-conjectures",
+      "head": "4679f3b8fc7b14b9fd3bc0a775e8847774225aca",
+      "count": 3037,
+      "file": "modules/google-deepmind__formal-conjectures.bin",
+      "blobs": [
+        "aaa66a519dec85cc9a3c4e05502424c4d4dbb34a"
+      ],
+      "sha256": "5ab8f2e2b76b2d6157dd7dae747cf1fa6eba755a81b3f36178637659822ebe05",
+      "jsonSha256": "3976c1161ab19331c913916045e15c7dbf7dbc1900ace0c1be53536d6cf1b6ac"
+    },
+    {
+      "repo": "FormalChem/FormalChem",
+      "head": "a87b61af0511edc93adf8abd148279577d28de5b",
+      "count": 330,
+      "file": "modules/FormalChem__FormalChem.bin",
+      "blobs": [
+        "e708cd27c10859b9e4fa23fa8011ed207e299bf2"
+      ],
+      "sha256": "80203ab056c73eff43576efa2cbe6315fc454753c98214a38fb6cba58538ea24",
+      "jsonSha256": "a7a8df0a11f6eb8b99bc98cbb473163a0733ff06908ba642bd411c1707f24efe"
+    },
+    {
+      "repo": "leanprover/lean4",
+      "head": "60f0fd0b99049383481e89b24a8d9e9e65fbdd78",
+      "count": 8895,
+      "file": "modules/leanprover__lean4.bin",
+      "blobs": [
+        "6c54bdbaf01afc554895de86a8ad9ef1f496db41"
+      ],
+      "sha256": "b8aa143821d3ab2ac2918366240ba99a8cbe2f28eaa8f25d2305e99ba85a639b",
+      "jsonSha256": "fb0b1e1eb350d8ab7586f09b702bc9bb317eb5af9175656c06e71715a750fcbc"
+    },
+    {
+      "repo": "leanprover-community/batteries",
+      "head": "22e7ff97d04609a39a33522f3057e47acc38d8c7",
+      "count": 301,
+      "file": "modules/leanprover-community__batteries.bin",
+      "blobs": [
+        "fef7437db9eb9c149823a41072ce02f12a0f7609"
+      ],
+      "sha256": "962e828e3af5d5652789688ef401885ca073627d4bb8bd97481fbad2ea72d501",
+      "jsonSha256": "a765173a3ab59eae76578a1878d63c3707cce6508f272ee743d16c331e2e3b66"
+    },
+    {
+      "repo": "leanprover-community/aesop",
+      "head": "f87ccd51e281863b9c2122609584fed4e6146ead",
+      "count": 250,
+      "file": "modules/leanprover-community__aesop.bin",
+      "blobs": [
+        "930c4cc580ec71770486b8552972d179a3ec0a35"
+      ],
+      "sha256": "d960041dd9be9465dabd9c19eb8aca985d29d9f77eb44dae864f0b1520bd5fb3",
+      "jsonSha256": "d1f3b1984a95742d5148e59e52d396fd2ef42cff123ddb4649609208d194c6ec"
+    },
+    {
+      "repo": "leanprover/cslib",
+      "head": "7bd014c3103a415f912e34115e3ca4faf79ba952",
+      "count": 415,
+      "file": "modules/leanprover__cslib.bin",
+      "blobs": [
+        "901bbc7c26843a38b8ee950b80062ebebb17501d"
+      ],
+      "sha256": "0286e0626be2e34164914574398fc0686f69b01c2e553803af793b6e25209cb1",
+      "jsonSha256": "439037659d6af000f0f24015e6c717f6dc00a9643c189b066a6cc1a6f61059ce"
+    },
+    {
+      "repo": "FormalChem/chemlib",
+      "head": "3e221aaab48dbf0fa8a0c2eaddc34aca2aab4f15",
+      "count": 489,
+      "file": "modules/FormalChem__chemlib.bin",
+      "blobs": [
+        "42e6d085ccd005dfe00b56673d6c623858d84694"
+      ],
+      "sha256": "506d64dbd7d2c70446910d1177a8245b3cc2fe00236e4b95c34ec08eeb53c7c1",
+      "jsonSha256": "750fa9ba71e0e7bac6b0d3bc2024f836e379beaa536e3f930354b445bc326907"
+    },
+    {
+      "repo": "englib-community/Englib",
+      "head": "bbd06f4ea9665879e37f72216c437294d3788dc9",
+      "count": 2300,
+      "file": "modules/englib-community__Englib.bin",
+      "blobs": [
+        "050bc9dbf259b061ed8a329bd7513cc58718b00b"
+      ],
+      "sha256": "dc20c45f63b01b2497c822c3d658bb17dd07d8297206494db5a13529ffe1102e",
+      "jsonSha256": "72508d1195026d2ce32015ed281ee86fe9d76bc74205b3074c3853009a3ccda2"
+    },
+    {
+      "repo": "google-deepmind/formal-quantum-computation",
+      "head": "489edc7039aa4cdded53724b39ea90e33d2c88b4",
+      "count": 67,
+      "file": "modules/google-deepmind__formal-quantum-computation.bin",
+      "blobs": [
+        "342b68929961739c24edfeb535adc551bcbb03db"
+      ],
+      "sha256": "be82073d1baef523f364efd0ac88b80cba8984d8d3472e143cbe8001af77ae3d",
+      "jsonSha256": "4009510f1684b31849e2930f6ffa94302a9a7d957fd4c858bfe549ef7a136b5a"
+    },
+    {
+      "repo": "ImperialCollegeLondon/FLT",
+      "head": "86225c8a025d5407116db2fa120845c56600b885",
+      "count": 270,
+      "file": "modules/ImperialCollegeLondon__FLT.bin",
+      "blobs": [
+        "83be9a3944065268bf343546b6c33ff6f01a86ac"
+      ],
+      "sha256": "45bda0cb534ea79f667eb2c9e4613bfbce53e858a240999d1ddab97bde13f838",
+      "jsonSha256": "0e3149defb7dd0f1e119b1679fbb3d160bb762d4e6b0817fba65a423e94b7d80"
+    },
+    {
+      "repo": "math-yiluo/Langlands-lib",
+      "head": "1334827c9e6ab3ac99920b9569de4c55ffb4481c",
+      "count": 131665,
+      "file": "modules/math-yiluo__Langlands-lib.bin",
+      "blobs": [
+        "9ba5900b5d3853488b84528b8cbce22a47a4bc0a",
+        "df446ff0617ec1b81c425bd017b3e27325da80c1",
+        "e6fe25ecce376bc861d877989f01cc3a2994a37f",
+        "578dbe0defca7004177e7efcd6d563d0b612b4ae",
+        "67ed0b47c59adce9647a213e4b03fca6386294d2",
+        "cb7443068b42382a376ed4d711dfecb520744509"
+      ],
+      "sha256": "57320eb5f9827d9254b2d541a355d50b6e5eced7aeb05aae029ef241a8267468",
+      "jsonSha256": "f8788813f50603cb16cc0054d23e01004e646f6a21d403e80ea4e28aa5d0cefb"
+    },
+    {
+      "repo": "Svyable/500",
+      "head": "02cfca72677f55d634b693cee69323368350ea52",
+      "count": 1574,
+      "file": "modules/Svyable__500.bin",
+      "blobs": [
+        "e2a195196911d464a890c12e0bfeaf50a7f88214"
+      ],
+      "sha256": "da850c195267236edc224e52e70d64db4192ac05d13512c568de5fc371c488da",
+      "jsonSha256": "613d25b1834fb09a3f458c460109e0a8bda1068de48596ed3f85c302a0569d43"
+    },
+    {
+      "repo": "Svyable/erdos-460",
+      "head": "b8239c46c9c78dba60356739499300e62af9ea51",
+      "count": 347,
+      "file": "modules/Svyable__erdos-460.bin",
+      "blobs": [
+        "ab51635adefd1950bf633e5d346fbf3ecc616578"
+      ],
+      "sha256": "0754595e0e7499ca2d86ee98fe4ef73ce342c10213cbb2978d1492735b5e38d0",
+      "jsonSha256": "7d542ef5af6fe5f323378ce77bfe3e44e4c155d7aa75cdedd1cc2a5c0b345305"
+    },
+    {
+      "repo": "Svyable/erdos-650",
+      "head": "6b6d678c4545102425a22a0e0932117bcca8937c",
+      "count": 311,
+      "file": "modules/Svyable__erdos-650.bin",
+      "blobs": [
+        "a2f1e8fad2041ae1ef87cf4bfb144a890fcb3f29"
+      ],
+      "sha256": "5e26781f2a2cf59f8fb527818465182238e1e180ff572d587b7f5ec6590e182c",
+      "jsonSha256": "8003711524b17ee462114ec96552c5f4022908db955e63949379e61dd60832ea"
+    }
+  ]
+}

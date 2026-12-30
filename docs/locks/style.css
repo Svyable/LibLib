@@ -49,9 +49,18 @@ section{scroll-margin:1rem}
 .dark{background:#16454d}.pale{background:#c3efe0}.accent{background:var(--orange)}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
 #pointer{font:normal .83rem/1.45 var(--mono);min-height:3rem;margin-top:.75rem;overflow-wrap:anywhere}
-.selects label{display:block;font-weight:600;font-size:.87rem;margin:.8rem 0;min-width:0}
+.picker{margin:1.1rem 0}
+.searchLine{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
+.searchLine label{font-weight:650;font-size:.9rem}
+.searchLine input{font:inherit;min-width:0;width:58%;padding:.42rem .55rem;border:1px solid #a8bfba;border-radius:7px;color:var(--ink);background:var(--bg)}
+.picker p,.related{font-size:.84rem}
+.picker p:not(:empty),.related{margin-top:.6rem}
+.results{max-height:12rem;overflow-y:auto}
+.results button{display:block;font-size:.9rem;text-align:left;min-height:44px;width:100%;margin-top:.25rem}
+.results button:focus-visible{outline-offset:-3px}
+#sourceLinks{display:grid;justify-content:start;gap:.18rem;overflow-wrap:anywhere}
 select,button{border:1px solid #a8bfba;border-radius:7px;color:var(--ink);background:#fff;font:inherit;max-width:100%;padding:.55rem .8rem;cursor:pointer;overflow-wrap:anywhere}
-select{display:block;width:100%;font-size:1rem;margin:.25rem 0 0}
+select{display:block;width:100%;font-size:1rem;margin:.45rem 0 0;min-height:44px}
 button:hover{border-color:var(--teal);background:#edf7f3}
 .presets,.buttons{gap:.55rem;margin:1.1rem 0;font-weight:600;font-size:.89rem}
 .presets{font-size:.81rem}
@@ -85,9 +94,12 @@ nav{gap:.9rem}
 .map{order:2}
 }
 @media(max-width:550px){
-nav{gap:.75rem;font-size:.8rem;min-height:60px}
-.divider,nav a.right{display:none}
-nav a[href="#method"]{margin-left:auto}
+nav{gap:.6rem .95rem;font-size:.8rem;min-height:60px;padding:.75rem 0}
+.divider{display:none}
+.right{margin-left:0}
+.searchLine{align-items:start;flex-direction:column;gap:.3rem}
+.searchLine input{width:100%;min-height:44px}
+.presets button{min-height:44px}
 .intro{padding:2rem 0 1.5rem}
 .stats article{padding:0 .85rem;font-size:.79rem}
 .stats article>span:first-child{font-size:.66rem;min-height:3em}
