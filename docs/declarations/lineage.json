@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "observedAt": "2026-12-30T23:10:47.969279Z",
+  "observedAt": "2026-12-30T23:29:58.879299Z",
   "scope": "Selected evidence only. Each PR state was observed at its own pin. No ranking or independent adoption credit.",
   "nodes": [
     {
@@ -474,7 +474,7 @@
       "visibility": "public",
       "kind": "theorem",
       "repo": "Svyable/lightcone",
-      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
       "path": "experiments/report-recovery/Harvest.lean",
       "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
       "line": 20,
@@ -483,7 +483,7 @@
       "license": "0BSD",
       "pr": {
         "number": 65,
-        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "state": "draft",
         "actor": {
           "id": 129682319,
@@ -514,7 +514,7 @@
       "visibility": "public",
       "kind": "theorem",
       "repo": "Svyable/lightcone",
-      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
       "path": "experiments/report-recovery/Harvest.lean",
       "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
       "line": 30,
@@ -523,7 +523,7 @@
       "license": "0BSD",
       "pr": {
         "number": 65,
-        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "state": "draft",
         "actor": {
           "id": 129682319,
@@ -538,7 +538,7 @@
       "visibility": "public",
       "kind": "theorem",
       "repo": "Svyable/lightcone",
-      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
       "path": "experiments/report-recovery/Harvest.lean",
       "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
       "line": 43,
@@ -547,7 +547,7 @@
       "license": "0BSD",
       "pr": {
         "number": 65,
-        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "state": "draft",
         "actor": {
           "id": 129682319,
@@ -594,7 +594,7 @@
       "visibility": "public",
       "kind": "theorem",
       "repo": "Svyable/lightcone",
-      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
       "path": "experiments/report-recovery/Harvest.lean",
       "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
       "line": 54,
@@ -603,7 +603,7 @@
       "license": "0BSD",
       "pr": {
         "number": 65,
-        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "state": "draft",
         "actor": {
           "id": 129682319,
@@ -634,7 +634,7 @@
       "visibility": "public",
       "kind": "theorem",
       "repo": "Svyable/lightcone",
-      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
       "path": "experiments/report-recovery/Rounded.lean",
       "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
       "line": 23,
@@ -643,7 +643,7 @@
       "license": "0BSD",
       "pr": {
         "number": 65,
-        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "state": "draft",
         "actor": {
           "id": 129682319,
@@ -674,7 +674,7 @@
       "visibility": "public",
       "kind": "theorem",
       "repo": "Svyable/lightcone",
-      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
       "path": "experiments/report-recovery/Rounded.lean",
       "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
       "line": 34,
@@ -683,7 +683,7 @@
       "license": "0BSD",
       "pr": {
         "number": 65,
-        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "state": "draft",
         "actor": {
           "id": 129682319,
@@ -714,7 +714,7 @@
       "visibility": "public",
       "kind": "theorem",
       "repo": "Svyable/lightcone",
-      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
       "path": "experiments/report-recovery/Rounded.lean",
       "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
       "line": 49,
@@ -723,7 +723,7 @@
       "license": "0BSD",
       "pr": {
         "number": 65,
-        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "state": "draft",
         "actor": {
           "id": 129682319,
@@ -898,6 +898,78 @@
       "header": "theorem factor_iff [Nonempty Y] (live : Θ → Prop) (report : Θ → X) (target : Θ → Y) :\n    RefinesOn live report target ↔\n      ∃ decode : X → Y, ∀ x, live x → decode (report x) = target x := by",
       "license": "0BSD",
       "pr": null
+    },
+    {
+      "id": "feasible",
+      "name": "ReportRecovery.Sensor.feasible_iff",
+      "topic": "Identify every reachable reading",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+      "path": "experiments/report-recovery/Sensor.lean",
+      "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+      "line": 21,
+      "end": 24,
+      "header": "theorem feasible_iff [Nonempty Y] (ok : X → R → Prop) (t : X → Y) :\n    (∀ r, (∃ x, ok x r) →\n      IsPointIdentified {z : X × R | ok z.1 z.2} Prod.snd (fun z => t z.1) r) ↔\n    ∃ d : R → Y, ∀ x r, ok x r → d r = t x := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "bands",
+      "name": "ReportRecovery.Sensor.bands_iff",
+      "topic": "Overlapping reading bands",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+      "path": "experiments/report-recovery/Sensor.lean",
+      "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+      "line": 43,
+      "end": 46,
+      "header": "theorem bands_iff (lo hi t : X → ℤ) (a b : ℕ) :\n    (∃ d : ℤ → ℤ, ∀ x r, lo x ≤ r ∧ r ≤ hi x →\n      t x - a ≤ d r ∧ d r ≤ t x + b) ↔\n    ∀ x y, max (lo x) (lo y) ≤ min (hi x) (hi y) → t x - t y ≤ (a : ℤ) + b := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "sensor",
+      "name": "ReportRecovery.Sensor.identifies_iff",
+      "topic": "Exact sensor identification",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+      "path": "experiments/report-recovery/Sensor.lean",
+      "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+      "line": 59,
+      "end": 63,
+      "header": "theorem identifies_iff (lo hi t : X → ℤ) :\n    (∀ r, (∃ x, lo x ≤ r ∧ r ≤ hi x) →\n      IsPointIdentified {z : X × ℤ | lo z.1 ≤ z.2 ∧ z.2 ≤ hi z.1}\n        Prod.snd (fun z => t z.1) r) ↔\n    ∀ x y, max (lo x) (lo y) ≤ min (hi x) (hi y) → t x = t y := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
     }
   ],
   "edges": [
@@ -1105,7 +1177,7 @@
       "description": "Cast the ordered-pair bound on integer yields into the real numbers.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 23,
@@ -1120,7 +1192,7 @@
       "description": "The proof composes two equivalences at the same spread cap.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 35,
@@ -1135,7 +1207,7 @@
       "description": "The guarantee ranges over all thresholds and nonnegative weights.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 35,
@@ -1150,7 +1222,7 @@
       "description": "An asymmetric decoder requires spread at most the sum of the two budgets.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 47,
@@ -1165,7 +1237,7 @@
       "description": "A separate risk threshold may force a smaller spread.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 47,
@@ -1180,7 +1252,7 @@
       "description": "The packing construction supplies an attaining report.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 63,
@@ -1195,7 +1267,7 @@
       "description": "All rival reports require at least as many used labels.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 66,
@@ -1210,7 +1282,7 @@
       "description": "The tighter cap suffices for the two requirements together.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Harvest.lean",
         "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
         "line": 64,
@@ -1225,7 +1297,7 @@
       "description": "FraudLib supplies the lower endpoint. The strict upper midpoint determines the other endpoint.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Rounded.lean",
         "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
         "line": 28,
@@ -1240,7 +1312,7 @@
       "description": "Every total between the endpoints is attained by a hypothetical bounded sample.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Rounded.lean",
         "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
         "line": 44,
@@ -1255,7 +1327,7 @@
       "description": "Integer bounds are equivalent to half-up acceptance under the stated positive scale and sample size.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Rounded.lean",
         "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
         "line": 37,
@@ -1270,7 +1342,7 @@
       "description": "Both extrema have compatible witnesses.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Rounded.lean",
         "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
         "line": 58,
@@ -1285,7 +1357,7 @@
       "description": "One decoder must cover all samples with the same display. Error can vary by display.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Rounded.lean",
         "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
         "line": 56,
@@ -1300,7 +1372,7 @@
       "description": "Empty fibres impose no recovery obligation. Arithmetic compatibility cannot establish intent.",
       "witness": {
         "repo": "Svyable/lightcone",
-        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
         "path": "experiments/report-recovery/Rounded.lean",
         "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
         "line": 61,
@@ -1393,8 +1465,83 @@
     {
       "kind": "proposed-transfer",
       "to": "wave",
-      "description": "Compare only on feasible reports and a nonempty target type. No proof call or equivalence has been verified between these statements.",
+      "description": "A decoder on a feasible observation class need not be linear. A linear calibration adapter with its own domain and rank hypotheses remains proposed.",
+      "from": "e08"
+    },
+    {
+      "kind": "source-use",
+      "to": "feasible",
+      "description": "Use total factorization on the live set of state and reading pairs.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "path": "experiments/report-recovery/Sensor.lean",
+        "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+        "line": 25,
+        "text": "have step := WaveLib.Experiment.factor_iff"
+      },
+      "resolved": null,
+      "from": "wave"
+    },
+    {
+      "kind": "source-use",
+      "to": "feasible",
+      "description": "Apply point identification only where the reading has a compatible state.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "path": "experiments/report-recovery/Sensor.lean",
+        "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+        "line": 34,
+        "text": "obtain ⟨_,_,_,same⟩ := isPointIdentified_iff.mp (h z.2 ⟨z.1,hz⟩)"
+      },
+      "resolved": null,
       "from": "e07"
+    },
+    {
+      "kind": "source-use",
+      "to": "bands",
+      "description": "Use the same interval criterion. Two bands sharing an endpoint already overlap.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "path": "experiments/report-recovery/Sensor.lean",
+        "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+        "line": 47,
+        "text": "rw [TokenLib.ReportDecoder.interval_iff"
+      },
+      "resolved": null,
+      "from": "interval"
+    },
+    {
+      "kind": "source-use",
+      "to": "sensor",
+      "description": "Express point identification via a total decoder.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "path": "experiments/report-recovery/Sensor.lean",
+        "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+        "line": 64,
+        "text": "rw [feasible_iff (fun x r => lo x ≤ r ∧ r ≤ hi x) t]"
+      },
+      "resolved": null,
+      "from": "feasible"
+    },
+    {
+      "kind": "source-use",
+      "to": "sensor",
+      "description": "Both one-sided budgets are zero for an exact target.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "873ef8549fbf31536d9ca2cea56da706e480a244",
+        "path": "experiments/report-recovery/Sensor.lean",
+        "blob": "4aac89b99d1a71f7d941f3c97650bd27864012ec",
+        "line": 65,
+        "text": "have zero := bands_iff lo hi t 0 0"
+      },
+      "resolved": null,
+      "from": "bands"
     }
   ],
   "families": [
@@ -1497,22 +1644,25 @@
       "id": "target-identification",
       "title": "Which observations suffice?",
       "mechanism": "Separate feasibility of a given observation from existence of a total decoder.",
-      "context": "MEL needs a feasible observation. WaveLib uses an inhabited target so unused labels can be filled. The proposed transfer requires proving the correspondence on a common domain.",
+      "context": "MEL needs a feasible observation. WaveLib uses an inhabited target so unused labels can be filled. The optional bridge uses admissible pairs of states and readings. Intersecting closed sensor bands must agree on the target for exact identification.",
       "nodes": [
         "e07",
         "e27",
         "e08",
-        "wave"
+        "wave",
+        "feasible",
+        "bands",
+        "sensor"
       ]
     }
   ],
   "audit": {
-    "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+    "head": "873ef8549fbf31536d9ca2cea56da706e480a244",
     "repo": "Svyable/lightcone",
-    "run": 52858828459,
+    "run": 52862235193,
     "toolchain": "4.36.0",
     "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-    "auditBlob": "c52bb70a108d3d7e0492c0b819d304d3f815941e",
+    "auditBlob": "d1e8e9a4df63722ba470af446ea99388e79fd518",
     "uses": [
       [
         "spread",
@@ -1561,10 +1711,37 @@
       [
         "accept",
         "error"
+      ],
+      [
+        "wave",
+        "feasible"
+      ],
+      [
+        "e07",
+        "feasible"
+      ],
+      [
+        "interval",
+        "bands"
+      ],
+      [
+        "feasible",
+        "sensor"
+      ],
+      [
+        "bands",
+        "sensor"
       ]
     ],
     "iff": "iff",
     "left": "An integer estimate is within the two one-sided yield budgets on every scenario.",
-    "right": "For every nonnegative weighting and real threshold, four times hidden downside is bounded by the combined budgets times total mass."
+    "right": "For every nonnegative weighting and real threshold, four times hidden downside is bounded by the combined budgets times total mass.",
+    "scope": "Finite scenarios and labels, integer yields and nonnegative integer error budgets. One fixed label function serves all thresholds and weights.",
+    "sensor": {
+      "iff": "feasible",
+      "left": "Every reachable reading point-identifies the target.",
+      "right": "A single total decoder recovers the target from each allowed reading.",
+      "scope": "Any observation relation and a nonempty target type. The MEL model pairs a state with an allowed reading. No identification is asserted on infeasible readings."
+    }
   }
 }

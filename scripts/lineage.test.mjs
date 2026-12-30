@@ -30,12 +30,20 @@ test('source invocation witness and matched blob have exact client pins',()=>{
 });
 
 import {reviewedSnapshot} from '../docs/declarations/lineage-model.mjs';
-test('replay evidence is bound to exact reviewed bytes, calls and a single iff',async()=>{
+test('replay evidence is bound to exact reviewed bytes, calls and scoped iff witnesses',async()=>{
  const raw=readFileSync(new URL('../docs/declarations/lineage.json',import.meta.url),'utf8');
- assert.equal((await reviewedSnapshot(raw)).nodes.length,43);
+ assert.equal((await reviewedSnapshot(raw)).nodes.length,46);
  const pick=evidence=>selectFamilies(data,{evidence});
  assert.equal(pick('compiled')[0].edges.length,12);
- assert.equal(pick('iff')[0].proof.iff,'iff');
+ assert.deepEqual(pick('iff').map(f=>f.proof.iff),['iff','feasible']);
+ const compiled=pick('compiled');
+ assert.equal(compiled[1].edges.length,5);
+ assert.deepEqual(compiled[1].imports.map(n=>n.id),['interval']);
+ const all=selectFamilies(data);
+ assert.equal(new Set(all.flatMap(f=>f.nodes.map(n=>n.id))).size,46);
+ assert.equal(all.flatMap(f=>f.nodes).length,46);
+ assert.equal(all.flatMap(f=>f.edges).length,38);
+ assert.throws(()=>validateLineage(changed(d=>d.audit.sensor.iff='bands')),/sensor equivalence/);
  assert.equal(pick('identical-source')[0].edges.length,1);
  assert.equal(pick('proposed-transfer')[0].edges.length,1);
  assert.equal(pick('independent').length,0);

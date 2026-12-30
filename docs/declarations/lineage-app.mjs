@@ -7,7 +7,8 @@ const svgNS='http://www.w3.org/2000/svg';
 const sv=(tag,attrs={},text='')=>{const x=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,String(v));if(text)x.textContent=text;return x};
 const short=(s,n=30)=>s.length>n?s.slice(0,n-1)+'…':s;
 function receiptTitle(n){return n.pr?n.repo.split('/').at(-1)+' #'+n.pr.number:n.repo}
-function diagram(f){
+function diagram(family){
+ const f={...family,nodes:[...family.imports,...family.nodes]};
  const width=340,top=89,step=65,height=top+step*f.nodes.length+16,svg=sv('svg',{viewBox:'0 0 '+width+' '+height,class:'lineage-diagram',role:'group','aria-label':f.title+' lineage, links to pinned declarations; full evidence below'});
  const defs=sv('defs'),marker=sv('marker',{id:'arrow-'+f.id,markerWidth:6,markerHeight:6,refX:5,refY:3,orient:'auto'});marker.append(sv('path',{d:'M0 0L6 3L0 6Z',fill:'#80ead7'}));defs.append(marker);svg.append(defs);
  const hub=sv('g');hub.append(sv('rect',{x:22,y:13,width:295,height:49,rx:11,class:'family-hub'}),sv('text',{x:34,y:31},short(f.title,44)),sv('text',{x:34,y:47,class:'sub'},'Editorial mechanism family · not a theorem'));svg.append(hub);
@@ -26,8 +27,10 @@ function diagram(f){
   if(e.resolved){const c=sv('circle',{cx:x,cy:(y1+y2)/2,r:3.4,fill:'#d0f2ff'});c.append(sv('title',{},'Byte-identical provider file observed in client snapshot'));svg.append(c);}
  }
  for(const n of f.nodes){
-  const y=pos.get(n.id);const a=sv('a',{href:'#node-'+n.id,'aria-label':'Inspect '+n.name+' in '+receiptTitle(n)});
-  a.append(sv('title',{},n.name+' · '+receiptTitle(n)),sv('rect',{x:48,y,width:194,height:48,rx:7,class:'graph-node'}),sv('text',{x:57,y:y+18},short(n.topic,34)),sv('text',{x:57,y:y+33,class:'sub'},short(receiptTitle(n)+(n.visibility==='private'?' · private':''),36)));svg.append(a);
+  const shared=family.imports.includes(n);
+  const target=shared?'?family='+snapshot.families.find(other=>other.nodes.includes(n.id)).id:'';
+  const y=pos.get(n.id);const a=sv('a',{href:target+'#node-'+n.id,'aria-label':'Inspect '+n.name+' in '+receiptTitle(n)});
+  a.append(sv('title',{},n.name+' · '+receiptTitle(n)),sv('rect',{x:48,y,width:194,height:48,rx:7,class:'graph-node'}),sv('text',{x:57,y:y+18},short((shared?'Shared · ':'')+n.topic,34)),sv('text',{x:57,y:y+33,class:'sub'},short(receiptTitle(n)+(n.visibility==='private'?' · private':''),36)));svg.append(a);
  }
  return svg;
 }
@@ -58,7 +61,7 @@ const runURL=p=>'https://github.com/'+p.repo+'/actions/runs/'+p.run;
 function equivalence(p){
  const item=el('aside','','iff-panel');
  item.append(el('p','Replayed equivalence · Lean '+p.toolchain,'label'),el('strong',p.left),el('div','↕  if and only if','iff-arrow'),el('strong',p.right),
-   el('p','Finite scenarios and labels, integer yields and nonnegative integer error budgets. A single report is fixed. This theorem relates its two stated guarantees only.'),
+   el('p',p.scope),
    link('Exact statement ↗','#node-'+p.iff),el('span',' · '),link('Inspect proof checks ↗',auditURL(p)),el('span',' · '),link('Exact run ↗',runURL(p)));
  return item;
 }
@@ -69,7 +72,7 @@ function panel(f){
  const layout=el('div','','lineage-layout'),g=el('div'),e=el('div','','lineage-evidence');
  g.append(diagram(f),el('p','Gray lines group related ideas. Arrows mark source calls. Blue arrows have a direct compiled reference check. Select a node to see its exact source.','lineage-graph-note'));
  e.append(el('h3','Explicit relationship evidence'));
- const by=new Map(f.nodes.map(n=>[n.id,n]));for(const row of f.edges)e.append(edgeCard(row,by));
+ const by=new Map([...f.imports,...f.nodes].map(n=>[n.id,n]));for(const row of f.edges)e.append(edgeCard(row,by));
  layout.append(g,e);a.append(layout,el('h3','Source receipts · exact headers and licences'));
  const grid=el('div','','lineage-nodes');for(const n of f.nodes)grid.append(nodeCard(n));a.append(grid);
  return a;

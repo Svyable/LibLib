@@ -33,7 +33,10 @@ export function validateLineage(data){
  for(const e of data.edges){
   const a=nodes.get(e.from),b=nodes.get(e.to);
   need(a&&b&&a!==b&&Object.hasOwn(relationLabels,e.kind)&&string(e.description),'Unsupported relationship (formal equivalence requires a separate verified witness schema)');
-  need(data.families.some(f=>f.nodes.includes(a.id)&&f.nodes.includes(b.id)),'Cross-family edge not supported');
+  // Only a separately audited proof call can link two curated families.
+  need(data.families.some(f=>f.nodes.includes(a.id)&&f.nodes.includes(b.id))||
+   (e.kind==='source-use'&&data.audit?.uses?.some(([u,v])=>u===a.id&&v===b.id)),
+   'Unaudited cross-family edge');
   const pair=e.kind==='source-use'?[a.id,b.id]:[a.id,b.id].sort();
   const ek=[e.kind,...pair].join(':');need(!edgeKeys.has(ek),'Duplicate relationship');edgeKeys.add(ek);
   if(e.kind==='source-use'){
@@ -49,7 +52,10 @@ export function validateLineage(data){
  need(audit?.repo==='Svyable/lightcone'&&sha(audit.head)&&positive(audit.run)&&sha(audit.auditBlob)&&sha(audit.mathlib)&&
       iff?.repo===audit.repo&&iff.revision===audit.head&&iff.name==='ReportRecovery.decoder_iff_downside'&&
       iff.header.includes('↔')&&string(audit.left)&&string(audit.right),'Missing or stale equivalence witness');
- need(Array.isArray(audit.uses)&&audit.uses.length===12&&new Set(audit.uses.map(x=>JSON.stringify(x))).size===12,'Wrong compiled check count');
+ const sensor=nodes.get(audit.sensor?.iff);
+ need(sensor?.repo===audit.repo&&sensor.revision===audit.head&&sensor.name==='ReportRecovery.Sensor.feasible_iff'&&
+      sensor.header.includes('↔')&&string(audit.sensor.left)&&string(audit.sensor.right)&&string(audit.sensor.scope)&&string(audit.scope),'Missing sensor equivalence witness');
+ need(Array.isArray(audit.uses)&&audit.uses.length===17&&new Set(audit.uses.map(x=>JSON.stringify(x))).size===17,'Wrong compiled check count');
  for(const [a,b] of audit.uses) {
    const c=nodes.get(b);
    need(c?.revision===audit.head&&c.repo===audit.repo&&data.edges.some(e=>e.from===a&&e.to===b&&e.kind==='source-use'),
@@ -65,7 +71,7 @@ export function validateLineage(data){
 export async function reviewedSnapshot(raw){
  const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
  const hex=Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,'0')).join('');
- need(hex==='6f5f6114f4972f66e9825ca43e5bee2723e483a8e912eac1646f1839050ca996','Snapshot differs from reviewed evidence');
+ need(hex==='faf89ad3613a865a075fa2a25d43a7ac632c3d6a09d1cf0d54a3c636047b9f52','Snapshot differs from reviewed evidence');
  return validateLineage(JSON.parse(raw));
 }
 export const filters={
@@ -82,8 +88,9 @@ export function selectFamilies(data,{family='',q='',evidence=''}={}){
  const out=[];
  for(const f of data.families){
    if(family&&f.id!==family)continue;
-   const proof=f.nodes.includes(data.audit.iff)?data.audit:null;
-   let edges=data.edges.filter(e=>f.nodes.includes(e.from)).map(e=>({
+   const proof=f.nodes.includes(data.audit.iff)?data.audit:
+     f.nodes.includes(data.audit.sensor.iff)?{...data.audit,...data.audit.sensor}:null;
+   let edges=data.edges.filter(e=>f.nodes.includes(e.to)).map(e=>({
      ...e,compiled:checked.has(e.from+':'+e.to)
    }));
    if(evidence){
@@ -92,12 +99,14 @@ export function selectFamilies(data,{family='',q='',evidence=''}={}){
    }
    const visible=new Set(edges.flatMap(e=>[e.from,e.to]));
    const nodes=f.nodes.filter(i=>!evidence||visible.has(i)).map(i=>byId.get(i));
+   // A shared provider has one source card. Other families link back to it.
+   const imports=[...new Set(edges.map(e=>e.from).filter(id=>!f.nodes.includes(id)))].map(id=>byId.get(id));
    const haystack=[f.title,f.mechanism,f.context,proof?.left,proof?.right,
-     ...nodes.flatMap(n=>[n.name,n.topic,n.header,n.path,n.repo,n.revision,n.blob,n.fileCredit,
+     ...[...nodes,...imports].flatMap(n=>[n.name,n.topic,n.header,n.path,n.repo,n.revision,n.blob,n.fileCredit,
        n.pr?'#'+n.pr.number:'',n.pr?.actor.login]),
      ...edges.flatMap(e=>[e.description,e.witness?.text])].join(' ').toLowerCase().replace(/\s+/g,' ');
    if(query&&!haystack.includes(query.replace(/\s+/g,' ')))continue;
-   out.push({...f,nodes,edges,proof:proof&&nodes.some(n=>n.id===proof.iff)?proof:null});
+   out.push({...f,nodes,imports,edges,proof:proof&&nodes.some(n=>n.id===proof.iff)?proof:null});
  }
  return out;
 }
