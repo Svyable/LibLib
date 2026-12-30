@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: 0BSD
+// One shared daily directory, lazy-loaded account details.
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {pathToFileURL} from 'node:url'
+import {join} from 'node:path'
+import {rank} from '../docs/credit/ledger.mjs'
+import {gigaURL} from '../docs/profiles/links.mjs'
+import {summarize} from './ingest.mjs'
+const login=/^[a-z0-9-]{1,39}$/i, slug=/^[a-z0-9-]+\/[a-z0-9._-]+$/i
+const uid=x=>Number.isSafeInteger(x)&&x>0
+const count=x=>Number.isSafeInteger(x)&&x>=0
+const lower=x=>String(x).toLowerCase()
+const user=129682319
+function add(map,key,value){
+  if(!map.has(key))map.set(key,new Set())
+  map.get(key).add(value)
+}
+function positions(items,get){
+  const ordered=[...items].sort((a,b)=>get(b)-get(a))
+  let place=0
+  return new Map(ordered.map((p,i)=>{
+    if(!i||get(p)!==get(ordered[i-1]))place=i+1
+    return [p,place]
+  }))
+}
+
+// Follow the static portal's profileStatsFromSeed. A repository repeated
+// across roles contributes its first counts. Each paper ID counts once.
+export function footprint(p){
+  const repos=new Map(),papers=new Set()
+  for(const a of p.attributions){
+    if(a.paper_id)papers.add(a.paper_id)
+    if(!a.repo||repos.has(a.repo))continue
+    if(!count(a.file_count??0)||!count(a.decl_count??0))throw Error('Invalid formal count')
+    repos.set(a.repo,[a.repo,a.file_count??0,a.decl_count??0,a.role])
+  }
+  const rows=[...repos.values()]
+  const sum=i=>rows.reduce((n,r)=>n+r[i],0)
+  return {handle:p.handle,entity:p.entity_type,files:sum(1),decls:sum(2),papers:[...papers],rows}
+}
+
+export function crosswalk(seed,people){
+  const owners=new Map(),accounts=new Map(),handles=new Map()
+  for(const a of people.values())for(const name of a.names)add(accounts,lower(name),a.id)
+  for(const p of seed.profiles){
+    add(handles,lower(p.handle),p)
+    for(const c of p.connected_accounts||[])if(c.provider==='github'){
+      const url=String(c.external_url).match(/^https:\/\/github\.com\/([\w-]+)\/?$/i)
+      if(url)add(owners,lower(url[1]),p)
+      if(c.external_handle)add(owners,lower(c.external_handle),p)
+    }
+  }
+  const profiles=seed.profiles.map(footprint)
+  for(const entity of new Set(profiles.map(p=>p.entity))){
+    const cohort=profiles.filter(p=>p.entity===entity)
+    const files=positions(cohort,p=>p.files),decls=positions(cohort,p=>p.decls)
+    for(const p of cohort)Object.assign(p,{place:files.get(p),declPlace:decls.get(p),size:cohort.length})
+  }
+  const links={},directory=[]
+  for(const [i,p] of seed.profiles.entries()){
+    const stats=profiles[i]
+    if(!gigaURL(p.handle)||handles.get(lower(p.handle)).size!==1)continue
+    const item=[p.handle,stats.entity,stats.files,stats.decls,stats.rows.length,stats.papers.length,null,stats.place]
+    directory.push(item)
+    const refs=(p.connected_accounts||[]).filter(c=>c.provider==='github')
+    if(refs.length!==1)continue
+    const c=refs[0],name=lower(c.external_handle),ids=accounts.get(name)
+    if(!login.test(name)||ids?.size!==1||owners.get(name)?.size!==1||
+       lower(c.external_url).replace(/\/$/,'')!=='https://github.com/'+name)continue
+    const id=[...ids][0],account=people.get(id)
+    if(lower(account.login)!==name||!p.attributions.some(a=>a.role==='repo_owner'&&slug.test(a.repo)&&lower(a.repo.split('/')[0])===name))continue
+    const hint=p.avatar_url?.match(/^https:\/\/avatars\.githubusercontent\.com\/u\/(\d+)(?:\?|$)/)?.[1]
+    if(hint&&Number(hint)!==id)continue
+    if(c.external_id&&lower(c.external_id)!==name&&String(c.external_id)!==String(id))continue
+    // Avatar paths can veto conflicting links but never establish identity.
+    if(links[id])throw Error('More than one profile matched a numeric account')
+    account.giga={...stats,match:hint?'login, repository and GitHub avatar ID':'login and repository'}
+    links[id]=p.handle
+    item[6]=id
+  }
+  return {links,directory}
+}
+
+export function compile({registry,receipts,world,ledger,seed,badges,reuse,inventory,revision}){
+  const people=new Map(),libs=new Map(registry.libraries.map(l=>[l.id,l]))
+  function ensure(id,name,date=''){
+    if(!uid(id)||typeof name!=='string'||!login.test(name)||/^(ghost|web-flow|github-actions|dependabot)$/i.test(name))return
+    if(!people.has(id))people.set(id,{id,login:name,names:new Set(),date,main:0,fork:0,merges:[],world:[],reviews:[],contributions:[],credit:0})
+    const a=people.get(id)
+    a.names.add(name)
+    if(date>a.date){a.login=name;a.date=date}
+    return a
+  }
+  const accepted=[]
+  summarize(registry,receipts.records,receipts.coverage,receipts.observedAt,accepted)
+  for(const r of accepted){
+    const l=libs.get(r.library)
+    if(!l||!Number.isFinite(Date.parse(r.mergedAt))||Date.parse(r.mergedAt)>Date.parse(receipts.observedAt))continue
+    const number=Number(r.id?.split('#')[1])
+    if(!uid(number)||r.url!=='https://github.com/'+l.repo+'/pull/'+number)continue
+    const a=ensure(r.actorId,r.actor,r.mergedAt)
+    if(!a)continue
+    const fork=l.role==='fork'
+    a[fork?'fork':'main']++
+    a.merges.push([r.mergedAt.slice(0,10),l.repo,number,Number(fork)])
+  }
+  for(const g of world.groups){
+    if(!slug.test(g.repo))continue
+    for(const [id,name,n] of g.rows){
+      const a=ensure(id,name,world.at)
+      if(a&&count(n))a.world.push([g.repo,g.field,n])
+    }
+  }
+  for(const p of world.pulls||[]){
+    ensure(p.id,p.login,p.merged)
+    if(p.approval){
+      const v=p.approval
+      const a=ensure(v.id,v.by,v.at)
+      if(a&&p.id!==v.id&&/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+#pullrequestreview-\d+$/.test(v.source))a.reviews.push(v.source)
+    }
+  }
+  for(const b of [...(badges?.records||[]),...(badges?.recognition||[])])ensure(Number(b.actorId),b.login)
+  for(const g of reuse?.groups||[])for(const obj of [g.client,...g.edges.map(e=>e.provider)])ensure(Number(obj.actor?.id),obj.actor?.login)
+  for(const row of rank(ledger,{platform:'GitHub'})){
+    const a=ensure(Number(row.id.slice(3)),row.name)
+    if(!a)continue
+    a.credit=row.total
+    for(const k of row.works){
+      const e=ledger.events.find(v=>v.id===k)
+      a.contributions.push([e.id,e.role,e.title,e.shares[row.id]])
+    }
+  }
+  const {links,directory}=crosswalk(seed,people)
+  const all=[...people.values()]
+  const active=all.filter(a=>a.main>0),places=positions(active,a=>a.main)
+  const index=[],shards=Array.from({length:64},()=>({}))
+  for(const a of all){
+    delete a.names
+    delete a.date
+    if(a.id===user&&inventory?.owner===user)a.inventory=inventory
+    a.place=places.get(a)||null
+    a.merges.sort((x,y)=>y[0].localeCompare(x[0]))
+    index.push([a.id,a.login,a.main,a.fork,a.world.length,a.credit])
+    shards[a.id%64][a.id]=a
+  }
+  const meta={version:1,at:receipts.observedAt,world:world.at,release:ledger.release,
+    sources:receipts.coverage.length,complete:receipts.coverage.filter(c=>c.status==='complete').length,
+    gigaAt:seed.generated_at_utc,revision,matched:Object.keys(links).length,accounts:index.length,primary:active.length}
+  return {meta,index,directory,links,shards}
+}
+
+export async function build(site,source,revision,inventoryPath,receiptsPath){
+  const parse=async p=>JSON.parse(await readFile(p,'utf8'))
+  const dir=join(site,'profiles')
+  await mkdir(join(dir,'data'),{recursive:true})
+  const {index,meta,links,directory,shards}=compile({registry:await parse(join(site,'registry.json')),receipts:await parse(receiptsPath||join(site,'receipts.json')),
+    ledger:await parse(join(site,'credit/v1.json')),world:await parse(join(site,'credit/world.json')),
+    badges:await parse(join(site,'badges/evidence.json')),reuse:await parse(join(site,'reuse/pilot.json')),
+    inventory:await parse(inventoryPath),seed:await parse(source),revision})
+  const save=(file,data)=>writeFile(join(dir,file+'.json'),JSON.stringify(data)+'\n')
+  const sv=shards[user%64][user]
+  if(!sv||links[user]!=='svyable'||!sv.giga.files||!sv.giga.decls)throw Error('Inspect Svyable identity or GigaLean format change')
+  console.log('Profile directory',JSON.stringify(meta),'GigaLean profiles',directory.length)
+  console.log('Svyable',JSON.stringify({primary:sv.main,fork:sv.fork,place:sv.place,world:sv.world.length,credit:sv.credit,
+    files:sv.giga.files,decls:sv.giga.decls,repos:sv.giga.rows.length,papers:sv.giga.papers.length,fileRank:sv.giga.place,
+    declRank:sv.giga.declPlace,of:sv.giga.size,inventory:sv.inventory?.projects.length,
+    extra:sv.inventory?.projects.filter(p=>!sv.giga.rows.some(r=>lower(r[0])===lower(p.repo))).length,
+    external:sv.merges.filter(r=>!r[3]&&!lower(r[1]).startsWith('svyable/')).length,
+    primaryRepos:new Set(sv.merges.filter(r=>!r[3]).map(r=>r[1])).size}))
+  await Promise.all([save('index',{...meta,index,directory}),save('links',links),save('svyable',sv),
+    ...shards.map((s,i)=>save('data/'+i,s))])
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await build(...process.argv.slice(2))

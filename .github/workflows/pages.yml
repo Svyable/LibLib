@@ -18,6 +18,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule != '47 0 * * *'
     outputs:
+      profile_sha: ${{ steps.profiles.outputs.sha }}
       world_sha: ${{ steps.world.outputs.sha }}
       credit_sha: ${{ steps.pilot.outputs.sha }}
     # Playwright 1.56.1 supports Ubuntu 24.04, not the new ubuntu-latest 26.04.
@@ -40,7 +41,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
-          node --test scripts/credit.test.mjs scripts/world.test.mjs
+          node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
+          node --check docs/profiles/app.mjs
           node --check docs/credit/world.mjs
           node --check docs/credit/app.mjs
           node --check docs/galaxy.js
@@ -56,13 +58,18 @@ jobs:
           PR: ${{ github.event.number }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/names"
-          if grep -Eq '^(docs/credit/|scripts/(world|independent-replay)|docs/tests/world|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
+          if grep -Eq '^(docs/(credit|profiles)/|scripts/(world|independent-replay|profile|refresh-profiles)|docs/tests/(world|profiles)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Check multidisciplinary intake on exact PR head
         if: steps.scope.outputs.live == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
           REVISION: ${{ github.event.pull_request.head.sha }}
         run: node scripts/world.mjs docs/credit/world.json verify
+      - name: Verify profile joins against public records
+        if: steps.scope.outputs.live == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-profiles.mjs docs verify
       - name: Independently replay FraudLib risk counts
         if: steps.scope.outputs.live == 'yes'
         run: |
@@ -84,6 +91,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
           node docs/tests/credit.mjs
+          if [ -f docs/profiles/index.json ]; then node docs/tests/profiles.mjs; fi
           if [ -f docs/credit/world.json ]; then node docs/tests/world.mjs; fi
       - name: Verify conserved credit on the checked out revision
         run: |
@@ -143,6 +151,15 @@ jobs:
           MATHLIB_HISTORY: ${{ runner.temp }}/mathlib-history.tsv
           PREVIOUS_RECEIPTS_URL: https://svyable.github.io/LibLib/receipts.json
         run: node scripts/ingest.mjs docs/registry.json _site
+      - name: Index public profiles and Svyable's repository inventory
+        id: profiles
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/refresh-profiles.mjs _site publish
+          echo "sha=$(sha256sum _site/profiles/svyable.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Read immutable social-observation branch
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/checkout@v4
@@ -179,6 +196,7 @@ jobs:
       - name: Confirm public contribution index and exact ledger bytes
         if: github.event_name == 'push'
         env:
+          PROFILE_SHA: ${{ needs.build.outputs.profile_sha }}
           WORLD_SHA: ${{ needs.build.outputs.world_sha }}
           LEDGER_SHA: ${{ needs.build.outputs.credit_sha }}
         run: |
@@ -192,7 +210,13 @@ jobs:
                curl -fsSL --max-time 15 "$base/world.json?rev=$GITHUB_SHA" -o world.json &&
                echo "$WORLD_SHA  world.json" | sha256sum -c - &&
                curl -fsSL --max-time 15 "$base/world.html?rev=$GITHUB_SHA" -o world.html &&
-               grep -q 'world.mjs' world.html; then exit 0; fi
+               grep -q 'world.mjs' world.html &&
+               curl -fsSL --max-time 15 "$base/../profiles/svyable.json?rev=$GITHUB_SHA" -o svyable.json &&
+               echo "$PROFILE_SHA  svyable.json" | sha256sum -c - &&
+               curl -fsSL --max-time 15 "$base/../profiles/?id=129682319&rev=$GITHUB_SHA" -o profile.html &&
+               grep -q 'app.mjs' profile.html &&
+               curl -fsSL --max-time 15 "$base/../profiles/links.json?rev=$GITHUB_SHA" -o links.json &&
+               grep -q '"129682319":"svyable"' links.json; then exit 0; fi
             sleep 8
           done
           exit 1
