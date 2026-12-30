@@ -2,8 +2,13 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {parseLookup,queryURL,routes,validateSnapshot,matchLookup,receiptLinks} from '../docs/lookup/core.mjs'
+import {parseLookup,queryURL,routes,validateSnapshot,matchLookup,receiptLinks,receiptKey} from '../docs/lookup/core.mjs'
+import {buildIdentityIndex,resolveIdentity,identityLinks} from '../docs/profiles/identity.mjs'
 const data=JSON.parse(await readFile(new URL('../docs/lookup/pending.json',import.meta.url),'utf8'))
+const aliasRegistry=JSON.parse(await readFile(new URL('../docs/profiles/name-aliases.json',import.meta.url),'utf8'))
+// Explicit test-only directory fixture: the actual browser suite exercises the generated index.
+const directory={version:3,accounts:3,matched:2,index:[[129682319,'Svyable'],[1121490,'bocowgill'],[987654321,'fixture-builder']],directory:[['svyable','researcher',0,0,0,0,129682319],['fixture-giga','researcher',0,0,0,0,987654321],['unlinked-fixture','researcher',0,0,0,0,null]]}
+const identity=buildIdentityIndex(directory,aliasRegistry)
 test('bare and named shareable URLs round-trip',()=>{
   assert.equal(parseLookup('?Svyable'),'Svyable')
   assert.equal(parseLookup('?q=Svyable'),'Svyable')
@@ -13,8 +18,8 @@ test('malformed and ambiguous queries fail closed',()=>{
   for(const q of ['?q=a&q=b','?x=a','?q=%zz','?q=%E0%A4%A','?q=a%00b','?x&y','?q='+ 'a'.repeat(201)])assert.throws(()=>parseLookup(q))
 })
 test('verified account links and existing search routes',()=>{
-  assert.equal(routes('Svyable').profile,'../profiles/?id=129682319')
-  assert.equal(routes('bocowgill').profile,'../profiles/?id=1121490')
+  assert.equal(routes('Svyable',resolveIdentity(identity,'Svyable')).profile,'../profiles/?id=129682319')
+  assert.equal(routes('bocowgill',resolveIdentity(identity,'bocowgill')).profile,'../profiles/?id=1121490')
   assert.equal(routes('constructor').exactProfile,null)
   assert.equal(routes('x/y').repos,'../finder/?q=x%2Fy&mode=repos')
   assert.equal(routes('x/y').declarations,'../declarations/?q=x%2Fy')
@@ -49,4 +54,41 @@ test('contradictory, duplicate and unsafe records fail closed',()=>{
   x=structuredClone(data);x.rows[0].path='../secrets.lean';assert.throws(()=>validateSnapshot(x))
   x=structuredClone(data);x.rows[0].visibility='private';assert.throws(()=>validateSnapshot(x))
   x=structuredClone(data);x.rows=x.rows.filter(r=>r.localName!=='braid_exists_bottomMass_cutoff');assert.throws(()=>validateSnapshot(x))
+})
+
+test('full public names, bare and named URLs, handles and numeric account IDs resolve generically',()=>{
+  for(const url of ['?Sven%20Hardy%20Benson','?q=Sven%20Hardy%20Benson','?q=Sven+Benson','?@Svyable','?q=129682319']){
+    const q=parseLookup(url),result=resolveIdentity(identity,q)
+    assert.equal(result.kind,'exact');assert.equal(result.matches[0].id,129682319)
+    assert.equal(routes(q,result).profile,'../profiles/?id=129682319')
+  }
+  assert.equal(resolveIdentity(identity,'BOCOWGILL').matches[0].id,1121490)
+  assert.equal(resolveIdentity(identity,'fixture-builder').matches[0].id,987654321)
+  const linked=resolveIdentity(identity,'@fixture-giga').matches[0]
+  assert.equal(linked.id,987654321);assert.equal(identityLinks(linked).giga,'https://gigalean.org/@fixture-giga')
+  const unlinked=resolveIdentity(identity,'@unlinked-fixture').matches[0]
+  assert.equal(unlinked.id,null);assert.equal(identityLinks(unlinked).profile,null)
+})
+test('duplicate exact aliases are choices; inconsistent aliases and numeric IDs fail closed',()=>{
+  const registry=structuredClone(aliasRegistry)
+  registry.entries.push({...registry.entries[0],id:987654321,login:'fixture-builder',name:'Sven Hardy Benson',source:{label:'Test fixture source',url:'https://github.com/fixture-builder'}})
+  const result=resolveIdentity(buildIdentityIndex(directory,registry),'Sven Hardy Benson')
+  assert.equal(result.kind,'ambiguous');assert.deepEqual(result.matches.map(a=>a.id),[129682319,987654321].sort((a,b)=>a-b))
+  assert.equal(routes('Sven Hardy Benson',result).exactProfile,null)
+  for(const q of ['000129682319','0','9007199254740992'])assert.equal(resolveIdentity(identity,q).kind,'malformed-id')
+  assert.equal(resolveIdentity(identity,'unknown-fake-identity').kind,'unknown')
+  assert.throws(()=>buildIdentityIndex(null,aliasRegistry))
+  assert.throws(()=>buildIdentityIndex(directory,null))
+  const invalid=structuredClone(aliasRegistry);invalid.entries[0].login='wrong';assert.throws(()=>buildIdentityIndex(directory,invalid))
+  const duplicate=structuredClone(directory);duplicate.index.push(duplicate.index[0]);duplicate.accounts++;assert.throws(()=>buildIdentityIndex(duplicate,aliasRegistry))
+})
+test('resolved PR author numeric identity differs from listed source-file author text',()=>{
+  const m=matchLookup(data,'Sven Hardy Benson',resolveIdentity(identity,'Sven Hardy Benson'))
+  const bo=m.rows.find(r=>r.pr===774)
+  assert.equal(bo.author.id,1121490)
+  assert.ok(m.reasons[receiptKey(bo)].some(r=>r.includes('Source-file listed author name text')))
+  assert.ok(!m.reasons[receiptKey(bo)].includes('PR author account match'))
+  const sven=m.rows.find(r=>r.repositoryId===1477282312)
+  assert.ok(m.reasons[receiptKey(sven)].includes('PR author account match'))
+  assert.equal(matchLookup(data,'exists_bottomMass_cutoff',resolveIdentity(identity,'Svyable')).exactCount,2)
 })

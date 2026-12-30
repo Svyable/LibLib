@@ -27,8 +27,8 @@ export function parseLookup(search=''){
   return query
 }
 export function queryURL(q){return '?q='+encodeURIComponent(q)}
-export function routes(q){
-  const profile=new Map([['svyable',129682319],['bocowgill',1121490]]).get(q.toLowerCase())
+export function routes(q,resolution=null){
+  const profile=resolution?.kind==='exact'&&resolution.matches.length===1?resolution.matches[0].id:null
   const x=encodeURIComponent(q)
   return {
     profile:profile?'../profiles/?id='+profile:'../profiles/?directory=1&q='+x,
@@ -80,7 +80,7 @@ export function validateSnapshot(data){
   }
   return data
 }
-export function matchLookup(data,q){
+export function matchLookup(data,q,resolution=null){
   validateSnapshot(data)
   if(!q)return {kind:'empty',rows:[],exactCount:0}
   const exact=data.rows.filter(r=>r.name===q||r.localName===q||r.name.split('.').at(-1)===q)
@@ -89,7 +89,21 @@ export function matchLookup(data,q){
     return {kind:exact.length>1?'ambiguous':'exact',rows:[...exact,...linked],exactCount:exact.length}
   }
   const lower=q.toLowerCase()
-  return {kind:'related',exactCount:0,rows:data.rows.filter(r=>[r.name,r.header,r.repo,r.path,r.author.login].some(v=>v.toLowerCase().includes(lower))).slice(0,50)}
+  const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase()
+  const accounts=resolution?.matches??[]
+  const ids=new Set(accounts.filter(a=>a.id!==null).map(a=>a.id))
+  const aliasNames=new Set(accounts.flatMap(a=>a.aliases.map(n=>norm(n.name))))
+  const reasons={},rows=[]
+  for(const r of data.rows){
+    const why=[]
+    if(ids.has(r.author.id))why.push('PR author account match')
+    // These are exact alias or literal source-file name text matches only.
+    // They never bind a file-author string to a numeric GitHub identity.
+    if(r.sourceAuthors.split(',').some(n=>aliasNames.has(norm(n)))||r.sourceAuthors.toLowerCase().includes(lower))why.push('Source-file listed author name text match (not declaration attribution)')
+    if([r.name,r.header,r.repo,r.path,r.author.login].some(v=>v.toLowerCase().includes(lower)))why.push('Source receipt text match')
+    if(why.length&&rows.length<50){rows.push(r);reasons[receiptKey(r)]=why}
+  }
+  return {kind:'related',exactCount:0,rows,reasons}
 }
 export function receiptLinks(r){
   const repo=r.repo.split('/').map(encodeURIComponent).join('/')
