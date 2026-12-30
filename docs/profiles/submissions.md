@@ -23,3 +23,9 @@ Both queries sort by creation time ascending, reading up to ten pages of 100 res
 The collector reuses a validated Pages snapshot already attempted on the current UTC date. Otherwise it refreshes the two lists sequentially. Any failure marks the result partial. If an older complete or larger sample is available, the fallback keeps the two lists together with their original observation timestamp and a stale flag. The last attempt has a separate timestamp. Without a fallback the export retains available observations and explicit errors. The build can continue when this optional data source is unavailable.
 
 Run `node --test scripts/profile-submissions.test.mjs` for the offline identity, status, pagination, cache and failure checks. Pages calls `refreshSubmissions(site, mode)` during the profile build. The static JSON is a generated artifact.
+
+## Recovery for incomplete public search results
+
+The first hosted PR check accepted 532 PRs but no issue rows. An independent public search returned 416 eligible issues. The collector makes the issue query without an installation token and spaces public search pages by at least 6.2 seconds. It retains the same strict account and link checks. A missing issue sample is displayed as unavailable.
+
+The [verified December 30 baseline](../../scripts/profile-submissions-baseline.json) contains 532 PRs and 416 issues at 18:36 UTC. It can supply a complete starting snapshot when no usable release exists. A partial response lacking either category triggers a retry, with the complete dated fallback marked stale on failure. A successful refresh replaces both lists together. The baseline stores the same limited public metadata as the live export.
