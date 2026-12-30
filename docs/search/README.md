@@ -33,7 +33,7 @@ A single file contributes the same regardless of line count. Even 131,665 files 
 
 ## What is indexed?
 
-- **Projects** joins the 7,440 Lean 4 entries in the December 30 GigaLean manifest with 13 additional LibLib projects. See [columns and source pins](catalog.json). Records with nonstandard revisions link to the repository without inferring a commit. Truncation and cached-source warnings appear on the project panel.
+- **Projects** joins the 7,440 Lean 4 entries in the December 30 GigaLean manifest with the latest [tracked registry](../registry.json). Matching repository names count once, ignoring case. See [columns and source pins](catalog.json). Records with nonstandard revisions link to the repository without inferring a commit. Truncation and cached-source warnings appear on the project panel.
 - **Modules** searches 265,649 distinct repository/path pairs from 18 selected projects on December 30. The displayed module name comes from the path. Examples and tests can occur, and a path alone does not guarantee importability.
 - **Declarations** searches 270,848 distinct project, name, kind, file and line tuples from the December 8 [declaration snapshot](declarations.json). Mathlib has 238,351, Physlib 28,118 and MEL 4,379. These include definitions, instances and axioms. Declaration links use the declaration source commit, which differs from the module source commit. Name and path search does not perform type unification.
 - **Palomar** searches the latest sampled version of 34 distinct IDs from [LibLib's registration snapshot](../registrations/). [Discovered via Palomar](https://svyable.github.io/LibLib/search/?only=palomar) uses the GigaLean discovery label on 3,355 projects. Use the [full registry](https://palomar-registry.org/) for wider searches. Neither registration nor indexed source locations establish proof validity.
@@ -52,7 +52,7 @@ node scripts/lean-search-declarations.mjs --check
 node --test scripts/lean-search.test.mjs
 ```
 
-For a source replay set `GIGA` to a clean Git checkout of [GigaLean at f93da79](https://github.com/ricfulop/mit-cba-gigalean/tree/f93da79ad0e0a372f30e41940da80744e41315c9). The project inventory, path shards and declaration shards must be present. The small picker data reconciles 112 cards out of 125 candidate projects against the larger inventory.
+For a source replay set `GIGA` to a clean Git checkout of [GigaLean at f93da79](https://github.com/ricfulop/mit-cba-gigalean/tree/f93da79ad0e0a372f30e41940da80744e41315c9). The project inventory, path shards and declaration shards must be present. The small picker reconciles the union of tracked repositories and the [lock discovery sample](../locks/discovery.json) against the larger inventory. A promoted repository keeps one card. The [picker data](breadth.json) distinguishes missing observations from known counts.
 
 ```sh
 node scripts/lean-search-breadth.mjs "$GIGA" > /tmp/liblib-breadth.json

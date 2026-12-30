@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: 0BSD
+import './census.test.mjs'
+import './census-reservoir.test.mjs'
+import './census-registry.test.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {catalog,parseShard} from './finder.mjs'
