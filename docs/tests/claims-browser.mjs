@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: 0BSD
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const base='http://127.0.0.1:4173/'
+const index={at:'2026-12-30T00:00:00Z',primary:100,complete:1,sources:1,index:[[129682319,'Svyable',1,0,0,0]],directory:[]}
+const account={id:129682319,login:'Svyable',main:1,fork:0,world:[],credit:0,merges:[['2026-12-29','Svyable/AgriLib',1,false]],contributions:[]}
+const browser=await chromium.launch()
+try{
+  for(const width of [320,390,1280]){
+    const page=await browser.newPage({viewport:{width,height:900}})
+    page.setDefaultTimeout(15000)
+    const errors=[],outbound=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    page.on('request',req=>{if(!req.url().startsWith(base))outbound.push(req.url())})
+    const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width+' '+page.url())
+    const open=path=>page.goto(base+path)
+    const count=async(sel,n)=>{await page.waitForFunction(([sel,n])=>document.querySelectorAll(sel).length===n,[sel,n])}
+    await page.route('**/profiles/index.json',r=>r.fulfill({json:index}))
+    await page.route('**/profiles/svyable.json',r=>r.fulfill({json:account}))
+    await open('profiles/?id=129682319&tab=claims')
+    await page.locator('#content a[href*="claim=threshold"]').click()
+    await count('.selected .proof',2)
+    assert.equal(await page.locator('.choices a').count(),8)
+    assert.equal(await page.locator('.selected dt').count(),10)
+    assert.match(await page.innerText('#detail'),/3\s+registrations/)
+    await fits()
+    await page.locator('.selected a[href*="declarations/"]').first().click()
+    await page.locator('#claimMatches article a').first().waitFor()
+    assert.match(await page.innerText('#claimMatches'),/least size of a fixed family/)
+    await fits()
+    await open('registrations/')
+    await page.fill('#search','514')
+    await count('#projects a[href*="claims/?problem=erdos-514"]',3)
+    await open('search/?tab=palomar&q=Erdos+514')
+    await count('#rows a[href*="claims/?problem=erdos-514"]',3)
+    await page.locator('#rows a[href*="claims/?problem=erdos-514"]').first().click()
+    await page.locator('.choices').waitFor()
+    await page.selectOption('#collection','negative')
+    await page.fill('#query','fixed finite prefixes')
+    await page.getByText('Fixed finite prefixes cannot prove divergence',{exact:true}).waitFor()
+    assert.equal(await page.locator('.selected').count(),0)
+    await page.fill('#query','L260')
+    await page.getByText('Read refutation ↗').waitFor()
+    await fits()
+    await open('claims/?collection=theory&problem=L21')
+    await page.locator('#detail a[href*="problem=L20"]').click()
+    await page.locator('#detail a[href*="problem=L21"]').waitFor()
+    await open('claims/?problem=blackwell-compression&claim=deterministic')
+    await page.getByText('Proof dependencies · 4 recorded calls').click()
+    await count('.edge',4)
+    await fits()
+    await page.locator('.use a[href$="#L56"]').click({trial:true})
+    await page.locator('.use a[href*="claim=garbling"]').click()
+    assert.match(await page.innerText('.selected'),/MathEconLib.Decision/)
+    await fits()
+    await page.route('**/claims/erdos.json',r=>r.fulfill({status:503,body:'offline'}))
+    await open('claims/?problem=erdos-514')
+    await page.locator('#warning').filter({hasText:'unavailable'}).waitFor()
+    assert.equal(await page.locator('.choices a').count(),8)
+    assert.deepEqual(errors,[])
+    assert.deepEqual(outbound,[])
+    console.log('Claim links, source boundaries, dependencies and search passed',width)
+    await page.close()
+  }
+}finally{await browser.close()}

@@ -55,6 +55,7 @@ jobs:
           node --check docs/credit/app.mjs
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
+          node --test scripts/claims.test.mjs
           python3 scripts/validate-lean-cohort.py
           python3 scripts/validate-lean-source-batch2.py
           node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
@@ -108,6 +109,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
+          node docs/tests/claims-browser.mjs
           node docs/tests/credit.mjs
           if [ -f docs/frontier/index.json ]; then node docs/tests/frontier.mjs; fi
           if [ -f docs/finder/index.json ]; then node docs/tests/finder.mjs; fi

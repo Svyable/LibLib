@@ -1,5 +1,7 @@
 # LibLib
 
+[Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
+
 [Scientific frontier](https://svyable.github.io/LibLib/frontier/) · [Inspect source changes](https://svyable.github.io/LibLib/frontier/?delta=edits#browse) · [Coverage and reproducibility](docs/frontier/README.md)
 
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.

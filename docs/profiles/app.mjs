@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: 0BSD
+import {profileClaims} from '../claims/links.mjs'
 import {gigaURL} from './links.mjs'
 import {mountActivityTimeline,graphSubjects} from '../contribution-events/timeline.mjs'
 const $=id=>document.getElementById(id)
@@ -332,7 +333,7 @@ function display(a,d){
   }))
   const notice=para('');notice.id='notice';notice.setAttribute('role','status')
   const host=box('');host.id='content'
-  const views={Activity:()=>activity(a,d),Repositories:()=>repositories(a),Credits:()=>credits(a),World:()=>world(a,d),Compare:()=>compare(a,d)}
+  const views={Activity:()=>activity(a,d),Repositories:()=>repositories(a),Claims:()=>profileClaims(id),Credits:()=>credits(a),World:()=>world(a,d),Compare:()=>compare(a,d)}
   const show=v=>{
     host.replaceChildren(views[v]())
     history.replaceState(null,'','?id='+id+'&tab='+v.toLowerCase())
