@@ -22,7 +22,7 @@ async function snapshot(){
   try{revision=JSON.parse(await request('https://api.github.com/repos/'+upstream+'/git/ref/heads/main',true)).object.sha}
   catch{console.warn('::warning::Using pinned GigaLean fallback')}
   for(const pin of new Set([revision,pinned])){
-    if(!/^[0-9a-f]{40}$/.test(pin))continue
+    if(!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(pin))continue
     try{
       const data=await request('https://raw.githubusercontent.com/'+upstream+'/'+pin+'/api/profiles.json')
       if(pin===pinned&&createHash('sha256').update(data).digest('hex')!==digest)throw Error('Source digest changed')
@@ -38,13 +38,13 @@ async function inventory(){
   let old
   try{
     const d=JSON.parse(await request(base+'profiles/svyable.json')).inventory
-    if(d?.owner===129682319&&d.login==='Svyable'&&d.projects.length&&d.projects.every(p=>/^Svyable\/[\w.-]+$/.test(p.repo)&&/^[0-9a-f]{40}$/.test(p.sha)&&Number.isSafeInteger(p.files)&&p.files>0))old=d
+    if(d?.owner===129682319&&d.login==='Svyable'&&d.projects.length&&d.projects.every(p=>/^Svyable\/[\w.-]+$/.test(p.repo)&&/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(p.sha)&&Number.isSafeInteger(p.files)&&p.files>0))old=d
   }catch{}
   let result
   if(mode==='publish'&&old?.complete&&!old.stale&&old.at.slice(0,10)===new Date().toISOString().slice(0,10))result=old
   else result=await collectInventory()
   if(!result.projects.length&&old)result={...old,stale:true}
-  console.log('Public repository inventory',JSON.stringify({scanned:result.scanned,eligible:result.eligible,omitted:result.omitted,complete:result.complete,stale:!!result.stale,examples:result.projects.slice(0,3),errors:result.errors.slice(0,4)}))
+  console.log('Public repository inventory',JSON.stringify({scanned:result.scanned,eligible:result.eligible,omitted:result.omitted,complete:result.complete,stale:!!result.stale,examples:result.projects.slice(0,3),files:result.projects.reduce((n,p)=>n+p.files,0),errors:result.errors.slice(0,10)}))
   if(mode==='verify'&&!result.projects.some(p=>p.repo==='Svyable/500'))throw Error('No Proof Atlas inventory')
   await writeFile(join(tmp,'inventory.json'),JSON.stringify(result))
 }

@@ -42,6 +42,7 @@ jobs:
           grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
           node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
+          node --check docs/profiles/app.mjs
           node --check docs/credit/world.mjs
           node --check docs/credit/app.mjs
           node --check docs/galaxy.js
@@ -90,6 +91,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
           node docs/tests/credit.mjs
+          if [ -f docs/profiles/index.json ]; then node docs/tests/profiles.mjs; fi
           if [ -f docs/credit/world.json ]; then node docs/tests/world.mjs; fi
       - name: Verify conserved credit on the checked out revision
         run: |
@@ -210,7 +212,11 @@ jobs:
                curl -fsSL --max-time 15 "$base/world.html?rev=$GITHUB_SHA" -o world.html &&
                grep -q 'world.mjs' world.html &&
                curl -fsSL --max-time 15 "$base/../profiles/svyable.json?rev=$GITHUB_SHA" -o svyable.json &&
-               echo "$PROFILE_SHA  svyable.json" | sha256sum -c -; then exit 0; fi
+               echo "$PROFILE_SHA  svyable.json" | sha256sum -c - &&
+               curl -fsSL --max-time 15 "$base/../profiles/?id=129682319&rev=$GITHUB_SHA" -o profile.html &&
+               grep -q 'app.mjs' profile.html &&
+               curl -fsSL --max-time 15 "$base/../profiles/links.json?rev=$GITHUB_SHA" -o links.json &&
+               grep -q '"129682319":"svyable"' links.json; then exit 0; fi
             sleep 8
           done
           exit 1

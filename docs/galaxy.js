@@ -413,12 +413,28 @@ function attachExtendedEvidence(row,library,role,request){
  const host=$("extendedEvidence"), l=library?registry.get(row.id):null, current=()=>request===chartRequest&&$("historyDialog").open;
  host.replaceChildren(el("p","Loading independent evidence layers…","status"));
  const selector={library,key:row.id,repo:l?.repo??null,githubId:l?numericRepositoryId(l):null,role};
- import("./evidence-lanes.mjs?v=ebdfebecd248").then(m=>{if(current())return m.renderExtended(host,selector,current)}).catch(()=>{if(current())host.replaceChildren(el("p","Independent evidence layers unavailable; no zero or role inferred.","empty"))});
+ import("./evidence-lanes.mjs?v=ba012f51f751").then(m=>{if(current())return m.renderExtended(host,selector,current)}).catch(()=>{if(current())host.replaceChildren(el("p","Independent evidence layers unavailable; no zero or role inferred.","empty"))});
 }
 function sameHistorySnapshot(a,b){return !!a?.historyStamp&&a.historyStamp===b?.historyStamp&&a.observedAt===b?.observedAt&&b.schemaVersion===1}
 async function fetchSnapshotJSON(path,query){const r=await fetch("./"+path+"?"+query,{cache:"no-store"});if(!r.ok)throw Error("Unavailable");return r.json()}
+// A login alone can be reassigned. Use only an observed numeric GitHub user ID.
+function appendProfile(host,key,name,expanded=false){
+ const m=/^id:([1-9]\d*)$/.exec(key);
+ if(!m||typeof name!=="string"||!Number.isSafeInteger(Number(m[1]))||!/^[-a-z0-9]{1,39}$/i.test(name))return;
+ const id=Number(m[1]),a=el("a",expanded?"Contributor profile →":"Profile","profile-link");
+ a.href="./profiles/?id="+id;
+ a.setAttribute("aria-label","Profile for "+name);
+ if(!expanded){host.append(a);return}
+ // Keep async matches in their own node when the dialog switches to another account.
+ const links=el("div",null,"profile-links");
+ links.append(a,link("GitHub ↗","https://github.com/"+name));
+ host.append(links);
+ import("./profiles/links.mjs").then(({enhance})=>enhance(links,id)).catch(()=>{});
+}
 function historyDialog(row,library,trigger,fromRoute=false){
  const role=$("boardRole").value,period=$("period").value,request=++chartRequest,d=$("historyDialog"),host=$("historyContent");let source=rawLoaded?data:summary,expected=row.merge;
+ replace("historyProfile");
+ if(!library)appendProfile($("historyProfile"),row.id,row.name,true);
  const href=historyURL(location.href,{library,id:row.id,role,period});if(href!==location.href){if(fromRoute)history.replaceState(history.state,'',href);else history.pushState({...history.state,liblibChart:true},'',href)}$("historyShare").href=href;$("historyShare").hidden=false;$("historyCopy").hidden=false;text("historyCopy","Copy link");
  closingFromPop=false;chartTrigger=trigger;text("historyTitle",row.name);text("historySubtitle",(library?"Library":"Contributor")+" · "+(role==="fork"?"Fork local":"Primary repositories")+" · "+({all:"All observed time","2027":"2027","30":"Last 30 days","90":"Last 90 days"}[period]||period));host.replaceChildren(el("p","Loading exact snapshot…","status"));if(!d.open)d.showModal();$("historyClose").focus();attachAttentionLane(row,library,request);attachExtendedEvidence(row,library,role,request);
  (async()=>{try{
@@ -441,7 +457,11 @@ function historyDialog(row,library,trigger,fromRoute=false){
    const restore=!!chartTrigger;summary=freshSummary;source=summary;hist=freshHistory;expected=refreshedCount;data=normalize({libraries:[...data.libs.values()]},summary);renderCoverage(true);drawGalaxy();drawBoards();
    if(restore)chartTrigger=[...document.querySelectorAll("button.history-name")].find(b=>b.dataset.historyId===row.id&&b.dataset.historyKind===(library?"library":"author"))||null;
    text("reuseCount",summary?.totals?.records??"—");text("peopleCount",summary?.totals?.users??"—");const status=$("dataStatus");status.textContent=status.textContent.replace(/^Observed [^·]+·/,"Observed "+summary.observedAt+" ·");
-   if(!library&&refreshedRow?.actor)text("historyTitle",refreshedRow.actor);
+   if(!library&&refreshedRow?.actor&&refreshedRow.actor!==row.name){
+    text("historyTitle",refreshedRow.actor);
+    replace("historyProfile");
+    appendProfile($("historyProfile"),row.id,refreshedRow.actor,true);
+   }
   }
   historyCache=hist;
   const selection=historySelection(hist,source?.historyStamp,source?.observedAt,key,period,expected);
@@ -461,6 +481,7 @@ $("historyDialog").addEventListener("close",()=>{if($("historyDialog").open)retu
 
 $("historyCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("historyShare").href);text("historyCopy","Copied")}catch{text("historyCopy","Use share link")}});
 function routeError(message){
+ replace("historyProfile");
  $("socialHistory").replaceChildren();$("extendedEvidence").replaceChildren();chartRequest++;chartTrigger=null;text("historyTitle","Contribution history");text("historySubtitle","Link unavailable");$("historyShare").hidden=true;$("historyCopy").hidden=true;$("historyContent").replaceChildren(el("p",message,"empty"));if(!$("historyDialog").open)$("historyDialog").showModal();$("historyClose").focus();
 }
 async function openRoute(){
@@ -491,14 +512,14 @@ function drawBoards(){
   const w=el("div",null,"tablewrap"),t=el("table"),head=el("thead"),hr=el("tr"),body=el("tbody");
   for(const c of [library?"Library":"Author",...cols,...(library?["Native","Canonical history","Coverage"]:[]),"Default branch","Other branch","Unknown base"])hr.append(el("th",labels[c]||c));head.append(hr);
   const filtered=rows.filter(r=>r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q));
-  const key=library?"library":"user",p=pageRows(filtered,boardPages[key],25);boardPages[key]=p.page;for(const row of p.rows){const tr=el("tr");const nameCell=el("td"),button=el("button",row.name+(row.name.endsWith("[bot]")?" · automated account":""),"history-name");button.setAttribute("aria-label","Contribution history for "+row.name);button.dataset.historyId=row.id;button.dataset.historyKind=library?"library":"author";button.addEventListener("click",()=>historyDialog(row,library,button));nameCell.append(button);tr.append(nameCell);for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",row.native==null?"—":String(row.native)),el("td",row.canonical==null?"—":String(row.canonical)),el("td",(data.coverage.get(row.id)?.status||"unknown")+(data.coverage.get(row.id)?.error?" · "+data.coverage.get(row.id).error:"")));tr.append(el("td",row.defaultCount==null?"—":String(row.defaultCount)),el("td",row.otherBranchCount==null?"—":String(row.otherBranchCount)),el("td",row.unknownBaseCount==null?"—":String(row.unknownBaseCount)));body.append(tr)}
+  const key=library?"library":"user",p=pageRows(filtered,boardPages[key],25);boardPages[key]=p.page;for(const row of p.rows){const tr=el("tr");const nameCell=el("td"),button=el("button",row.name+(row.name.endsWith("[bot]")?" · automated account":""),"history-name");button.setAttribute("aria-label","Contribution history for "+row.name);button.dataset.historyId=row.id;button.dataset.historyKind=library?"library":"author";button.addEventListener("click",()=>historyDialog(row,library,button));nameCell.append(button);if(!library)appendProfile(nameCell,row.id,row.name);tr.append(nameCell);for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",row.native==null?"—":String(row.native)),el("td",row.canonical==null?"—":String(row.canonical)),el("td",(data.coverage.get(row.id)?.status||"unknown")+(data.coverage.get(row.id)?.error?" · "+data.coverage.get(row.id).error:"")));tr.append(el("td",row.defaultCount==null?"—":String(row.defaultCount)),el("td",row.otherBranchCount==null?"—":String(row.otherBranchCount)),el("td",row.unknownBaseCount==null?"—":String(row.unknownBaseCount)));body.append(tr)}
   t.append(head,body);w.append(t);const pager=el("div",null,"pagination");const id="pages-"+key;pager.id=id;const box=el("div");box.append(w,pager);if(filtered.length)paginate(pager,p,n=>{boardPages[key]=n;drawBoards()});return filtered.length?box:el("p","No matching confirmed evidence.","empty");
  }
  replace("libraryBoard",table(result.libraries,true));replace("userBoard",...(!rawLoaded&&forks&&!arr(summary?.users).some(u=>Number.isFinite(role==="fork"?u.forkCount:u.primaryCount))?[el("p","Role-separated author counts are not supplied in the compact snapshot. Load receipts for this ranking.","empty")]:[table(result.users,false)]),el("p",complete?"All indexed libraries report complete merge coverage.":"Partial coverage: contributor totals are observed counts only.","status"));
  const confirmed=new Set(result.matched.map(r=>r.kind+":"+r.id));
  if(!rawLoaded){const loadButton=el("button",rawBusy?"Loading full receipt ledger…":"Load full receipt ledger");loadButton.disabled=rawBusy;loadButton.addEventListener("click",loadRaw);replace("ledger",el("p","The compact all-time leaderboard is loaded separately to save bandwidth. Load individual evidence on demand."),loadButton);return;}
  const rows=scoped.records.filter(r=>(confirmed.has(r.kind+":"+r.id)||($("pending").checked&&r.status==="pending"))&&[r.actor,r.library,r.artifact,r.kind].join(" ").toLowerCase().includes(q));
- const nodes=rows.slice(0,100).map(r=>{let a=el("article",null,"receipt"),s=el("div");s.append(link(r.artifact||r.id,r.url),el("small",r.library+" · "+r.actor+" · "+r.kind+(r.mergeEvidence?" · "+r.mergeEvidence:"")+(r.mergedAt?" · "+r.mergedAt.slice(0,10):"")));if(r.commitUrl)s.append(link("Canonical commit ↗",r.commitUrl));a.append(s,el("span",r.status,"badge"));return a});replace("ledger",el("p",rows.length+" matching receipt(s) · showing at most 100; full data in receipts JSON."),...(nodes.length?nodes:[el("p","No matching evidence.","empty")]));
+ const nodes=rows.slice(0,100).map(r=>{let a=el("article",null,"receipt"),s=el("div");s.append(link(r.artifact||r.id,r.url),el("small",r.library+" · "+r.actor+" · "+r.kind+(r.mergeEvidence?" · "+r.mergeEvidence:"")+(r.mergedAt?" · "+r.mergedAt.slice(0,10):"")));if(r.status==="confirmed")appendProfile(s,"id:"+r.actorId,r.actor);if(r.commitUrl)s.append(link("Canonical commit ↗",r.commitUrl));a.append(s,el("span",r.status,"badge"));return a});replace("ledger",el("p",rows.length+" matching receipt(s) · showing at most 100; full data in receipts JSON."),...(nodes.length?nodes:[el("p","No matching evidence.","empty")]));
 }
 async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;renderCoverage(true);drawGalaxy();drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
  async function boot(){

@@ -24,6 +24,15 @@ function render(d,ledger){
   function addWork(el,e){
     el.append(link('Trace '+e.role.toLowerCase()+' →','./#work/'+e.id))
   }
+  function profileLinks(host,id,name,label){
+    if(!Number.isSafeInteger(id)||id<1||typeof name!=='string'||!/^[-a-z0-9]{1,39}$/i.test(name))return
+    const a=link(label||'Contributor profile →','../profiles/?id='+id)
+    if(label){host.append(a);return}
+    const links=node('div','')
+    links.append(a,link('GitHub ↗','https://github.com/'+name))
+    host.append(links)
+    import('../profiles/links.mjs').then(({enhance})=>enhance(links,id)).catch(()=>{})
+  }
   const people=new Map()
   for(const g of d.groups){
     for(const [id,name,n] of g.rows){
@@ -62,6 +71,7 @@ function render(d,ledger){
   function card(x){
     if(x.work){
       const el=panel('#'+x.position+' · GitHub '+x.id,x.name,x.work.length+' sampled projects')
+      profileLinks(el,x.id,x.name)
       el.append(link('Account ID ↗','https://api.github.com/user/'+x.id))
       if(byAccount.has(String(x.id)))el.append(link('View credited roles →','./#person/gh-'+x.id))
       for(const w of x.work)el.append(link(w.field+' · '+w.n+' commits','https://github.com/'+w.repo+'/commits?author='+encodeURIComponent(w.name)))
@@ -82,6 +92,7 @@ function render(d,ledger){
     }
     const el=panel(x.approval?'Head approved':'No qualifying review indexed',x.url.split('/').slice(4).join(' '),x.login+' · ID '+x.id+' · '+x.merged.slice(0,10))
     el.append(link('Merged PR ↗',x.url),link(x.head.slice(0,10),x.url+'/commits/'+x.head))
+    profileLinks(el,x.id,x.login,'Author profile →')
     const notes={
   "f02d085c248177d93166221d9f7c6ebae0ca5c92": "The supplemental replay labels the restored count as a sensitivity check. It does not supply a corrected clinical test.",
   "99dd113db63dd31ca546d73e08734cd861656214": "The diff explains histogram binning and directs readers with pre-binned counts to other plotting methods. The PR cites the post as motivation.",
@@ -90,7 +101,10 @@ function render(d,ledger){
 }
     if(notes[x.head])el.append(node('p','LibLib source check · '+notes[x.head]))
     for(const e of byWork.get(x.url)||[])if(Object.hasOwn(e.shares,'gh-'+x.id))addWork(el,e)
-    if(x.approval)el.append(link('Approval · '+x.approval.by+' ↗',x.approval.source))
+    if(x.approval){
+      el.append(link('Approval · '+x.approval.by+' ↗',x.approval.source))
+      profileLinks(el,x.approval.id,x.approval.by,'Reviewer profile →')
+    }
     return el
   }
   let mode='Accounts',page=0

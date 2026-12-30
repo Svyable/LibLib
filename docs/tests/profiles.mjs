@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: 0BSD
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const json=path=>JSON.parse(readFileSync('docs/profiles/'+path+'.json','utf8'))
+const directory=json('index'),sv=json('svyable'),links=json('links')
+assert.deepEqual(json('data/'+sv.id%64)[sv.id],sv)
+assert.equal(links[129682319],'svyable')
+assert.equal(sv.giga.handle,'svyable')
+assert.equal(sv.giga.files,sv.giga.rows.reduce((n,r)=>n+r[1],0))
+assert.equal(sv.giga.decls,sv.giga.rows.reduce((n,r)=>n+r[2],0))
+assert.equal(sv.main,sv.merges.filter(m=>!m[3]).length)
+assert.equal(sv.fork,sv.merges.filter(m=>m[3]).length)
+assert(directory.matched>1&&directory.accounts>=10000)
+const ids=new Set(directory.index.map(row=>row[0]))
+assert.equal(ids.size,directory.accounts)
+for(const [id,h] of Object.entries(links)){
+  assert(ids.has(Number(id)))
+  assert.equal(directory.directory.find(r=>r[6]===Number(id))?.[0],h)
+}
+const unmatched=directory.index.find(r=>!links[r[0]])
+const base='http://127.0.0.1:4173/',browser=await chromium.launch()
+try{
+  for(const width of [390,1280]){
+    const p=await browser.newPage({viewport:{width,height:900}})
+    const errors=[]
+    p.setDefaultTimeout(10000)
+    p.on('pageerror',e=>errors.push(e.message))
+    const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'layout overflow '+width+' '+p.url())
+    const tab=async name=>p.getByRole('button',{name,exact:true}).click()
+    await p.goto(base+'profiles/?id=129682319')
+    await p.waitForSelector('#plot')
+    assert.equal(await p.innerText('h1'),'Svyable')
+    assert.equal(await p.locator('.actions a[href="https://gigalean.org/@svyable"]').count(),1)
+    assert((await p.innerText('.sheet')).includes(sv.giga.decls.toLocaleString('en-US')))
+    await fits()
+    await tab('Outside namespace')
+    await tab('Forks')
+    await p.selectOption('select[aria-label="Activity period"]','All dates')
+    assert((await p.innerText('#content')).includes(sv.fork.toLocaleString('en-US')))
+    await p.locator('#plot button:enabled').first().click()
+    await p.getByText('Clear date filter ×').click()
+    await tab('Repositories')
+    await tab('Outside GigaLean')
+    const missing=sv.inventory.projects.find(p=>!sv.giga.rows.some(r=>r[0].toLowerCase()===p.repo.toLowerCase()))
+    if(missing){
+      await p.fill('input[placeholder="Filter repositories"]',missing.repo)
+      await p.waitForSelector('#content a[href="https://github.com/'+missing.repo+'"]')
+    }
+    await fits()
+    await tab('Credits')
+    await p.waitForSelector('#content a[href$="#work/sharp"]')
+    await tab('Compare')
+    await p.waitForSelector('table')
+    await fits()
+    await p.goto(base+'profiles/?directory=1&q=Svyable')
+    await p.waitForSelector('td a[href$="?id=129682319"]')
+    await tab('GigaLean')
+    await p.waitForSelector('td a[href="https://gigalean.org/@svyable"]')
+    await fits()
+    await p.goto(base+'profiles/?id='+unmatched[0])
+    await p.waitForSelector('#content')
+    assert.equal(await p.locator('a[href^="https://gigalean.org/@"]').count(),0)
+    await p.goto(base+'credit/#person/gh-129682319')
+    await p.waitForSelector('#card a[href="https://gigalean.org/@svyable"]')
+    await p.goto(base+'credit/world.html#account/129682319')
+    await p.waitForSelector('#rows a[href="https://gigalean.org/@svyable"]')
+    await fits()
+    assert.deepEqual(errors,[])
+    console.log('Profile navigation, data reconciliation, missing match and viewport passed',width)
+    await p.close()
+  }
+}finally{await browser.close()}

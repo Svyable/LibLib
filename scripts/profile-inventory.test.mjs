@@ -103,3 +103,16 @@ test('retain an earlier page on listing failure and stop on a rate limit',async(
   assert.equal(limited.omitted,90)
   assert.ok(limited.errors.some(e=>e.includes('limit')))
 })
+
+test('recognize explicit empty repositories and 64-digit revisions, hold unknown conflicts',async()=>{
+  const d=await collect(async url=>{
+    if(url.includes('/users/'))return json([repo('Empty'),repo('Long'),repo('Unknown')])
+    if(url.includes('/Empty/'))return json({message:'Git Repository is empty.'},{status:409})
+    if(url.includes('/Unknown/'))return json({message:'Conflict'},{status:409})
+    return json({...tree(file('Proof.lean')),sha:'a'.repeat(64)})
+  })
+  assert.equal(d.scanned,2)
+  assert.equal(d.omitted,1)
+  assert.equal(d.projects[0].files,1)
+  assert.equal(d.projects[0].sha.length,64)
+})

@@ -4,12 +4,13 @@
 import {writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 
+const EMPTY=Symbol('empty repository')
 const owner=129682319, login='Svyable'
 const priority=new Set(['500','energylib','agrilib','wavelib','fraudlib','liblib'])
 const excluded=/^(?:\.lake|lake-packages|\.git|\.cache|build|dist|deps|vendor|vendored|third[-_]?party|node_modules)$/i
 
 export function leanFiles(tree){
-  if(tree?.truncated!==false||!Array.isArray(tree.tree)||!/^[0-9a-f]{40}$/.test(tree.sha))
+  if(tree?.truncated!==false||!Array.isArray(tree.tree)||!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(tree.sha))
     throw Error('Incomplete or invalid tree')
   const paths=new Set()
   for(const entry of tree.tree){
@@ -46,6 +47,10 @@ export async function collectInventory({fetchImpl=fetch,token=process.env.GH_TOK
     })
     if([401,429].includes(res.status)||res.headers.get('x-ratelimit-remaining')==='0'||
       (res.status===403&&res.headers.has('retry-after')))stopped='GitHub request limit or authentication failure'
+    if(res.status===409&&path.startsWith('repos/')){
+      const err=await res.json()
+      if(err.message==='Git Repository is empty.')return EMPTY
+    }
     if(!res.ok)throw Error('HTTP '+res.status)
     return res.json()
   }
@@ -77,6 +82,7 @@ export async function collectInventory({fetchImpl=fetch,token=process.env.GH_TOK
       requests++
       try{
         const tree=await read('repos/'+repo+'/git/trees/'+encodeURIComponent(branch)+'?recursive=1')
+        if(tree===EMPTY){scanned++;continue}
         const files=leanFiles(tree)
         scanned++
         if(files)projects.push({repo,sha:tree.sha,files})

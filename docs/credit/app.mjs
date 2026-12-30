@@ -43,6 +43,13 @@ function start(data){
           else {await navigator.clipboard.writeText(url);card.append(el('p','Profile link copied'))}
         }catch{card.append(el('p',url))}
       }),action('Print or save card',()=>window.print()))
+    if(/^gh-[1-9]\d*$/.test(id)&&Number.isSafeInteger(Number(id.slice(3)))&&/^[-a-z0-9]{1,39}$/i.test(r.name)){
+      const githubId=Number(id.slice(3))
+      const links=el('p','','byline')
+      links.append(link('Contributor profile →','../profiles/?id='+githubId),link('GitHub ↗','https://github.com/'+r.name))
+      card.querySelector('h3').after(links)
+      import('../profiles/links.mjs').then(({enhance})=>enhance(links,githubId)).catch(()=>{})
+    }
     for(const k of r.works)card.append(action('Explore '+work(k).role+' ↗',()=>go('work',k)))
     if(id.startsWith('gh-'))card.append(link('Look up numeric ID in the world sample ↗','world.html#account/'+id.slice(3)))
     if(uses.length)card.append(el('p','Built on this work'))
