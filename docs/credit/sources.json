@@ -229,7 +229,7 @@
  ],
  [
   "Aerodynamics",
-  "OpenMDAO/OpenAeroStruct"
+  "mdolab/OpenAeroStruct"
  ],
  [
   "Structural engineering",
@@ -277,7 +277,7 @@
  ],
  [
   "Optics",
-  "lightpipes-org/LightPipes"
+  "opticspy/lightpipes"
  ],
  [
   "Photonics",
@@ -305,7 +305,7 @@
  ],
  [
   "Condensed matter",
-  "quantum-espresso/q-e"
+  "QEF/q-e"
  ],
  [
   "Materials science",

@@ -156,9 +156,10 @@ async function main(){
          totals(data.groups).accounts>=10000&&totals(data.groups).fields>=100)previous=data
     }catch{console.log('No usable prior release')}
   }
-  const fresh=previous&&previous.at.slice(0,10)===new Date().toISOString().slice(0,10)
+  const fresh=previous&&!previous.stale&&previous.at.slice(0,10)===new Date().toISOString().slice(0,10)
   let d=fresh?previous:await collect()
   console.log('Audit',totals(d.groups),'merged',d.pulls.length,'distinct-author head approvals',d.pulls.filter(p=>p.approval).length,'X posts',d.posts.length,'embed/ID matches',d.posts.filter(p=>p.state.endsWith('matched')).length,'failures',d.errors)
+  console.log('X attribution states',Object.fromEntries([...new Set(d.posts.map(p=>p.state))].map(state=>[state,d.posts.filter(p=>p.state===state).length])))
   for(const p of d.pulls.filter(p=>p.approval))console.log('Approval',p.url,p.approval.source)
   if(d.accounts<10000||d.fields<100||!d.pulls.some(p=>p.url.startsWith('https://github.com/Svyable/FraudLib/'))||!d.pulls.some(p=>p.approval)){
     if(!previous)throw Error('Coverage gate failed')
