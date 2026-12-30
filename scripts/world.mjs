@@ -100,7 +100,7 @@ async function trace(){
       const handle=embed.author_url?.match(/^https?:\/\/(?:twitter|x)\.com\/(\w{1,15})\/?$/i)?.[1]
       if(handle&&embed.url?.split('/').at(-1)===post.id){
         post.publishedHandle=handle
-        post.state=handle.toLowerCase()===post.url.split('/')[3].toLowerCase()?'embed matched':'handle changed'
+        post.state=handle.toLowerCase()===post.url.split('/')[3].toLowerCase()?'embed matched':'handle mismatch'
       }else post.error='Unconfirmed embed'
     }catch(e){post.error=e.message}
   })
@@ -114,7 +114,7 @@ async function trace(){
           const u=x.includes?.users?.find(u=>u.id===t?.author_id)
           if(u&&/^\d+$/.test(u.id)&&/^\w{1,15}$/.test(u.username)){
             p.authorId=u.id;p.publishedHandle=u.username
-            p.state=u.username.toLowerCase()===p.url.split('/')[3].toLowerCase()?'ID matched':'handle changed'
+            p.state=u.username.toLowerCase()===p.url.split('/')[3].toLowerCase()?'ID matched':'handle mismatch'
           }
         }
       }catch(e){errors.push('X API '+e.message)}

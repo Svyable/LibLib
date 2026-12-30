@@ -40,7 +40,7 @@ function render(d){
   const modes={
     'Accounts':[accounts,'Ranked by distinct sampled projects, with ties. Each card lists account-linked GitHub commit counts. Filters preserve global rank.'],
     'Fields':[d.groups,'Fields are editorial labels. A capped sample can omit contributors.'],
-    'X citations':[d.posts,'Cited handles may change. A post link alone does not establish attribution. Open the citing source to evaluate the relationship.'],
+    'X citations':[d.posts,'A mismatch can reflect an incorrect link or a rename. A post link alone does not establish attribution. Open the citing source to evaluate the relationship.'],
     'Merged PRs':[d.pulls,'A sample of merged work, including recent FraudLib activity and cross-platform citations.'],
     'Head approvals':[reviews,'A distinct GitHub account approved the exact PR head before merge. This checks the public review record only. It cannot establish personal independence or scientific validity.']
   }
