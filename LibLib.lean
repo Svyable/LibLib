@@ -9,3 +9,5 @@ import LibLib.Batch
 import LibLib.LockModel
 import LibLib.LockFrontier
 import LibLib.LockAlternatives
+
+import LibLib.UnlockOpportunity
