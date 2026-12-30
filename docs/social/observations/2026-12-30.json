@@ -1,0 +1,2007 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-30",
+  "observedAt": "2026-12-30T07:20:18.075Z",
+  "source": {
+    "registryRevision": "df2f2dd5c60216b630ec5cd72a9bafd44e62df47",
+    "leaderboardObservedAt": "2026-12-30T06:50:15.970Z",
+    "leaderboardHistoryStamp": "2e22b2ea1e3a49e30081b724e58ad22e905d2937f85f6f9384b7352cc930b87e"
+  },
+  "cohortPolicy": "All tracked repos; up to 50 stable numeric actor IDs ranked by observed primary merged PRs, distinct tracked repo breadth as tie-break, include Svyable if observed. Explicit bot logins excluded; API verifies public User type.",
+  "rows": [
+    {
+      "kind": "repo",
+      "key": "lean",
+      "requested": "leanprover/lean4",
+      "role": "primary",
+      "expectedId": "129571436",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/129571436",
+      "githubId": "129571436",
+      "name": "leanprover/lean4",
+      "observedAt": "2026-12-30T07:20:18.735Z",
+      "metrics": {
+        "stars": 11296,
+        "forks": 1256
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "mathlib",
+      "requested": "leanprover-community/mathlib4",
+      "role": "primary",
+      "expectedId": "365697493",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/365697493",
+      "githubId": "365697493",
+      "name": "leanprover-community/mathlib4",
+      "observedAt": "2026-12-30T07:20:18.708Z",
+      "metrics": {
+        "stars": 4948,
+        "forks": 2156
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "tauceti",
+      "requested": "TauCetiProject/TauCeti",
+      "role": "primary",
+      "expectedId": "1256881326",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1256881326",
+      "githubId": "1256881326",
+      "name": "TauCetiProject/TauCeti",
+      "observedAt": "2026-12-30T07:20:18.668Z",
+      "metrics": {
+        "stars": 431,
+        "forks": 383
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "mel",
+      "requested": "matheconlib/matheconlib",
+      "role": "primary",
+      "expectedId": "1161314259",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1161314259",
+      "githubId": "1161314259",
+      "name": "matheconlib/matheconlib",
+      "observedAt": "2026-12-30T07:20:18.970Z",
+      "metrics": {
+        "stars": 81,
+        "forks": 50
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "physlib",
+      "requested": "leanprover-community/physlib",
+      "role": "primary",
+      "expectedId": "787574978",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/787574978",
+      "githubId": "787574978",
+      "name": "leanprover-community/physlib",
+      "observedAt": "2026-12-30T07:20:19.048Z",
+      "metrics": {
+        "stars": 1005,
+        "forks": 310
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "formalchem",
+      "requested": "FormalChem/FormalChem",
+      "role": "primary",
+      "expectedId": "1490483843",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1490483843",
+      "githubId": "1490483843",
+      "name": "FormalChem/FormalChem",
+      "observedAt": "2026-12-30T07:20:19.073Z",
+      "metrics": {
+        "stars": 4,
+        "forks": 4
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "englib",
+      "requested": "englib-community/Englib",
+      "role": "primary",
+      "expectedId": "1478529985",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1478529985",
+      "githubId": "1478529985",
+      "name": "englib-community/Englib",
+      "observedAt": "2026-12-30T07:20:19.314Z",
+      "metrics": {
+        "stars": 4,
+        "forks": 2
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fc",
+      "requested": "google-deepmind/formal-conjectures",
+      "role": "primary",
+      "expectedId": "982001159",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/982001159",
+      "githubId": "982001159",
+      "name": "google-deepmind/formal-conjectures",
+      "observedAt": "2026-12-30T07:20:19.352Z",
+      "metrics": {
+        "stars": 1590,
+        "forks": 1001
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "ecolib",
+      "requested": "jdhart81/ecolib",
+      "role": "primary",
+      "expectedId": "1448961976",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1448961976",
+      "githubId": "1448961976",
+      "name": "jdhart81/ecolib",
+      "observedAt": "2026-12-30T07:20:19.389Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "agri",
+      "requested": "Svyable/AgriLib",
+      "role": "primary",
+      "expectedId": "1515426424",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515426424",
+      "githubId": "1515426424",
+      "name": "Svyable/AgriLib",
+      "observedAt": "2026-12-30T07:20:19.664Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "wave",
+      "requested": "Svyable/WaveLib",
+      "role": "primary",
+      "expectedId": "1515428003",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515428003",
+      "githubId": "1515428003",
+      "name": "Svyable/WaveLib",
+      "observedAt": "2026-12-30T07:20:19.788Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "energy",
+      "requested": "Svyable/EnergyLib",
+      "role": "primary",
+      "expectedId": "1515429388",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515429388",
+      "githubId": "1515429388",
+      "name": "Svyable/EnergyLib",
+      "observedAt": "2026-12-30T07:20:19.710Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "sb",
+      "requested": "Svyable/snowball",
+      "role": "primary",
+      "expectedId": "1515254343",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515254343",
+      "githubId": "1515254343",
+      "name": "Svyable/snowball",
+      "observedAt": "2026-12-30T07:20:19.981Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lc",
+      "requested": "Svyable/lightcone",
+      "role": "primary",
+      "expectedId": "1513171807",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1513171807",
+      "githubId": "1513171807",
+      "name": "Svyable/lightcone",
+      "observedAt": "2026-12-30T07:20:20.079Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "liblib",
+      "requested": "Svyable/LibLib",
+      "role": "primary",
+      "expectedId": "1515729354",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515729354",
+      "githubId": "1515729354",
+      "name": "Svyable/LibLib",
+      "observedAt": "2026-12-30T07:20:20.138Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "openai--navierstokesandeuler",
+      "requested": "openai/NavierStokesAndEuler",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/openai/NavierStokesAndEuler",
+      "githubId": "1361260630",
+      "name": "openai/NavierStokesAndEuler",
+      "observedAt": "2026-12-30T07:20:20.311Z",
+      "metrics": {
+        "stars": 2172,
+        "forks": 238
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--analysis",
+      "requested": "teorth/analysis",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/teorth/analysis",
+      "githubId": "993895164",
+      "name": "teorth/analysis",
+      "observedAt": "2026-12-30T07:20:20.398Z",
+      "metrics": {
+        "stars": 2042,
+        "forks": 295
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--riemann-hypothesis",
+      "requested": "leanprover-community/riemann-hypothesis",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/riemann-hypothesis",
+      "githubId": "1465547415",
+      "name": "leanprover-community/riemann-hypothesis",
+      "observedAt": "2026-12-30T07:20:20.420Z",
+      "metrics": {
+        "stars": 1835,
+        "forks": 621
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--formal-papers",
+      "requested": "google-deepmind/formal-papers",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/google-deepmind/formal-papers",
+      "githubId": "1483794163",
+      "name": "google-deepmind/formal-papers",
+      "observedAt": "2026-12-30T07:20:20.621Z",
+      "metrics": {
+        "stars": 1735,
+        "forks": 220
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "anthropics--fermats-last-theorem",
+      "requested": "anthropics/fermats-last-theorem",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/anthropics/fermats-last-theorem",
+      "githubId": "1357228959",
+      "name": "anthropics/fermats-last-theorem",
+      "observedAt": "2026-12-30T07:20:20.801Z",
+      "metrics": {
+        "stars": 1360,
+        "forks": 126
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "imperialcollegelondon--flt",
+      "requested": "ImperialCollegeLondon/FLT",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/ImperialCollegeLondon/FLT",
+      "githubId": "720818377",
+      "name": "ImperialCollegeLondon/FLT",
+      "observedAt": "2026-12-30T07:20:20.791Z",
+      "metrics": {
+        "stars": 1075,
+        "forks": 185
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--cslib",
+      "requested": "leanprover/cslib",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover/cslib",
+      "githubId": "1003510928",
+      "name": "leanprover/cslib",
+      "observedAt": "2026-12-30T07:20:20.962Z",
+      "metrics": {
+        "stars": 936,
+        "forks": 265
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "cocosgt--riemann-hypothesis-lean",
+      "requested": "CocoSgt/riemann-hypothesis-lean",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/CocoSgt/riemann-hypothesis-lean",
+      "githubId": "1465559592",
+      "name": "CocoSgt/riemann-hypothesis-lean",
+      "observedAt": "2026-12-30T07:20:21.133Z",
+      "metrics": {
+        "stars": 637,
+        "forks": 108
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--equational_theories",
+      "requested": "teorth/equational_theories",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/teorth/equational_theories",
+      "githubId": "863611788",
+      "name": "teorth/equational_theories",
+      "observedAt": "2026-12-30T07:20:21.219Z",
+      "metrics": {
+        "stars": 580,
+        "forks": 120
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lecopivo--scilean",
+      "requested": "lecopivo/SciLean",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/lecopivo/SciLean",
+      "githubId": "411052875",
+      "name": "lecopivo/SciLean",
+      "observedAt": "2026-12-30T07:20:21.318Z",
+      "metrics": {
+        "stars": 566,
+        "forks": 49
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "verse-lab--veil",
+      "requested": "verse-lab/veil",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/verse-lab/veil",
+      "githubId": "925604254",
+      "name": "verse-lab/veil",
+      "observedAt": "2026-12-30T07:20:21.469Z",
+      "metrics": {
+        "stars": 530,
+        "forks": 50
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--batteries",
+      "requested": "leanprover-community/batteries",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/batteries",
+      "githubId": "529900532",
+      "name": "leanprover-community/batteries",
+      "observedAt": "2026-12-30T07:20:21.516Z",
+      "metrics": {
+        "stars": 453,
+        "forks": 185
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--verso",
+      "requested": "leanprover/verso",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover/verso",
+      "githubId": "728109556",
+      "name": "leanprover/verso",
+      "observedAt": "2026-12-30T07:20:21.705Z",
+      "metrics": {
+        "stars": 447,
+        "forks": 137
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--nng4",
+      "requested": "leanprover-community/NNG4",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/NNG4",
+      "githubId": "632549439",
+      "name": "leanprover-community/NNG4",
+      "observedAt": "2026-12-30T07:20:21.812Z",
+      "metrics": {
+        "stars": 433,
+        "forks": 109
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--aesop",
+      "requested": "leanprover-community/aesop",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/aesop",
+      "githubId": "372832100",
+      "name": "leanprover-community/aesop",
+      "observedAt": "2026-12-30T07:20:21.868Z",
+      "metrics": {
+        "stars": 429,
+        "forks": 65
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--code-verification",
+      "requested": "google-deepmind/code-verification",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/google-deepmind/code-verification",
+      "githubId": "1434640768",
+      "name": "google-deepmind/code-verification",
+      "observedAt": "2026-12-30T07:20:22.054Z",
+      "metrics": {
+        "stars": 386,
+        "forks": 55
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "tensorlean--tensorlean",
+      "requested": "TensorLean/TensorLean",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/TensorLean/TensorLean",
+      "githubId": "1463617542",
+      "name": "TensorLean/TensorLean",
+      "observedAt": "2026-12-30T07:20:22.170Z",
+      "metrics": {
+        "stars": 380,
+        "forks": 28
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "verified-zkevm--arklib",
+      "requested": "Verified-zkEVM/ArkLib",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/Verified-zkEVM/ArkLib",
+      "githubId": "905336586",
+      "name": "Verified-zkEVM/ArkLib",
+      "observedAt": "2026-12-30T07:20:22.238Z",
+      "metrics": {
+        "stars": 371,
+        "forks": 147
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--alphaproof-nexus-results",
+      "requested": "google-deepmind/alphaproof-nexus-results",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/google-deepmind/alphaproof-nexus-results",
+      "githubId": "1237573710",
+      "name": "google-deepmind/alphaproof-nexus-results",
+      "observedAt": "2026-12-30T07:20:22.360Z",
+      "metrics": {
+        "stars": 343,
+        "forks": 36
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "strata-org--strata",
+      "requested": "strata-org/Strata",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/strata-org/Strata",
+      "githubId": "1025097945",
+      "name": "strata-org/Strata",
+      "observedAt": "2026-12-30T07:20:22.564Z",
+      "metrics": {
+        "stars": 341,
+        "forks": 71
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "ufmg-smite--lean-smt",
+      "requested": "ufmg-smite/lean-smt",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/ufmg-smite/lean-smt",
+      "githubId": "431250460",
+      "name": "ufmg-smite/lean-smt",
+      "observedAt": "2026-12-30T07:20:22.579Z",
+      "metrics": {
+        "stars": 330,
+        "forks": 62
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "math-inc--strongpnt",
+      "requested": "math-inc/strongpnt",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/math-inc/strongpnt",
+      "githubId": "1050822358",
+      "name": "math-inc/strongpnt",
+      "observedAt": "2026-12-30T07:20:22.663Z",
+      "metrics": {
+        "stars": 329,
+        "forks": 23
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "nyxfoundation--nyxis",
+      "requested": "NyxFoundation/nyxis",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/NyxFoundation/nyxis",
+      "githubId": "1433899399",
+      "name": "NyxFoundation/nyxis",
+      "observedAt": "2026-12-30T07:20:22.941Z",
+      "metrics": {
+        "stars": 326,
+        "forks": 14
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "formalizedformallogic--foundation",
+      "requested": "FormalizedFormalLogic/Foundation",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/FormalizedFormalLogic/Foundation",
+      "githubId": "600521950",
+      "name": "FormalizedFormalLogic/Foundation",
+      "observedAt": "2026-12-30T07:20:23.066Z",
+      "metrics": {
+        "stars": 309,
+        "forks": 35
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "digama0--lean4lean",
+      "requested": "digama0/lean4lean",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/digama0/lean4lean",
+      "githubId": "704323189",
+      "name": "digama0/lean4lean",
+      "observedAt": "2026-12-30T07:20:23.017Z",
+      "metrics": {
+        "stars": 305,
+        "forks": 53
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "opencompl--lean-mlir",
+      "requested": "opencompl/lean-mlir",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/opencompl/lean-mlir",
+      "githubId": "603407164",
+      "name": "opencompl/lean-mlir",
+      "observedAt": "2026-12-30T07:20:23.325Z",
+      "metrics": {
+        "stars": 303,
+        "forks": 37
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "konne88--functorio",
+      "requested": "konne88/functorio",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/konne88/functorio",
+      "githubId": "1042554142",
+      "name": "konne88/functorio",
+      "observedAt": "2026-12-30T07:20:23.392Z",
+      "metrics": {
+        "stars": 297,
+        "forks": 3
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--torchlean",
+      "requested": "lean-dojo/TorchLean",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/lean-dojo/TorchLean",
+      "githubId": "1235168970",
+      "name": "lean-dojo/TorchLean",
+      "observedAt": "2026-12-30T07:20:23.407Z",
+      "metrics": {
+        "stars": 278,
+        "forks": 30
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--lean4-metaprogramming-book",
+      "requested": "leanprover-community/lean4-metaprogramming-book",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/lean4-metaprogramming-book",
+      "githubId": "473383667",
+      "name": "leanprover-community/lean4-metaprogramming-book",
+      "observedAt": "2026-12-30T07:20:23.650Z",
+      "metrics": {
+        "stars": 330,
+        "forks": 82
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--leancopilot",
+      "requested": "lean-dojo/LeanCopilot",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/lean-dojo/LeanCopilot",
+      "githubId": "689172454",
+      "name": "lean-dojo/LeanCopilot",
+      "observedAt": "2026-12-30T07:20:23.711Z",
+      "metrics": {
+        "stars": 1362,
+        "forks": 130
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--leandojo",
+      "requested": "lean-dojo/LeanDojo",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/lean-dojo/LeanDojo",
+      "githubId": "653344081",
+      "name": "lean-dojo/LeanDojo",
+      "observedAt": "2026-12-30T07:20:23.735Z",
+      "metrics": {
+        "stars": 867,
+        "forks": 123
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--leansearchclient",
+      "requested": "leanprover-community/LeanSearchClient",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/LeanSearchClient",
+      "githubId": "855548023",
+      "name": "leanprover-community/LeanSearchClient",
+      "observedAt": "2026-12-30T07:20:23.942Z",
+      "metrics": {
+        "stars": 42,
+        "forks": 15
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--proofwidgets4",
+      "requested": "leanprover-community/ProofWidgets4",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/ProofWidgets4",
+      "githubId": "566256168",
+      "name": "leanprover-community/ProofWidgets4",
+      "observedAt": "2026-12-30T07:20:24.053Z",
+      "metrics": {
+        "stars": 241,
+        "forks": 50
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--quote4",
+      "requested": "leanprover-community/quote4",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/quote4",
+      "githubId": "365590674",
+      "name": "leanprover-community/quote4",
+      "observedAt": "2026-12-30T07:20:24.076Z",
+      "metrics": {
+        "stars": 116,
+        "forks": 28
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--import-graph",
+      "requested": "leanprover-community/import-graph",
+      "role": "primary",
+      "expectedId": null,
+      "status": "observed",
+      "source": "https://api.github.com/repos/leanprover-community/import-graph",
+      "githubId": "733661380",
+      "name": "leanprover-community/import-graph",
+      "observedAt": "2026-12-30T07:20:24.267Z",
+      "metrics": {
+        "stars": 34,
+        "forks": 18
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "formal-quantum",
+      "requested": "google-deepmind/formal-quantum-computation",
+      "role": "primary",
+      "expectedId": "1457222455",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1457222455",
+      "githubId": "1457222455",
+      "name": "google-deepmind/formal-quantum-computation",
+      "observedAt": "2026-12-30T07:20:24.382Z",
+      "metrics": {
+        "stars": 185,
+        "forks": 48
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--physlib",
+      "requested": "Svyable/physlib",
+      "role": "fork",
+      "expectedId": "1511831811",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1511831811",
+      "githubId": "1511831811",
+      "name": "Svyable/physlib",
+      "observedAt": "2026-12-30T07:20:24.423Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--matheconlib",
+      "requested": "Svyable/matheconlib",
+      "role": "fork",
+      "expectedId": "1477282312",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1477282312",
+      "githubId": "1477282312",
+      "name": "Svyable/matheconlib",
+      "observedAt": "2026-12-30T07:20:24.649Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--formal-conjectures",
+      "requested": "Svyable/formal-conjectures",
+      "role": "fork",
+      "expectedId": "1474950624",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1474950624",
+      "githubId": "1474950624",
+      "name": "Svyable/formal-conjectures",
+      "observedAt": "2026-12-30T07:20:24.732Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--formal-quantum-computation",
+      "requested": "Svyable/formal-quantum-computation",
+      "role": "fork",
+      "expectedId": "1512018755",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1512018755",
+      "githubId": "1512018755",
+      "name": "Svyable/formal-quantum-computation",
+      "observedAt": "2026-12-30T07:20:24.809Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--mathlib4",
+      "requested": "Svyable/mathlib4",
+      "role": "fork",
+      "expectedId": "1512104471",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1512104471",
+      "githubId": "1512104471",
+      "name": "Svyable/mathlib4",
+      "observedAt": "2026-12-30T07:20:25.010Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--formalchem",
+      "requested": "Svyable/FormalChem",
+      "role": "fork",
+      "expectedId": "1514203880",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1514203880",
+      "githubId": "1514203880",
+      "name": "Svyable/FormalChem",
+      "observedAt": "2026-12-30T07:20:25.065Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fraudlib",
+      "requested": "Svyable/FraudLib",
+      "role": "primary",
+      "expectedId": "1515792712",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515792712",
+      "githubId": "1515792712",
+      "name": "Svyable/FraudLib",
+      "observedAt": "2026-12-30T07:20:25.092Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "tokenlib",
+      "requested": "Svyable/TokenLib",
+      "role": "primary",
+      "expectedId": "1515737043",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515737043",
+      "githubId": "1515737043",
+      "name": "Svyable/TokenLib",
+      "observedAt": "2026-12-30T07:20:25.374Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:477956",
+      "requested": "kim-em",
+      "role": "account",
+      "expectedId": "477956",
+      "buildEvidence": {
+        "primaryMerged": 7582,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 21
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/477956",
+      "githubId": "477956",
+      "name": "kim-em",
+      "observedAt": "2026-12-30T07:20:25.307Z",
+      "metrics": {
+        "followers": 754,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:240895760",
+      "requested": "sqrt-of-2",
+      "role": "account",
+      "expectedId": "240895760",
+      "buildEvidence": {
+        "primaryMerged": 4973,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/240895760",
+      "githubId": "240895760",
+      "name": "sqrt-of-2",
+      "observedAt": "2026-12-30T07:20:25.327Z",
+      "metrics": {
+        "followers": 26,
+        "following": 25
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:131229172",
+      "requested": "alkor2000",
+      "role": "account",
+      "expectedId": "131229172",
+      "buildEvidence": {
+        "primaryMerged": 3293,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/131229172",
+      "githubId": "131229172",
+      "name": "alkor2000",
+      "observedAt": "2026-12-30T07:20:25.537Z",
+      "metrics": {
+        "followers": 16,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:56166236",
+      "requested": "CBirkbeck",
+      "role": "account",
+      "expectedId": "56166236",
+      "buildEvidence": {
+        "primaryMerged": 2330,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/56166236",
+      "githubId": "56166236",
+      "name": "CBirkbeck",
+      "observedAt": "2026-12-30T07:20:25.558Z",
+      "metrics": {
+        "followers": 34,
+        "following": 5
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:14090593",
+      "requested": "YaelDillies",
+      "role": "account",
+      "expectedId": "14090593",
+      "buildEvidence": {
+        "primaryMerged": 1977,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 7
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/14090593",
+      "githubId": "14090593",
+      "name": "YaelDillies",
+      "observedAt": "2026-12-30T07:20:25.610Z",
+      "metrics": {
+        "followers": 162,
+        "following": 21
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:188813",
+      "requested": "urkud",
+      "role": "account",
+      "expectedId": "188813",
+      "buildEvidence": {
+        "primaryMerged": 1937,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/188813",
+      "githubId": "188813",
+      "name": "urkud",
+      "observedAt": "2026-12-30T07:20:25.772Z",
+      "metrics": {
+        "followers": 101,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:2778936",
+      "requested": "leodemoura",
+      "role": "account",
+      "expectedId": "2778936",
+      "buildEvidence": {
+        "primaryMerged": 1866,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/2778936",
+      "githubId": "2778936",
+      "name": "leodemoura",
+      "observedAt": "2026-12-30T07:20:25.809Z",
+      "metrics": {
+        "followers": 1090,
+        "following": 3
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:109126",
+      "requested": "Kha",
+      "role": "account",
+      "expectedId": "109126",
+      "buildEvidence": {
+        "primaryMerged": 1392,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 8
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/109126",
+      "githubId": "109126",
+      "name": "Kha",
+      "observedAt": "2026-12-30T07:20:25.854Z",
+      "metrics": {
+        "followers": 387,
+        "following": 9
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:37772949",
+      "requested": "joelriou",
+      "role": "account",
+      "expectedId": "37772949",
+      "buildEvidence": {
+        "primaryMerged": 1370,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/37772949",
+      "githubId": "37772949",
+      "name": "joelriou",
+      "observedAt": "2026-12-30T07:20:26.009Z",
+      "metrics": {
+        "followers": 30,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:207572815",
+      "requested": "CollinYuanjieRen",
+      "role": "account",
+      "expectedId": "207572815",
+      "buildEvidence": {
+        "primaryMerged": 1331,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/207572815",
+      "githubId": "207572815",
+      "name": "CollinYuanjieRen",
+      "observedAt": "2026-12-30T07:20:26.049Z",
+      "metrics": {
+        "followers": 4,
+        "following": 8
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:10105016",
+      "requested": "grunweg",
+      "role": "account",
+      "expectedId": "10105016",
+      "buildEvidence": {
+        "primaryMerged": 1313,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/10105016",
+      "githubId": "10105016",
+      "name": "grunweg",
+      "observedAt": "2026-12-30T07:20:26.117Z",
+      "metrics": {
+        "followers": 28,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:425260",
+      "requested": "eric-wieser",
+      "role": "account",
+      "expectedId": "425260",
+      "buildEvidence": {
+        "primaryMerged": 1283,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 15
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/425260",
+      "githubId": "425260",
+      "name": "eric-wieser",
+      "observedAt": "2026-12-30T07:20:26.253Z",
+      "metrics": {
+        "followers": 567,
+        "following": 42
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:37917934",
+      "requested": "Deicyde",
+      "role": "account",
+      "expectedId": "37917934",
+      "buildEvidence": {
+        "primaryMerged": 1176,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/37917934",
+      "githubId": "37917934",
+      "name": "Deicyde",
+      "observedAt": "2026-12-30T07:20:26.286Z",
+      "metrics": {
+        "followers": 67,
+        "following": 29
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:65514131",
+      "requested": "Ruben-VandeVelde",
+      "role": "account",
+      "expectedId": "65514131",
+      "buildEvidence": {
+        "primaryMerged": 1096,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/65514131",
+      "githubId": "65514131",
+      "name": "Ruben-VandeVelde",
+      "observedAt": "2026-12-30T07:20:26.379Z",
+      "metrics": {
+        "followers": 25,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:284476520",
+      "requested": "roed-math",
+      "role": "account",
+      "expectedId": "284476520",
+      "buildEvidence": {
+        "primaryMerged": 963,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/284476520",
+      "githubId": "284476520",
+      "name": "roed-math",
+      "observedAt": "2026-12-30T07:20:26.479Z",
+      "metrics": {
+        "followers": 6,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:6145801",
+      "requested": "harahu",
+      "role": "account",
+      "expectedId": "6145801",
+      "buildEvidence": {
+        "primaryMerged": 913,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/6145801",
+      "githubId": "6145801",
+      "name": "harahu",
+      "observedAt": "2026-12-30T07:20:26.540Z",
+      "metrics": {
+        "followers": 23,
+        "following": 29
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:148037",
+      "requested": "nomeata",
+      "role": "account",
+      "expectedId": "148037",
+      "buildEvidence": {
+        "primaryMerged": 856,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/148037",
+      "githubId": "148037",
+      "name": "nomeata",
+      "observedAt": "2026-12-30T07:20:26.621Z",
+      "metrics": {
+        "followers": 693,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:115330",
+      "requested": "david-christiansen",
+      "role": "account",
+      "expectedId": "115330",
+      "buildEvidence": {
+        "primaryMerged": 842,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 8
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/115330",
+      "githubId": "115330",
+      "name": "david-christiansen",
+      "observedAt": "2026-12-30T07:20:26.718Z",
+      "metrics": {
+        "followers": 589,
+        "following": 16
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:65465670",
+      "requested": "vihdzp",
+      "role": "account",
+      "expectedId": "65465670",
+      "buildEvidence": {
+        "primaryMerged": 828,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/65465670",
+      "githubId": "65465670",
+      "name": "vihdzp",
+      "observedAt": "2026-12-30T07:20:26.792Z",
+      "metrics": {
+        "followers": 96,
+        "following": 49
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:56355248",
+      "requested": "JovanGerb",
+      "role": "account",
+      "expectedId": "56355248",
+      "buildEvidence": {
+        "primaryMerged": 803,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 6
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/56355248",
+      "githubId": "56355248",
+      "name": "JovanGerb",
+      "observedAt": "2026-12-30T07:20:26.853Z",
+      "metrics": {
+        "followers": 24,
+        "following": 6
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:72603918",
+      "requested": "jstoobysmith",
+      "role": "account",
+      "expectedId": "72603918",
+      "buildEvidence": {
+        "primaryMerged": 794,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/72603918",
+      "githubId": "72603918",
+      "name": "jstoobysmith",
+      "observedAt": "2026-12-30T07:20:26.956Z",
+      "metrics": {
+        "followers": 62,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:521960",
+      "requested": "tobiasgrosser",
+      "role": "account",
+      "expectedId": "521960",
+      "buildEvidence": {
+        "primaryMerged": 776,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 4
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/521960",
+      "githubId": "521960",
+      "name": "tobiasgrosser",
+      "observedAt": "2026-12-30T07:20:27.064Z",
+      "metrics": {
+        "followers": 179,
+        "following": 2
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:3491627",
+      "requested": "mo271",
+      "role": "account",
+      "expectedId": "3491627",
+      "buildEvidence": {
+        "primaryMerged": 759,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 6
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/3491627",
+      "githubId": "3491627",
+      "name": "mo271",
+      "observedAt": "2026-12-30T07:20:27.097Z",
+      "metrics": {
+        "followers": 167,
+        "following": 142
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:22353552",
+      "requested": "quangvdao",
+      "role": "account",
+      "expectedId": "22353552",
+      "buildEvidence": {
+        "primaryMerged": 739,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 4
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/22353552",
+      "githubId": "22353552",
+      "name": "quangvdao",
+      "observedAt": "2026-12-30T07:20:27.191Z",
+      "metrics": {
+        "followers": 123,
+        "following": 59
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:178733547",
+      "requested": "euprunin",
+      "role": "account",
+      "expectedId": "178733547",
+      "buildEvidence": {
+        "primaryMerged": 738,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 7
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/178733547",
+      "githubId": "178733547",
+      "name": "euprunin",
+      "observedAt": "2026-12-30T07:20:27.252Z",
+      "metrics": {
+        "followers": 0,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:54175463",
+      "requested": "Parcly-Taxel",
+      "role": "account",
+      "expectedId": "54175463",
+      "buildEvidence": {
+        "primaryMerged": 716,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/54175463",
+      "githubId": "54175463",
+      "name": "Parcly-Taxel",
+      "observedAt": "2026-12-30T07:20:27.348Z",
+      "metrics": {
+        "followers": 36,
+        "following": 2
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:33270164",
+      "requested": "hargoniX",
+      "role": "account",
+      "expectedId": "33270164",
+      "buildEvidence": {
+        "primaryMerged": 696,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/33270164",
+      "githubId": "33270164",
+      "name": "hargoniX",
+      "observedAt": "2026-12-30T07:20:27.455Z",
+      "metrics": {
+        "followers": 195,
+        "following": 117
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:2065352",
+      "requested": "TwoFX",
+      "role": "account",
+      "expectedId": "2065352",
+      "buildEvidence": {
+        "primaryMerged": 694,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 6
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/2065352",
+      "githubId": "2065352",
+      "name": "TwoFX",
+      "observedAt": "2026-12-30T07:20:27.487Z",
+      "metrics": {
+        "followers": 95,
+        "following": 5
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:5245356",
+      "requested": "eohjelle",
+      "role": "account",
+      "expectedId": "5245356",
+      "buildEvidence": {
+        "primaryMerged": 602,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/5245356",
+      "githubId": "5245356",
+      "name": "eohjelle",
+      "observedAt": "2026-12-30T07:20:27.590Z",
+      "metrics": {
+        "followers": 6,
+        "following": 11
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:199308",
+      "requested": "teorth",
+      "role": "account",
+      "expectedId": "199308",
+      "buildEvidence": {
+        "primaryMerged": 596,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/199308",
+      "githubId": "199308",
+      "name": "teorth",
+      "observedAt": "2026-12-30T07:20:27.698Z",
+      "metrics": {
+        "followers": 4910,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:29467745",
+      "requested": "adomani",
+      "role": "account",
+      "expectedId": "29467745",
+      "buildEvidence": {
+        "primaryMerged": 590,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 6
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/29467745",
+      "githubId": "29467745",
+      "name": "adomani",
+      "observedAt": "2026-12-30T07:20:27.748Z",
+      "metrics": {
+        "followers": 25,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:31867827",
+      "requested": "kbuzzard",
+      "role": "account",
+      "expectedId": "31867827",
+      "buildEvidence": {
+        "primaryMerged": 587,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 6
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/31867827",
+      "githubId": "31867827",
+      "name": "kbuzzard",
+      "observedAt": "2026-12-30T07:20:27.831Z",
+      "metrics": {
+        "followers": 1001,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:12880920",
+      "requested": "dga471",
+      "role": "account",
+      "expectedId": "12880920",
+      "buildEvidence": {
+        "primaryMerged": 586,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/12880920",
+      "githubId": "12880920",
+      "name": "dga471",
+      "observedAt": "2026-12-30T07:20:27.929Z",
+      "metrics": {
+        "followers": 0,
+        "following": 3
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:235307",
+      "requested": "kmill",
+      "role": "account",
+      "expectedId": "235307",
+      "buildEvidence": {
+        "primaryMerged": 584,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/235307",
+      "githubId": "235307",
+      "name": "kmill",
+      "observedAt": "2026-12-30T07:20:27.988Z",
+      "metrics": {
+        "followers": 111,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:8920598",
+      "requested": "j-loreaux",
+      "role": "account",
+      "expectedId": "8920598",
+      "buildEvidence": {
+        "primaryMerged": 582,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/8920598",
+      "githubId": "8920598",
+      "name": "j-loreaux",
+      "observedAt": "2026-12-30T07:20:28.070Z",
+      "metrics": {
+        "followers": 20,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:15155608",
+      "requested": "SnO2WMaN",
+      "role": "account",
+      "expectedId": "15155608",
+      "buildEvidence": {
+        "primaryMerged": 578,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 4
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/15155608",
+      "githubId": "15155608",
+      "name": "SnO2WMaN",
+      "observedAt": "2026-12-30T07:20:28.437Z",
+      "metrics": {
+        "followers": 294,
+        "following": 405
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:2116570",
+      "requested": "Vierkantor",
+      "role": "account",
+      "expectedId": "2116570",
+      "buildEvidence": {
+        "primaryMerged": 565,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 10
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/2116570",
+      "githubId": "2116570",
+      "name": "Vierkantor",
+      "observedAt": "2026-12-30T07:20:28.233Z",
+      "metrics": {
+        "followers": 52,
+        "following": 15
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:13339017",
+      "requested": "tb65536",
+      "role": "account",
+      "expectedId": "13339017",
+      "buildEvidence": {
+        "primaryMerged": 551,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/13339017",
+      "githubId": "13339017",
+      "name": "tb65536",
+      "observedAt": "2026-12-30T07:20:28.301Z",
+      "metrics": {
+        "followers": 17,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:27433738",
+      "requested": "gathre",
+      "role": "account",
+      "expectedId": "27433738",
+      "buildEvidence": {
+        "primaryMerged": 551,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/27433738",
+      "githubId": "27433738",
+      "name": "gathre",
+      "observedAt": "2026-12-30T07:20:28.469Z",
+      "metrics": {
+        "followers": 0,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:9020483",
+      "requested": "tydeu",
+      "role": "account",
+      "expectedId": "9020483",
+      "buildEvidence": {
+        "primaryMerged": 536,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 7
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/9020483",
+      "githubId": "9020483",
+      "name": "tydeu",
+      "observedAt": "2026-12-30T07:20:28.544Z",
+      "metrics": {
+        "followers": 93,
+        "following": 2
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:868588",
+      "requested": "digama0",
+      "role": "account",
+      "expectedId": "868588",
+      "buildEvidence": {
+        "primaryMerged": 528,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 8
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/868588",
+      "githubId": "868588",
+      "name": "digama0",
+      "observedAt": "2026-12-30T07:20:28.664Z",
+      "metrics": {
+        "followers": 653,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:46200072",
+      "requested": "xroblot",
+      "role": "account",
+      "expectedId": "46200072",
+      "buildEvidence": {
+        "primaryMerged": 517,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/46200072",
+      "githubId": "46200072",
+      "name": "xroblot",
+      "observedAt": "2026-12-30T07:20:28.726Z",
+      "metrics": {
+        "followers": 4,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:136261474",
+      "requested": "chrisflav",
+      "role": "account",
+      "expectedId": "136261474",
+      "buildEvidence": {
+        "primaryMerged": 510,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/136261474",
+      "githubId": "136261474",
+      "name": "chrisflav",
+      "observedAt": "2026-12-30T07:20:28.796Z",
+      "metrics": {
+        "followers": 31,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:10818434",
+      "requested": "sgouezel",
+      "role": "account",
+      "expectedId": "10818434",
+      "buildEvidence": {
+        "primaryMerged": 494,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/10818434",
+      "githubId": "10818434",
+      "name": "sgouezel",
+      "observedAt": "2026-12-30T07:20:28.908Z",
+      "metrics": {
+        "followers": 29,
+        "following": 0
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:26556598",
+      "requested": "SnirBroshi",
+      "role": "account",
+      "expectedId": "26556598",
+      "buildEvidence": {
+        "primaryMerged": 489,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 4
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/26556598",
+      "githubId": "26556598",
+      "name": "SnirBroshi",
+      "observedAt": "2026-12-30T07:20:28.998Z",
+      "metrics": {
+        "followers": 57,
+        "following": 221
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:15009772",
+      "requested": "weiwensangsang",
+      "role": "account",
+      "expectedId": "15009772",
+      "buildEvidence": {
+        "primaryMerged": 477,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/15009772",
+      "githubId": "15009772",
+      "name": "weiwensangsang",
+      "observedAt": "2026-12-30T07:20:29.035Z",
+      "metrics": {
+        "followers": 31,
+        "following": 4
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:36414270",
+      "requested": "erdOne",
+      "role": "account",
+      "expectedId": "36414270",
+      "buildEvidence": {
+        "primaryMerged": 476,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/36414270",
+      "githubId": "36414270",
+      "name": "erdOne",
+      "observedAt": "2026-12-30T07:20:29.154Z",
+      "metrics": {
+        "followers": 46,
+        "following": 10
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:1151264",
+      "requested": "sgraf812",
+      "role": "account",
+      "expectedId": "1151264",
+      "buildEvidence": {
+        "primaryMerged": 472,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/1151264",
+      "githubId": "1151264",
+      "name": "sgraf812",
+      "observedAt": "2026-12-30T07:20:29.254Z",
+      "metrics": {
+        "followers": 79,
+        "following": 18
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:47568553",
+      "requested": "smmercuri",
+      "role": "account",
+      "expectedId": "47568553",
+      "buildEvidence": {
+        "primaryMerged": 450,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/47568553",
+      "githubId": "47568553",
+      "name": "smmercuri",
+      "observedAt": "2026-12-30T07:20:29.286Z",
+      "metrics": {
+        "followers": 16,
+        "following": 1
+      }
+    },
+    {
+      "kind": "user",
+      "key": "id:129682319",
+      "requested": "Svyable",
+      "role": "account",
+      "expectedId": "129682319",
+      "buildEvidence": {
+        "primaryMerged": 316,
+        "forkMerged": 148,
+        "distinctTrackedRepos": 14
+      },
+      "status": "observed",
+      "source": "https://api.github.com/user/129682319",
+      "githubId": "129682319",
+      "name": "Svyable",
+      "observedAt": "2026-12-30T07:20:29.430Z",
+      "metrics": {
+        "followers": 6,
+        "following": 32
+      }
+    }
+  ]
+}
