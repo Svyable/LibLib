@@ -9,6 +9,11 @@ import LibLibTest.PromotionSummary
 import LibLibTest.Irrigation
 import LibLibTest.Registry
 import LibLibTest.ConsumerLock
+import LibLib.Credit
+#print axioms LibLib.Credit.lineage_congr
+#print axioms LibLib.Credit.lineage_sublist
+#print axioms LibLib.Credit.lineage_nodup
+#print axioms LibLib.Credit.lineage_budget
 #print axioms LibLib.LibraryId
 #print axioms LibLib.ArtifactId
 #print axioms LibLib.EvidenceKind

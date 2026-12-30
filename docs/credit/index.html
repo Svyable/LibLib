@@ -6,12 +6,14 @@
 <script type="module" src="app.mjs"></script></head>
 <body>
 <header><a href="../"><img src="../mark.svg" alt="" width="30"> LibLib</a>
-<a href="../#leaderboards">Lean leaderboard ↗</a><a href="#submit">Submit work</a></header>
+<a href="world.html">World index ↗</a><a href="../#leaderboards">Lean leaderboard ↗</a><a href="#submit">Submit work</a></header>
 <main>
 <section class="intro">
-<div class="kicker">Open contribution index &nbsp; / &nbsp; Pilot 01</div>
+<div class="kicker">Open contribution index &nbsp; / &nbsp; Pilot 02</div>
 <h1>Who built on<br>whose work?</h1>
 <p>Trace an observation to its replay, tool, proof or correction. Follow the evidence back to the contributor.</p>
+<p><a href="world.html">Explore the daily contributor directory, X citations and upstream reviews →</a></p>
+<nav class="start" aria-label="Examples"><a href="#work/sharp">FraudLib proof</a><a href="#work/visitor-test">X report to local test</a><a href="#work/odds-review">SciPy review</a></nav>
 <div id="summary" role="status">Reading the public ledger…</div>
 </section>
 <section>
@@ -24,15 +26,17 @@
 <label>Source<select id="platform"><option value="">All platforms</option></select></label>
 <label>Review<select id="review"><option value="">Documented or reviewed</option><option value="yes">Independent review only</option></select></label>
 </div>
+<label class="lookup">Find a contributor or a piece of work<input type="search" id="findWork" placeholder="Try a name, handle, or subject"></label>
 <div class="split"><div><div class="row labels"><span>Rank</span><span>Contributor</span><span>Credit</span></div><div id="board"></div></div>
 <article id="card" aria-live="polite"></article></div>
 </section>
 <section id="graph">
 <div class="kicker">02 &nbsp; / &nbsp; Evidence graph</div>
 <h2>Follow the work</h2>
-<p>Start with the <a href="#work/steps">FraudLib melanoma audit</a>. See how <a href="#work/bins">an X post informed Matplotlib documentation</a>. Arrows show documented connections, without awarding extra credit. A sensitivity check is distinct from a journal correction. No entry establishes misconduct.</p>
+<p>Start with the <a href="#work/steps">FraudLib melanoma audit</a>. See how <a href="#work/bins">an X post informed Matplotlib documentation</a>. Trace the <a href="#work/sharp">proof back to the published code</a>. Each earlier contribution appears once, even when two paths reach it. A sensitivity check is distinct from a journal correction. No entry establishes misconduct.</p>
 <label>Explore all contributions<select id="picker"></select></label>
 <div id="trail"></div>
+<div id="origins" aria-live="polite"></div>
 </section>
 <section id="submit">
 <div class="kicker">03 &nbsp; / &nbsp; Public review queue</div>
@@ -47,8 +51,8 @@
 <div id="draft" role="status"></div>
 <p>Nothing is posted automatically. Publish the draft on GitHub or give the downloaded record to a curator. Anyone can nominate another contributor. Only reviewed changes to the ledger affect standings.</p>
 </section>
-<footer><a href="v1.json">JSON API</a><a href="pilot-1.json">Scores</a>
-<a href="pilot-1.csv">CSV snapshot</a><a href="https://github.com/Svyable/LibLib/tree/main/docs/credit">Rules &amp; appeals</a>
+<footer><a href="v1.json">JSON API</a><a href="pilot-2.json">Scores</a>
+<a href="pilot-2.csv">CSV snapshot</a><a href="pilot-2-sources.json">GitHub sources</a><a href="https://github.com/Svyable/LibLib/tree/main/docs/credit">Rules &amp; appeals</a>
 <a href="https://github.com/Svyable/LibLib/blob/main/LibLib/Credit.lean">Lean proof</a>
 <a href="https://svyable.github.io/FraudLib/">FraudLib ↗</a></footer>
 </main></body></html>

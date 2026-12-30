@@ -1,4 +1,4 @@
-import LibLib.LockAlternatives
+import LibLib.Credit
 import LibLib.Registry
 import LibLib.ConsumerLock
 import LibLib.PromotionSummary
@@ -8,3 +8,4 @@ import LibLib.Antichain
 import LibLib.Batch
 import LibLib.LockModel
 import LibLib.LockFrontier
+import LibLib.LockAlternatives
