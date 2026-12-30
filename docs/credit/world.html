@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World index · LibLib</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../mark.svg">
+<style>
+h1{font-size:clamp(40px,6vw,76px)}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px}
+.panel{overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-start;padding:17px}
+.panel p,.panel h3{margin:6px 0}.panel h3{font-size:21px}.panel a{margin-right:10px}
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:32px 0}
+#summary strong{display:block;font-size:2rem;letter-spacing:-.05em;color:white}
+#summary span{font-size:.86rem}section{padding:30px 0}
+#pager{display:flex;align-items:center;gap:14px;margin:24px 0}
+button:disabled{opacity:.45;cursor:default}details{margin:15px 0}summary{cursor:pointer}
+</style><script type="module" src="world.mjs"></script></head>
+<body><header><a href="../"><img src="../mark.svg" width="30" alt="">LibLib</a>
+<a href="./">Contribution credits</a><a href="../#leaderboards">Lean PRs</a><a href="./#submit">Nominate</a></header>
+<main><section class="intro">
+<div class="kicker">Daily public records / Multidisciplinary index</div>
+<h1>World contributors</h1><p id="stamp" role="status">Checking the latest public snapshot…</p>
+<div id="summary"></div>
+<p>Each GitHub account counts once across projects. Fields describe repositories. Public account IDs do not establish personal identity, qualifications or control of another account.</p>
+</section>
+<section><div class="kicker">Featured collection / Research integrity</div>
+<h2>FraudLib</h2><p>Follow a published observation through a replay and a sensitivity check. A separate calculation tests the reported arithmetic only. Project approvals and clinical conclusions are distinct.</p>
+<div class="grid"><div class="panel"><small>01 / Evidence graph</small><h3>Melanoma risk counts</h3>
+<a href="./#work/logrank">Trace the calculation →</a><a href="https://github.com/Svyable/LibLib/blob/main/scripts/independent-replay.py">Independent arithmetic check ↗</a></div>
+<div class="panel"><small>02 / Current activity</small><h3 id="featured">Merged work</h3><button id="focus">Inspect FraudLib PRs</button></div></div></section>
+<section id="index"><div class="kicker">Explore the evidence</div>
+<div class="tabs" id="tabs"></div>
+<div class="filters"><label>Search<input type="search" id="query" placeholder="Handle, project, numeric ID or field"></label>
+<label id="fieldLabel">Project field<select id="field"><option value="">All covered fields</option></select></label></div>
+<p id="scope"></p><div id="pager"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></div>
+<div class="grid" id="rows"></div>
+<details><summary>Scope and source availability</summary><p id="coverage"></p><div id="missing"></div></details>
+</section><footer><a href="world.json">Public snapshot</a><a href="sources.json">Source map</a><a href="https://github.com/Svyable/LibLib/blob/main/docs/credit/WORLD.md">Methods and limitations</a></footer></main></body></html>
