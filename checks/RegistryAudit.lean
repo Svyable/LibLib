@@ -6,6 +6,7 @@ import LibLibTest.PromotionSummary
 import LibLibTest.Irrigation
 import LibLibTest.Registry
 import LibLibTest.ConsumerLock
+import LibLib.Credit
 #print axioms LibLib.LibraryId
 #print axioms LibLib.ArtifactId
 #print axioms LibLib.EvidenceKind
@@ -191,3 +192,7 @@ import LibLibTest.ConsumerLock
 #print axioms LibLib.Batch.cost_eq_length
 #print axioms LibLib.Batch.Parity.sharp
 #print axioms LibLib.Batch.Parity.sharp_equal_mass
+#print axioms LibLib.Credit.lineage_congr
+#print axioms LibLib.Credit.lineage_sublist
+#print axioms LibLib.Credit.lineage_nodup
+#print axioms LibLib.Credit.lineage_budget
