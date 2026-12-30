@@ -41,8 +41,8 @@ async function inventory(){
     if(d?.owner===129682319&&d.login==='Svyable'&&d.projects.length&&d.projects.every(p=>/^Svyable\/[\w.-]+$/.test(p.repo)&&/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(p.sha)&&Number.isSafeInteger(p.files)&&p.files>0))old=d
   }catch{}
   let result
-  if(mode==='publish'&&old?.complete&&!old.stale&&old.at.slice(0,10)===new Date().toISOString().slice(0,10))result=old
-  else result=await collectInventory()
+  if(mode==='publish'&&old?.projects.every(p=>p.paths?.length===p.files)&&old?.complete&&!old.stale&&old.at.slice(0,10)===new Date().toISOString().slice(0,10))result=old
+  else result=await collectInventory({includePaths:true})
   if(!result.projects.length&&old)result={...old,stale:true}
   console.log('Public repository inventory',JSON.stringify({scanned:result.scanned,eligible:result.eligible,omitted:result.omitted,complete:result.complete,stale:!!result.stale,examples:result.projects.slice(0,3),files:result.projects.reduce((n,p)=>n+p.files,0),errors:result.errors.slice(0,10)}))
   if(mode==='verify'&&!result.projects.some(p=>p.repo==='Svyable/500'))throw Error('No Proof Atlas inventory')
