@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: 0BSD
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+
+const browser=await chromium.launch();
+const root=process.env.FINDER_TEST_URL||'http://127.0.0.1:4173/';
+try {
+  for(const width of [1440,390,320]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    page.setDefaultTimeout(15000);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const get=s=>page.locator(s);
+    const fits=async()=>{
+      const size=await page.evaluate(()=>document.documentElement.scrollWidth);
+      assert.ok(size<=width,'Horizontal overflow '+size+' at '+width+' for '+page.url());
+    };
+    const ready=async text=>get('#status').filter({hasText:text}).waitFor();
+    const open=async query=>page.goto(root+'finder/'+query);
+    const first=get('#rows a.title').first();
+
+    await page.goto(root);
+    await page.keyboard.press('/');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'finderQuery');
+    await get('#finderQuery').fill('MEL');
+    await get('#suggestion-0').waitFor();
+    assert.equal(await get('#suggestion-0 b').textContent(),'MathEconLib');
+    await fits();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await get('#detail h2').filter({hasText:'MathEconLib'}).waitFor();
+    await fits();
+    await get('#detail a').filter({hasText:'Find declarations'}).click();
+    await ready('4,379 declaration locations');
+    await get('#q').fill('mul_sup_inf_eq');
+    await ready(/^1 declaration/);
+    assert.match(await first.getAttribute('href'),/6795adb2db3a7ee7295d4c6481c13b06a95d4527\/MathEconLib\/Auction\/Affiliation\/Basic\.lean#L86$/);
+    await get('#kind').selectOption('theorem');
+    await ready(/^1 declaration/);
+    await fits();
+    await page.reload();
+    await ready(/^1 declaration/);
+    assert.equal(await get('#kind').inputValue(),'theorem');
+    await get('#jump a').filter({hasText:'Palomar'}).click();
+    await ready(/^34 registered/);
+    await get('#examples a').first().click();
+    await ready(/^1 registered/);
+    assert.match(await first.textContent(),/Erdős 460/);
+    assert.match(await first.getAttribute('href'),/^https:\/\/palomar-registry\.org\/entry\?id=.+&version=\d+$/);
+    await fits();
+
+    await open('?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach');
+    await ready(/^2 modules/);
+    assert.match(await first.getAttribute('href'),/366308a354b211e62779aa11011c3f9021ec3d88\/Mathlib\/.*HahnBanach\.lean$/);
+    await fits();
+    await get('#examples a').filter({hasText:'Tau Ceti'}).click();
+    await ready(/^4 modules/);
+    assert.match(await first.textContent(),/^TauCeti\./);
+    await fits();
+    await get('#tabs a[data-tab=projects]').click();
+    await ready('7,453 projects');
+    assert.equal(await first.textContent(),'Mathlib');
+    await get('#rows .star').first().click();
+    await get('#only').selectOption('saved');
+    await ready(/^1 projects?/);
+    await page.reload();
+    await ready(/^1 projects?/);
+    assert.equal(await first.textContent(),'Mathlib');
+    await get('#reset').click();
+    await get('#sort').selectOption('files');
+    assert.equal(await first.textContent(),'square-packing-proofs');
+    await get('#next').click();
+    assert.match(page.url(),/page=2/);
+    await get('#reset').click();
+    await get('#q').fill('analysis');
+    await get('#q').press('Enter');
+    assert.equal(await get('#rows .sub').first().textContent(),'teorth/analysis');
+    await first.click();
+    await get('#detail h2').filter({hasText:'analysis'}).waitFor();
+    await get('#scopeNote a[href="#method"]').click();
+    await get('#method').waitFor({state:'visible'});
+    await fits();
+    await page.goBack();
+    await page.goBack();
+    await get('#detail h2').filter({hasText:'Explore by library'}).waitFor();
+
+    if(width===1440){
+      await open('?tab=modules&repo=unindexed%2Funindexed');
+      await ready('no local modules index');
+      assert.equal(await first.count(),0);
+      await page.route('**/decls/mel.bin*',route=>route.fulfill({status:503}));
+      await open('?tab=declarations&repo=matheconlib%2Fmatheconlib');
+      await ready('Index unavailable');
+      assert.equal(await first.count(),0);
+      await get('#tabs a[data-tab=projects]').click();
+      await ready('7,453 projects');
+    }
+    assert.deepEqual(errors,[]);
+    console.log(width,'Finder keyboard, shortcuts, pinned sources, filters, saved projects and history OK');
+    await page.close();
+  }
+}finally{await browser.close()}

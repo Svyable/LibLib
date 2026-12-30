@@ -1,6 +1,7 @@
 /* LibLib public evidence explorer. No network calls except same-site JSON. */
 (function(root){
 "use strict";
+let finder=null;
 const kinds=["merge","proof","review","reuse"];
 const arr=x=>Array.isArray(x)?x:[];
 const str=x=>typeof x==="string"?x:"";
@@ -118,7 +119,7 @@ function applyIdentityOverlay(c,overlay,trackedSnapshot=[]){
 }
 
 function pageRows(rows,index,size=24){const n=rows.length, pages=Math.max(1,Math.ceil(n/size)),page=Math.max(0,Math.min(pages-1,index)); return {rows:rows.slice(page*size,(page+1)*size),page,pages,total:n}}
-function filterCatalog(c,query="",domain="",status=""){return [...c.values()].filter(l=>(!domain||l.domain===domain)&&(!status||l.catalogStatus===status)&&[l.id,l.name,l.domain,l.repo,l.description,l.toolchain,l.identityObservation?.canonical,...sourceLabels(l),...arr(l.registrationEvidence).flatMap(r=>[r.id,r.title]),...arr(l.identityAliases).map(a=>a.repo)].join(" ").toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.catalogStatus===b.catalogStatus?a.name.localeCompare(b.name):a.catalogStatus==="tracked"?-1:1)}
+function filterCatalog(c,query="",domain="",status=""){return [...c.values()].filter(l=>(!domain||l.domain===domain)&&(!status||l.catalogStatus===status)&&[l.id,l.name,l.domain,l.repo,l.description,l.toolchain,l.identityObservation?.canonical,...sourceLabels(l),finder?.words(l.repo||""),...arr(l.registrationEvidence).flatMap(r=>[r.id,r.title]),...arr(l.identityAliases).map(a=>a.repo)].join(" ").toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.catalogStatus===b.catalogStatus?a.name.localeCompare(b.name):a.catalogStatus==="tracked"?-1:1)}
 function graphSubset(rows,edges,selection,cap=50){const ids=new Set(rows.map(x=>x.id)), chosen=new Set();if(ids.has(selection))chosen.add(selection);for(const e of edges)if(e.from===selection||e.target===selection){for(const id of [e.from,e.target])if(ids.has(id)&&chosen.size<cap)chosen.add(id)}
  for(const l of rows)if(l.catalogStatus==="tracked"&&chosen.size<cap)chosen.add(l.id);
  // Discovery-only rows remain searchable without filling the network with unrelated stars.
@@ -146,6 +147,10 @@ function coverageFunnel(c,coverage){
 function observedCount(id,coverage,summary){return coverage.get(id)?.status==="complete"||coverage.get(id)?.status==="partial"?summary.get(id)?.count??null:null}
 function sortCatalog(c,opts={}){const {query="",domain="",status="",owner="",coverageFilter="",sourceFilter="",sort="name",coverage=new Map(),mergeCounts=new Map()}=opts;
  const rows=filterCatalog(c,query,domain,"").filter(l=>(!status||(status==="tracked"?l.catalogStatus==="tracked":roleOf(l)===status))&&(!owner||repoOwner(l).toLowerCase().includes(owner.toLowerCase()))&&(!coverageFilter||coverageOf(l,coverage)===coverageFilter)&&(!sourceFilter||sourceLabels(l).includes(sourceFilter)));
+ if(sort==="balanced"&&finder){
+   const positions=new Map(finder.orderRepos(rows.map(l=>l.repo||""),query).map((repo,i)=>[repo,i]));
+   return rows.sort((a,b)=>positions.get(a.repo)-positions.get(b.repo));
+ }
  const names=(a,b)=>a.name.localeCompare(b.name)||str(a.repo).localeCompare(str(b.repo));
  return rows.sort((a,b)=>sort==="merges"?((observedCount(b.id,coverage,mergeCounts)??-1)-(observedCount(a.id,coverage,mergeCounts)??-1)||names(a,b)):sort==="owner"?(repoOwner(a).localeCompare(repoOwner(b))||names(a,b)):sort==="domain"?(str(a.domain).localeCompare(str(b.domain))||names(a,b)):names(a,b));
 }
@@ -219,7 +224,12 @@ function select(id){selection=id;drawGalaxy();}
 function details(id){
  const l=registry.get(id);if(!l){replace("catalogDetail");replace("detail",el("p","SELECT A STAR","eyebrow"),el("h3","Discover a library"),el("p","Inspect its published scope, source pin and recorded relationships."));return;}
  const ds=[el("p",l.domain||"Library","eyebrow"),el("h3",l.name),el("span",l.status||"Status not recorded","badge"),el("p",l.description||"No description recorded."),el("p",l.scope||"No scope supplied."),el("p","Source pin: "+(l.head||"not recorded"))];
- const ext=el("p");ext.append(link("Repository ↗",repoLink(l))," · ",link("Website ↗",l.site));ds.push(ext);
+ const ext=el("p");ext.append(link("Repository ↗",repoLink(l))," · ",link("Website ↗",l.site));if(finder?.featured(l.repo||"")){
+   const inspect=el("a","Browse Lean files ↗");
+   inspect.href="./finder/?tab=modules&repo="+encodeURIComponent(l.repo);
+   ext.append(" · ",inspect);
+ }
+ ds.push(ext);
  if(l.role==="fork")ds.push(el("p","Fork lineage · own-repository merges do not count as upstream acceptance."),link("Parent repository ↗",l.parentRepo));const coverage=data.coverage.get(id);if(l.catalogStatus==="discovered"){ds.push(el("p","Discovery listing only. Merge history and dependencies have not been audited."),el("p","Index-reported license (not audited): "+(l.license||"unknown")+" · kind: "+(l.projectKind||"unknown")));}else{ds.push(el("p","Crawl coverage: "+(coverageOf(l,data.coverage))+(coverage?.error?" · "+coverage.error:"")));if(coverage?.lastCompleteAt)ds.push(el("p","Last complete: "+coverage.lastCompleteAt));}
  if(arr(l.discoverySources).length){
   ds.push(el("h4","Source provenance"));
@@ -511,7 +521,8 @@ function drawBoards(){
  function table(rows,library){
   const w=el("div",null,"tablewrap"),t=el("table"),head=el("thead"),hr=el("tr"),body=el("tbody");
   for(const c of [library?"Library":"Author",...cols,...(library?["Native","Canonical history","Coverage"]:[]),"Default branch","Other branch","Unknown base"])hr.append(el("th",labels[c]||c));head.append(hr);
-  const filtered=rows.filter(r=>r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q));
+  const filtered=rows.filter(r=>r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||
+    (library&&q&&finder?.matches(scoped.libs.get(r.id)?.repo||"",q)));
   const key=library?"library":"user",p=pageRows(filtered,boardPages[key],25);boardPages[key]=p.page;for(const row of p.rows){const tr=el("tr");const nameCell=el("td"),button=el("button",row.name+(row.name.endsWith("[bot]")?" · automated account":""),"history-name");button.setAttribute("aria-label","Contribution history for "+row.name);button.dataset.historyId=row.id;button.dataset.historyKind=library?"library":"author";button.addEventListener("click",()=>historyDialog(row,library,button));nameCell.append(button);if(!library)appendProfile(nameCell,row.id,row.name);tr.append(nameCell);for(const c of cols){const coverage=library?data.coverage.get(row.id)?.status:null;let value=row[c];tr.append(el("td",c==="merge"&&library&&coverage!=="complete"?(value?value+"+": "—"):(value==null?"—":String(value)),c===metric?"selectedMetric":""))}if(library)tr.append(el("td",row.native==null?"—":String(row.native)),el("td",row.canonical==null?"—":String(row.canonical)),el("td",(data.coverage.get(row.id)?.status||"unknown")+(data.coverage.get(row.id)?.error?" · "+data.coverage.get(row.id).error:"")));tr.append(el("td",row.defaultCount==null?"—":String(row.defaultCount)),el("td",row.otherBranchCount==null?"—":String(row.otherBranchCount)),el("td",row.unknownBaseCount==null?"—":String(row.unknownBaseCount)));body.append(tr)}
   t.append(head,body);w.append(t);const pager=el("div",null,"pagination");const id="pages-"+key;pager.id=id;const box=el("div");box.append(w,pager);if(filtered.length)paginate(pager,p,n=>{boardPages[key]=n;drawBoards()});return filtered.length?box:el("p","No matching confirmed evidence.","empty");
  }
@@ -523,6 +534,7 @@ function drawBoards(){
 }
 async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;renderCoverage(true);drawGalaxy();drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
  async function boot(){
+ finder=await import("./finder/order.mjs").catch(()=>null);
  const discoveryFeeds=[{path:"recon/reservoir-cohort-500.json",label:"Reservoir"},{path:"recon/agda-cohort.json",label:"Agda"},{path:"recon/rocq-cohort.json",label:"Rocq OPAM"},{path:"recon/lean-source-cohort.json",label:"Lean source cohort",adapter:"leanSourceFeed"},{path:"recon/lean-source-batch2.json",label:"Lean source continuation",adapter:"leanSourceFeed"},{path:"registrations/registrations.json",label:"Palomar",adapter:"registrationFeed"}];
  const adapters=await import("./discovery-feeds.mjs?v=e1b40cebe823").catch(()=>null);
  const loaded=await Promise.allSettled(["registry.json","leaderboard.json",...discoveryFeeds.map(d=>d.path),"recon/identity-observations.json"].map(async f=>{let r=await fetch("./"+f+(f==="leaderboard.json"?"?view="+Date.now():""),f==="leaderboard.json"?{cache:"no-store"}:undefined);if(!r.ok)throw Error(r.status);const data=await r.json(),descriptor=discoveryFeeds.find(d=>d.path===f);if(descriptor?.adapter){if(!adapters)throw Error("Discovery adapter unavailable");return adapters[descriptor.adapter](data)}return data}));
@@ -536,6 +548,6 @@ async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();
 }
 for(const id of ["search","domain","kind","catalogStatus","ownerFilter","coverageFilter","sourceFilter","catalogSort","catalogView"])$(id).addEventListener("input",()=>{cardPage=0;drawGalaxy()});
 for(const id of ["metric","period","evidenceSearch","pending","boardRole"])$(id).addEventListener("input",()=>{boardPages={library:0,user:0};if(!rawLoaded&&($("metric").value!=="merge"||$("period").value!=="all"||$("pending").checked))loadRaw();else drawBoards()});
-$("reset").addEventListener("click",()=>{$("search").value="";$("domain").value="";$("kind").value="";$("catalogStatus").value="";$("ownerFilter").value="";$("coverageFilter").value="";$("sourceFilter").value="";$("catalogSort").value="name";$("catalogView").value="network";cardPage=0;select(null)});
+$("reset").addEventListener("click",()=>{$("search").value="";$("domain").value="";$("kind").value="";$("catalogStatus").value="";$("ownerFilter").value="";$("coverageFilter").value="";$("sourceFilter").value="";$("catalogSort").value="balanced";$("catalogView").value="network";cardPage=0;select(null)});
 boot();
 })(typeof globalThis!=="undefined"?globalThis:this);

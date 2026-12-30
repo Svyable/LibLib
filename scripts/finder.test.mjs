@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: 0BSD
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {major,score,orderRepos,fold} from '../docs/finder/order.mjs';
+import {directory,selectProjects,sourceUrl} from '../docs/finder/catalog.mjs';
+import {search} from '../docs/finder/search.mjs';
+const read=name=>JSON.parse(readFileSync('docs/'+name+'.json'));
+const index=read('finder/projects');
+const projects=directory(index,read('registry'));
+const modules=read('finder/catalog').modules, decls=read('finder/declarations').projects;
+const load=p=>JSON.parse(gunzipSync(readFileSync('docs/finder/'+p.file)));
+const first=opts=>selectProjects(projects,opts)[0].repo;
+test('bounded signals, missing observations and single-topic concentration',()=>{
+  assert.equal(score(4095,[4095],0),13);
+  assert.equal(score(18_000_000,[18_000_000]),13);
+  assert.equal(score(1,[1]),1+1/16);
+  assert.equal(score(null,[],105),-1);
+  assert.equal(score(4095,Array(12).fill(16),31),34);
+  assert.equal(score(1e7,Array(50).fill(1000),500),34);
+  assert.ok(score(1024,[512,512],3)>score(18_000_000,[18_000_000]));
+  assert.equal(projects.find(p=>p.repo==='math-yiluo/Langlands-lib').rank,13);
+});
+test('default order, exact matches and aliases agree across selectors',()=>{
+  assert.equal(first({}),major[0][0]);
+  assert.deepEqual(new Set(selectProjects(projects).slice(0,7).map(p=>p.repo)),new Set(major.map(p=>p[0])));
+  for(const [q,i] of [['MEL',2],['mathlib',0],['Tau Ceti',3],['TauCeti',3],['Physlib',1],['Formal Conjectures',4]]){
+    assert.equal(first({q}),major[i][0]);
+    assert.equal(orderRepos(major.map(p=>p[0]),q)[0],major[i][0]);
+  }
+  for(const sort of ['','balanced'])assert.equal(first({q:'analysis',sort}),'teorth/analysis');
+  assert.equal(first({q:'Langlands-lib'}),'math-yiluo/Langlands-lib');
+  assert.equal(fold('Erdős_460'),'erdos 460');
+});
+test('catalog membership, raw size and saved filters are independent of ranking',()=>{
+  assert.equal(index.length,7440);
+  assert.equal(projects.length,7453);
+  assert.equal(selectProjects(projects,{only:'tracked'}).length,59);
+  assert.equal(selectProjects(projects,{only:'palomar'}).length,3355);
+  assert.equal(selectProjects(projects,{sort:'files'})[0].files,991884);
+  assert.equal(selectProjects(projects,{sort:'reuse'})[0].usage,99);
+  assert.equal(first({only:'saved',saved:new Set(['svyable/500'])}),'Svyable/500');
+  assert.equal(selectProjects(projects,{only:'saved'}).length,0);
+  assert.throws(()=>directory([...index,index[0]],read('registry')),/Repeated/);
+});
+test('links respect source host, pin and path boundaries',()=>{
+  assert.equal(sourceUrl('gitlab.com:org/project','a'.repeat(40)),'https://gitlab.com/org/project/-/tree/'+'a'.repeat(40));
+  assert.equal(sourceUrl('a/b','c'.repeat(64)),'https://github.com/a/b');
+  assert.throws(()=>sourceUrl('a/..'));
+  assert.throws(()=>sourceUrl('a/b','f'.repeat(40),'../x.lean'));
+  assert.ok(sourceUrl('a/b','f'.repeat(40),'A/β #.lean',4).endsWith('A/%CE%B2%20%23.lean#L4'));
+});
+test('all four featured module examples resolve under their project pins',()=>{
+  assert.equal(modules.reduce((n,p)=>n+p.count,0),265649);
+  const examples=['HahnBanach','EulerLagrange','WinnersCurse','LatticeTopology'];
+  for(const [i,q] of examples.entries()){
+    const p=modules[i], data=[[p,{rows:load(p)}]];
+    const s=search(data,'modules',q,'',0,20);
+    assert.deepEqual(s.count,[2,3,1,4][i]);
+    assert.equal(s.rows[0].head,p.head);
+    assert.equal(search(data,'modules',s.rows[0].path,'',0,1).rows[0].title,s.rows[0].title);
+  }
+});
+test('declarations use their own pin, exact names first, kind and paging work',()=>{
+  const cases=[['map_add',506],['euler_lagrange_varGradient',69],['mul_sup_inf_eq',86]];
+  for (const [i,[q,line]] of cases.entries()){
+    const p=decls[i],data=[[p,load(p)]];
+    assert.notEqual(p.head,modules[i].head);
+    const {rows,types}=search(data,'declarations',q,'',0,20);
+    assert.equal(rows[0].line,line);
+    assert.equal(rows[0].head,p.head);
+    assert.ok(types.includes('theorem'));
+    assert.equal(search(data,'declarations',q,'no-such-kind',0,1).count,0);
+    if(!i){
+      assert.equal(rows[0].title,'map_add');
+      assert.deepEqual(search(data,'declarations',q,'',1,10).rows,rows.slice(10,20));
+    }
+  }
+});

@@ -1,0 +1,341 @@
+// SPDX-License-Identifier: 0BSD
+import {major, nameOf, fold, compareText} from './order.mjs';
+import {fmt, loadProjects, selectProjects, slugKey, sourceUrl} from './catalog.mjs';
+import {summarize, exactRecordURL} from '../registrations/model.mjs';
+
+const $=id=>document.getElementById(id);
+const node=(tag,txt,cls)=>{
+  const el=document.createElement(tag);
+  if(txt!=null)el.textContent=txt;
+  if(cls)el.className=cls;
+  return el;
+};
+function link(label,href,cls) {
+  const a=node('a',label,cls);
+  a.href=href;
+  return a;
+}
+const URLfor=options=>{
+  const query=new URLSearchParams();
+  for (const [key,value] of Object.entries(options)) if(value)query.set(key,value);
+  return './?'+query;
+};
+const json=async file=>{
+  const res=await fetch(file);
+  if(!res.ok)throw Error('Missing data for '+file);
+  return res.json();
+};
+const inputs=['q','only','topic','sort','kind','scope'];
+const tabs=['projects','modules','declarations','palomar'];
+const size=20, savedKey='liblib:projects:v1';
+const labels={projects:'Project, owner or topic',modules:'Module or file path',declarations:'Declaration name or path',palomar:'Title, author, ID or repository'};
+const [mathlib,physlib,mel,tau]=major.map(r=>r[0]);
+const examples={
+  projects:[['MEL','MEL'],['Topology','topology'],['Langlands-lib','Langlands-lib'],['Svyable','Svyable']],
+  modules:[['Mathlib · HahnBanach','HahnBanach',mathlib],['Physlib · EulerLagrange','EulerLagrange',physlib],
+    ['MEL · WinnersCurse','WinnersCurse',mel],['Tau Ceti · LatticeTopology','LatticeTopology',tau]],
+  declarations:[['Mathlib · map_add','map_add',mathlib],['Physlib · Euler–Lagrange','euler_lagrange_varGradient',physlib],
+    ['MEL · Affiliation','mul_sup_inf_eq',mel]],
+  palomar:[['Erdős 460','Erdos 460'],['Formal Conjectures','formal-conjectures'],['Svyable','Svyable']]
+};
+let projects=[],lookup=new Map(),modules=[],decls=[],locks=new Set(),registrations=[],dataReady=false;
+let tab='projects',page=0,selected='',serial=0,worker,delay,saved=new Set(),kinds=[];
+let sourceRev='',dates={},failures=new Set();
+try{const values=JSON.parse(localStorage.getItem(savedKey)); if(Array.isArray(values))saved=new Set(values)}catch{}
+function state() {
+  return {tab,q:$('q').value,repo:tab==='projects'?selected:$('scope').value,
+    only:$('only').value,topic:$('topic').value,sort:$('sort').value==='balanced'?'':$('sort').value,
+    kind:$('kind').value,page:page?page+1:''};
+}
+function reflect() {history.replaceState(null,'',URLfor(state()));}
+function status(text) {$('status').textContent=text;}
+function message(text) {
+  $('pager').hidden=true;
+  $('rows').replaceChildren(node('p',text,'sub'));
+}
+function options(field,groups) {
+  const el=$(field);
+  const list=[];
+  for(const [title,entries] of groups) {
+    const group=node('optgroup');group.label=title;
+    for(const [key,label] of entries)group.append(new Option(label,key));
+    if(entries.length)list.push(group);
+  }
+  el.replaceChildren(new Option('All indexed projects',''),...list);
+}
+function updateKinds(types,selectedKind) {
+  const value=selectedKind??$('kind').value;
+  kinds=types;
+  $('kind').replaceChildren(new Option('All kinds',''),...types.map(v=>new Option(v,v)));
+  $('kind').value=types.includes(value)?value:'';
+}
+function route() {
+  if(!dataReady)return;
+  clearTimeout(delay);serial++;
+  const args=new URL(location.href).searchParams;
+  tab=tabs.includes(args.get('tab'))?args.get('tab'):'projects';
+  selected=tab==='projects'?slugKey(args.get('repo')||''):'';
+  const projectMode=tab==='projects', itemMode=tab==='modules'||tab==='declarations';
+  const data=tab==='modules'?modules:decls;
+  const valid=field=>Array.from($(field).options).some(o=>o.value===args.get(field));
+  const repo=args.get('repo')||'';
+  $('q').value=(args.get('q')||'').slice(0,180);
+  $('q').placeholder=labels[tab];
+  $('q').setAttribute('aria-label',labels[tab]);
+  for(const id of ['topic','only','sort']) {
+    $(id+'Field').hidden=!projectMode;
+    $(id).value=projectMode&&valid(id)?args.get(id):id==='sort'?'balanced':'';
+  }
+  $('scopeField').hidden=!itemMode;
+  $('kindField').hidden=tab!=='declarations';
+  const ordered=data.map(p=>[p.repo,nameOf(p.repo)]);
+  const quick=ordered.filter(([slug])=>major.some(([v])=>slug===v));
+  options('scope',[['Featured',quick],['More projects',ordered.filter(p=>!quick.includes(p)).sort((a,b)=>compareText(a[0].toLowerCase(),b[0].toLowerCase()))]]);
+  $('scope').value=itemMode?data.find(i=>slugKey(i.repo)===slugKey(repo))?.repo||'':'';
+  const kind=tab==='declarations'?args.get('kind')||'':'';
+  updateKinds(kind?[kind]:[]);
+  page=Math.max(0,Math.min(15000,Math.floor(Number(args.get('page'))||1)-1));
+  for(const a of $('tabs').children) {
+    if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    a.href=URLfor({tab:a.dataset.tab});
+  }
+  $('examples').replaceChildren(node('span','Try'),...examples[tab].map(([label,q,repo])=>link(label,URLfor({tab,q,repo}))));
+  document.title=(lookup.get(selected)?.name||$('tabs').querySelector('[aria-current]').textContent)+' · Lean Finder · LibLib';
+  if (itemMode && repo && !$('scope').value) {
+    status('This project has no local '+tab+' index.');
+    message('Choose another project or use the full index link below.');
+    $('scopeNote').replaceChildren(link('Browse GigaLean ↗','https://gigalean.org/'));
+    showDetail(lookup.get(slugKey(repo)));
+    return;
+  }
+  render();
+}
+function saveButton(p) {
+  const b=node('button',null,'star');
+  const refresh=()=>{
+    const has=saved.has(p.id);
+    b.setAttribute('aria-pressed',String(has));
+    b.setAttribute('aria-label',(has?'Unsave ':'Save ')+p.repo);
+    b.title=has?'Remove from saved projects':'Save on this device';
+    b.textContent=has?'★':'☆';
+  };
+  b.onclick=()=>{
+    if(saved.has(p.id))saved.delete(p.id);else saved.add(p.id);
+    refresh();
+    let persisted=true;
+    try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{persisted=false}
+    if($('only').value==='saved')render();
+    if(!persisted)status('Saved for this visit only. Device storage is unavailable.');
+  };
+  refresh();
+  return b;
+}
+function metric(value,label) {
+  const m=node('div');m.append(node('strong',fmt(value)),label);return m;
+}
+const clearSelected=()=>{selected='';page=0;reflect();render();};
+function showDetail(p) {
+  const box=$('detail');
+  box.replaceChildren();
+  box.parentElement.classList.toggle('selected',!!p && tab==='projects');
+  if(!p){
+    box.append(node('p','Quick access','kicker'),node('h2','Explore by library'));
+    for(const [repo,label] of major.slice(0,6)){
+      const info=lookup.get(slugKey(repo));
+      const row=node('div',null,'result');
+      row.append(link(label,URLfor({repo}),'main'),node('span',fmt(info?.files),'count'));
+      box.append(row);
+    }
+    box.append(node('p','Indexed Lean files per project. These shortcuts are editorial picks.'),
+      link('Palomar Registry ↗','https://palomar-registry.org/'));
+    return;
+  }
+  const head=node('div',null,'headline');
+  head.append(node('p',p.featured?'Featured project':p.tracked?'Tracked project':'Indexed project','kicker'));
+  if(tab==='projects'){
+    const close=node('button','Close','flat');close.onclick=clearSelected;head.append(close);
+  }
+  box.append(head,node('h2',p.name),node('p',p.repo,'code'));
+  if(p.tracked?.description)box.append(node('p',p.tracked.description));
+  if(p.tracked?.role==='fork')box.append(node('p','Registered fork of '+p.tracked.parentRepo));
+  const numbers=node('div',null,'numbers');
+  numbers.append(metric(p.files,'Lean files'),metric(p.files==null?null:p.area.length,'topic labels'),metric(p.usage,'manifest users'));
+  box.append(numbers);
+  const actions=node('div',null,'actions');
+  if(modules.some(i=>i.repo===p.repo))actions.append(link('Browse modules',URLfor({tab:'modules',repo:p.repo})));
+  if(decls.some(i=>i.repo===p.repo))actions.append(link('Find declarations',URLfor({tab:'declarations',repo:p.repo})));
+  if(locks.has(p.id))actions.append(link('Compare pins','../locks/?'+new URLSearchParams({a:p.repo,b:p.repo===mathlib?tau:mathlib})+'#compare'));
+  if(p.tracked)actions.append(link('PR history','../?'+new URLSearchParams({library:p.tracked.id,role:p.tracked.role==='fork'?'fork':'primary'})+'#leaderboards'));
+  if(registrations.some(r=>slugKey(r.source.repository)===p.id))
+    actions.append(link('Palomar results',URLfor({tab:'palomar',q:p.repo})));
+  else if(p.discovery==='palomar_registry')actions.append(link('Palomar Registry ↗','https://palomar-registry.org/'));
+  box.append(actions);
+  if(p.area.length){
+    box.append(node('h3','Most common topics'));
+    for (const k of p.area.slice(0,4)) {
+      const wrap=node('div',null,'meter'),line=node('div',null,'headline');
+      line.append(link(k.replaceAll('-',' '),URLfor({topic:k})),node('span',fmt(p.domains[k])));
+      const meter=node('meter');meter.max=p.files;meter.value=p.domains[k];meter.setAttribute('aria-label',k);
+      wrap.append(line,meter);box.append(wrap);
+    }
+  }
+  if(p.toolchain)box.append(node('p',p.toolchain,'code'));
+  if(p.cached||p.truncated)box.append(node('p',p.truncated?'Truncated inventory. Counts may be incomplete.':'Cached by GigaLean after a source error.'));
+  if(p.files==null)box.append(node('p','Tracked by LibLib. File coverage is unavailable in this GigaLean snapshot.'));
+  box.append(node('h3','Sources'));
+  const sources=node('div',null,'actions');
+  sources.append(link('Repository ↗',sourceUrl(p.repo)));
+  if(p.head?.length===40)sources.append(link('Tree '+p.head.slice(0,8)+' ↗',sourceUrl(p.repo,p.head)));
+  else if(p.head)box.append(node('p','A nonstandard revision was reported. No commit link is inferred.'));
+  if(sourceRev && p.head && !p.repo.startsWith('gitlab.com:'))sources.append(link('GigaLean card ↗',
+    'https://github.com/ricfulop/mit-cba-gigalean/blob/'+sourceRev+'/directory/by-repo/'+p.repo.replace('/','__')+'.md'));
+  box.append(sources,node('p','Manifest users count distinct sampled root projects that pin this source. Each view uses its own revision.'));
+}
+function projectRow(p) {
+  const row=node('article',null,'result'+(p.id===selected?' active':''));
+  const body=node('div',null,'main');
+  const a=link(p.name,URLfor({...state(),repo:p.repo}),'title');
+  a.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();selected=p.id;
+    history.pushState(null,'',a.href);route();$('detail').focus();
+  };
+  body.append(a);
+  if(p.featured)body.append(node('span','Featured','tag'));
+  if(p.tracked?.role==='fork')body.append(node('span','Fork','tag'));
+  body.append(node('p',p.repo,'sub'));
+  if(p.area.length)body.append(node('p',p.area.slice(0,2).map(t=>t.replaceAll('-',' ')).join(' · '),'sub'));
+  const num=node('div',fmt(p.files),'count');
+  num.append(node('small',p.truncated?'files · partial':'Lean files'));
+  row.append(body,num,saveButton(p));
+  return row;
+}
+function sourceRow(item) {
+  const row=node('article',null,'result'), main=node('div',null,'main');
+  const a=link(item.title,sourceUrl(item.repo,item.head,item.path,item.line),'title code');
+  main.append(a,node('span',item.type,'tag'));
+  const sub=node('p',null,'sub');
+  sub.append(link(nameOf(item.repo),URLfor({repo:item.repo})),' · '+item.head.slice(0,8));
+  if(item.line)sub.append(' · '+item.path+':'+item.line);
+  main.append(sub);row.append(main);return row;
+}
+function resultRow(r){
+  const row=node('article',null,'result'),main=node('div',null,'main');
+  main.append(link(r.title,'https://palomar-registry.org/entry?id='+r.id+'&version='+r.version,'title'));
+  main.append(node('p',r.authors.join(', '),'sub'));
+  const sub=node('p',r.id+' v'+r.version+' · ','sub');
+  sub.append(link(r.source.repository,sourceUrl(r.source.repository,r.source.commit)),' · ',link('Record JSON',exactRecordURL(r)));
+  main.append(sub);row.append(main);return row;
+}
+function output(count,rows) {
+  const pages=Math.max(1,Math.ceil(count/size));
+  if(page>=pages){page=pages-1;reflect();render();return;}
+  const item={projects:'project',modules:'module',palomar:'registered result',declarations:'declaration location'}[tab];
+  status(fmt(count)+' '+item+(count===1?'':'s')+(tab==='palomar'?' in sample':''));
+  if(!rows.length) {
+    message($('only').value==='saved'?'No saved projects match. Use the star beside a project to save it here.':'No matches in this view. Try fewer terms or reset the filters.');
+    return;
+  }
+  $('rows').replaceChildren(...rows);
+  $('pager').hidden=pages<2;
+  $('prev').disabled=page===0;$('next').disabled=page+1===pages;
+  $('pages').textContent=fmt(page+1)+' / '+fmt(pages);
+}
+function render() {
+  const id=++serial, q=$('q').value.trim();
+  const note=$('scopeNote');
+  const slice=rows=>rows.slice(page*size,(page+1)*size);
+  showDetail(lookup.get(selected||slugKey($('scope').value)));
+  $('pager').hidden=true;
+  if(failures.has(tab)){
+    status('This index is unavailable.');
+    message('Try reloading, or choose another search tab.');note.replaceChildren();return;
+  }
+  if(tab==='projects'){
+    const rows=selectProjects(projects,{...state(),q,saved});
+    note.textContent='7,440 Lean 4 repositories in GigaLean · '+(projects.length-7440)+' additional LibLib projects. File counts are from '+dates.modules+'. ';
+    note.append(link('How ordering works','#method'));
+    if(fold(q)==='palomar')note.prepend(link('Search Palomar registrations →',URLfor({tab:'palomar'})),node('br'));
+    if(selected&&!lookup.has(selected))note.prepend('Unknown project. ');
+    output(rows.length,slice(rows).map(projectRow));return;
+  }
+  if(tab==='palomar'){
+    const terms=fold(q).split(' ');
+    const rows=registrations.filter(r=>{
+      const hay=fold([r.title,...r.authors,r.id,r.source.repository].join(' '));
+      return terms.every(s=>hay.includes(s));
+    });
+    note.textContent='Bounded sample of '+registrations.length+' result IDs. Registration does not establish independent proof verification. ';
+    note.append(link('Full Palomar registry ↗','https://palomar-registry.org/'),link('All GigaLean projects discovered via Palomar',URLfor({only:'palomar'})));
+    output(rows.length,slice(rows).map(resultRow));return;
+  }
+  const scope=$('scope').value;
+  const items=(tab==='modules'?modules:decls).filter(i=>!scope||i.repo===scope);
+  note.textContent=fmt(items.reduce((n,v)=>n+v.count,0))+' indexed '+(tab==='modules'?'paths':'locations')+
+    ' · '+dates[tab]+' · '+(tab==='modules'?'Path-derived names can include examples, tests and vendored files.':'Parsed names include axioms. Source pins can differ from module pins.')+' ';
+  note.append(link('GigaLean ↗','https://gigalean.org/#'+(tab==='modules'?'modules':'typesearch')));
+  status('Searching '+items.length+' project'+(items.length===1?'':'s')+'…');
+  message('Preparing the local index…');
+  if(!worker){
+    worker=new Worker(new URL('./search.mjs',import.meta.url),{type:'module'});
+    worker.onerror=()=>{worker.terminate();worker=null;status('Search worker unavailable.');message('Reload or use the linked source index.')};
+    worker.onmessage=({data})=>{
+      if(data.id!==serial)return;
+      if(data.error){status('Index unavailable.');message(data.error);return;}
+      if(tab==='declarations') {
+        const old=$('kind').value;
+        updateKinds(data.types);
+        if(old&&!$('kind').value){page=0;reflect();render();return;}
+      }
+      output(data.count,data.rows.map(sourceRow));
+    };
+  }
+  worker.postMessage({id,tab,items,q,kind:$('kind').value,page,size});
+}
+function change(){
+  clearTimeout(delay);selected='';page=0;reflect();render();
+}
+function paginate(amount) {
+  page+=amount;reflect();render();$('status').scrollIntoView({block:'start'});
+}
+async function init(){
+  const feeds=await Promise.allSettled([loadProjects(),json('catalog.json'),json('declarations.json'),
+    json('../registrations/registrations.json'),json('../locks/plan.json')]);
+  const [data,catalog,info,results,plan]=feeds.map(r=>r.value);
+  projects=data||[];lookup=new Map(projects.map(p=>[p.id,p]));
+  if(!data)failures.add('projects');
+  if(!catalog)failures.add('modules');
+  if(!info)failures.add('declarations');
+  if(!results)failures.add('palomar');
+  sourceRev=catalog?.source.revision||info?.source.revision;
+  modules=catalog?.modules||[];decls=info?.projects||[];
+  dates={modules:catalog?.observedAt.slice(0,10)||'a pinned snapshot',declarations:info?.source.checkedAt.slice(0,10)};
+  locks=new Set(plan?.vertices.map(slugKey)||[]);
+  registrations=results?[...summarize(results.entries).ids.values()]:[];
+  for(const t of [...new Set(projects.flatMap(p=>p.area))].sort())$('topic').add(new Option(t.replaceAll('-',' '),t));
+  for(const [repo,name] of major.slice(0,4))$('jump').append(link(name,URLfor({repo})));
+  $('jump').append(link('Palomar',URLfor({tab:'palomar'})));
+  $('form').onsubmit=e=>{e.preventDefault();change()};
+  for (const field of inputs.slice(1))$(field).onchange=change;
+  $('q').oninput=()=>{clearTimeout(delay);serial++;delay=setTimeout(change,130)};
+  $('q').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();$('q').value='';change()}};
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select')){
+      e.preventDefault();$('q').focus();$('q').select();
+    }
+  });
+  $('prev').onclick=()=>paginate(-1);$('next').onclick=()=>paginate(1);
+  $('reset').onclick=()=>{history.pushState(null,'',URLfor({tab}));route();$('q').focus()};
+  $('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Link copied';}
+    catch{$('copy').textContent='Copy from address bar'}
+    setTimeout(()=>{$('copy').textContent='Copy link'},1800);
+  };
+  if(!new URL(location.href).searchParams.has('q') && $('q').value) {
+    const url=new URL(location.href);url.searchParams.set('q',$('q').value);history.replaceState(null,'',url);
+  }
+  dataReady=true;
+  window.onpopstate=route;
+  route();
+}
+init().catch(()=>{status('Unable to initialize the directory.');message('Reload to retry.')});

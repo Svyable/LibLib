@@ -1,0 +1,64 @@
+# Lean Finder
+
+[Open Finder](https://svyable.github.io/LibLib/finder/) or press `/` on the [LibLib homepage](https://svyable.github.io/LibLib/). Start typing a project and use the arrow keys and Enter to open a suggestion. Escape dismisses suggestions or clears the Finder query. The URL carries the search, selected project, filters and page. Stars are stored in this browser only. A link to the Saved filter uses the recipient's own selection.
+
+## Try a real search
+
+| Question | Where to start |
+| --- | --- |
+| Where does Mathlib handle Hahn–Banach? | [Two module paths](https://svyable.github.io/LibLib/finder/?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach) |
+| What is the Physlib Euler–Lagrange theorem called? | [Jump to the declaration](https://svyable.github.io/LibLib/finder/?tab=declarations&repo=leanprover-community%2Fphyslib&q=euler_lagrange_varGradient) |
+| Where is MEL's affiliation identity? | [MathEconLib, line 86](https://svyable.github.io/LibLib/finder/?tab=declarations&repo=matheconlib%2Fmatheconlib&q=mul_sup_inf_eq) |
+| Which Tau Ceti paths match LatticeTopology? | [Browse the four matches](https://svyable.github.io/LibLib/finder/?tab=modules&repo=TauCetiProject%2FTauCeti&q=LatticeTopology) |
+| Which pin differs between Mathlib and Tau Ceti? | [Compare the two sampled Lake manifests](https://svyable.github.io/LibLib/locks/?a=leanprover-community%2Fmathlib4&b=TauCetiProject%2FTauCeti#compare) |
+| Which version of a result was registered? | [Search the Palomar sample](https://svyable.github.io/LibLib/finder/?tab=palomar&q=Erdos+460) |
+
+## Why this order?
+
+Balanced search prioritizes exact project names, aliases and owner/repository names, then prefixes, then other matches. Within each group, the editorial shortcuts are Mathlib, Physlib, MathEconLib (MEL), Tau Ceti, Formal Conjectures, FormalChem and Lean 4. The same [list and scoring function](order.mjs) drive the Lock Atlas pickers. Palomar has its own result search.
+
+Within each group we sort by the sum of three bounded signals, breaking ties by owner and repository.
+
+| Signal | Calculation | Maximum |
+| --- | --- | ---: |
+| Lean files | `log₂(1 + min(files, 4095))` | 12 |
+| Topic breadth | Sum `min(files in topic, 16) / 16` across automatic labels, capped at 12 | 12 |
+| Observed use | `2 log₂(1 + min(roots, 31))` | 10 |
+
+Each of the 102 sampled root manifests counts at most once per GitHub repository, including inherited dependencies. Zero means no use observed in that sample. Missing file inventories sort last within a group. File counts can include generated code and vendored copies. Topic labels are noisy. Multiple repositories can contain the same work.
+
+A single file contributes the same regardless of line count. Even 131,665 files under one label in the Langlands-lib snapshot yield 12 points for volume and one for breadth. Mathlib reaches 34 across all three signals. These choices are navigation heuristics. They leave the PR rankings unchanged and carry no judgment of mathematical significance. Choose **Most Lean files**, **Most manifest users** or **Owner / name** to bypass featured placement and the blended order.
+
+## What is indexed?
+
+- **Projects** joins the 7,440 Lean 4 entries in the December 30 GigaLean manifest with 13 additional LibLib projects. See [columns and source pins](catalog.json). Records with nonstandard revisions link to the repository without inferring a commit. Truncation and cached-source warnings appear on the project panel.
+- **Modules** searches 265,649 distinct repository/path pairs from 18 selected projects on December 30. The displayed module name comes from the path. Examples and tests can occur, and a path alone does not guarantee importability.
+- **Declarations** searches 270,848 distinct project, name, kind, file and line tuples from the December 8 [declaration snapshot](declarations.json). Mathlib has 238,351, Physlib 28,118 and MEL 4,379. These include definitions, instances and axioms. Declaration links use the declaration source commit, which differs from the module source commit. Name and path search does not perform type unification.
+- **Palomar** searches the latest sampled version of 34 distinct IDs from [LibLib's registration snapshot](../registrations/). [Discovered via Palomar](https://svyable.github.io/LibLib/finder/?only=palomar) uses the GigaLean discovery label on 3,355 projects. Use the [full registry](https://palomar-registry.org/) for wider searches. Neither registration nor indexed source locations establish proof validity.
+
+Project search works without downloading any module or declaration shards. A browser worker loads the selected shards on demand, decompresses each gzip payload and checks its uncompressed SHA-256 digest and record count. A failed shard fails that search. Use HTTPS or localhost for the Web Crypto API.
+
+## Reproduce
+
+Run from the LibLib root with Node 22 or later. For the first block no network access is required.
+
+```sh
+node scripts/finder-breadth.mjs --check
+node scripts/finder-quick.mjs
+node scripts/finder-build.mjs --check
+node scripts/finder-declarations.mjs --check
+node --test scripts/finder.test.mjs
+```
+
+For a source replay set `GIGA` to a clean Git checkout of [GigaLean at f93da79](https://github.com/ricfulop/mit-cba-gigalean/tree/f93da79ad0e0a372f30e41940da80744e41315c9). The project inventory, path shards and declaration shards must be present. The small picker data reconciles 107 cards out of 120 candidate projects against the larger inventory.
+
+```sh
+node scripts/finder-breadth.mjs "$GIGA" > /tmp/liblib-breadth.json
+diff -u docs/finder/breadth.json /tmp/liblib-breadth.json
+node scripts/finder-build.mjs --replay "$GIGA"
+node scripts/finder-declarations.mjs "$GIGA"
+```
+
+A refresh is deliberate. Update the reviewed upstream pins and sample, regenerate breadth and both projections with the matching scripts, run `node scripts/finder-quick.mjs --write`, and review changed coverage and examples. For browser tests serve `docs` at `http://127.0.0.1:4173/` and run `node docs/tests/finder.mjs` and `node docs/tests/locks.mjs` with Playwright Chromium installed.
+
+Index data © 2026 MIT CBA / Ric Fulop, [MIT license](../recon/gigalean-cohort-LICENSE.md). The projections contain metadata and locations. Linked source files keep their upstream licenses.

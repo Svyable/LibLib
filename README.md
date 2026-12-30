@@ -2,6 +2,10 @@
 
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
 
+[Lean Finder](https://svyable.github.io/LibLib/finder/) · [Mathlib modules](https://svyable.github.io/LibLib/finder/?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach) · [Physlib declarations](https://svyable.github.io/LibLib/finder/?tab=declarations&repo=leanprover-community%2Fphyslib&q=euler_lagrange_varGradient) · [MEL](https://svyable.github.io/LibLib/finder/?repo=matheconlib%2Fmatheconlib) · [Tau Ceti](https://svyable.github.io/LibLib/finder/?repo=TauCetiProject%2FTauCeti) · [Palomar](https://svyable.github.io/LibLib/finder/?tab=palomar)
+
+Search 7,440 indexed Lean 4 projects and 13 additional tracked repositories. Open a result at its recorded source revision, compare dependency pins or save a project on this device. [Coverage and ordering](docs/finder/README.md) explain the limits of each search.
+
 [Lock Atlas](https://svyable.github.io/LibLib/locks/) · [Reproduce the packing certificates](docs/locks/README.md) · [Lean snapshot](LibLibTest/LockSnapshot.lean)
 
 Among 102 selected Lake manifests, the largest group agreeing on all shared dependency pins has 22 members. Covering the sample requires exactly 34 such groups. Dropping inherited entries hides 1,470 conflicting pairs. These results concern the sampled pins only. They do not establish joint builds or change merge rankings.

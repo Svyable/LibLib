@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean Finder · LibLib</title>
+<meta name="description" content="Search Lean projects, module paths, named declarations and sampled Palomar registrations. Open the source at its recorded commit.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a href="#q" class="skip">Skip to search</a>
+<header><nav><a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt="">LibLib</a>
+<span class="section">Lean Finder</span>
+<a class="push" href="../locks/">Lock Atlas</a><a href="../profiles/">Profiles</a><a href="../#leaderboards">Lean PRs</a><a href="#method">Method</a></nav></header>
+<main>
+<div class="intro">
+<div><p class="kicker">Source directory</p><h1>Search Lean</h1></div>
+<div class="jump" aria-label="Library shortcuts" id="jump"></div>
+</div>
+<nav id="tabs" aria-label="Search in">
+<a href="?tab=projects" data-tab="projects">Projects</a>
+<a href="?tab=modules" data-tab="modules">Modules</a>
+<a href="?tab=declarations" data-tab="declarations">Declarations</a>
+<a href="?tab=palomar" data-tab="palomar">Palomar</a>
+</nav>
+<form id="form" role="search">
+<div class="query">
+<svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+<input id="q" name="q" aria-label="Search terms" type="search" autocomplete="off" spellcheck="false" maxlength="180">
+<kbd>/</kbd><button type="submit">Search</button>
+</div>
+<div id="examples" class="examples"></div>
+<div class="filters">
+<label id="onlyField">Collection<select id="only"><option value="">All projects</option><option value="tracked">LibLib tracked</option><option value="palomar">Discovered via Palomar</option><option value="saved">Saved on this device</option></select></label>
+<label id="topicField">Topic<select id="topic"><option value="">All topics</option></select></label>
+<label id="sortField">Order<select id="sort"><option value="balanced">Balanced</option><option value="files">Most Lean files</option><option value="reuse">Most manifest users</option><option value="az">Owner / name</option></select></label>
+<label id="scopeField" hidden>Project<select id="scope"></select></label>
+<label id="kindField" hidden>Declaration kind<select id="kind"><option value="">All kinds</option></select></label>
+<button class="flat" id="reset" type="button">Reset</button>
+</div>
+</form>
+<div class="message"><p id="status" role="status">Loading source index…</p><button id="copy">Copy link</button></div>
+<section id="content">
+<div class="results"><p id="scopeNote"></p><div id="rows"></div>
+<nav id="pager" aria-label="Results" hidden><button id="prev">← Previous</button><span id="pages"></span><button id="next">Next →</button></nav></div>
+<div class="rail">
+<aside id="detail" tabindex="-1"></aside>
+<div class="note" id="method"><h2>About these results</h2>
+<p>Balanced order places featured projects first, then weighs capped file counts, topic breadth and observed use in 102 Lake manifests. Exact name matches come first. Lines of code carry no weight.</p>
+<p>Machine classifications can be noisy. Project size, declarations, registered results and verified proofs measure different things.</p>
+<a href="https://github.com/Svyable/LibLib/blob/main/docs/finder/README.md">Scoring and coverage ↗</a></div>
+</div>
+</section>
+<noscript>Search needs JavaScript. <a href="./projects.json">Read the repository data</a>.</noscript>
+</main>
+<footer><span>Index data from <a href="https://gigalean.org/">MIT CBA GigaLean ↗</a> · <a href="../recon/gigalean-cohort-LICENSE.md">MIT license</a></span><a href="../registrations/">Palomar sample</a><a href="../">Back to LibLib</a></footer>
+</body></html>
