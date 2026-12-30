@@ -3,6 +3,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {compile,crosswalk,footprint} from './profiles.mjs'
 import {gigaURL} from '../docs/profiles/links.mjs'
+import {directoryRow,standings} from '../docs/profiles/metrics.mjs'
+import './profile-evidence.test.mjs'
 const person=(id=3)=>({id,login:'Ada',names:['Ada']})
 const p={handle:'different-handle',entity_type:'researcher',avatar_url:'https://avatars.githubusercontent.com/u/3?v=4',
   connected_accounts:[{provider:'github',external_url:'https://github.com/Ada',external_handle:'Ada'}],
@@ -34,8 +36,34 @@ test('deduplicate receipts and split primary activity, forks, review and world s
     receipts:{observedAt:'2026-02-03',coverage:[],records:[row,row,{...row,id:'b/p#1',library:'y',url:'https://github.com/b/p/pull/1'}]},
     world:{groups:[{repo:'a/p',rows:[[3,'Ada',32]]}],pulls:[{id:7,login:'Bob',approval:{by:'Cal',id:9,source:'https://github.com/a/p/pull/1#pullrequestreview-20'}}]},
     ledger:{version:1,profiles:{},events:[]},seed:{profiles:[p]}})
-  assert.deepEqual(d.index[0],[3,'Ada',1,1,1,0])
+  assert.deepEqual(d.index[0],[3,'Ada',1,1,1,0,1,1,1,1,1,32,0])
   assert.equal(d.shards[9][9].reviews.length,1)
   assert.equal(d.shards[3][3].merges.length,2)
+  assert.deepEqual(d.shards[3][3].bases.primary,{default:0,other:0,unknown:1})
   assert.equal(d.meta.accounts,3)
+})
+
+test('primary windows count inclusive UTC days, keep fork activity out and preserve the v1 prefix',()=>{
+  const a={id:7,login:'Ada',main:5,fork:1,credit:375,world:[['a/p','x',10],['b/p','y',5]],contributions:[{}],
+    merges:[['2026-12-30','ada/A',3,0],['2026-12-30','ADA/a',4,0],['2026-12-01','proj/B',1,0],
+      ['2026-11-30','proj/B',2,0],['2026-10-02','Ada/C',3,0],['2026-12-02','x/D',1,1]]}
+  assert.deepEqual(directoryRow(a,'2026-12-30T00:00:01Z'),[7,'Ada',5,1,2,375,3,4,3,5,2,15,1])
+  assert.deepEqual(directoryRow(a,'2026-12-31T00:00:00Z').slice(8,10),[2,4])
+})
+test('rank before filtering, share tied places and omit unobserved accounts',()=>{
+  const rank=standings([[0],[5],[1],[5],[7],[]],0)
+  assert.equal(rank.size,4)
+  assert.deepEqual([7,5,1,0,undefined].map(rank.place),[1,2,4,null,null])
+})
+test('pending coverage and repeated World and approval records remain distinguishable',()=>{
+  const pull={id:7,login:'Bob',approval:{by:'Ada',id:3,source:'https://github.com/a/p/pull/1#pullrequestreview-20'}}
+  const d=compile({registry:{libraries:[{id:'x',repo:'a/p'},{id:'z',repo:'c/p',role:'fork'}]},
+    receipts:{observedAt:'2026-02-03',coverage:[{library:'x',status:'partial'}],records:[]},
+    world:{groups:['a/p','A/P'].map(repo=>({repo,rows:[[3,'Ada',32]]})),pulls:[pull,pull]},
+    ledger:{version:1,profiles:{},events:[]},seed:{profiles:[p]}})
+  assert.deepEqual(d.meta.tracking,[['a/p','primary','partial'],['c/p','fork','pending']])
+  assert.equal(d.index[0][4],1)
+  assert.equal(d.index[0][11],32)
+  assert.equal(d.shards[3][3].reviews.length,1)
+  assert.equal(d.shards[3][3].place,null)
 })

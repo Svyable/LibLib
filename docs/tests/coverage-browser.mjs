@@ -51,7 +51,7 @@ try{
  await p.locator('#search').fill('fictionet-sdk');await p.locator('#cards').getByRole('button',{name:'fictionet-sdk',exact:true}).click();
  assert.ok(await p.getByRole('link',{name:'GigaLean source ↗'}).first().count());assert.ok(await p.getByRole('link',{name:'Reservoir source ↗'}).first().count());
  assert.ok(await p.getByText(/GitHub ID: 1398378063/).first().count());
- await p.locator('#search').fill('');await p.selectOption('#domain','Lean · Unknown Lean source');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('204 matching'));
+ await p.locator('#search').fill('');await p.selectOption('#domain','Lean · Unknown Lean source');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('203 matching'));
  await p.selectOption('#domain','Lean · Package or dependency candidate');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('26 matching'));
  await p.selectOption('#domain','');await p.selectOption('#sourceFilter','Direct source');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('1 matching'));
  await p.locator('#cards').getByRole('button',{name:'sets-of-uniqueness',exact:true}).click();
@@ -62,21 +62,24 @@ try{
  assert.ok(await p.getByText(/build and proof audits not assessed/).first().count());
  await p.locator('#search').fill('');await p.selectOption('#sourceFilter','Mathlib downstream');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('2 matching'));
  await p.selectOption('#sourceFilter','Palomar');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('25 matching'));
- await p.selectOption('#catalogStatus','tracked');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('2 matching'));
- await p.selectOption('#catalogStatus','discovered');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('23 matching'));
- await p.locator('#search').fill('svyable/500');await p.locator('#cards').getByRole('button',{name:'500',exact:true}).click();
+ await p.selectOption('#catalogStatus','discovered');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('21 matching'));
+ await p.locator('#search').fill('svyable/erdos-514-ii-palomar');await p.locator('#cards').getByRole('button',{name:'erdos-514-ii-palomar',exact:true}).click();
+ assert.ok(await p.getByText(/Only public repository ID observed/).first().count());
+ await p.locator('#search').fill('');await p.selectOption('#catalogStatus','tracked');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('4 matching'));
+ await p.locator('#search').fill('svyable/500');await p.locator('#cards').getByRole('button',{name:'Proof Atlas (500)',exact:true}).click();
  assert.ok(await p.getByText(/3 distinct registered result ID\(s\) · 3 exact observed version/).first().count());
  assert.equal(await p.getByRole('link',{name:/Original source .* ↗/}).count(),3);
- assert.ok(await p.getByText(/Only public repository ID observed/).first().count());
- await p.locator('#reset').click();await count(p,'coverageTracked',59);await count(p,'libCount',1722);await count(p,'coverageDiscovery',1663);
+ assert.ok(await p.getByText(/Observed public GitHub repository ID: 1494411170/).count());
+ assert.ok(await p.getByText(/Crawl coverage:/).count());
+ await p.locator('#reset').click();await count(p,'coverageTracked',fallbackReg.libraries.length);await count(p,'libCount',regKeys.size+discovery.size);await count(p,'coverageDiscovery',discovery.size);
  for(const [path,label] of [['lean-source-cohort.json','Lean source cohort'],['lean-source-batch2.json','Lean source continuation'],['registrations.json','Palomar']]){
   const failed=await browser.newPage();await failed.route('**/'+path,r=>r.fulfill({status:503,body:'unavailable'}));await failed.goto(base+'/');
   await failed.waitForFunction(label=>document.getElementById('dataStatus').textContent.includes(label+' discovery unavailable'),label);
-  await count(failed,'coverageDiscovery','—');await count(failed,'libCount','—');await count(failed,'coverageTracked',59);await failed.close();
+  await count(failed,'coverageDiscovery','—');await count(failed,'libCount','—');await count(failed,'coverageTracked',fallbackReg.libraries.length);await failed.close();
  }
  const sourceMobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
- await sourceMobile.goto(base+'/');await count(sourceMobile,'libCount',1722);
- await sourceMobile.selectOption('#sourceFilter','Palomar');await sourceMobile.selectOption('#catalogView','cards');await sourceMobile.locator('#search').fill('svyable/500');await sourceMobile.locator('#cards').getByRole('button',{name:'500',exact:true}).click();
+ await sourceMobile.goto(base+'/');await count(sourceMobile,'libCount',regKeys.size+discovery.size);
+ await sourceMobile.selectOption('#sourceFilter','Palomar');await sourceMobile.selectOption('#catalogView','cards');await sourceMobile.locator('#search').fill('svyable/500');await sourceMobile.locator('#cards').getByRole('button',{name:'Proof Atlas (500)',exact:true}).click();
  assert.ok(await sourceMobile.locator('#catalogDetail').getByText(/3 distinct registered result ID/).count());
  await sourceMobile.locator('#search').fill('');await sourceMobile.selectOption('#sourceFilter','Direct source');await sourceMobile.locator('#cards').getByRole('button',{name:'sets-of-uniqueness',exact:true}).click();assert.ok(await sourceMobile.locator('#catalogDetail').getByRole('link',{name:'Source attribution NOTICE ↗',exact:true}).count());assert.ok(await sourceMobile.locator('#catalogDetail').getByText(/not verified by LibLib/).count());
  assert.ok(await sourceMobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -86,12 +89,15 @@ try{
   await rp.getByRole('link',{name:'Registrations',exact:true}).click();await rp.waitForURL(base+'/registrations/');
   await count(rp,'visible','25 of 25 observed source projects');
   assert.match(await rp.locator('#coverage').textContent(),/34unique registered IDs observed.*34exact version records observed.*25original source repositories/s);
+  assert.match(await rp.locator('#coverage').textContent(),/4currently tracked for PR history/);
+  await rp.locator('#search').fill('svyable/500');
+  assert.equal(await rp.getByRole('link',{name:'PR history →',exact:true}).getAttribute('href'),'../?library=proof-atlas#leaderboards');
   await rp.locator('#search').fill('PALOMAR-2026-12-25-000244');await count(rp,'visible','1 of 25 observed source projects');
   assert.equal(await rp.getByRole('link',{name:'PALOMAR-2026-12-25-000244 v1',exact:true}).getAttribute('href'),'https://data.palomar-registry.org/entries/PALOMAR-2026-12-25-000244-v1.json');
   assert.equal(await rp.getByRole('link',{name:'Exact source 51f09fd8',exact:true}).getAttribute('href'),'https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity/commit/51f09fd8df783bfd1afd2a43a8fe0cf8db8535eb');
   assert.ok(await rp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await rp.close();
  }
- console.log('LIBLIB_SOURCE_FEEDS_PASS 1722 entries, separate filters and provenance, 34 exact registered results, desktop/mobile entrypoint and failure controls');
+ console.log('LIBLIB_SOURCE_FEEDS_PASS 1724 entries, separate filters and provenance, 34 exact registered results, desktop/mobile entrypoint and failure controls');
  // A compact snapshot generated by the same ingest collector/summarizer, using synthetic API pages.
  const observedAt='2026-12-29T02:00:00Z', priorAt='2026-12-28T01:00:00Z';
  const reg={schemaVersion:1,libraries:['a','b','c','d'].map(x=>({id:x,name:x.toUpperCase(),repo:'test/'+x,branch:'main',domain:'Fixture',links:[]}))};

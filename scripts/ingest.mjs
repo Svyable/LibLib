@@ -16,12 +16,19 @@ export function validateRegistry(r){
  for(const l of r.libraries){if(typeof l.id!=='string'||!l.id||!slug.test(l.repo)||ids.has(l.id)||repos.has(l.repo.toLowerCase()))throw Error('Duplicate or invalid registry library');ids.add(l.id);repos.add(l.repo.toLowerCase())}
  return r;
 }
+// GitHub assigns deleted authors' PRs to a shared placeholder. Keep the
+// landing, but never rank the placeholder as a single contributor.
+// https://docs.github.com/en/account-and-profile/concepts/account-management
+function normalizeAuthor(r){
+ return /^ghost$/i.test(r.actor)||r.actor==='[deleted]'&&r.actorId!=null
+  ? {...r,actor:'[deleted]',actorId:null} : r;
+}
 export function receipt(lib,p,observedAt){
  if(!p?.merged_at)return null;
  if(!Number.isSafeInteger(p.number)||p.number<1||!Number.isFinite(ms(p.merged_at)))throw Error('Malformed merged PR');
  if(ms(p.merged_at)>ms(observedAt))return null;
  const actor=login.test(p.user?.login??'')?p.user.login:'[deleted]';
- return {id:lib.repo.toLowerCase()+'#'+p.number,library:lib.id,actor,actorId:Number.isSafeInteger(p.user?.id)?p.user.id:null,kind:'merge',status:'confirmed',baseRef:typeof p.base?.ref==='string'?p.base.ref:null,artifact:lib.repo+'#'+p.number,url:'https://github.com/'+lib.repo+'/pull/'+p.number,head:sha.test(p.head?.sha??'')?p.head.sha:null,mergeCommit:sha.test(p.merge_commit_sha??'')?p.merge_commit_sha:null,mergedAt:p.merged_at};
+ return normalizeAuthor({id:lib.repo.toLowerCase()+'#'+p.number,library:lib.id,actor,actorId:Number.isSafeInteger(p.user?.id)?p.user.id:null,kind:'merge',status:'confirmed',baseRef:typeof p.base?.ref==='string'?p.base.ref:null,artifact:lib.repo+'#'+p.number,url:'https://github.com/'+lib.repo+'/pull/'+p.number,head:sha.test(p.head?.sha??'')?p.head.sha:null,mergeCommit:sha.test(p.merge_commit_sha??'')?p.merge_commit_sha:null,mergedAt:p.merged_at});
 }
 function safePrior(lib,r,observedAt){
  if(!r||r.library!==lib.id||r.kind!=='merge'||r.status!=='confirmed'||!Number.isFinite(ms(r.mergedAt))||ms(r.mergedAt)>ms(observedAt)||!(login.test(r.actor)||r.actor==='[deleted]'))return false;
@@ -29,7 +36,7 @@ function safePrior(lib,r,observedAt){
  return r.id===lib.repo.toLowerCase()+'#'+m[1]&&r.url==='https://github.com/'+lib.repo+'/pull/'+m[1];
 }
 export async function collectRepo({lib,prior=[],previous=null,readPage,observedAt,maxPages=1000,borsHistory=null}){
- const records=new Map(prior.filter(r=>safePrior(lib,r,observedAt)).map(r=>[r.id,r]));
+ const records=new Map(prior.filter(r=>safePrior(lib,r,observedAt)).map(r=>[r.id,normalizeAuthor(r)]));
  const isMathlib=lib.repo.toLowerCase()==='leanprover-community/mathlib4',strategyVersion=isMathlib?'native-and-bors-v1':'native-v1';
  // A native-only complete watermark cannot certify a combined Bors history.
  if(isMathlib&&previous?.strategyVersion!==strategyVersion)previous=null;
@@ -66,7 +73,7 @@ export function summarize(registry,records,coverage,observedAt,accepted=null){
  const librariesBy=new Map(registry.libraries.map(l=>[l.id,l]));
  const counts=new Map(registry.libraries.map(l=>[l.id,{count:0,nativeCount:0,canonicalCount:0,defaultCount:0,otherBranchCount:0,unknownBaseCount:0}])),actors=new Map(),seen=new Set();
  const totals={records:0,libraries:registry.libraries.length,users:0,primaryRecords:0,forkDefaultRecords:0,forkOtherBranchRecords:0,forkUnknownBaseRecords:0,deletedAuthorRecords:0};
- for(const r of records){if(!counts.has(r.library)||r.kind!=='merge'||r.status!=='confirmed'||seen.has(r.id))continue;seen.add(r.id);if(accepted)accepted.push(r);
+ for(const raw of records){const r=normalizeAuthor(raw);if(!counts.has(r.library)||r.kind!=='merge'||r.status!=='confirmed'||seen.has(r.id))continue;seen.add(r.id);if(accepted)accepted.push(r);
  const lib=librariesBy.get(r.library),libCounts=counts.get(r.library),isFork=lib.role==='fork';
  libCounts.count++;totals.records++;
  if(r.mergeEvidence==='bors-canonical-history')libCounts.canonicalCount++;else libCounts.nativeCount++;
@@ -109,7 +116,7 @@ export function snapshotArtifacts(registry,records,coverage,observedAt){
  for(const r of accepted){const role=libs.get(r.library).role==='fork'?'fork':'primary';add('library:'+r.library,r);if(r.actor!=='[deleted]')add('author:'+role+':'+actorKey(r),r)}
  const entries=Object.fromEntries([...series].map(([key,periods])=>[key,Object.fromEntries([...periods].map(([p,x])=>[p,{total:x.total,undated:x.undated,points:[...x.buckets].sort(([a],[b])=>a.localeCompare(b)).map(([date,counts])=>[date,...counts])}]))]));
  const history={schemaVersion:1,resolution:'utc-day',observedAt,historyStamp,scope:'Cumulative dated observed confirmed merged PRs only, not stars or scientific value. No pre-observation baseline; missing evidence is not zero activity.',entries};
- return {summary,history,snapshot:{schemaVersion:1,observedAt,historyStamp,scope,coverage,records}};
+ return {summary,history,snapshot:{schemaVersion:1,observedAt,historyStamp,scope,coverage,records:accepted}};
 }
 async function loadPrior(){
  const url=process.env.PREVIOUS_RECEIPTS_URL;

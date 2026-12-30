@@ -5,6 +5,8 @@ import {pathToFileURL} from 'node:url'
 import {join} from 'node:path'
 import {rank} from '../docs/credit/ledger.mjs'
 import {gigaURL} from '../docs/profiles/links.mjs'
+import {attachEvidence} from './profile-evidence.mjs'
+import {directoryRow} from '../docs/profiles/metrics.mjs'
 import {summarize} from './ingest.mjs'
 const login=/^[a-z0-9-]{1,39}$/i, slug=/^[a-z0-9-]+\/[a-z0-9._-]+$/i
 const uid=x=>Number.isSafeInteger(x)&&x>0
@@ -81,7 +83,7 @@ export function crosswalk(seed,people){
   return {links,directory}
 }
 
-export function compile({registry,receipts,world,ledger,seed,badges,reuse,inventory,revision}){
+export function compile({registry,receipts,world,ledger,seed,badges,reuse,badgeSeed,graph,projection,activity,inventory,revision}){
   const people=new Map(),libs=new Map(registry.libraries.map(l=>[l.id,l]))
   function ensure(id,name,date=''){
     if(!uid(id)||typeof name!=='string'||!login.test(name)||/^(ghost|web-flow|github-actions|dependabot)$/i.test(name))return
@@ -102,13 +104,21 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,invent
     if(!a)continue
     const fork=l.role==='fork'
     a[fork?'fork':'main']++
-    a.merges.push([r.mergedAt.slice(0,10),l.repo,number,Number(fork)])
+    const branch=l.branch||l.defaultBranch
+    const base=!branch||!r.baseRef?'unknown':r.baseRef===branch?'default':'other'
+    a.bases??={primary:{default:0,other:0,unknown:0},fork:{default:0,other:0,unknown:0}}
+    a.bases[fork?'fork':'primary'][base]++
+    a.merges.push([new Date(r.mergedAt).toISOString().slice(0,10),l.repo,number,Number(fork)])
   }
+  const sampled=new Set()
   for(const g of world.groups){
     if(!slug.test(g.repo))continue
     for(const [id,name,n] of g.rows){
       const a=ensure(id,name,world.at)
-      if(a&&count(n))a.world.push([g.repo,g.field,n])
+      const key=id+'@'+lower(g.repo)
+      if(!a||!uid(n)||sampled.has(key))continue
+      sampled.add(key)
+      a.world.push([g.repo,g.field,n])
     }
   }
   for(const p of world.pulls||[]){
@@ -116,7 +126,7 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,invent
     if(p.approval){
       const v=p.approval
       const a=ensure(v.id,v.by,v.at)
-      if(a&&p.id!==v.id&&/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+#pullrequestreview-\d+$/.test(v.source))a.reviews.push(v.source)
+      if(a&&p.id!==v.id&&/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+#pullrequestreview-\d+$/.test(v.source)&&!a.reviews.includes(v.source))a.reviews.push(v.source)
     }
   }
   for(const b of [...(badges?.records||[]),...(badges?.recognition||[])])ensure(Number(b.actorId),b.login)
@@ -130,6 +140,7 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,invent
       a.contributions.push([e.id,e.role,e.title,e.shares[row.id]])
     }
   }
+  attachEvidence(people,{badges,badgeSeed,reuse,graph,projection,activity})
   const {links,directory}=crosswalk(seed,people)
   const all=[...people.values()]
   const active=all.filter(a=>a.main>0),places=positions(active,a=>a.main)
@@ -140,11 +151,13 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,invent
     if(a.id===user&&inventory?.owner===user)a.inventory=inventory
     a.place=places.get(a)||null
     a.merges.sort((x,y)=>y[0].localeCompare(x[0]))
-    index.push([a.id,a.login,a.main,a.fork,a.world.length,a.credit])
+    index.push(directoryRow(a,receipts.observedAt))
     shards[a.id%64][a.id]=a
   }
-  const meta={version:1,at:receipts.observedAt,world:world.at,release:ledger.release,
-    sources:receipts.coverage.length,complete:receipts.coverage.filter(c=>c.status==='complete').length,
+  const statuses=new Map(receipts.coverage.map(c=>[c.library,c.status]))
+  const tracking=registry.libraries.map(l=>[l.repo,l.role==='fork'?'fork':'primary',statuses.get(l.id)||'pending'])
+  const meta={version:2,at:receipts.observedAt,world:world.at,worldStale:!!world.stale,release:ledger.release,
+    tracking,sources:tracking.length,complete:tracking.filter(r=>r[2]==='complete').length,
     gigaAt:seed.generated_at_utc,revision,matched:Object.keys(links).length,accounts:index.length,primary:active.length}
   return {meta,index,directory,links,shards}
 }
@@ -155,6 +168,10 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
   await mkdir(join(dir,'data'),{recursive:true})
   const {index,meta,links,directory,shards}=compile({registry:await parse(join(site,'registry.json')),receipts:await parse(receiptsPath||join(site,'receipts.json')),
     ledger:await parse(join(site,'credit/v1.json')),world:await parse(join(site,'credit/world.json')),
+    badgeSeed:await parse(join(site,'social/observations/2026-12-29.json')),
+    graph:await parse(join(site,'contribution-graph/pilot.json')),
+    projection:await parse(join(site,'contribution-events/sample-projection.json')),
+    activity:await parse(join(site,'recon/activity-metrics-pilot.json')),
     badges:await parse(join(site,'badges/evidence.json')),reuse:await parse(join(site,'reuse/pilot.json')),
     inventory:await parse(inventoryPath),seed:await parse(source),revision})
   const save=(file,data)=>writeFile(join(dir,file+'.json'),JSON.stringify(data)+'\n')
@@ -165,6 +182,7 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
     files:sv.giga.files,decls:sv.giga.decls,repos:sv.giga.rows.length,papers:sv.giga.papers.length,fileRank:sv.giga.place,
     declRank:sv.giga.declPlace,of:sv.giga.size,inventory:sv.inventory?.projects.length,
     extra:sv.inventory?.projects.filter(p=>!sv.giga.rows.some(r=>lower(r[0])===lower(p.repo))).length,
+    metrics:index.find(r=>r[0]===user),
     external:sv.merges.filter(r=>!r[3]&&!lower(r[1]).startsWith('svyable/')).length,
     primaryRepos:new Set(sv.merges.filter(r=>!r[3]).map(r=>r[1])).size}))
   await Promise.all([save('index',{...meta,index,directory}),save('links',links),save('svyable',sv),

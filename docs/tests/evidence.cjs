@@ -21,15 +21,15 @@ console.log('Coverage partition, retained timestamp, missing vs unavailable, dis
 const expandedCatalog=catalog(fallbackReg,fallbackDiscovery);
 const originalCatalog=catalog(fallbackReg,{libraries:fallbackDiscovery.libraries.slice(0,500)});
 const expandedRows=filterCatalog(expandedCatalog);
-assert.equal(expandedCatalog.size,1054);
-assert.equal(filterCatalog(expandedCatalog,'','','tracked').length,59);
+assert.equal(expandedCatalog.size,1059);
+assert.equal(filterCatalog(expandedCatalog,'','','tracked').length,64);
 assert.equal(filterCatalog(expandedCatalog,'','','discovered').length,995);
 assert.equal(fallback.discoveryOnly,995);
 assert.deepEqual(filterCatalog(expandedCatalog,'','','tracked').map(x=>x.id),
   filterCatalog(originalCatalog,'','','tracked').map(x=>x.id));
 assert.equal(pageRows(expandedRows,0).rows.length,24);
-assert.equal(pageRows(expandedRows,999).pages,44);
-assert.equal(pageRows(expandedRows,999).rows.length,22);
+assert.equal(pageRows(expandedRows,999).pages,45);
+assert.equal(pageRows(expandedRows,999).rows.length,3);
 const tail=fallbackDiscovery.libraries.at(-1);
 const tailResult=filterCatalog(expandedCatalog,tail.repo,'','discovered');
 assert.equal(tailResult.length,1);
@@ -40,11 +40,11 @@ assert.equal(graphSubset(filterCatalog(expandedCatalog,'','','discovered'),[],''
 // The ingestion/leaderboard input is unchanged: directory expansion cannot
 // add a synthetic merge, user, or ranked discovery-only library.
 const ranked=normalize(fallbackReg,fallbackSummary);
-assert.equal(ranked.libs.size,59);
+assert.equal(ranked.libs.size,64);
 assert(!ranked.libs.has(tailResult[0].id));
 const priorRank=counts(normalize(fallbackReg,fallbackSummary));
 assert.deepEqual(counts(ranked),priorRank);
-console.log('Actual 1,054-entry catalog: 59 tracked, 995 discovery, 44 directory pages, stable tracked order, new source search, bounded graph, unchanged leaderboard input passed.');
+console.log('Actual 1,059-entry catalog: 64 tracked, 995 discovery, 45 directory pages, stable tracked order, new source search, bounded graph, unchanged leaderboard input passed.');
 
 const agda=read('recon/agda-cohort.json');
 assert.equal(agda.sourceRevision,'eb3694e1ae42525011a706de81b18910b103db37');
@@ -52,35 +52,35 @@ assert.equal(agda.libraries.length,22);assert.equal(agda.nonGitHub.length,1);
 assert.equal(agda.libraries.flatMap(l=>l.metadata).length,23);
 assert.equal(agda.libraries.filter(l=>l.metadata.length===2).length,1);
 assert(agda.libraries.every(l=>l.license===null&&l.visibility==='unknown'&&l.githubRepositoryId===null&&l.metadata.every(m=>/^[a-f0-9]{40}$/.test(m.metadataBlob)&&m.source.includes(agda.sourceRevision))));
-const combined=catalog(fallbackReg,fallbackDiscovery,agda);assert.equal(combined.size,1076);
+const combined=catalog(fallbackReg,fallbackDiscovery,agda);assert.equal(combined.size,1081);
 assert.equal(filterCatalog(combined,'','Agda ecosystem','discovered').length,22);
 assert.equal(coverageFunnel(combined,normalize(fallbackReg,fallbackSummary).coverage).discoveryOnly,1017);
-assert.equal(filterCatalog(combined,'','', 'tracked').length,59);
-assert.equal(pageRows(filterCatalog(combined),999).pages,45);
+assert.equal(filterCatalog(combined,'','', 'tracked').length,64);
+assert.equal(pageRows(filterCatalog(combined),999).pages,46);
 const shared=catalog({libraries:[]},{libraries:[{repo:'AGDA/CUBICAL'}]},agda);
 assert.equal(shared.size,22);assert.equal(shared.get('discovery:agda/cubical').discoverySources.length,2);
 assert.equal(shared.get('discovery:agda/cubical').discoverySources[1].label,'Agda package-index');
 assert.equal(catalog({libraries:[]},agda).get('discovery:agda/cubical').sourceLabel,'Agda package-index');
 assert.equal(catalog({libraries:[{repo:'agda/cubical',id:'tracked'}]},agda).size,22);
-console.log('Adjacent Agda source provenance, cross-feed dedup, 1076 directory and 1017 discovery, 59 tracked passed');
+console.log('Adjacent Agda source provenance, cross-feed dedup, 1081 directory and 1017 discovery, 64 tracked passed');
 
 const rocq=read('recon/rocq-cohort.json');assert.equal(rocq.libraries.length,50);assert.equal(rocq.sourceRevision,'39ff49be3a18fbb4e1b482004f793b3d7c026a0d');assert.equal(rocq.selection.versionMetadataVerified,3739);assert.equal(rocq.selection.eligibleSourceSlugs,177);assert.equal(rocq.libraries.flatMap(l=>l.packages).length,64);assert.equal(rocq.libraries.flatMap(l=>l.metadata).length,231);
 const rocqAllow=/^(?:MIT|BSD-[23]-Clause|ISC|Apache-2\.0|LGPL-[23](?:\.0|\.1)?-(?:only|or-later)|GPL-[23](?:\.0)?-(?:only|or-later)|MPL-2\.0|CC0-1\.0|CECILL-[BC])$/i;
 assert(rocq.libraries.every(l=>l.visibility==='unknown'&&l.githubRepositoryId===null&&l.metadata.every(m=>/^[a-f0-9]{40}$/.test(m.metadataBlob)&&m.path.startsWith('released/packages/')&&m.licenseLabels.length&&m.licenseLabels.every(x=>rocqAllow.test(x)))));
 assert(rocq.selection.explicitRestrictedSourceSlugs.includes('absint/compcert'));assert(!rocq.libraries.some(l=>rocq.selection.explicitRestrictedSourceSlugs.includes(l.repo)||rocq.selection.possibleRenamePairExcluded.includes(l.repo)));
-const triple=catalog(fallbackReg,fallbackDiscovery,agda,rocq);assert.equal(triple.size,1126);assert.equal(filterCatalog(triple,'','Rocq ecosystem','discovered').length,50);assert.equal(coverageFunnel(triple,normalize(fallbackReg,fallbackSummary).coverage).discoveryOnly,1067);assert.equal(filterCatalog(triple,'','','tracked').length,59);assert.equal(pageRows(filterCatalog(triple),999).pages,47);
+const triple=catalog(fallbackReg,fallbackDiscovery,agda,rocq);assert.equal(triple.size,1131);assert.equal(filterCatalog(triple,'','Rocq ecosystem','discovered').length,50);assert.equal(coverageFunnel(triple,normalize(fallbackReg,fallbackSummary).coverage).discoveryOnly,1067);assert.equal(filterCatalog(triple,'','','tracked').length,64);assert.equal(pageRows(filterCatalog(triple),999).pages,48);
 assert.equal(catalog({libraries:[]},agda,rocq,{...rocq,libraries:[rocq.libraries[0]]}).size,72);
-console.log('Rocq exact metadata controls, 1126 combined directory / 1067 discovery / 59 tracked, 3-feed identity and license boundary passed');
+console.log('Rocq exact metadata controls, 1131 combined directory / 1067 discovery / 64 tracked, 3-feed identity and license boundary passed');
 
 // Execute the standalone version/provenance validator through the existing cheap Node gate.
 require("node:test").test("version observatory snapshots and reproducible static page", async () => { await import("../versions/validate.mjs"); });
 
 const {applyIdentityOverlay,numericRepositoryId,repoLink}=require('../galaxy.js');const overlay=read('recon/identity-observations.json');assert.equal(overlay.observations.length,50);assert.equal(new Set(overlay.observations.map(o=>o.githubRepositoryId)).size,50);assert(overlay.observations.every(o=>o.visibility==='public'));assert.equal(overlay.observations.filter(o=>o.archived===true).length,3);assert.equal(overlay.observations.filter(o=>o.requested!==o.canonical.toLowerCase()).length,27);assert(overlay.observations.slice(0,25).every(o=>o.archived===false&&!o.observedBetweenUTC));assert(overlay.observations.slice(25).every(o=>o.githubLicenseMetadata===null&&o.fork===null&&o.githubNodeId===null));
-const observed=applyIdentityOverlay(triple,overlay,fallbackDiscovery.extension.trackedIdentities);assert.equal(observed.size,1126);assert.equal(filterCatalog(observed,'','','tracked').length,59);
+const observed=applyIdentityOverlay(triple,overlay,fallbackDiscovery.extension.trackedIdentities);assert.equal(observed.size,1131);assert.equal(filterCatalog(observed,'','','tracked').length,64);
 for(const [old,canonical] of [['certichain/ceramist','verse-lab/ceramist'],['clarus/coq-hello-world','coq-io/hello-world'],['clarus/coq-opam-website','coq-io/opam-website']]){const l=observed.get('discovery:'+old);assert.equal(l.repo,old);assert.equal(repoLink(l),canonical);assert.equal(filterCatalog(observed,canonical).length,1);assert.equal(l.identityObservation.indexMetadataSource,l.discoverySources[0].source);}
 assert.equal(observed.get('discovery:certichain/ceramist').identityObservation.githubLicenseMetadata.spdx_id,'GPL-3.0');assert.equal(observed.get('discovery:certikos/coqrel').identityObservation.githubLicenseMetadata.spdx_id,'NOASSERTION');assert.equal(observed.get('discovery:bollu/scev-coq').identityObservation.githubLicenseMetadata,null);assert.equal(repoLink(observed.get('discovery:coq-community/graph-theory')),'rocq-community/graph-theory');assert.equal(observed.get('discovery:clarus/io-evaluate').identityObservation.archived,true);assert.deepEqual(observed.get('discovery:certichain/ceramist').identityObservation.observedBetweenUTC,overlay.observedBetweenUTC);assert.deepEqual(observed.get('discovery:clarus/io-evaluate').identityObservation.observedBetweenUTC,overlay.observations[27].observedBetweenUTC);assert.notDeepEqual(observed.get('discovery:clarus/io-evaluate').identityObservation.observedBetweenUTC,overlay.observedBetweenUTC);
 const synthetic=catalog({libraries:[{id:'main',repo:'known/main',githubRepositoryId:42}]},{libraries:[{repo:'old/alias',registrySource:'https://example.org/pin'},{repo:'unknown/other'},{repo:'unknown/twin'}]});const e={schemaVersion:1,observations:[{requested:'old/alias',canonical:'known/main',githubRepositoryId:'42',visibility:'public',sourceURL:'https://api.github.com/repos/known/main',indexMetadataSource:'https://example.org/pin'}]};const collapsed=applyIdentityOverlay(synthetic,e);assert.equal(collapsed.size,3);assert.equal(collapsed.get('main').identityAliases[0].repo,'old/alias');assert.equal(collapsed.get('main').repo,'known/main');assert.equal(applyIdentityOverlay(synthetic,{schemaVersion:1,observations:[{...e.observations[0],indexMetadataSource:'https://example.org/stale'}]}).size,4);assert.equal(applyIdentityOverlay(synthetic,{}).size,4);assert.equal(numericRepositoryId({sourceId:'R_kgDON_C_FQ'}),null);assert.equal(numericRepositoryId({sourceId:'MDEwOlJlcG9zaXRvcnk5Mzg1MjQ0Mzc='}),null);assert.equal(numericRepositoryId({githubRepositoryId:'0'}),null);assert.equal(numericRepositoryId({githubRepositoryId:'042'}),null);assert.equal(numericRepositoryId({githubRepositoryId:42}),'42');
-console.log('50 identity observations, 27 canonical changes, 3 archived, unknown and stale evidence, stable numeric collision and unchanged 1126 directory / 59 tracked passed');
+console.log('50 identity observations, 27 canonical changes, 3 archived, unknown and stale evidence, stable numeric collision and unchanged 1131 directory / 64 tracked passed');
 
 const opaqueCollision=catalog({libraries:[{id:'known',repo:'known/repo',githubRepositoryId:'938524437'}]},{libraries:[{repo:'opaque/new',sourceId:'R_kgDON_C_FQ'}]});assert.equal(applyIdentityOverlay(opaqueCollision,{}).size,2);
 const sameOpaque=catalog({libraries:[]},{libraries:[{repo:'opaque/first',sourceId:'same-opaque-node'},{repo:'opaque/second',sourceId:'same-opaque-node'}]});assert.equal(applyIdentityOverlay(sameOpaque,{}).size,1);assert.equal(applyIdentityOverlay(sameOpaque,{}).get('discovery:opaque/first').identityAliases[0].repo,'opaque/second');
