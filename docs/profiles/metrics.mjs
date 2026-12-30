@@ -2,6 +2,8 @@
 // The first six columns retain the v1 compact directory contract.
 export const measures = {
   primary: [2, 'Primary PRs', 'All confirmed merges in tracked primary repositories.'],
+  defaults: [13, 'Default branch', 'Primary PRs targeting each registered default branch. Historical branch changes may be unknown.'],
+  shared: [14, 'Multi-author projects', 'Primary PRs in repositories with at least two observed primary PR authors. This does not establish review.'],
   repos: [6, 'Primary repositories', 'Distinct primary repositories with a merged PR.'],
   month: [8, 'Primary PRs · 30 days', 'Primary merges in the last 30 UTC dates including the snapshot date.'],
   quarter: [9, 'Primary PRs · 90 days', 'Primary merges in the last 90 UTC dates including the snapshot date.'],
@@ -33,7 +35,7 @@ export function directoryRow(a,at){
     if(outsideNamespace(a.login,repo))outside++
   }
   const commits=a.world.reduce((sum,r)=>sum+r[2],0)
-  return [a.id,a.login,a.main,a.fork,a.world.length,a.credit,repos.size,days.size,month,quarter,outside,commits,a.contributions.length]
+  return [a.id,a.login,a.main,a.fork,a.world.length,a.credit,repos.size,days.size,month,quarter,outside,commits,a.contributions.length,a.bases?.primary.default||0,a.shared||0]
 }
 // Compute the full cohort before applying link or display filters.
 export function standings(rows,col){

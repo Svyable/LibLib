@@ -2,6 +2,11 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 
+import {readFileSync} from 'node:fs';
+const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
+const tracked=read('registry.json').libraries.map(l=>l.repo.toLowerCase());
+const sources=read('search/projects.json').map(r=>r[0].toLowerCase());
+const projectCount=new Set([...sources,...tracked]).size.toLocaleString('en-US');
 const browser=await chromium.launch();
 const root=process.env.FINDER_TEST_URL||'http://127.0.0.1:4173/';
 try {
@@ -59,7 +64,7 @@ try {
     assert.match(await first.textContent(),/^TauCeti\./);
     await fits();
     await get('#tabs a[data-tab=projects]').click();
-    await ready('7,453 projects');
+    await ready(projectCount+' projects');
     assert.equal(await first.textContent(),'Mathlib');
     await get('#rows .star').first().click();
     await get('#only').selectOption('saved');
@@ -94,7 +99,7 @@ try {
       await ready('Index unavailable');
       assert.equal(await first.count(),0);
       await get('#tabs a[data-tab=projects]').click();
-      await ready('7,453 projects');
+      await ready(projectCount+' projects');
     }
     assert.deepEqual(errors,[]);
     console.log(width,'Lean Search keyboard, shortcuts, pinned sources, filters, saved projects and history OK');

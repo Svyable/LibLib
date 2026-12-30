@@ -6,9 +6,11 @@ import {gunzipSync} from 'node:zlib';
 import {major,score,orderRepos,fold} from '../docs/search/order.mjs';
 import {directory,selectProjects,sourceUrl} from '../docs/search/catalog.mjs';
 import {search} from '../docs/search/search.mjs';
+import {pickerTargets} from './lean-search-breadth.mjs';
 const read=name=>JSON.parse(readFileSync('docs/'+name+'.json'));
 const index=read('search/projects');
-const projects=directory(index,read('registry'));
+const registry=read('registry');
+const projects=directory(index,registry);
 const modules=read('search/catalog').modules, decls=read('search/declarations').projects;
 const load=p=>JSON.parse(gunzipSync(readFileSync('docs/search/'+p.file)));
 const first=opts=>selectProjects(projects,opts)[0].repo;
@@ -35,9 +37,14 @@ test('default order, exact matches and aliases agree across selectors',()=>{
 });
 test('catalog membership, raw size and saved filters are independent of ranking',()=>{
   assert.equal(index.length,7440);
-  assert.equal(projects.length,7453);
+  const keys=registry.libraries.map(l=>l.repo.toLowerCase());
+  const union=new Set([...index.map(r=>r[0].toLowerCase()),...keys]);
+  assert.equal(new Set(keys).size,keys.length);
+  assert.equal(projects.length,union.size);
+  assert.deepEqual(new Set(projects.map(p=>p.id)),union);
   const tracked=selectProjects(projects,{only:'tracked'});
-  assert.equal(tracked.length,64);
+  assert.equal(tracked.length,keys.length);
+  assert.deepEqual(new Set(tracked.map(p=>p.id)),new Set(keys));
   assert.deepEqual(modules.filter(m=>!tracked.some(p=>p.repo===m.repo)),[]);
   for(const p of tracked.filter(p=>p.tracked.identitySource)){
     assert.match(p.tracked.head,/^[a-f0-9]{40}$/);
@@ -52,6 +59,12 @@ test('catalog membership, raw size and saved filters are independent of ranking'
   assert.equal(first({only:'saved',saved:new Set(['svyable/500'])}),'Svyable/500');
   assert.equal(selectProjects(projects,{only:'saved'}).length,0);
   assert.throws(()=>directory([...index,index[0]],read('registry')),/Repeated/);
+});
+test('overlapping lock and registry projects appear once with the tracked spelling',()=>{
+  const feed=(...repos)=>({libraries:repos.map(repo=>({repo}))});
+  assert.deepEqual(pickerTargets(feed('Alice/P','Bob/Q'),feed('alice/p','Alice/R')),['Alice/P','Bob/Q','Alice/R']);
+  const targets=pickerTargets(registry,read('locks/discovery'));
+  assert.deepEqual(read('search/breadth').libraries.map(r=>r.repo),targets);
 });
 test('links respect source host, pin and path boundaries',()=>{
   assert.equal(sourceUrl('gitlab.com:org/project','a'.repeat(40)),'https://gitlab.com/org/project/-/tree/'+'a'.repeat(40));

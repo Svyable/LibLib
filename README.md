@@ -1,12 +1,16 @@
 # LibLib
 
+[Lean coverage and raw files](https://svyable.github.io/LibLib/census/) · [Outside-namespace activity](https://svyable.github.io/LibLib/profiles/?directory=1&sort=outside) · [Repository expansion](docs/census/registry.md)
+
+The tracked sample now includes 120 repositories. The Galaxy has 1,731 entries including 1,611 discovery-only projects. The [source explorer](docs/census/) uses a broader inventory, including the full pinned Reservoir package list, direct dependency leads, GitHub language search, and GigaLean file examples. These lists overlap. PR ranks only describe confirmed events in tracked repositories and cannot establish a worldwide position.
+
 [Scientific frontier](https://svyable.github.io/LibLib/frontier/) · [Inspect source changes](https://svyable.github.io/LibLib/frontier/?delta=edits#browse) · [Coverage and reproducibility](docs/frontier/README.md)
 
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
 
 [Lean Search](https://svyable.github.io/LibLib/search/) · [Mathlib modules](https://svyable.github.io/LibLib/search/?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach) · [Physlib declarations](https://svyable.github.io/LibLib/search/?tab=declarations&repo=leanprover-community%2Fphyslib&q=euler_lagrange_varGradient) · [MEL](https://svyable.github.io/LibLib/search/?repo=matheconlib%2Fmatheconlib) · [Tau Ceti](https://svyable.github.io/LibLib/search/?repo=TauCetiProject%2FTauCeti) · [Palomar](https://svyable.github.io/LibLib/search/?tab=palomar)
 
-Search 7,440 indexed Lean 4 projects and 13 additional tracked repositories. Open a result at its recorded source revision, compare dependency pins or save a project on this device. [Coverage and ordering](docs/search/README.md) explain the limits of each search.
+Search 7,440 indexed Lean 4 projects and 14 additional tracked repositories. Open a result at its recorded source revision, compare dependency pins or save a project on this device. [Coverage and ordering](docs/search/README.md) explain the limits of each search.
 
 [Lock Atlas](https://svyable.github.io/LibLib/locks/) · [Reproduce the packing certificates](docs/locks/README.md) · [Lean snapshot](LibLibTest/LockSnapshot.lean)
 
@@ -16,7 +20,7 @@ Among 102 selected Lake manifests, the largest group agreeing on all shared depe
 
 [Compare repository breadth](https://svyable.github.io/LibLib/profiles/?directory=1&sort=repos) · [Recent primary activity](https://svyable.github.io/LibLib/profiles/?directory=1&sort=month) · [Credited works](https://svyable.github.io/LibLib/profiles/?directory=1&sort=work)
 
-As of December 30, 2026, the tracked registry covers all 18 projects in the Lean Search module sample. [Five pinned additions](docs/registry.json) close that gap across chemlib, Langlands-lib, Proof Atlas, Erdős 460 and Erdős 650. Three were previously discovery-only and two are new to the galaxy. The combined directory now has 64 tracked repositories and 1,660 discovery-only listings. Counts in earlier dated snapshots describe those earlier cohorts. The same all-branch, repository-and-PR rule applies to every account. Profiles distinguish default branch, other branch and unknown destinations, and link to review, proof reuse and audit samples.
+At the 64-repository checkpoint on December 30, 2026, the tracked registry covered all 18 projects in the Lean Search module sample. [Five pinned additions](docs/registry.json) close that gap across chemlib, Langlands-lib, Proof Atlas, Erdős 460 and Erdős 650. Three were previously discovery-only and two are new to the galaxy. At that checkpoint the combined directory had 64 tracked repositories and 1,660 discovery-only listings. Counts in earlier dated snapshots describe those earlier cohorts. The same all-branch, repository-and-PR rule applies to every account. Profiles distinguish default branch, other branch and unknown destinations, and link to review, proof reuse and audit samples.
 
 [Explore the contribution index](https://svyable.github.io/LibLib/credit/) · [Method and API](docs/credit/README.md) · [Trace a post into a merged PR](https://svyable.github.io/LibLib/credit/#work/bins)
 

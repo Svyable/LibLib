@@ -13,6 +13,10 @@ try{
  const repoKey=s=>s.toLowerCase().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,'');
  const regKeys=new Set(fallbackReg.libraries.map(l=>repoKey(l.repo)));
  const discovery=new Set([...fallbackDiscovery.libraries,...agda.libraries,...rocq.libraries,...lean.libraries,...continuation.libraries,...registrations.entries.map(e=>({repo:e.source.repository}))].map(l=>repoKey(l.repo||l.full_name||l.repository)).filter(k=>!regKeys.has(k)));
+ const matches=async n=>p.waitForFunction(n=>document.getElementById('filterStatus').textContent.startsWith(n+' matching'),n);
+ const untrackedKind=kind=>continuation.libraries.filter(l=>l.candidateKind===kind&&!regKeys.has(repoKey(l.repo))).length;
+ const palSources=new Set(registrations.entries.map(e=>repoKey(e.source.repository)));
+ const palTracked=[...palSources].filter(k=>regKeys.has(k)).length;
  const states=new Map(fallbackSummary.coverage.map(c=>[c.library,c.status]));
  const f={complete:0,partial:0,unavailable:0,notRecorded:0};for(const l of fallbackReg.libraries){const st=states.get(l.id);f[["complete","partial","unavailable"].includes(st)?st:"notRecorded"]++;}
  // The explicit asset version is its git blob hash prefix. A stale version
@@ -45,14 +49,15 @@ try{
 
  // Discovery source filter is independent of tracked history and source receipts.
  await p.selectOption('#sourceFilter','GigaLean');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('571 matching'));
- await p.locator('#search').fill('cslib-frontier');await p.locator('#cards').getByRole('button',{name:'cslib-frontier',exact:true}).click();
+ const sample=lean.libraries.find(l=>!regKeys.has(repoKey(l.repo))&&!l.githubRepositoryId&&l.sources.some(s=>s.source==='gigalean'));
+ await p.locator('#search').fill(sample.repo);await p.locator('#cards').getByRole('button',{name:sample.repo.split('/')[1],exact:true}).click();
  assert.ok(await p.getByText(/Live repository identity observation unavailable/).first().count());
  assert.ok(await p.getByRole('link',{name:'GigaLean source ↗'}).first().count());
  await p.locator('#search').fill('fictionet-sdk');await p.locator('#cards').getByRole('button',{name:'fictionet-sdk',exact:true}).click();
  assert.ok(await p.getByRole('link',{name:'GigaLean source ↗'}).first().count());assert.ok(await p.getByRole('link',{name:'Reservoir source ↗'}).first().count());
  assert.ok(await p.getByText(/GitHub ID: 1398378063/).first().count());
- await p.locator('#search').fill('');await p.selectOption('#domain','Lean · Unknown Lean source');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('203 matching'));
- await p.selectOption('#domain','Lean · Package or dependency candidate');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('26 matching'));
+ await p.locator('#search').fill('');await p.selectOption('#domain','Lean · Unknown Lean source');await matches(untrackedKind('unknown-lean-source'));
+ await p.selectOption('#domain','Lean · Package or dependency candidate');await matches(untrackedKind('package-or-dependency-candidate'));
  await p.selectOption('#domain','');await p.selectOption('#sourceFilter','Direct source');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('1 matching'));
  await p.locator('#cards').getByRole('button',{name:'sets-of-uniqueness',exact:true}).click();
  assert.ok(await p.getByText(/72 Lean files in the non-truncated source tree \(including 32 BorelDet port files\)/).first().count());
@@ -62,10 +67,10 @@ try{
  assert.ok(await p.getByText(/build and proof audits not assessed/).first().count());
  await p.locator('#search').fill('');await p.selectOption('#sourceFilter','Mathlib downstream');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('2 matching'));
  await p.selectOption('#sourceFilter','Palomar');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('25 matching'));
- await p.selectOption('#catalogStatus','discovered');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('21 matching'));
+ await p.selectOption('#catalogStatus','discovered');await matches(palSources.size-palTracked);
  await p.locator('#search').fill('svyable/erdos-514-ii-palomar');await p.locator('#cards').getByRole('button',{name:'erdos-514-ii-palomar',exact:true}).click();
  assert.ok(await p.getByText(/Only public repository ID observed/).first().count());
- await p.locator('#search').fill('');await p.selectOption('#catalogStatus','tracked');await p.waitForFunction(()=>document.getElementById('filterStatus').textContent.startsWith('4 matching'));
+ await p.locator('#search').fill('');await p.selectOption('#catalogStatus','tracked');await matches(palTracked);
  await p.locator('#search').fill('svyable/500');await p.locator('#cards').getByRole('button',{name:'Proof Atlas (500)',exact:true}).click();
  assert.ok(await p.getByText(/3 distinct registered result ID\(s\) · 3 exact observed version/).first().count());
  assert.equal(await p.getByRole('link',{name:/Original source .* ↗/}).count(),3);
@@ -89,7 +94,7 @@ try{
   await rp.getByRole('link',{name:'Registrations',exact:true}).click();await rp.waitForURL(base+'/registrations/');
   await count(rp,'visible','25 of 25 observed source projects');
   assert.match(await rp.locator('#coverage').textContent(),/34unique registered IDs observed.*34exact version records observed.*25original source repositories/s);
-  assert.match(await rp.locator('#coverage').textContent(),/4currently tracked for PR history/);
+  assert.equal(await rp.locator('#coverage .metric').filter({hasText:'currently tracked for PR history'}).locator('strong').textContent(),String(palTracked));
   await rp.locator('#search').fill('svyable/500');
   assert.equal(await rp.getByRole('link',{name:'PR history →',exact:true}).getAttribute('href'),'../?library=proof-atlas#leaderboards');
   await rp.locator('#search').fill('PALOMAR-2026-12-25-000244');await count(rp,'visible','1 of 25 observed source projects');
@@ -97,7 +102,7 @@ try{
   assert.equal(await rp.getByRole('link',{name:'Exact source 51f09fd8',exact:true}).getAttribute('href'),'https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity/commit/51f09fd8df783bfd1afd2a43a8fe0cf8db8535eb');
   assert.ok(await rp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await rp.close();
  }
- console.log('LIBLIB_SOURCE_FEEDS_PASS 1724 entries, separate filters and provenance, 34 exact registered results, desktop/mobile entrypoint and failure controls');
+ console.log('LIBLIB_SOURCE_FEEDS_PASS',regKeys.size+discovery.size,'entries, separate filters and provenance, 34 exact registered results, desktop/mobile entrypoint and failure controls');
  // A compact snapshot generated by the same ingest collector/summarizer, using synthetic API pages.
  const observedAt='2026-12-29T02:00:00Z', priorAt='2026-12-28T01:00:00Z';
  const reg={schemaVersion:1,libraries:['a','b','c','d'].map(x=>({id:x,name:x.toUpperCase(),repo:'test/'+x,branch:'main',domain:'Fixture',links:[]}))};

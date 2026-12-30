@@ -132,7 +132,7 @@ function directory(d){
     if(q)query.set('q',search.value)
     if(focus)query.set('focus',focus)
     history.replaceState(null,'','?'+query)
-    const columns=[...new Set([...(rank?[sort]:[]),'primary','repos','month','fork','work','world'])].slice(0,5)
+    const columns=[...new Set([...(rank?[sort]:[]),'primary','outside','shared','repos','month','fork'])].slice(0,5)
     const index=focus&&!giga?filtered.findIndex(r=>r[0]===focus):-1
     paginate(host,filtered,rows=>{
       if(giga)return table(['GigaLean','LibLib','Formal files','Declarations','Repos','Papers'],rows.map(([h,kind,f,c,r,p,id])=>[
@@ -159,6 +159,7 @@ function directory(d){
   search.oninput=()=>{focus=0;update()}
   main.replaceChildren(box('hero',box('',node('span','LibLib / Public directory','eyebrow'),node('h1','Contributors')),link('View Svyable →','?id='+hero,'action primary')),
     box('sheet',box('metrics',metric('GitHub accounts',d.accounts,'Across LibLib'),metric('Linked profiles',d.matched,'GigaLean matches'),metric('GigaLean profiles',d.directory.length,'Researchers and groups'),metric('Primary PR authors',d.primary,'Observed in tracked libraries'))),
+    box('focus',link('Inspect coverage and raw Lean files →','../census/'),node('span','Only tracked merges contribute to PR ranks.')),
     control(['LibLib','Linked','GigaLean'],view,v=>{focus=0;sort=null;reset(v)},'tabs'),tools,intro,host)
   reset(view)
 }
@@ -179,7 +180,7 @@ function profileHighlights(a){
 function summary(a,d,row){
   const g=a.giga,stats=box('sheet')
   const activity=a.main||a.fork
-  const top=activity?['primary','repos','month','days']:['world','commits','work','credit']
+  const top=activity?['primary','outside','shared','repos']:['world','commits','work','credit']
   const tiles=box('metrics')
   for(const key of top){
     const [i,label,description]=measures[key],v=row[i],ranking=standings(d.index,i)
@@ -189,7 +190,7 @@ function summary(a,d,row){
     else tile.append(node('small','No record'))
     tiles.append(tile)
   }
-  stats.append(line(node('span',activity?'LibLib / Primary activity':'LibLib / Sampled activity','eyebrow'),
+  stats.append(line(node('span',activity?'Tracked primary merges':'LibLib / Sampled activity','eyebrow'),
     link('Compare all ranks →','?id='+a.id+'&tab=compare#content')),tiles)
   if(activity){
     const sub=box('breakdown')
@@ -197,13 +198,17 @@ function summary(a,d,row){
       const p=a.bases.primary
       sub.append(node('span',fmt(p.default)+' default branch · '+fmt(p.other)+' other'+(p.unknown?' · '+fmt(p.unknown)+' unknown':'')))
     }
-    for(const [n,label] of [[row[10],'outside namespace'],[a.fork,'fork merges']]){
+    for(const [n,label] of [[a.main-row[10],'in own namespace'],[a.fork,'fork merges']]){
       const el=node('span')
       el.append(node('b',fmt(n)), ' '+label)
       sub.append(el)
     }
     sub.append(node('span',date(d.at)+' UTC · '+d.complete+'/'+d.sources+' complete histories'))
-    stats.append(sub)
+    const gaps=(d.histories||[]).reduce((n,r)=>n+r[3],0)
+    const caution=box('info')
+    caution.append(node('strong','Sample ranks only. '),'Outside excludes each account’s own namespace. Multi-author requires two observed PR authors. ',
+      link(fmt(gaps)+' unresolved merge markers · Inspect coverage →','../census/?id='+a.id))
+    stats.append(sub,caution)
   }else stats.append(para('World sample · '+date(d.world)+' · Credit ledger · '+d.release))
   if(g){
     const cohort=g.entity==='org'?'organizations':'researchers'
@@ -468,7 +473,7 @@ async function start(){
   const a=id===hero?await load('svyable.json'):(await load('data/'+id%64+'.json'))[id]
   if(!a||a.id!==id||a.login!==row[1])throw Error('Snapshot mismatch')
   const calculated=directoryRow(a,d.at)
-  if(d.version===2&&(calculated.some((n,i)=>n!==row[i])||a.place!==standings(d.index,2).place(a.main)))throw Error('Inconsistent account metrics')
+  if(d.version===3&&(calculated.some((n,i)=>n!==row[i])||a.place!==standings(d.index,2).place(a.main)))throw Error('Inconsistent account metrics')
   display(a,d,calculated)
   if(['#receipts','#content'].includes(location.hash))$(location.hash.slice(1))?.scrollIntoView()
 }

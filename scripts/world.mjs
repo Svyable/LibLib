@@ -3,7 +3,17 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {canonical,key} from '../docs/credit/ledger.mjs'
 const read=p=>JSON.parse(readFileSync(p,'utf8'))
-const sources=read('docs/credit/sources.json')
+const baseline=read('docs/credit/sources.json')
+export function contributorSources(existing,libraries){
+  const sources=[...existing],seen=new Set(sources.map(([,repo])=>repo.toLowerCase()))
+  for(const {repo,role} of libraries){
+    if(role==='fork'||seen.has(repo.toLowerCase()))continue
+    sources.push(['Lean projects',repo])
+    seen.add(repo.toLowerCase())
+  }
+  return sources
+}
+const sources=contributorSources(baseline,read('docs/registry.json').libraries)
 const pilot=read('docs/credit/v1.json')
 const slug=/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i
 const valid=u=>u?.type==='User'&&Number.isSafeInteger(u.id)&&u.id>0&&/^[a-z0-9-]{1,39}$/i.test(u.login)&&!/(?:^bot-|[-_]bot$|^dependabot$|^github-actions$|^renovate$|^web-flow$|^ghost$)/i.test(u.login)
@@ -122,12 +132,17 @@ async function trace(){
   }
   return {posts:list,pulls,errors,ledgerRelease:pilot.release,evidenceAt:new Date().toISOString()}
 }
-async function collect(){
+export function reusablePrefix(groups,all){
+  return groups.length>0&&groups.length<=all.length&&groups.every((g,i)=>g.repo===all[i][1]&&g.field===all[i][0])
+}
+async function collect(prior){
   if(new Set(sources.map(x=>x[1].toLowerCase())).size!==sources.length)throw Error('duplicate source')
   const groups=sources.map(([field,repo])=>({field,repo,rows:[],pages:0}))
-  const evidence=await trace()
+  const evidence=prior?{posts:prior.posts,pulls:prior.pulls,errors:prior.errors,ledgerRelease:prior.ledgerRelease,evidenceAt:prior.evidenceAt}:await trace()
+  if(prior)groups.splice(0,prior.groups.length,...prior.groups)
+  const pending=groups.slice(prior?.groups.length||0)
   for(let page=1;page<=3;page++){
-    const active=groups.filter(g=>!g.closed&&!g.error)
+    const active=pending.filter(g=>!g.closed&&!g.error&&(page===1||g.field!=='Lean projects'))
     await pool(active,4,async g=>{
       if(!slug.test(g.repo))throw Error('invalid repository')
       try{
@@ -144,7 +159,9 @@ async function collect(){
     })
     console.log('Page',page,totals(groups),'errors',groups.filter(g=>g.error).map(g=>[g.repo,g.error]))
   }
-  return {version:1,at:new Date().toISOString(),revision:process.env.REVISION,groups,...totals(groups),...evidence}
+  const now=new Date().toISOString()
+  for(const g of pending)g.at=now
+  return {version:1,at:prior?.at||now,revision:process.env.REVISION,groups,...totals(groups),...evidence}
 }
 async function main(){
   const [out,mode]=process.argv.slice(2)
@@ -152,15 +169,15 @@ async function main(){
   if(mode==='publish'){
     try{
       const data=await get('https://svyable.github.io/LibLib/credit/world.json')
-      if(data.version===1&&data.groups.length===sources.length&&data.groups.every((g,i)=>g.repo===sources[i][1]&&g.field===sources[i][0])&&
+      if(data.version===1&&reusablePrefix(data.groups,sources)&&
          totals(data.groups).accounts>=10000&&totals(data.groups).fields>=100)previous=data
     }catch{console.log('No usable prior release')}
   }
   const fresh=previous&&!previous.stale&&previous.at.slice(0,10)===new Date().toISOString().slice(0,10)
   // When the credited sources change mid-day, refresh just the references.
   // Preserve the original sample time for the cached account directory.
-  let d=fresh?previous:await collect()
-  if(fresh&&previous.ledgerRelease!==pilot.release)d={...previous,...await trace()}
+  let d=fresh?(previous.groups.length===sources.length?previous:await collect(previous)):await collect()
+  if(fresh&&previous.ledgerRelease!==pilot.release)d={...d,...await trace()}
   console.log('Audit',totals(d.groups),'merged',d.pulls.length,'distinct-author head approvals',d.pulls.filter(p=>p.approval).length,'X posts',d.posts.length,'embed/ID matches',d.posts.filter(p=>p.state.endsWith('matched')).length,'failures',d.errors)
   console.log('X attribution states',Object.fromEntries([...new Set(d.posts.map(p=>p.state))].map(state=>[state,d.posts.filter(p=>p.state===state).length])))
   for(const p of d.posts.filter(p=>pilot.events.some(e=>e.source===p.url)))console.log('Cited post',p.id,p.state)

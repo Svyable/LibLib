@@ -93,7 +93,7 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,badgeS
     if(date>a.date){a.login=name;a.date=date}
     return a
   }
-  const accepted=[]
+  const authors=new Map(),accepted=[]
   summarize(registry,receipts.records,receipts.coverage,receipts.observedAt,accepted)
   for(const r of accepted){
     const l=libs.get(r.library)
@@ -102,6 +102,7 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,badgeS
     if(!uid(number)||r.url!=='https://github.com/'+l.repo+'/pull/'+number)continue
     const a=ensure(r.actorId,r.actor,r.mergedAt)
     if(!a)continue
+    add(authors,l.repo,a.id)
     const fork=l.role==='fork'
     a[fork?'fork':'main']++
     const branch=l.branch||l.defaultBranch
@@ -114,7 +115,7 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,badgeS
   for(const g of world.groups){
     if(!slug.test(g.repo))continue
     for(const [id,name,n] of g.rows){
-      const a=ensure(id,name,world.at)
+      const a=ensure(id,name,g.at||world.at)
       const key=id+'@'+lower(g.repo)
       if(!a||!uid(n)||sampled.has(key))continue
       sampled.add(key)
@@ -150,13 +151,19 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,badgeS
     delete a.date
     if(a.id===user&&inventory?.owner===user)a.inventory=inventory
     a.place=places.get(a)||null
+    a.shared=a.merges.filter(([,repo,,fork])=>!fork&&authors.get(repo).size>=2).length
     a.merges.sort((x,y)=>y[0].localeCompare(x[0]))
     index.push(directoryRow(a,receipts.observedAt))
     shards[a.id%64][a.id]=a
   }
   const statuses=new Map(receipts.coverage.map(c=>[c.library,c.status]))
   const tracking=registry.libraries.map(l=>[l.repo,l.role==='fork'?'fork':'primary',statuses.get(l.id)||'pending'])
-  const meta={version:2,at:receipts.observedAt,world:world.at,worldStale:!!world.stale,release:ledger.release,
+  const evidence=new Map(receipts.coverage.map(c=>[c.library,c]))
+  const histories=registry.libraries.map(l=>{
+    const c=evidence.get(l.id)
+    return [l.repo,c?.recordsCount??null,authors.get(l.repo)?.size||0,c?.unresolvedBors??0]
+  })
+  const meta={version:3,histories,at:receipts.observedAt,world:world.at,worldStale:!!world.stale,release:ledger.release,
     tracking,sources:tracking.length,complete:tracking.filter(r=>r[2]==='complete').length,
     gigaAt:seed.generated_at_utc,revision,matched:Object.keys(links).length,accounts:index.length,primary:active.length}
   return {meta,index,directory,links,shards}
@@ -177,7 +184,7 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
   const save=(file,data)=>writeFile(join(dir,file+'.json'),JSON.stringify(data)+'\n')
   const sv=shards[user%64][user]
   if(!sv||links[user]!=='svyable'||!sv.giga.files||!sv.giga.decls)throw Error('Inspect Svyable identity or GigaLean format change')
-  console.log('Profile directory',JSON.stringify(meta),'GigaLean profiles',directory.length)
+  console.log('Profile directory',JSON.stringify({...meta,histories:undefined,tracking:undefined}),'GigaLean profiles',directory.length)
   console.log('Svyable',JSON.stringify({primary:sv.main,fork:sv.fork,place:sv.place,world:sv.world.length,credit:sv.credit,
     files:sv.giga.files,decls:sv.giga.decls,repos:sv.giga.rows.length,papers:sv.giga.papers.length,fileRank:sv.giga.place,
     declRank:sv.giga.declPlace,of:sv.giga.size,inventory:sv.inventory?.projects.length,
