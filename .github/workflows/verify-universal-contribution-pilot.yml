@@ -1,0 +1,44 @@
+name: Held universal contribution pilot verification
+on:
+  push:
+    branches: [verify/universal-contribution-pilot]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 07cd97882117bf46a4f0f346d89b093f16e82fb2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and independent ledger controls
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 07cd97882117bf46a4f0f346d89b093f16e82fb2
+          test "$(git hash-object docs/contributions/model.mjs)" = f0e263dcbf4fd96060d2bd2490887ac4affd41d8
+          test "$(git hash-object docs/contributions/schema.json)" = 6cbfbce2097c51076bbe5f103868bde8ac7d9b02
+          test "$(git hash-object docs/contributions/illustrative-001.json)" = ef96b1f7b6f29d6884bab5aa02c641d4ac8f48c4
+          test "$(git hash-object docs/contributions/index.html)" = 0e1f3e5914359729064bfcf207cae5ac37166de7
+          test "$(git hash-object docs/contributions/contributions.css)" = ddbfa9f8d58bb185bc30aadcd85f88f544cde19d
+          test "$(git hash-object docs/contributions/view.mjs)" = 9d3f4835febaf1ef31cbd497628ad1a09eafa237
+          test "$(git hash-object docs/contributions/README.md)" = 9ee22c201a5ddf58b41bead893e0775b31d4e264
+          test "$(git hash-object scripts/universal-contributions.test.mjs)" = e4ece9c7cf243d33035a2e0b9658d7ff43479db5
+          test "$(git hash-object docs/tests/contributions-browser.mjs)" = 283e66cd4f119e51217f5750b9cf098fecbe3137
+          node --check docs/contributions/view.mjs
+          node --test scripts/universal-contributions.test.mjs scripts/evidence-lanes.test.mjs scripts/public-badges.test.mjs
+          node docs/tests/evidence.cjs
+      - name: Verify actual narrow and desktop browser controls
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --directory docs > "$RUNNER_TEMP/contributions-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/contributions/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/contributions-browser.mjs
