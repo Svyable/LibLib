@@ -1,3 +1,4 @@
+import LibLibTest.Locks
 import LibLibTest.Batch
 import LibLibTest.Antichain
 import LibLibTest.Policy
@@ -191,3 +192,21 @@ import LibLibTest.ConsumerLock
 #print axioms LibLib.Batch.cost_eq_length
 #print axioms LibLib.Batch.Parity.sharp
 #print axioms LibLib.Batch.Parity.sharp_equal_mass
+#print axioms LibLib.LockModel.symm
+#print axioms LibLib.LockModel.shared_iff
+#print axioms LibLib.LockModel.check_iff
+#print axioms LibLib.LockModel.realize
+#print axioms LibLib.LockModel.edgePins_valid
+#print axioms LibLib.LockFrontier.solve_best
+#print axioms LibLib.LockFrontier.solve_score
+#print axioms LibLib.LockFrontier.solve_all
+#print axioms LibLib.LockPacking.uniform_iff
+#print axioms LibLib.LockPacking.packing_iff
+#print axioms LibLib.LockPacking.cover_iff
+#print axioms LibLib.LockPacking.packing_le_cover
+#print axioms LibLib.LockPacking.sharp
+#print axioms LibLibTest.Locks.maxCohort
+#print axioms LibLibTest.Locks.minEnvironments
+#print axioms LibLibTest.Locks.triangleFree
+#print axioms LibLibTest.Locks.twoFail
+#print axioms LibLibTest.Locks.threeWork
