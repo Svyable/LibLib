@@ -13,6 +13,14 @@ Both views use the same 102 roots and 5,151 unordered pairs. Each conflict requi
 
 [Compare dart-lean and exotic-s4](https://svyable.github.io/LibLib/locks/?a=vlad902%2Fdart-lean&b=kim-em%2Fexotic-s4&view=full#compare). They share a Mathlib revision and disagree on TauCeti. [Compare AgriLib and FormalChem](https://svyable.github.io/LibLib/locks/?a=Svyable%2FAgriLib&b=FormalChem%2FFormalChem&view=full#compare). All nine common keys agree at these source pins.
 
+## Exactly two maximum groups
+
+The full graph admits exactly two maximum vertex sets. Any member of a group of size 22 must have at least 21 nonconflicting partners. Only 23 vertices survive this test. The sole conflict between them is [FormalChem and the Svyable fork](https://svyable.github.io/LibLib/locks/?a=FormalChem%2FFormalChem&b=Svyable%2FFormalChem&view=full#compare). The two manifests request different chemlib revisions. The 21 other projects are present in every maximum group, including AgriLib, the two MathEconLib snapshots and Formal Conjectures.
+
+[LockAlternatives](../../LibLib/LockAlternatives.lean) proves a sufficient test for this pattern. The [application](../../LibLibTest/LockAlternatives.lean) proves that a valid packing has at least 22 entries iff, up to order, it is one of the two specified sets.
+
+The direct projection loses much of the overlap. In its exhibited 27-member group, 213 of the 351 pairs share no source key. In both full maximum groups every member pins Batteries at the same revision.
+
 ## Input boundary
 
 The sample uses LibLib source revision [d8726b2](https://github.com/Svyable/LibLib/tree/d8726b2566643ccabd7f0e6de29ca9b066576898). The [registry projection](tracked.json) has 41 of 59 tracked roots. The [discovery projection](discovery.json) has 61 of 134 selected GigaLean candidates. Selection, original source cohorts, the GitHub repository, commit, root manifest blob ID, observed package fields and exclusions are recorded in those files. Discovery is a purposive sample with a two-per-owner cap. It does not represent all Lean projects. No new registry tracking or score is implied.
@@ -44,6 +52,8 @@ node checks/locks/generate.mjs
 python3 checks/locks/replay.py
 bash checks/verify.sh
 ```
+
+The replay command above assumes the registry and discovery sources still contain the original pins. After a registry refresh, use `git worktree add --detach /tmp/liblib-sources d8726b2566643ccabd7f0e6de29ca9b066576898` and pass `--sources /tmp/liblib-sources/docs` to replay.py. CI uses the recorded revision independently of current registry heads.
 
 The first command enumerates every labelled simple graph on at most five vertices and checks the packing bounds against an exhaustive search. The generator checks both JSON plans and Lean masks byte for byte. Python builds conflicts independently by crossing revision buckets at every key, verifies membership against the two source cohorts and checks both partitions in each plan. The Lean verification script includes warning-fatal elaboration, named axiom audits and separate leanchecker replays.
 

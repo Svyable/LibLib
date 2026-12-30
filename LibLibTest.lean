@@ -1,3 +1,4 @@
+import LibLibTest.LockAlternatives
 import LibLibTest.LockSnapshot
 import LibLibTest.Registry
 
