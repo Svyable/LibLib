@@ -18,6 +18,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule != '47 0 * * *'
     outputs:
+      world_sha: ${{ steps.world.outputs.sha }}
       credit_sha: ${{ steps.pilot.outputs.sha }}
     # Playwright 1.56.1 supports Ubuntu 24.04, not the new ubuntu-latest 26.04.
     runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-24.04' || 'ubuntu-latest' }}
@@ -39,13 +40,37 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
-          node --test scripts/credit.test.mjs
+          node --test scripts/credit.test.mjs scripts/world.test.mjs
+          node --check docs/credit/world.mjs
           node --check docs/credit/app.mjs
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
           python3 scripts/validate-lean-cohort.py
           python3 scripts/validate-lean-source-batch2.py
           node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
+      - name: Detect world index changes
+        id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/names"
+          if grep -Eq '^(docs/credit/|scripts/(world|independent-replay)|docs/tests/world|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Check multidisciplinary intake on exact PR head
+        if: steps.scope.outputs.live == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/world.mjs docs/credit/world.json verify
+      - name: Independently replay FraudLib risk counts
+        if: steps.scope.outputs.live == 'yes'
+        run: |
+          if ! command -v pdftotext; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 scripts/independent-replay.py
       - name: Verify directory coverage in desktop and mobile browser
         if: github.event_name == 'pull_request'
         run: |
@@ -59,6 +84,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
           node docs/tests/credit.mjs
+          if [ -f docs/credit/world.json ]; then node docs/tests/world.mjs; fi
       - name: Verify conserved credit on the checked out revision
         run: |
           set -euo pipefail
@@ -79,6 +105,16 @@ jobs:
           mkdir -p _site
           cp -R docs/. _site/
           rm -rf _site/tests
+      - name: Refresh multidisciplinary index once per UTC date
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.sha }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        id: world
+        run: |
+          node scripts/world.mjs _site/credit/world.json publish
+          echo "sha=$(sha256sum _site/credit/world.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Capture canonical Mathlib commit history (no working tree)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
@@ -132,6 +168,7 @@ jobs:
       - name: Confirm public contribution index and exact ledger bytes
         if: github.event_name == 'push'
         env:
+          WORLD_SHA: ${{ needs.build.outputs.world_sha }}
           LEDGER_SHA: ${{ needs.build.outputs.credit_sha }}
         run: |
           set -euo pipefail
@@ -140,7 +177,11 @@ jobs:
             if curl -fsSL --max-time 15 "$base/v1.json?rev=$GITHUB_SHA" -o ledger.json &&
                echo "$LEDGER_SHA  ledger.json" | sha256sum -c - &&
                curl -fsSL --max-time 15 "$base/?rev=$GITHUB_SHA" -o index.html &&
-               grep -q 'app.mjs' index.html; then exit 0; fi
+               grep -q 'app.mjs' index.html &&
+               curl -fsSL --max-time 15 "$base/world.json?rev=$GITHUB_SHA" -o world.json &&
+               echo "$WORLD_SHA  world.json" | sha256sum -c - &&
+               curl -fsSL --max-time 15 "$base/world.html?rev=$GITHUB_SHA" -o world.html &&
+               grep -q 'world.mjs' world.html; then exit 0; fi
             sleep 8
           done
           exit 1
