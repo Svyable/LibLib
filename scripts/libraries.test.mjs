@@ -64,7 +64,8 @@ test('Lean case aliases merge, and different inventory pins cannot replace intak
   const tracked=query('',null,'tracked')
   assert.equal(tracked.length,data.registry.libraries.length)
   const added=query('',null,'new')
-  assert.equal(added.length,83)
+  assert.equal(added.length,data.registry.libraries.filter(x=>x.intakeProbe||x.contributorProbe||x.gigaIntakeProbe||x.growthProbe).length)
+  assert.equal(query('',null,'latest').length,data.registry.libraries.filter(x=>x.growthProbe).length)
   assert.ok(added.every(x=>x.row.tracked==='primary'&&x.row.files.length===1))
   const first=added[0].row
   const census={rows:[{repo:first.repo.toUpperCase(),track:['primary','partial',5,1,2],

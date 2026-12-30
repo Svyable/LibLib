@@ -30,9 +30,9 @@ export function validateIdentityObservations(data){
 }
 // Reconcile the historical receipt with CURRENT GigaLean seed and observed
 // accounts. Missing/changed or ambiguous live metadata stay unlinked.
-export function addIdentityOnly({data,seed,people,ensure}){
- if(data===undefined)return 0
- const rows=validateIdentityObservations(data)
+export function addIdentityOnly({data,seed,people,ensure,survey,revision}){
+ const rows=data===undefined?[]:validateIdentityObservations(data)
+ const extra=surveyObservations(survey,seed)
  const handles=new Map(),owners=new Map(),accountNames=new Set()
  const add=(map,k,p)=>{if(!map.has(k))map.set(k,new Set());map.get(k).add(p)}
  for(const p of seed.profiles){
@@ -44,7 +44,7 @@ export function addIdentityOnly({data,seed,people,ensure}){
  }
  for(const a of people.values())for(const n of a.names)accountNames.add(lower(n))
  let accepted=0
- for(const r of rows){
+ for(const r of [...rows,...extra]){
   const ns=lower(r.login),ps=handles.get(lower(r.handle))
   if(people.has(r.id)||accountNames.has(ns)||ps?.size!==1||owners.get(ns)?.size!==1)continue
   const p=[...ps][0],refs=(p.connected_accounts||[]).filter(c=>c.provider==='github')
@@ -56,8 +56,47 @@ export function addIdentityOnly({data,seed,people,ensure}){
   if(!a)continue
   accountNames.add(ns)
   a.identityOnly=true
-  a.identityAssociation={scope:data.scope,gigaSource:data.gigaSource,receipt:r}
+  a.identityAssociation=r.pageSHA256
+    ? {scope:'public-repo-owner-association-only',source:'census/github.json',revision,receipt:r}
+    : {scope:data.scope,gigaSource:data.gigaSource,receipt:r}
   accepted++
  }
  return accepted
+}
+
+// The GitHub survey supplies numeric repository and owner IDs independently of
+// the GigaLean export. A match must also survive the normal crosswalk vetoes.
+export function surveyObservations(survey,seed){
+  if(!survey)return []
+  const indexed=new Map(),ownerNames=new Map(),ownerIds=new Map(),duplicates=new Set(),repoIds=new Set()
+  for(const [repoId,repo,id,org,page] of survey.rows){
+    if(!uid(repoId)||!uid(id)||!validSlug(repo))continue
+    const key=lower(repo),owner=key.split('/')[0],stamp=survey.pages[page]
+    if(indexed.has(key))duplicates.add(key)
+    if(repoIds.has(repoId))throw Error('Conflicting GitHub survey repository ID')
+    repoIds.add(repoId)
+    if(ownerNames.has(owner)&&ownerNames.get(owner)!==id)ownerNames.set(owner,null)
+    else ownerNames.set(owner,id)
+    if(ownerIds.has(id)&&ownerIds.get(id)!==owner)ownerIds.set(id,null)
+    else ownerIds.set(id,owner)
+    if(org===false&&stamp&&Number.isFinite(Date.parse(stamp[2]))&&/^[a-f0-9]{64}$/.test(stamp[4]))
+      indexed.set(key,{id,login:repo.split('/')[0],repo,repoId,page,observedAt:stamp[2],pageSHA256:stamp[4]})
+  }
+  const rows=[]
+  for(const p of seed.profiles){
+    if(p.entity_type!=='researcher'||!validHandle(p.handle))continue
+    const refs=(p.connected_accounts||[]).filter(c=>c.provider==='github')
+    if(refs.length!==1)continue
+    const c=refs[0],key=lower(c.external_handle),id=ownerNames.get(key)
+    if(!uid(id)||ownerIds.get(id)!==key||!login.test(key)||avatarID(p.avatar_url)!==id||
+       !same(urlLogin(c.external_url),key)||!exact(c.external_id,id,key))continue
+    for(const a of p.attributions){
+      if(a.role!=='repo_owner'||!validSlug(a.repo))continue
+      const slug=lower(a.repo),entry=indexed.get(slug)
+      if(!entry||duplicates.has(slug)||entry.id!==id||lower(entry.login)!==key)continue
+      rows.push({...entry,gigaRepo:a.repo,handle:p.handle})
+      break
+    }
+  }
+  return rows
 }

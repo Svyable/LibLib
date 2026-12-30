@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: 0BSD
-import {sourceUrl} from '../search/catalog.mjs'
+import {sourceUrl, sourceProbe} from '../search/catalog.mjs'
 import {fold, words} from '../search/order.mjs'
 
 export const systems = ['Lean','Isabelle','Rocq','Agda','Mizar','HOL Light','HOL4','Metamath','ACL2']
@@ -57,10 +57,12 @@ export function build(data) {
     if (sha(lib.head)) {
       r.links.push(['Registry tree',sourceUrl(lib.repo,lib.head)])
       r.head??=lib.head
-      if (lib.intakeProbe) {
+      const probe=sourceProbe(lib)
+      if (probe) {
         r.added=true
         r.fileHead=lib.head
-        r.files=[lib.intakeProbe.leanPath]
+        r.files=[probe.leanPath]
+        r.cohort=lib.growthProbe?'latest':'earlier'
       }
     }
   }
@@ -149,7 +151,7 @@ export function fileUrl(r,path) {
 
 const filters={
   all:()=>true, source:r=>r.files.length>0, packages:r=>r.packages.length>0,
-  new:r=>r.added, tracked:r=>r.tracked, archive:r=>!r.repo&&!r.packages.length
+  new:r=>r.added, latest:r=>r.cohort==='latest', tracked:r=>r.tracked, archive:r=>!r.repo&&!r.packages.length
 }
 export function search(rows,{q='',system='',view='all'}={}) {
   const query=fold(q), terms=query?query.split(' '):[]

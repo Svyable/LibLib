@@ -12838,6 +12838,4077 @@
       "blob": "2326b970c35cb211d359002134f0234ee3c97aad"
     },
     {
+      "repo": "AeneasVerif/kraken",
+      "status": "observed",
+      "head": "0ed346cb96b11324208bfecc55392edd8e5a25c7",
+      "files": 212,
+      "domains": {
+        "formalized-papers-general": 199,
+        "computer-science-verification": 11,
+        "algebra": 1,
+        "hardware-circuits-zk": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "bugfinders",
+          "files": 116
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Kraken",
+          "files": 77
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Kraken",
+          "files": 11
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 6
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "bugfinders",
+          "files": 1
+        },
+        {
+          "domain": "algebra",
+          "name": "bugfinders",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/AeneasVerif__kraken.md",
+      "blob": "784841a241d177c561a7029d5220853b6bd7c30f"
+    },
+    {
+      "repo": "argumentcomputer/ix",
+      "status": "observed",
+      "head": "c160d10a6ef6959f48dbc7e68c3a400a0b361207",
+      "files": 8066,
+      "domains": {
+        "computer-science-verification": 6178,
+        "tensors-ml-gpu": 996,
+        "hardware-circuits-zk": 552,
+        "formalized-papers-general": 91,
+        "combinatorics": 80,
+        "algebra": 65,
+        "number-theory": 42,
+        "logic-foundations": 25,
+        "information-game-theory": 14,
+        "measure-dynamics": 10,
+        "category-theory": 3,
+        "linear-representation": 3,
+        "optimization-numerical": 3,
+        "algebraic-geometry": 2,
+        "geometry-topology": 2
+      },
+      "subareas": [
+        {
+          "domain": "computer-science-verification",
+          "name": "IxCC",
+          "files": 2918
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "IxCK",
+          "files": 744
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "IxCCAiur",
+          "files": 728
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Ix",
+          "files": 668
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "IxVM_A_Refinement",
+          "files": 651
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Aiur",
+          "files": 422
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Benchmarks",
+          "files": 191
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Tests",
+          "files": 188
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Ix",
+          "files": 187
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "IxCK",
+          "files": 172
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Aiur",
+          "files": 135
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "IxCCAiur",
+          "files": 98
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "IxSharingVerify",
+          "files": 83
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "IxVM_A",
+          "files": 79
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "MultiStark",
+          "files": 76
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Tests",
+          "files": 76
+        },
+        {
+          "domain": "combinatorics",
+          "name": "Aiur",
+          "files": 66
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "IxVM_A",
+          "files": 59
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Scripts",
+          "files": 57
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Aiur",
+          "files": 54
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/argumentcomputer__ix.md",
+      "blob": "cb98c38dd34835c5e42e8586e282a40635c0cc76"
+    },
+    {
+      "repo": "argumentcomputer/yatima",
+      "status": "observed",
+      "head": "d9f20f51bca748878b8561661fe8bc19a7dba609",
+      "files": 106,
+      "domains": {
+        "tensors-ml-gpu": 84,
+        "tactics-meta-infrastructure": 8,
+        "algebra": 7,
+        "computer-science-verification": 6,
+        "information-game-theory": 1
+      },
+      "subareas": [
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Yatima",
+          "files": 49
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Fixtures",
+          "files": 23
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Tests",
+          "files": 7
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Fixtures",
+          "files": 6
+        },
+        {
+          "domain": "algebra",
+          "name": "Fixtures",
+          "files": 4
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Root",
+          "files": 3
+        },
+        {
+          "domain": "algebra",
+          "name": "Tests",
+          "files": 3
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Yatima",
+          "files": 3
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Fixtures",
+          "files": 2
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "TestsUtils",
+          "files": 2
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Yatima",
+          "files": 2
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "Fixtures",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Tests",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:nightly-2023-01-10",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/argumentcomputer__yatima.md",
+      "blob": "aa90762c29e50bf941e534735805267caf794451"
+    },
+    {
+      "repo": "cmu-l3/llmlean",
+      "status": "observed",
+      "head": "dd16b8c85eff4bb59f89741fb2d25893614f67ed",
+      "files": 66,
+      "domains": {
+        "formalized-papers-general": 54,
+        "optimization-numerical": 12
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "benchmarks",
+          "files": 21
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LLMlean",
+          "files": 11
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "LLMlean",
+          "files": 10
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Tests",
+          "files": 7
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LLMleanDemo",
+          "files": 6
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LLMleanTest",
+          "files": 5
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "Tests",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "optimizer",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/cmu-l3__llmlean.md",
+      "blob": "042fbb76440cebb5cc0029af48e5cb786e975000"
+    },
+    {
+      "repo": "ethereum/EthLib",
+      "status": "observed",
+      "head": "183f32821e84e321f7cc02dae4c515377631ce2d",
+      "files": 2819,
+      "domains": {
+        "computer-science-verification": 1480,
+        "hardware-circuits-zk": 1235,
+        "logic-foundations": 61,
+        "probability-statistics": 24,
+        "algebra": 10,
+        "measure-dynamics": 3,
+        "number-theory": 3,
+        "combinatorics": 1,
+        "optimization-numerical": 1,
+        "tensors-ml-gpu": 1
+      },
+      "subareas": [
+        {
+          "domain": "computer-science-verification",
+          "name": "EthLib",
+          "files": 1480
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "EthLib",
+          "files": 1190
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "EthLib",
+          "files": 61
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "scripts",
+          "files": 41
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "EthLib",
+          "files": 24
+        },
+        {
+          "domain": "algebra",
+          "name": "EthLib",
+          "files": 7
+        },
+        {
+          "domain": "number-theory",
+          "name": "EthLib",
+          "files": 3
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "EthLib",
+          "files": 3
+        },
+        {
+          "domain": "algebra",
+          "name": "scripts",
+          "files": 3
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "combinatorics",
+          "name": "EthLib",
+          "files": 1
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "EthLib",
+          "files": 1
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "site",
+          "files": 1
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "tests",
+          "files": 1
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "tests",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/ethereum__EthLib.md",
+      "blob": "c9d421a0a58b439ad41dae961b5e5256a1e85234"
+    },
+    {
+      "repo": "frenzymath/jixia",
+      "status": "observed",
+      "head": "3a950848e9b89b7be25803f936c6e68edf778851",
+      "files": 14,
+      "domains": {
+        "formalized-papers-general": 12,
+        "algebra": 1,
+        "tactics-meta-infrastructure": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Analyzer",
+          "files": 10
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "algebra",
+          "name": "Analyzer",
+          "files": 1
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Analyzer",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.29.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/frenzymath__jixia.md",
+      "blob": "e1b2b6622a4b270647c5017cd4113ec80d48dde9"
+    },
+    {
+      "repo": "input-output-hk/Lean-blaster",
+      "status": "observed",
+      "head": "8489522341370777556c6e8e1e27355c96332c34",
+      "files": 261,
+      "domains": {
+        "optimization-numerical": 146,
+        "computer-science-verification": 113,
+        "tactics-meta-infrastructure": 2
+      },
+      "subareas": [
+        {
+          "domain": "optimization-numerical",
+          "name": "Tests",
+          "files": 99
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Tests",
+          "files": 89
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "Blaster",
+          "files": 47
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Blaster",
+          "files": 20
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Root",
+          "files": 4
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Blaster",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.24.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/input-output-hk__Lean-blaster.md",
+      "blob": "1975e3f709947feb741dc9563f9fd924d097725f"
+    },
+    {
+      "repo": "merely-true/merely-true",
+      "status": "observed",
+      "head": "f4ff319d4622f410e001ebab016c4e7d23f9cd97",
+      "files": 42,
+      "domains": {
+        "formalized-papers-general": 40,
+        "probability-statistics": 1,
+        "tensors-ml-gpu": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "MerelyTrue",
+          "files": 39
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "MerelyTrue",
+          "files": 1
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "MerelyTrue",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.29.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/merely-true__merely-true.md",
+      "blob": "3876ecb46de23cbceb613f84dfb035f875d010bc"
+    },
+    {
+      "repo": "NethermindEth/EVMYulLean",
+      "status": "observed",
+      "head": "047f63070309f436b66c61e276ab3b6d1169265a",
+      "files": 66,
+      "domains": {
+        "hardware-circuits-zk": 63,
+        "computer-science-verification": 2,
+        "tactics-meta-infrastructure": 1
+      },
+      "subareas": [
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "EvmYul",
+          "files": 56
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Conform",
+          "files": 5
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Conform",
+          "files": 1
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "EvmYul",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.22.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/NethermindEth__EVMYulLean.md",
+      "blob": "c8b5489f7d3110a904313ddb8716e9688249c51a"
+    },
+    {
+      "repo": "opencompl/sail-riscv-lean",
+      "status": "observed",
+      "head": "51c635c460125ac87955d061fcd902ce03b8011f",
+      "files": 161,
+      "domains": {
+        "hardware-circuits-zk": 158,
+        "computer-science-verification": 1,
+        "measure-dynamics": 1,
+        "number-theory": 1
+      },
+      "subareas": [
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "LeanRV64D",
+          "files": 157
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "number-theory",
+          "name": "LeanRV64D",
+          "files": 1
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "LeanRV64D",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "LeanRV64D",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.29.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/opencompl__sail-riscv-lean.md",
+      "blob": "1c871ed819aa69a4d4e5bc59d4f2a112335c461f"
+    },
+    {
+      "repo": "PatrickMassot/verbose-lean4",
+      "status": "observed",
+      "head": "ea52f4bf6c60d986cb3fa2a5b7d7a8429b886eed",
+      "files": 55,
+      "domains": {
+        "tactics-meta-infrastructure": 55
+      },
+      "subareas": [
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Verbose",
+          "files": 54
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.31.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/PatrickMassot__verbose-lean4.md",
+      "blob": "3e4f06812502157fb8ebe45466f52a215a28c1f8"
+    },
+    {
+      "repo": "rems-project/lean-sail",
+      "status": "observed",
+      "head": "e4745c82fe329f162700020dcd31da6b342473b9",
+      "files": 11,
+      "domains": {
+        "formalized-papers-general": 11
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Sail",
+          "files": 8
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "SailTest",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/rems-project__lean-sail.md",
+      "blob": "0dfbe6deb901c275e10b586c95596ceaebc163f8"
+    },
+    {
+      "repo": "siddhartha-gadgil/LeanAide",
+      "status": "observed",
+      "head": "856babc4344587e3d1b5ebb4eee04a75d67086db",
+      "files": 313,
+      "domains": {
+        "formalized-papers-general": 304,
+        "tensors-ml-gpu": 5,
+        "category-theory": 4
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "LeanAideCore",
+          "files": 56
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 53
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LeanAide",
+          "files": 42
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "CodeGen",
+          "files": 29
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LeanAideTest",
+          "files": 28
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LeanCodePrompts",
+          "files": 24
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "DataGenAide",
+          "files": 15
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "StatementAutoformalisation",
+          "files": 12
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Scratch",
+          "files": 11
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "SimilaritySearch",
+          "files": 10
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "ClientTest",
+          "files": 8
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "LeanAideCore",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "notes",
+          "files": 4
+        },
+        {
+          "domain": "category-theory",
+          "name": "LeanAideTest",
+          "files": 3
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "TacticExtraction",
+          "files": 3
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "extras",
+          "files": 3
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "CodeAction",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Extras",
+          "files": 2
+        },
+        {
+          "domain": "category-theory",
+          "name": "ClientTest",
+          "files": 1
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "LeanAideTest",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.28.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/siddhartha-gadgil__LeanAide.md",
+      "blob": "6b16fb9d244eda68abc4f806e93b5a5fcf918f41"
+    },
+    {
+      "repo": "succinctlabs/sp1-lean",
+      "status": "observed",
+      "head": "512e944ab2a680593125265694dcbd9b058b4dcb",
+      "files": 396,
+      "domains": {
+        "hardware-circuits-zk": 396
+      },
+      "subareas": [
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "SP1Clean",
+          "files": 343
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "SP1CleanTest",
+          "files": 50
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "scripts",
+          "files": 2
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.28.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/succinctlabs__sp1-lean.md",
+      "blob": "3458fc8d251cf988fbaf2874e7da7fdd4a37f94f"
+    },
+    {
+      "repo": "sunblaze-ucb/verina",
+      "status": "observed",
+      "head": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+      "files": 192,
+      "domains": {
+        "ai-provers-benchmarks": 192
+      },
+      "subareas": [
+        {
+          "domain": "ai-provers-benchmarks",
+          "name": "datasets",
+          "files": 190
+        },
+        {
+          "domain": "ai-provers-benchmarks",
+          "name": "Root",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.18.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/sunblaze-ucb__verina.md",
+      "blob": "db0af0ff500bddd6fa7a6ea13dad37a26e6fc6d2"
+    },
+    {
+      "repo": "Verified-zkEVM/clean",
+      "status": "observed",
+      "head": "3859ca0010487f06c433e97fc78ca1b55e47c622",
+      "files": 378,
+      "domains": {
+        "hardware-circuits-zk": 351,
+        "formalized-papers-general": 27
+      },
+      "subareas": [
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Clean",
+          "files": 348
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Clean",
+          "files": 27
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "scripts",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Verified-zkEVM__clean.md",
+      "blob": "c7a65c590d7be3a4fbe1ad6a202f0f22c06ef072"
+    },
+    {
+      "repo": "Verified-zkEVM/VCVio",
+      "status": "observed",
+      "head": "794147dca442d0bbe389a135db7b0097f79b9faa",
+      "files": 2617,
+      "domains": {
+        "computer-science-verification": 1042,
+        "hardware-circuits-zk": 499,
+        "theoretical-physics-quantum-gravity": 263,
+        "probability-statistics": 194,
+        "formalized-papers-general": 111,
+        "algebraic-geometry": 110,
+        "combinatorics": 101,
+        "tactics-meta-infrastructure": 70,
+        "measure-dynamics": 66,
+        "logic-foundations": 56,
+        "algebra": 54,
+        "category-theory": 15,
+        "number-theory": 11,
+        "tensors-ml-gpu": 10,
+        "information-game-theory": 9,
+        "analysis": 4,
+        "geometry-topology": 1,
+        "linear-representation": 1
+      },
+      "subareas": [
+        {
+          "domain": "computer-science-verification",
+          "name": "VCVio",
+          "files": 429
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "HashSig",
+          "files": 370
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "VCVio",
+          "files": 191
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "VCVioTest",
+          "files": 172
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "HashSigTest",
+          "files": 148
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "VCVio",
+          "files": 123
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "VCVio",
+          "files": 121
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Examples",
+          "files": 108
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "VCVio",
+          "files": 97
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "HashSig",
+          "files": 96
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "VCVioTest",
+          "files": 59
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "VCVioTest",
+          "files": 48
+        },
+        {
+          "domain": "combinatorics",
+          "name": "LatticeCrypto",
+          "files": 47
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "ToMathlib",
+          "files": 46
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Interop",
+          "files": 42
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Extern",
+          "files": 40
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "VCVioTest",
+          "files": 35
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "VCVio",
+          "files": 33
+        },
+        {
+          "domain": "algebra",
+          "name": "VCVioTest",
+          "files": 33
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "scripts",
+          "files": 32
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Verified-zkEVM__VCVio.md",
+      "blob": "e4db95f434f20fdf46ef93c8569eac6327c4b38f"
+    },
+    {
+      "repo": "Verilean/sparkle",
+      "status": "observed",
+      "head": "24f99f78a6c99281d204a751a46c43e1245559fd",
+      "files": 1530,
+      "domains": {
+        "hardware-circuits-zk": 1146,
+        "computer-science-verification": 284,
+        "formalized-papers-general": 38,
+        "tactics-meta-infrastructure": 25,
+        "tensors-ml-gpu": 20,
+        "algebra": 9,
+        "probability-statistics": 3,
+        "measure-dynamics": 2,
+        "optimization-numerical": 2,
+        "theoretical-physics-quantum-gravity": 1
+      },
+      "subareas": [
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Tests",
+          "files": 577
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "IP",
+          "files": 314
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Tests",
+          "files": 160
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Tools",
+          "files": 123
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Sparkle",
+          "files": 97
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "IP",
+          "files": 91
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Examples",
+          "files": 27
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Sparkle",
+          "files": 24
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Tests",
+          "files": 19
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "docs",
+          "files": 11
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "tutorial-extended",
+          "files": 11
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "IP",
+          "files": 9
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "proofs",
+          "files": 9
+        },
+        {
+          "domain": "algebra",
+          "name": "Tests",
+          "files": 7
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "docs",
+          "files": 7
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Tests",
+          "files": 6
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "notes",
+          "files": 6
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "fpga",
+          "files": 5
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "proofs",
+          "files": 5
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Root",
+          "files": 3
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Verilean__sparkle.md",
+      "blob": "76fa2ea0e4a23c4c6c300627af93dec3d5f4869f"
+    },
+    {
+      "repo": "verse-lab/velvet",
+      "status": "observed",
+      "head": "ce0dc5c4082dfbeecdeb035b1884866627a9b1f8",
+      "files": 143,
+      "domains": {
+        "formalized-papers-general": 127,
+        "combinatorics": 6,
+        "category-theory": 5,
+        "number-theory": 3,
+        "linear-representation": 2
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Velvet",
+          "files": 75
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "CaseStudies",
+          "files": 50
+        },
+        {
+          "domain": "combinatorics",
+          "name": "CaseStudies",
+          "files": 6
+        },
+        {
+          "domain": "category-theory",
+          "name": "Velvet",
+          "files": 5
+        },
+        {
+          "domain": "number-theory",
+          "name": "CaseStudies",
+          "files": 3
+        },
+        {
+          "domain": "linear-representation",
+          "name": "CaseStudies",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/verse-lab__velvet.md",
+      "blob": "2fe3daa46421f93cc91a42dd70a60c7c40758255"
+    },
+    {
+      "repo": "Arthur742Ramos/Metatheory",
+      "status": "observed",
+      "head": "527ff88ec66d06cb6920e327bcd91a8a18165326",
+      "files": 164,
+      "domains": {
+        "formalized-papers-general": 138,
+        "computer-science-verification": 10,
+        "logic-foundations": 5,
+        "theoretical-physics-quantum-gravity": 5,
+        "algebra": 2,
+        "category-theory": 1,
+        "geometry-topology": 1,
+        "information-game-theory": 1,
+        "measure-dynamics": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Metatheory",
+          "files": 135
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Metatheory",
+          "files": 10
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "Metatheory",
+          "files": 5
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "Metatheory",
+          "files": 5
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 3
+        },
+        {
+          "domain": "algebra",
+          "name": "Metatheory",
+          "files": 2
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "Metatheory",
+          "files": 1
+        },
+        {
+          "domain": "category-theory",
+          "name": "Metatheory",
+          "files": 1
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "Metatheory",
+          "files": 1
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "Metatheory",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.24.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Arthur742Ramos__Metatheory.md",
+      "blob": "d75aa0fc9a458ffa9f67f553c982dc12196c25a7"
+    },
+    {
+      "repo": "plclub/sf-in-lean",
+      "status": "observed",
+      "head": "314912839c68727102ed5e4919e9bff8599c38ad",
+      "files": 89,
+      "domains": {
+        "formalized-papers-general": 88,
+        "logic-foundations": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "SFLMeta",
+          "files": 29
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LF",
+          "files": 14
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "old",
+          "files": 13
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 11
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "TS",
+          "files": 11
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "HL",
+          "files": 5
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "SFLCompat",
+          "files": 4
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "LF",
+          "files": 1
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "tests",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/plclub__sf-in-lean.md",
+      "blob": "51210d7cfd9525024d0323c29df7280440683351"
+    },
+    {
+      "repo": "Paper-Proof/paperproof",
+      "status": "observed",
+      "head": "86dd2b804aec63768b6f2359f570c912abfdbf06",
+      "files": 23,
+      "domains": {
+        "formalized-papers-general": 18,
+        "tactics-meta-infrastructure": 5
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "_examples",
+          "files": 16
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "lean",
+          "files": 5
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.29.0-rc8",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Paper-Proof__paperproof.md",
+      "blob": "fddda471bb21cfe087880993c838766923c4f0d2"
+    },
+    {
+      "repo": "argumentcomputer/LSpec",
+      "status": "observed",
+      "head": "5a5b03a3918164b14ecb7c172c8109e4a73500ac",
+      "files": 18,
+      "domains": {
+        "formalized-papers-general": 18
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "LSpec",
+          "files": 9
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LSpecProofs",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LSpecTests",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Examples",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/argumentcomputer__LSpec.md",
+      "blob": "8224bfe4d108b9912107e831af5574c7e5968a8a"
+    },
+    {
+      "repo": "argumentcomputer/Megaparsec.lean",
+      "status": "observed",
+      "head": "8fe9efef4d0ab1f18838aa71f1d2df9906f5212a",
+      "files": 25,
+      "domains": {
+        "formalized-papers-general": 23,
+        "category-theory": 1,
+        "computer-science-verification": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Megaparsec",
+          "files": 15
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Tests",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 3
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Examples",
+          "files": 1
+        },
+        {
+          "domain": "category-theory",
+          "name": "Megaparsec",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Megaparsec",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.0.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/argumentcomputer__Megaparsec.lean.md",
+      "blob": "3a312bd5727a9d983a3422645b4fdffb8daf13e9"
+    },
+    {
+      "repo": "argumentcomputer/Wasm.lean",
+      "status": "observed",
+      "head": "454172e1219ce648732211a7804829809dffd64d",
+      "files": 22,
+      "domains": {
+        "computer-science-verification": 22
+      },
+      "subareas": [
+        {
+          "domain": "computer-science-verification",
+          "name": "Wasm",
+          "files": 14
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Tests",
+          "files": 5
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Root",
+          "files": 3
+        }
+      ],
+      "toolchain": "leanprover/lean4:nightly-2023-01-10",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/argumentcomputer__Wasm.lean.md",
+      "blob": "fe5244164e0629d6a56744ecb9da127ee6a32a66"
+    },
+    {
+      "repo": "Beneficial-AI-Foundation/vericoding",
+      "status": "observed",
+      "head": "b265a3b2bce31e09d264306f419e810d02f98f44",
+      "files": 8686,
+      "domains": {
+        "tactics-meta-infrastructure": 8685,
+        "ai-provers-benchmarks": 1
+      },
+      "subareas": [
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "benchmarks",
+          "files": 7142
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "vericoded",
+          "files": 1503
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "experiments",
+          "files": 40
+        },
+        {
+          "domain": "ai-provers-benchmarks",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.23.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Beneficial-AI-Foundation__vericoding.md",
+      "blob": "d1a2fe82a0c309aaa3c3cbdcdd1e607c291aabf1"
+    },
+    {
+      "repo": "BoundlessResearch/OpenProblems",
+      "status": "observed",
+      "head": "440acf6f97ae5d8f7f854baaa544441c687d5679",
+      "files": 745,
+      "domains": {
+        "formalized-papers-general": 672,
+        "combinatorics": 18,
+        "algebra": 8,
+        "number-theory": 8,
+        "optimization-numerical": 7,
+        "analysis": 5,
+        "computer-science-verification": 5,
+        "probability-statistics": 4,
+        "geometry-topology": 3,
+        "information-game-theory": 3,
+        "linear-representation": 3,
+        "theoretical-physics-quantum-gravity": 3,
+        "quantum-computation-info": 2,
+        "category-theory": 1,
+        "hardware-circuits-zk": 1,
+        "logic-foundations": 1,
+        "tensors-ml-gpu": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "proofs",
+          "files": 358
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Boundless",
+          "files": 314
+        },
+        {
+          "domain": "combinatorics",
+          "name": "Boundless",
+          "files": 18
+        },
+        {
+          "domain": "algebra",
+          "name": "Boundless",
+          "files": 8
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "Boundless",
+          "files": 7
+        },
+        {
+          "domain": "number-theory",
+          "name": "Boundless",
+          "files": 6
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Boundless",
+          "files": 5
+        },
+        {
+          "domain": "analysis",
+          "name": "Boundless",
+          "files": 5
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "Boundless",
+          "files": 4
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "Boundless",
+          "files": 3
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "Boundless",
+          "files": 3
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "Boundless",
+          "files": 3
+        },
+        {
+          "domain": "linear-representation",
+          "name": "Boundless",
+          "files": 3
+        },
+        {
+          "domain": "quantum-computation-info",
+          "name": "Boundless",
+          "files": 2
+        },
+        {
+          "domain": "number-theory",
+          "name": "proofs",
+          "files": 2
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "Boundless",
+          "files": 1
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Boundless",
+          "files": 1
+        },
+        {
+          "domain": "category-theory",
+          "name": "Boundless",
+          "files": 1
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Boundless",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/BoundlessResearch__OpenProblems.md",
+      "blob": "9edd64d6132eb5d09c5a5f02c9bc5d6e98858d2a"
+    },
+    {
+      "repo": "cajal-technologies/talos",
+      "status": "observed",
+      "head": "33d92eb2ce0c90786dfc58ee9e590e3c74079024",
+      "files": 386,
+      "domains": {
+        "tactics-meta-infrastructure": 195,
+        "computer-science-verification": 146,
+        "formalized-papers-general": 20,
+        "logic-foundations": 20,
+        "probability-statistics": 3,
+        "algebra": 1,
+        "theoretical-physics-quantum-gravity": 1
+      },
+      "subareas": [
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "programs",
+          "files": 195
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "interpreter",
+          "files": 82
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "codelib",
+          "files": 39
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "verifier",
+          "files": 24
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "codelib",
+          "files": 20
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "codelib",
+          "files": 20
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "interpreter",
+          "files": 3
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "interpreter",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "scripts",
+          "files": 1
+        },
+        {
+          "domain": "algebra",
+          "name": "verifier",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/cajal-technologies__talos.md",
+      "blob": "c7c47d936f5cefdd76bdb4e88566db59cfb44fa5"
+    },
+    {
+      "repo": "chasenorman/CanonicalLean",
+      "status": "observed",
+      "head": "a1a20567c522d4d63f27a09c7ad2c30f25a3b59e",
+      "files": 28,
+      "domains": {
+        "tactics-meta-infrastructure": 28
+      },
+      "subareas": [
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Canonical",
+          "files": 25
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Root",
+          "files": 3
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/chasenorman__CanonicalLean.md",
+      "blob": "7a0d0774533bc58cdc6a4f0e8515831f6c789a96"
+    },
+    {
+      "repo": "cslib-community/AlgoLib",
+      "status": "observed",
+      "head": "4021feb8dbb84df8c9b765a1a341abcd4e1d225c",
+      "files": 83,
+      "domains": {
+        "combinatorics": 61,
+        "formalized-papers-general": 11,
+        "computer-science-verification": 8,
+        "tactics-meta-infrastructure": 2,
+        "theoretical-physics-quantum-gravity": 1
+      },
+      "subareas": [
+        {
+          "domain": "combinatorics",
+          "name": "AlgoLib",
+          "files": 61
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "AlgoLib",
+          "files": 9
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "AlgoLib",
+          "files": 8
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "AlgoLib",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "AlgoLib",
+          "files": 1
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "tests",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/cslib-community__AlgoLib.md",
+      "blob": "b67df3e058e1f8cd54929037fa5faacdcc4dad11"
+    },
+    {
+      "repo": "eic/EpsilonEridani",
+      "status": "observed",
+      "head": "a4b8875baf176d17f48957f1ce48ac065da011d1",
+      "files": 1177,
+      "domains": {
+        "tactics-meta-infrastructure": 616,
+        "theoretical-physics-quantum-gravity": 517,
+        "linear-representation": 14,
+        "analysis": 9,
+        "probability-statistics": 5,
+        "algebra": 2,
+        "combinatorics": 2,
+        "formalized-papers-general": 2,
+        "optimization-numerical": 2,
+        "tensors-ml-gpu": 2,
+        "algebraic-geometry": 1,
+        "computer-science-verification": 1,
+        "geometry-topology": 1,
+        "information-game-theory": 1,
+        "measure-dynamics": 1,
+        "number-theory": 1
+      },
+      "subareas": [
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "EpsilonEridani",
+          "files": 604
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "EpsilonEridani",
+          "files": 517
+        },
+        {
+          "domain": "linear-representation",
+          "name": "EpsilonEridani",
+          "files": 14
+        },
+        {
+          "domain": "analysis",
+          "name": "EpsilonEridani",
+          "files": 9
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "web",
+          "files": 7
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "EpsilonEridani",
+          "files": 5
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "scripts",
+          "files": 4
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "EpsilonEridani",
+          "files": 2
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "EpsilonEridani",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "web",
+          "files": 2
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "combinatorics",
+          "name": "EpsilonEridani",
+          "files": 1
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "EpsilonEridani",
+          "files": 1
+        },
+        {
+          "domain": "number-theory",
+          "name": "EpsilonEridani",
+          "files": 1
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "EpsilonEridani",
+          "files": 1
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "EpsilonEridani",
+          "files": 1
+        },
+        {
+          "domain": "algebra",
+          "name": "EpsilonEridani",
+          "files": 1
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "EpsilonEridani",
+          "files": 1
+        },
+        {
+          "domain": "combinatorics",
+          "name": "scripts",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "scripts",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/eic__EpsilonEridani.md",
+      "blob": "6f26e1c2a176455d380fef0e7ff68b83ec257400"
+    },
+    {
+      "repo": "felixpernegger/pibase-lean",
+      "status": "observed",
+      "head": "fc84891c244af6aeb913226adbbbfdba5c2b04e3",
+      "files": 1034,
+      "domains": {
+        "geometry-topology": 1033,
+        "logic-foundations": 1
+      },
+      "subareas": [
+        {
+          "domain": "geometry-topology",
+          "name": "PiBaseLean",
+          "files": 1032
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "PiBaseLean",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/felixpernegger__pibase-lean.md",
+      "blob": "c4d6cd01a25870ee0cc9feeef0595298e5612bd0"
+    },
+    {
+      "repo": "fgdorais/lean4-parser",
+      "status": "observed",
+      "head": "69d363364d9a53e9382809c4b6afb2eb9ffd4403",
+      "files": 25,
+      "domains": {
+        "computer-science-verification": 22,
+        "formalized-papers-general": 3
+      },
+      "subareas": [
+        {
+          "domain": "computer-science-verification",
+          "name": "Parser",
+          "files": 12
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "ParserTest",
+          "files": 8
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "examples",
+          "files": 3
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Root",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/fgdorais__lean4-parser.md",
+      "blob": "fc9ccf11ff6c1c46d8ff7e1c996c1211d5ce7236"
+    },
+    {
+      "repo": "frenzymath/reap",
+      "status": "observed",
+      "head": "2ca5a840035bcce14a5306ef3317ab310de44899",
+      "files": 20,
+      "domains": {
+        "tactics-meta-infrastructure": 20
+      },
+      "subareas": [
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Reap",
+          "files": 19
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.28.0-rc1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/frenzymath__reap.md",
+      "blob": "8b307742820bcfa474d2dd472f75a4c80b988784"
+    },
+    {
+      "repo": "hhu-adam/Robo",
+      "status": "observed",
+      "head": "5e0a13ebf20bab4f1322964bcb28d731bae6d1f4",
+      "files": 425,
+      "domains": {
+        "information-game-theory": 399,
+        "tensors-ml-gpu": 9,
+        "number-theory": 8,
+        "tactics-meta-infrastructure": 7,
+        "algebra": 1,
+        "theoretical-physics-quantum-gravity": 1
+      },
+      "subareas": [
+        {
+          "domain": "information-game-theory",
+          "name": "Game",
+          "files": 389
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Game",
+          "files": 9
+        },
+        {
+          "domain": "information-game-theory",
+          "name": ".sofi-test-folders",
+          "files": 8
+        },
+        {
+          "domain": "number-theory",
+          "name": "Game",
+          "files": 8
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Game",
+          "files": 7
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "algebra",
+          "name": "Game",
+          "files": 1
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "Game",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/hhu-adam__Robo.md",
+      "blob": "7f29b23a10b5cd31cefd8f248566af55d19292d8"
+    },
+    {
+      "repo": "higher-category-formalization/lean-formalizations",
+      "status": "observed",
+      "head": "aa293daf10e3c78de33e52ef00bb732fdbc34631",
+      "files": 1615,
+      "domains": {
+        "category-theory": 1278,
+        "geometry-topology": 196,
+        "optimization-numerical": 43,
+        "information-game-theory": 32,
+        "probability-statistics": 32,
+        "combinatorics": 11,
+        "linear-representation": 11,
+        "logic-foundations": 9,
+        "algebraic-geometry": 3
+      },
+      "subareas": [
+        {
+          "domain": "category-theory",
+          "name": "LeanFormalizations",
+          "files": 838
+        },
+        {
+          "domain": "category-theory",
+          "name": "RiehlVerity",
+          "files": 437
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "LeanFormalizations",
+          "files": 181
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "LeanFormalizations",
+          "files": 41
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "LeanFormalizations",
+          "files": 32
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "LeanFormalizations",
+          "files": 23
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "RiehlVerity",
+          "files": 15
+        },
+        {
+          "domain": "linear-representation",
+          "name": "RiehlVerity",
+          "files": 11
+        },
+        {
+          "domain": "combinatorics",
+          "name": "LeanFormalizations",
+          "files": 9
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "LeanFormalizations",
+          "files": 9
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "RiehlVerity",
+          "files": 9
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "LeanFormalizations",
+          "files": 3
+        },
+        {
+          "domain": "category-theory",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "RiehlVerity",
+          "files": 2
+        },
+        {
+          "domain": "combinatorics",
+          "name": "RiehlVerity",
+          "files": 2
+        },
+        {
+          "domain": "category-theory",
+          "name": "tools",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/higher-category-formalization__lean-formalizations.md",
+      "blob": "146303e7a79ff66b582ffd65f57deba78fc9aa0e"
+    },
+    {
+      "repo": "ilyasergey/vermilion",
+      "status": "observed",
+      "head": "7c83bbca96940538eb282a67ca923893e5aa0e06",
+      "files": 672,
+      "domains": {
+        "formalized-papers-general": 473,
+        "algebra": 136,
+        "tactics-meta-infrastructure": 29,
+        "number-theory": 25,
+        "computer-science-verification": 5,
+        "algebraic-geometry": 3,
+        "linear-representation": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "case-studies",
+          "files": 441
+        },
+        {
+          "domain": "algebra",
+          "name": "case-studies",
+          "files": 136
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "lean",
+          "files": 29
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "examples",
+          "files": 26
+        },
+        {
+          "domain": "number-theory",
+          "name": "case-studies",
+          "files": 25
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "case-studies",
+          "files": 5
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "tests",
+          "files": 5
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "case-studies",
+          "files": 3
+        },
+        {
+          "domain": "linear-representation",
+          "name": "case-studies",
+          "files": 1
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.33.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/ilyasergey__vermilion.md",
+      "blob": "c99f4cec8857c0e844ae01a1aab4b6092589536d"
+    },
+    {
+      "repo": "JOSHCLUNE/LeanHammer",
+      "status": "observed",
+      "head": "3b13fb04598de5655fbcc8b678efd43d6eff6ad1",
+      "files": 10,
+      "domains": {
+        "formalized-papers-general": 9,
+        "computer-science-verification": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Hammer",
+          "files": 8
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Hammer",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/JOSHCLUNE__LeanHammer.md",
+      "blob": "bbffde522419735181b103b4adeb90076a9b7aab"
+    },
+    {
+      "repo": "kkytola/ExtremeValueProject",
+      "status": "observed",
+      "head": "f6ac00b199a0af8d1e912f0fe99d974a2cb296bc",
+      "files": 30,
+      "domains": {
+        "formalized-papers-general": 25,
+        "geometry-topology": 3,
+        "analysis": 2
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "ExtremeValueProject",
+          "files": 12
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "blueprint",
+          "files": 11
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "ExtremeValueProject",
+          "files": 2
+        },
+        {
+          "domain": "analysis",
+          "name": "ExtremeValueProject",
+          "files": 1
+        },
+        {
+          "domain": "analysis",
+          "name": "blueprint",
+          "files": 1
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "blueprint",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.34.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/kkytola__ExtremeValueProject.md",
+      "blob": "60202f89cf94df64bb96ff25080ad7deb073eb07"
+    },
+    {
+      "repo": "LeanMachineLearning/LMLExplore",
+      "status": "observed",
+      "head": "59f3eb737dad973dcb0de6188c8bfcad3dbd90cb",
+      "files": 1571,
+      "domains": {
+        "formalized-papers-general": 542,
+        "probability-statistics": 368,
+        "measure-dynamics": 181,
+        "analysis": 153,
+        "optimization-numerical": 68,
+        "information-game-theory": 62,
+        "theoretical-physics-quantum-gravity": 49,
+        "algebra": 44,
+        "geometry-topology": 40,
+        "tactics-meta-infrastructure": 34,
+        "computer-science-verification": 9,
+        "linear-representation": 6,
+        "number-theory": 5,
+        "logic-foundations": 4,
+        "algebraic-geometry": 3,
+        "combinatorics": 2,
+        "tensors-ml-gpu": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "LMLExplore",
+          "files": 537
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "LMLExplore",
+          "files": 368
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "LMLExplore",
+          "files": 181
+        },
+        {
+          "domain": "analysis",
+          "name": "LMLExplore",
+          "files": 153
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "LMLExplore",
+          "files": 68
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "LMLExplore",
+          "files": 62
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "LMLExplore",
+          "files": 49
+        },
+        {
+          "domain": "algebra",
+          "name": "LMLExplore",
+          "files": 43
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "LMLExplore",
+          "files": 40
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "LMLExplore",
+          "files": 34
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "LMLExplore",
+          "files": 9
+        },
+        {
+          "domain": "linear-representation",
+          "name": "LMLExplore",
+          "files": 6
+        },
+        {
+          "domain": "number-theory",
+          "name": "LMLExplore",
+          "files": 5
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "LMLExplore",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "scripts",
+          "files": 4
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "LMLExplore",
+          "files": 3
+        },
+        {
+          "domain": "combinatorics",
+          "name": "LMLExplore",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "LMLExplore",
+          "files": 1
+        },
+        {
+          "domain": "algebra",
+          "name": "scripts",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/LeanMachineLearning__LMLExplore.md",
+      "blob": "72895b580a2e5b535afbbbe87275977f1aa88150"
+    },
+    {
+      "repo": "leanprover-community/mathematics_in_lean",
+      "status": "observed",
+      "head": "cff01285931648054c4fe6817baed0ccd45c0372",
+      "files": 89,
+      "domains": {
+        "formalized-papers-general": 53,
+        "algebra": 12,
+        "logic-foundations": 12,
+        "measure-dynamics": 6,
+        "geometry-topology": 2,
+        "number-theory": 2,
+        "probability-statistics": 2
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "MIL",
+          "files": 51
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "MIL",
+          "files": 12
+        },
+        {
+          "domain": "algebra",
+          "name": "MIL",
+          "files": 12
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "MIL",
+          "files": 6
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "number-theory",
+          "name": "MIL",
+          "files": 2
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "MIL",
+          "files": 2
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "MIL",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.34.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/leanprover-community__mathematics_in_lean.md",
+      "blob": "18d08040d170d3ae1daf26cc06007b25b1bf5799"
+    },
+    {
+      "repo": "leanprover/human-eval-lean",
+      "status": "observed",
+      "head": "ebb161b8692fdf5059424f73d9d7389f389dd1a6",
+      "files": 169,
+      "domains": {
+        "formalized-papers-general": 168,
+        "number-theory": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "HumanEvalLean",
+          "files": 166
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "number-theory",
+          "name": "HumanEvalLean",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:nightly-2026-03-27",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/leanprover__human-eval-lean.md",
+      "blob": "9cf64031288fd773db1a0817ffded4bd672310ff"
+    },
+    {
+      "repo": "leanprover/illuminate",
+      "status": "observed",
+      "head": "87c9112ef6ba33a15b5495663e2badc27106d000",
+      "files": 75,
+      "domains": {
+        "formalized-papers-general": 65,
+        "geometry-topology": 8,
+        "information-game-theory": 2
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Illuminate",
+          "files": 47
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "test",
+          "files": 16
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "Illuminate",
+          "files": 8
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "Illuminate",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Illuminate.lean",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/leanprover__illuminate.md",
+      "blob": "c25dee8b687ab6b4a8f731805fa66868ea3d24a3"
+    },
+    {
+      "repo": "leanprover/lean-eval",
+      "status": "observed",
+      "head": "fb5ae9b40f05864e7370c01a98b8d2cdc3ac8122",
+      "files": 2624,
+      "domains": {
+        "formalized-papers-general": 1510,
+        "geometry-topology": 250,
+        "analysis": 173,
+        "number-theory": 166,
+        "algebra": 101,
+        "combinatorics": 89,
+        "linear-representation": 81,
+        "measure-dynamics": 71,
+        "theoretical-physics-quantum-gravity": 37,
+        "optimization-numerical": 32,
+        "probability-statistics": 30,
+        "information-game-theory": 25,
+        "tensors-ml-gpu": 16,
+        "algebraic-geometry": 13,
+        "logic-foundations": 13,
+        "category-theory": 7,
+        "computer-science-verification": 5,
+        "tactics-meta-infrastructure": 5
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "generated",
+          "files": 1479
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "generated",
+          "files": 139
+        },
+        {
+          "domain": "number-theory",
+          "name": "generated",
+          "files": 112
+        },
+        {
+          "domain": "analysis",
+          "name": "generated",
+          "files": 112
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "LeanEval",
+          "files": 111
+        },
+        {
+          "domain": "algebra",
+          "name": "generated",
+          "files": 62
+        },
+        {
+          "domain": "analysis",
+          "name": "LeanEval",
+          "files": 61
+        },
+        {
+          "domain": "linear-representation",
+          "name": "generated",
+          "files": 60
+        },
+        {
+          "domain": "number-theory",
+          "name": "LeanEval",
+          "files": 54
+        },
+        {
+          "domain": "combinatorics",
+          "name": "generated",
+          "files": 51
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "generated",
+          "files": 47
+        },
+        {
+          "domain": "algebra",
+          "name": "LeanEval",
+          "files": 38
+        },
+        {
+          "domain": "combinatorics",
+          "name": "LeanEval",
+          "files": 37
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "generated",
+          "files": 34
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "generated",
+          "files": 30
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "generated",
+          "files": 28
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "LeanEval",
+          "files": 24
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "generated",
+          "files": 24
+        },
+        {
+          "domain": "linear-representation",
+          "name": "LeanEval",
+          "files": 21
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "EvalTools",
+          "files": 17
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/leanprover__lean-eval.md",
+      "blob": "e9f012ca8b8d2fd692b7d5e12b979ced30c753d2"
+    },
+    {
+      "repo": "leanprover/lean4-cli",
+      "status": "observed",
+      "head": "176e4337311004b244d9b1ff6574406153a40960",
+      "files": 5,
+      "domains": {
+        "formalized-papers-general": 5
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Cli",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "CliTest",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/leanprover__lean4-cli.md",
+      "blob": "cde4a089c1fcfa5674c148d7acce683e946ca804"
+    },
+    {
+      "repo": "leanprover/lean4export",
+      "status": "observed",
+      "head": "cd26dd8cde59abdaac66874e05bbfd4131d8452b",
+      "files": 5,
+      "domains": {
+        "formalized-papers-general": 5
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 3
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Export",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/leanprover__lean4export.md",
+      "blob": "5b53db15635fe4d2dea63772b2d650e4dcbc5e49"
+    },
+    {
+      "repo": "leanprover/verso-slides",
+      "status": "observed",
+      "head": "1ae576e2a5b66556ece260ed921ce4058824b758",
+      "files": 47,
+      "domains": {
+        "formalized-papers-general": 45,
+        "algebra": 2
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "VersoSlides",
+          "files": 15
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 9
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "TestFixtures",
+          "files": 9
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "TestElab",
+          "files": 5
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Tests",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "demo-anchor-comments",
+          "files": 3
+        },
+        {
+          "domain": "algebra",
+          "name": "VersoSlides",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/leanprover__verso-slides.md",
+      "blob": "557fd42c66c4f8348001da7cf191df58e13c3871"
+    },
+    {
+      "repo": "LightLikeProject/lightlike",
+      "status": "observed",
+      "head": "0c175f53243fd23cbe8549394c2bfb45fe0f1913",
+      "files": 3902,
+      "domains": {
+        "theoretical-physics-quantum-gravity": 2589,
+        "analysis": 442,
+        "geometry-topology": 365,
+        "linear-representation": 200,
+        "algebra": 95,
+        "probability-statistics": 51,
+        "combinatorics": 38,
+        "measure-dynamics": 33,
+        "quantum-computation-info": 21,
+        "optimization-numerical": 20,
+        "number-theory": 16,
+        "tensors-ml-gpu": 15,
+        "information-game-theory": 14,
+        "logic-foundations": 2,
+        "category-theory": 1
+      },
+      "subareas": [
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "Lightlike",
+          "files": 2509
+        },
+        {
+          "domain": "analysis",
+          "name": "Lightlike",
+          "files": 442
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "Lightlike",
+          "files": 365
+        },
+        {
+          "domain": "linear-representation",
+          "name": "Lightlike",
+          "files": 200
+        },
+        {
+          "domain": "algebra",
+          "name": "Lightlike",
+          "files": 95
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "Tasks",
+          "files": 74
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "Lightlike",
+          "files": 51
+        },
+        {
+          "domain": "combinatorics",
+          "name": "Lightlike",
+          "files": 38
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "Lightlike",
+          "files": 33
+        },
+        {
+          "domain": "quantum-computation-info",
+          "name": "Lightlike",
+          "files": 21
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "Lightlike",
+          "files": 20
+        },
+        {
+          "domain": "number-theory",
+          "name": "Lightlike",
+          "files": 16
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "Lightlike",
+          "files": 15
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "Lightlike",
+          "files": 14
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "scripts",
+          "files": 4
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "Lightlike",
+          "files": 2
+        },
+        {
+          "domain": "category-theory",
+          "name": "Lightlike",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/LightLikeProject__lightlike.md",
+      "blob": "7a2df440996cfc08f273d74b4ebf50ab24732518"
+    },
+    {
+      "repo": "lukaskawerau/lean4germanlaw",
+      "status": "observed",
+      "head": "fbbdd77d5ec10caf9397e90c0111ac30507e2c5b",
+      "files": 2466,
+      "domains": {
+        "law-policy-compliance": 2466
+      },
+      "subareas": [
+        {
+          "domain": "law-policy-compliance",
+          "name": "GermanLegalLean",
+          "files": 2448
+        },
+        {
+          "domain": "law-policy-compliance",
+          "name": "Root",
+          "files": 18
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.19.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/lukaskawerau__lean4germanlaw.md",
+      "blob": "11bc490b8bebe7f768af9041357fb52a5a635f00"
+    },
+    {
+      "repo": "mccorvie/riemann-masullo",
+      "status": "observed",
+      "head": "5f9cf389faf18b67c328b6dc339207579ea33a0d",
+      "files": 631,
+      "domains": {
+        "number-theory": 412,
+        "analysis": 133,
+        "geometry-topology": 36,
+        "measure-dynamics": 29,
+        "algebra": 16,
+        "algebraic-geometry": 2,
+        "tensors-ml-gpu": 2,
+        "linear-representation": 1
+      },
+      "subareas": [
+        {
+          "domain": "number-theory",
+          "name": "RiemannMasullo",
+          "files": 403
+        },
+        {
+          "domain": "analysis",
+          "name": "RiemannMasullo",
+          "files": 133
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "RiemannMasullo",
+          "files": 36
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "RiemannMasullo",
+          "files": 29
+        },
+        {
+          "domain": "algebra",
+          "name": "RiemannMasullo",
+          "files": 16
+        },
+        {
+          "domain": "number-theory",
+          "name": "scripts",
+          "files": 5
+        },
+        {
+          "domain": "number-theory",
+          "name": "Root",
+          "files": 3
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "RiemannMasullo",
+          "files": 2
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "RiemannMasullo",
+          "files": 2
+        },
+        {
+          "domain": "linear-representation",
+          "name": "RiemannMasullo",
+          "files": 1
+        },
+        {
+          "domain": "number-theory",
+          "name": "RiemannMasulloClassField",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/mccorvie__riemann-masullo.md",
+      "blob": "53d05a5322bcac430ee271f80a7c34b56384a93a"
+    },
+    {
+      "repo": "nasa-jpl/L4YAML",
+      "status": "observed",
+      "head": "d5cf364dd623863b4c4ccae06bb6753e2c12df72",
+      "files": 1099,
+      "domains": {
+        "computer-science-verification": 960,
+        "measure-dynamics": 70,
+        "algebra": 32,
+        "tactics-meta-infrastructure": 8,
+        "geometry-topology": 6,
+        "optimization-numerical": 5,
+        "combinatorics": 4,
+        "formalized-papers-general": 4,
+        "information-game-theory": 3,
+        "linear-representation": 2,
+        "number-theory": 2,
+        "hardware-circuits-zk": 1,
+        "probability-statistics": 1,
+        "theoretical-physics-quantum-gravity": 1
+      },
+      "subareas": [
+        {
+          "domain": "computer-science-verification",
+          "name": "Tests",
+          "files": 628
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "L4YAML",
+          "files": 238
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Scripts",
+          "files": 73
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "Tests",
+          "files": 39
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "L4YAML",
+          "files": 31
+        },
+        {
+          "domain": "algebra",
+          "name": "Tests",
+          "files": 18
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "doc",
+          "files": 14
+        },
+        {
+          "domain": "algebra",
+          "name": "L4YAML",
+          "files": 13
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Scripts",
+          "files": 8
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "Tests",
+          "files": 6
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "Tests",
+          "files": 5
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Root",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "examples",
+          "files": 4
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "Tests",
+          "files": 3
+        },
+        {
+          "domain": "linear-representation",
+          "name": "Scripts",
+          "files": 2
+        },
+        {
+          "domain": "combinatorics",
+          "name": "Tests",
+          "files": 2
+        },
+        {
+          "domain": "number-theory",
+          "name": "Tests",
+          "files": 2
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "tools",
+          "files": 2
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Demo",
+          "files": 1
+        },
+        {
+          "domain": "combinatorics",
+          "name": "L4YAML",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/nasa-jpl__L4YAML.md",
+      "blob": "3df17e0e953529f02b82b1bd012ea5a4f8d11fe3"
+    },
+    {
+      "repo": "nasa-jpl/PropertyKindCalculus",
+      "status": "observed",
+      "head": "f19c396d1dcd9d4a5e95e97f3a0725bba73beaa3",
+      "files": 596,
+      "domains": {
+        "formalized-papers-general": 507,
+        "theoretical-physics-quantum-gravity": 40,
+        "combinatorics": 29,
+        "analysis": 10,
+        "algebra": 5,
+        "tensors-ml-gpu": 3,
+        "linear-representation": 1,
+        "logic-foundations": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "examples",
+          "files": 77
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "tests",
+          "files": 70
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "blueprint",
+          "files": 54
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "PropertyKindCalculus",
+          "files": 53
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "ForPhysLib",
+          "files": 40
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "uncertainty",
+          "files": 40
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "ForPhysLib",
+          "files": 36
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "iso80000",
+          "files": 32
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "torch",
+          "files": 21
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "tools",
+          "files": 20
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "dimension",
+          "files": 17
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "HCP",
+          "files": 14
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "index",
+          "files": 12
+        },
+        {
+          "domain": "combinatorics",
+          "name": "graph",
+          "files": 9
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "requirements",
+          "files": 9
+        },
+        {
+          "domain": "combinatorics",
+          "name": "tests",
+          "files": 9
+        },
+        {
+          "domain": "analysis",
+          "name": "ForPhysLib",
+          "files": 8
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "scripts",
+          "files": 8
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "docgen",
+          "files": 7
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "interchange",
+          "files": 7
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/nasa-jpl__PropertyKindCalculus.md",
+      "blob": "029ce4d996d2c3c972b18009dd74178423817ba1"
+    },
+    {
+      "repo": "ooovi/Polyhedral",
+      "status": "observed",
+      "head": "0743c8ec283575c65f5d7f3664dd7e761f8d39c9",
+      "files": 89,
+      "domains": {
+        "geometry-topology": 56,
+        "algebra": 20,
+        "linear-representation": 6,
+        "tactics-meta-infrastructure": 4,
+        "formalized-papers-general": 3
+      },
+      "subareas": [
+        {
+          "domain": "geometry-topology",
+          "name": "Polyhedral",
+          "files": 56
+        },
+        {
+          "domain": "algebra",
+          "name": "Polyhedral",
+          "files": 20
+        },
+        {
+          "domain": "linear-representation",
+          "name": "Polyhedral",
+          "files": 6
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Polyhedral",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Workshop",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/ooovi__Polyhedral.md",
+      "blob": "dc26d0462331e14ba2c093961939ee3986aa8929"
+    },
+    {
+      "repo": "Paul-Lez/HodgeConjecture",
+      "status": "observed",
+      "head": "2ead713179628a3c738197d5996f51c8a9c886ac",
+      "files": 461,
+      "domains": {
+        "algebraic-geometry": 201,
+        "geometry-topology": 199,
+        "algebra": 43,
+        "analysis": 10,
+        "linear-representation": 6,
+        "category-theory": 2
+      },
+      "subareas": [
+        {
+          "domain": "geometry-topology",
+          "name": "HodgeConjecture",
+          "files": 130
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "Other",
+          "files": 99
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "HodgeConjecture",
+          "files": 89
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "Other",
+          "files": 68
+        },
+        {
+          "domain": "algebra",
+          "name": "HodgeConjecture",
+          "files": 29
+        },
+        {
+          "domain": "algebra",
+          "name": "Other",
+          "files": 14
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "HodgeGuide",
+          "files": 7
+        },
+        {
+          "domain": "analysis",
+          "name": "HodgeConjecture",
+          "files": 5
+        },
+        {
+          "domain": "analysis",
+          "name": "Other",
+          "files": 5
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "Root",
+          "files": 4
+        },
+        {
+          "domain": "linear-representation",
+          "name": "HodgeConjecture",
+          "files": 4
+        },
+        {
+          "domain": "category-theory",
+          "name": "HodgeConjecture",
+          "files": 2
+        },
+        {
+          "domain": "linear-representation",
+          "name": "Other",
+          "files": 2
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "scripts",
+          "files": 2
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "HodgeGuide",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0-rc4",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Paul-Lez__HodgeConjecture.md",
+      "blob": "c5235da5dd4ad1c2b672ad4358bf19551f4aef0c"
+    },
+    {
+      "repo": "rhovision-org/quantum-logical-framework",
+      "status": "observed",
+      "head": "187be6f9b38de297b77ed769e13ecdb6bd10d037",
+      "files": 445,
+      "domains": {
+        "tactics-meta-infrastructure": 444,
+        "theoretical-physics-quantum-gravity": 1
+      },
+      "subareas": [
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "lean",
+          "files": 444
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "Root",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.34.0-rc1",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/rhovision-org__quantum-logical-framework.md",
+      "blob": "2b98457e70bf63eba31761dd83dfc92d4435350d"
+    },
+    {
+      "repo": "Shilun-Allan-Li/tcslib",
+      "status": "observed",
+      "head": "5442d21949a81628544f218f04a2d308849ca5e3",
+      "files": 1160,
+      "domains": {
+        "computer-science-verification": 516,
+        "probability-statistics": 271,
+        "algebra": 143,
+        "formalized-papers-general": 135,
+        "combinatorics": 20,
+        "information-game-theory": 19,
+        "optimization-numerical": 13,
+        "theoretical-physics-quantum-gravity": 11,
+        "hardware-circuits-zk": 10,
+        "tactics-meta-infrastructure": 8,
+        "analysis": 6,
+        "tensors-ml-gpu": 3,
+        "geometry-topology": 2,
+        "measure-dynamics": 2,
+        "logic-foundations": 1
+      },
+      "subareas": [
+        {
+          "domain": "computer-science-verification",
+          "name": "TCSlib",
+          "files": 516
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "TCSlib",
+          "files": 271
+        },
+        {
+          "domain": "algebra",
+          "name": "TCSlib",
+          "files": 136
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "TCSlib",
+          "files": 117
+        },
+        {
+          "domain": "combinatorics",
+          "name": "TCSlib",
+          "files": 20
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "TCSlib",
+          "files": 16
+        },
+        {
+          "domain": "optimization-numerical",
+          "name": "TCSlib",
+          "files": 13
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": ".claude",
+          "files": 12
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "TCSlib",
+          "files": 9
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "TCSlib",
+          "files": 9
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "TCSlib",
+          "files": 8
+        },
+        {
+          "domain": "algebra",
+          "name": ".claude",
+          "files": 7
+        },
+        {
+          "domain": "analysis",
+          "name": "TCSlib",
+          "files": 6
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "webpage",
+          "files": 4
+        },
+        {
+          "domain": "information-game-theory",
+          "name": ".claude",
+          "files": 3
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "TCSlib",
+          "files": 3
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": ".claude",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "TCSlib",
+          "files": 2
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "TCSlib",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.25.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Shilun-Allan-Li__tcslib.md",
+      "blob": "5c7156eb6734b0e8bc5049ae299d111a915f54c8"
+    },
+    {
+      "repo": "siddhartha-gadgil/PastaLean",
+      "status": "observed",
+      "head": "7152a4c2a3f7f14e247783480cb1b391dc457183",
+      "files": 1502,
+      "domains": {
+        "formalized-papers-general": 1401,
+        "number-theory": 18,
+        "algebra": 14,
+        "computer-science-verification": 12,
+        "information-game-theory": 12,
+        "linear-representation": 10,
+        "measure-dynamics": 7,
+        "algebraic-geometry": 6,
+        "combinatorics": 5,
+        "probability-statistics": 5,
+        "analysis": 3,
+        "hardware-circuits-zk": 3,
+        "tensors-ml-gpu": 3,
+        "optimization-numerical": 2,
+        "category-theory": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "PastaBench",
+          "files": 877
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "example_scripts",
+          "files": 169
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "PastaLean",
+          "files": 130
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Libraries",
+          "files": 71
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "docs",
+          "files": 69
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "PALC",
+          "files": 43
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "TypeInfer",
+          "files": 35
+        },
+        {
+          "domain": "number-theory",
+          "name": "PastaBench",
+          "files": 16
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "PastaBench",
+          "files": 12
+        },
+        {
+          "domain": "algebra",
+          "name": "PastaBench",
+          "files": 9
+        },
+        {
+          "domain": "linear-representation",
+          "name": "PastaBench",
+          "files": 8
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 7
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "PastaBench",
+          "files": 6
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "PastaBench",
+          "files": 6
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "docs",
+          "files": 6
+        },
+        {
+          "domain": "combinatorics",
+          "name": "PastaBench",
+          "files": 4
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "Libraries",
+          "files": 3
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "PastaLean",
+          "files": 3
+        },
+        {
+          "domain": "algebra",
+          "name": "example_scripts",
+          "files": 3
+        },
+        {
+          "domain": "algebra",
+          "name": "Libraries",
+          "files": 2
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/siddhartha-gadgil__PastaLean.md",
+      "blob": "c6ad862c6a82a3aecb3588ed91d8db6a50bf7b3e"
+    },
+    {
+      "repo": "strata-org/specimen",
+      "status": "observed",
+      "head": "accc8a4e8f63a3314254719e6d2de03c55cda520",
+      "files": 404,
+      "domains": {
+        "formalized-papers-general": 376,
+        "combinatorics": 7,
+        "computer-science-verification": 5,
+        "information-game-theory": 4,
+        "tactics-meta-infrastructure": 4,
+        "hardware-circuits-zk": 3,
+        "measure-dynamics": 2,
+        "algebra": 1,
+        "category-theory": 1,
+        "probability-statistics": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "SpecimenTest",
+          "files": 239
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Specimen",
+          "files": 133
+        },
+        {
+          "domain": "combinatorics",
+          "name": "SpecimenTest",
+          "files": 7
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "SpecimenTest",
+          "files": 5
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "Specimen",
+          "files": 4
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "SpecimenTest",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "Specimen",
+          "files": 2
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "Specimen",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "bench",
+          "files": 2
+        },
+        {
+          "domain": "category-theory",
+          "name": "Specimen",
+          "files": 1
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "SpecimenTest",
+          "files": 1
+        },
+        {
+          "domain": "algebra",
+          "name": "SpecimenTest",
+          "files": 1
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "SpecimenTest",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/strata-org__specimen.md",
+      "blob": "2e72343d04d85b6fdcca021e428dd025559ef4bb"
+    },
+    {
+      "repo": "thefundamentaltheor3m/SphereCeti",
+      "status": "observed",
+      "head": "58768c456540555905021aabe83adbe4fbf59aa4",
+      "files": 155,
+      "domains": {
+        "formalized-papers-general": 64,
+        "analysis": 36,
+        "number-theory": 12,
+        "tensors-ml-gpu": 11,
+        "measure-dynamics": 10,
+        "combinatorics": 8,
+        "algebra": 5,
+        "linear-representation": 4,
+        "geometry-topology": 3,
+        "information-game-theory": 2
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "SphereCeti",
+          "files": 59
+        },
+        {
+          "domain": "analysis",
+          "name": "SphereCeti",
+          "files": 36
+        },
+        {
+          "domain": "number-theory",
+          "name": "SphereCeti",
+          "files": 12
+        },
+        {
+          "domain": "tensors-ml-gpu",
+          "name": "SphereCeti",
+          "files": 11
+        },
+        {
+          "domain": "measure-dynamics",
+          "name": "SphereCeti",
+          "files": 10
+        },
+        {
+          "domain": "combinatorics",
+          "name": "SphereCeti",
+          "files": 8
+        },
+        {
+          "domain": "algebra",
+          "name": "SphereCeti",
+          "files": 5
+        },
+        {
+          "domain": "linear-representation",
+          "name": "SphereCeti",
+          "files": 4
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "SphereCeti",
+          "files": 3
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 2
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "SphereCeti",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "SphereCetiRoadmap",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "scripts",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/thefundamentaltheor3m__SphereCeti.md",
+      "blob": "e50dde086c0b1ae2d9699b4d25cea45c59538478"
+    },
+    {
+      "repo": "theoriclabs/LeanDB",
+      "status": "observed",
+      "head": "e02fbe916f109b418c32d52823c74eba3b1abe0f",
+      "files": 79,
+      "domains": {
+        "formalized-papers-general": 77,
+        "computer-science-verification": 1,
+        "linear-representation": 1
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "LeanDb",
+          "files": 28
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Tests",
+          "files": 19
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "LeanKnowledge",
+          "files": 15
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "examples",
+          "files": 6
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 4
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "packages",
+          "files": 3
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "scripts",
+          "files": 2
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "LeanDb",
+          "files": 1
+        },
+        {
+          "domain": "linear-representation",
+          "name": "LeanKnowledge",
+          "files": 1
+        }
+      ],
+      "toolchain": null,
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/theoriclabs__LeanDB.md",
+      "blob": "1265a4cab4f64072f8be713aad69233d73c4fd36"
+    },
+    {
+      "repo": "ValentinStrach/eu-law-lean",
+      "status": "observed",
+      "head": "2dd322a7582cd599e782482202677459e29bab9c",
+      "files": 3878,
+      "domains": {
+        "formalized-papers-general": 3612,
+        "probability-statistics": 114,
+        "hardware-circuits-zk": 46,
+        "computer-science-verification": 42,
+        "information-game-theory": 19,
+        "algebraic-geometry": 16,
+        "linear-representation": 8,
+        "algebra": 6,
+        "theoretical-physics-quantum-gravity": 6,
+        "tactics-meta-infrastructure": 5,
+        "category-theory": 2,
+        "geometry-topology": 2
+      },
+      "subareas": [
+        {
+          "domain": "formalized-papers-general",
+          "name": "EuLawLean",
+          "files": 3610
+        },
+        {
+          "domain": "probability-statistics",
+          "name": "EuLawLean",
+          "files": 114
+        },
+        {
+          "domain": "hardware-circuits-zk",
+          "name": "EuLawLean",
+          "files": 46
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "EuLawLean",
+          "files": 42
+        },
+        {
+          "domain": "information-game-theory",
+          "name": "EuLawLean",
+          "files": 19
+        },
+        {
+          "domain": "algebraic-geometry",
+          "name": "EuLawLean",
+          "files": 16
+        },
+        {
+          "domain": "linear-representation",
+          "name": "EuLawLean",
+          "files": 8
+        },
+        {
+          "domain": "theoretical-physics-quantum-gravity",
+          "name": "EuLawLean",
+          "files": 6
+        },
+        {
+          "domain": "algebra",
+          "name": "EuLawLean",
+          "files": 6
+        },
+        {
+          "domain": "tactics-meta-infrastructure",
+          "name": "EuLawLean",
+          "files": 5
+        },
+        {
+          "domain": "category-theory",
+          "name": "EuLawLean",
+          "files": 2
+        },
+        {
+          "domain": "geometry-topology",
+          "name": "EuLawLean",
+          "files": 2
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "Root",
+          "files": 1
+        },
+        {
+          "domain": "formalized-papers-general",
+          "name": "verify",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/ValentinStrach__eu-law-lean.md",
+      "blob": "dabdae64d6fa23e1672702a687f1fb8f8379fe30"
+    },
+    {
+      "repo": "verse-lab/loom",
+      "status": "observed",
+      "head": "78928abc9054b31d0bea85985496490baae95244",
+      "files": 38,
+      "domains": {
+        "category-theory": 36,
+        "computer-science-verification": 1,
+        "logic-foundations": 1
+      },
+      "subareas": [
+        {
+          "domain": "category-theory",
+          "name": "Loom",
+          "files": 24
+        },
+        {
+          "domain": "category-theory",
+          "name": "CaseStudies",
+          "files": 9
+        },
+        {
+          "domain": "category-theory",
+          "name": "Root",
+          "files": 3
+        },
+        {
+          "domain": "logic-foundations",
+          "name": "CaseStudies",
+          "files": 1
+        },
+        {
+          "domain": "computer-science-verification",
+          "name": "Loom",
+          "files": 1
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.24.0",
+      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/verse-lab__loom.md",
+      "blob": "292c2e1d27d30524cebc7ad251b0fefd5509055a"
+    },
+    {
       "repo": "facebookresearch/atlas-lean",
       "status": "observed",
       "head": "59c15124e53acaaffcf98f9888fad4b827fa182e",
@@ -13984,36 +18055,6 @@
       "blob": "afa4cc8d541d4e2b94a9e74a5608379ca61b3416"
     },
     {
-      "repo": "felixpernegger/pibase-lean",
-      "status": "observed",
-      "head": "fc84891c244af6aeb913226adbbbfdba5c2b04e3",
-      "files": 1034,
-      "domains": {
-        "geometry-topology": 1033,
-        "logic-foundations": 1
-      },
-      "subareas": [
-        {
-          "domain": "geometry-topology",
-          "name": "PiBaseLean",
-          "files": 1032
-        },
-        {
-          "domain": "geometry-topology",
-          "name": "Root",
-          "files": 1
-        },
-        {
-          "domain": "logic-foundations",
-          "name": "PiBaseLean",
-          "files": 1
-        }
-      ],
-      "toolchain": "leanprover/lean4:v4.36.0",
-      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/felixpernegger__pibase-lean.md",
-      "blob": "c4d6cd01a25870ee0cc9feeef0595298e5612bd0"
-    },
-    {
       "repo": "alpha-squared-labs/Lean-Goldbach",
       "status": "observed",
       "head": "a6bda044bbd8c179aca1031c19e93a379beed934",
@@ -14247,82 +18288,6 @@
       "blob": "7de0b4f56a2d9b799f107b8c49e5ede2a4587d27"
     },
     {
-      "repo": "mccorvie/riemann-masullo",
-      "status": "observed",
-      "head": "5f9cf389faf18b67c328b6dc339207579ea33a0d",
-      "files": 631,
-      "domains": {
-        "number-theory": 412,
-        "analysis": 133,
-        "geometry-topology": 36,
-        "measure-dynamics": 29,
-        "algebra": 16,
-        "algebraic-geometry": 2,
-        "tensors-ml-gpu": 2,
-        "linear-representation": 1
-      },
-      "subareas": [
-        {
-          "domain": "number-theory",
-          "name": "RiemannMasullo",
-          "files": 403
-        },
-        {
-          "domain": "analysis",
-          "name": "RiemannMasullo",
-          "files": 133
-        },
-        {
-          "domain": "geometry-topology",
-          "name": "RiemannMasullo",
-          "files": 36
-        },
-        {
-          "domain": "measure-dynamics",
-          "name": "RiemannMasullo",
-          "files": 29
-        },
-        {
-          "domain": "algebra",
-          "name": "RiemannMasullo",
-          "files": 16
-        },
-        {
-          "domain": "number-theory",
-          "name": "scripts",
-          "files": 5
-        },
-        {
-          "domain": "number-theory",
-          "name": "Root",
-          "files": 3
-        },
-        {
-          "domain": "tensors-ml-gpu",
-          "name": "RiemannMasullo",
-          "files": 2
-        },
-        {
-          "domain": "algebraic-geometry",
-          "name": "RiemannMasullo",
-          "files": 2
-        },
-        {
-          "domain": "linear-representation",
-          "name": "RiemannMasullo",
-          "files": 1
-        },
-        {
-          "domain": "number-theory",
-          "name": "RiemannMasulloClassField",
-          "files": 1
-        }
-      ],
-      "toolchain": "leanprover/lean4:v4.36.0",
-      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/mccorvie__riemann-masullo.md",
-      "blob": "53d05a5322bcac430ee271f80a7c34b56384a93a"
-    },
-    {
       "repo": "takayuki-koike-math/divisor-neighborhoods",
       "status": "observed",
       "head": "acab979d7d45182965b2faf7e73e0c979d852424",
@@ -14540,100 +18505,6 @@
       "toolchain": null,
       "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/JALB-epsilon__mmse-conjecture-counterexample.md",
       "blob": "7e8b5c5cc2590a90a16ad07150545da3c461c0d5"
-    },
-    {
-      "repo": "Paul-Lez/HodgeConjecture",
-      "status": "observed",
-      "head": "2ead713179628a3c738197d5996f51c8a9c886ac",
-      "files": 461,
-      "domains": {
-        "algebraic-geometry": 201,
-        "geometry-topology": 199,
-        "algebra": 43,
-        "analysis": 10,
-        "linear-representation": 6,
-        "category-theory": 2
-      },
-      "subareas": [
-        {
-          "domain": "geometry-topology",
-          "name": "HodgeConjecture",
-          "files": 130
-        },
-        {
-          "domain": "algebraic-geometry",
-          "name": "Other",
-          "files": 99
-        },
-        {
-          "domain": "algebraic-geometry",
-          "name": "HodgeConjecture",
-          "files": 89
-        },
-        {
-          "domain": "geometry-topology",
-          "name": "Other",
-          "files": 68
-        },
-        {
-          "domain": "algebra",
-          "name": "HodgeConjecture",
-          "files": 29
-        },
-        {
-          "domain": "algebra",
-          "name": "Other",
-          "files": 14
-        },
-        {
-          "domain": "algebraic-geometry",
-          "name": "HodgeGuide",
-          "files": 7
-        },
-        {
-          "domain": "analysis",
-          "name": "HodgeConjecture",
-          "files": 5
-        },
-        {
-          "domain": "analysis",
-          "name": "Other",
-          "files": 5
-        },
-        {
-          "domain": "algebraic-geometry",
-          "name": "Root",
-          "files": 4
-        },
-        {
-          "domain": "linear-representation",
-          "name": "HodgeConjecture",
-          "files": 4
-        },
-        {
-          "domain": "category-theory",
-          "name": "HodgeConjecture",
-          "files": 2
-        },
-        {
-          "domain": "linear-representation",
-          "name": "Other",
-          "files": 2
-        },
-        {
-          "domain": "algebraic-geometry",
-          "name": "scripts",
-          "files": 2
-        },
-        {
-          "domain": "geometry-topology",
-          "name": "HodgeGuide",
-          "files": 1
-        }
-      ],
-      "toolchain": "leanprover/lean4:v4.35.0-rc4",
-      "source": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/directory/by-repo/Paul-Lez__HodgeConjecture.md",
-      "blob": "c5235da5dd4ad1c2b672ad4358bf19551f4aef0c"
     },
     {
       "repo": "nil-commits/maynardlean4",

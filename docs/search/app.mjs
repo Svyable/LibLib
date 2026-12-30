@@ -181,7 +181,7 @@ function showDetail(p) {
       wrap.append(line,meter);box.append(wrap);
     }
   }
-  if(p.toolchain)box.append(node('p',p.toolchain,'code'));
+  if(p.toolchain)box.append(node('p','Inventory · '+p.toolchain,'code'));
   if(p.cached||p.truncated)box.append(node('p',p.truncated?'Truncated inventory. Counts may be incomplete.':'Cached by GigaLean after a source error.'));
   if(p.files==null)box.append(node('p','Tracked by LibLib. File coverage is unavailable in this GigaLean snapshot.'));
   box.append(node('h3','Sources'));
@@ -197,11 +197,16 @@ function showDetail(p) {
     'https://github.com/ricfulop/mit-cba-gigalean/blob/'+sourceRev+'/directory/by-repo/'+p.repo.replace('/','__')+'.md'));
   if(/^[0-9a-f]{40}$/.test(tracked)){
     if(tracked!==p.head)sources.append(link('LibLib tree '+tracked.slice(0,8)+' ↗',sourceUrl(p.tracked.repo,tracked)));
-    const probe=p.tracked.intakeProbe;
-    if(probe?.leanPath){
+    const probe=p.sample;
+    if(probe){
+      box.append(node('p',probe.leanPath,'code'));
       sources.append(link('Sample Lean file ↗',sourceUrl(p.tracked.repo,tracked,probe.leanPath)));
-      box.append(node('p','LibLib counted '+fmt(probe.leanFiles)+' Lean files at '+tracked.slice(0,8)+
+      if(!p.tracked.repo.startsWith('gitlab.com:'))sources.append(link('Raw Lean ↗',
+        'https://raw.githubusercontent.com/'+p.tracked.repo+'/'+tracked+'/'+probe.leanPath.split('/').map(encodeURIComponent).join('/')));
+      if(probe.toolchain)box.append(node('p','Registry · '+probe.toolchain,'code'));
+      if(Number.isSafeInteger(probe.leanFiles))box.append(node('p','LibLib counted '+fmt(probe.leanFiles)+' Lean files at '+tracked.slice(0,8)+
         ', excluding lakefile.lean and common build, cache and dependency folders. GigaLean supplies the indexed file and topic counts.'));
+      else box.append(node('p','LibLib sampled this source at '+tracked.slice(0,8)+'. GigaLean supplies the inventory counts.'));
     }
   }
   box.append(sources,node('p','Manifest users count distinct sampled root projects that pin this source. Each view uses its own revision.'));
@@ -270,6 +275,7 @@ function render() {
   if(tab==='projects'){
     const rows=selectProjects(projects,{...state(),q,saved});
     note.textContent='7,440 Lean 4 repositories in GigaLean · '+(projects.length-7440)+' additional LibLib projects. File counts are from '+dates.modules+'. ';
+    if($('only').value==='sampled')note.textContent+='Search includes one Lean path per sampled registry project. A path alone cannot establish build success. ';
     note.append(link('How ordering works','#method'));
     if(fold(q)==='palomar')note.prepend(link('Search Palomar registrations →',URLfor({tab:'palomar'})),node('br'));
     if(selected&&!lookup.has(selected))note.prepend('Unknown project. ');

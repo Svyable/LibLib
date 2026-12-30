@@ -29,6 +29,8 @@ The 30 trees contain **962,890 paths and 244,604 distinct blob IDs**. Of the dis
 
 ## Tau Ceti
 
+The [live queue reconciliation](queue.md) checks the actual closed pull request against the canonical commit and its accepted revision. The earlier audit below remains a fixed structural snapshot.
+
 The [dated audit](tau.json) preserves the 54,302 unresolved PR numbers from LibLib's December 30, 17:41 UTC leaderboard as inclusive ranges and records the full leaderboard's SHA-256. Across 89,184 first-parent commits at [addc90d](https://github.com/TauCetiProject/TauCeti/commit/addc90d241877d5c6b91cbe09b4d502bc85bd91c), 43,163 of those numbers occurred as unique final `(#number)` subject suffixes on single-parent commits whose tree differed from the parent's. Of those, 40,267 also had a single matching Source-PR line and one Accepted-Head line containing 40 lowercase hex digits. These are structural matches only. The check does not authenticate the landing bot, compare the accepted head with a PR revision, or establish who authored it. **Zero new rank credits** come from this audit. Live unresolved counts change independently.
 
 ## Reproduce
