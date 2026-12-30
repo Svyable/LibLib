@@ -10,8 +10,6 @@ on:
       - 'checks/**'
       - 'docs/locks/**'
       - 'docs/tests/locks.mjs'
-      - 'docs/registry.json'
-      - 'docs/recon/lean-source-*.json'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - '.github/workflows/verify-lean.yml'
@@ -81,13 +79,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Read the source inventory at the observed revision
+        uses: actions/checkout@v4
+        with:
+          ref: d8726b2566643ccabd7f0e6de29ca9b066576898
+          path: .lock-sources
+          persist-credentials: false
+          sparse-checkout: |
+            docs/registry.json
+            docs/recon/lean-source-cohort.json
+            docs/recon/lean-source-batch2.json
+          sparse-checkout-cone-mode: false
       - name: Rebuild masks and certificates and replay from manifest buckets
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --test checks/locks/solver.test.mjs
           node checks/locks/generate.mjs
-          python3 checks/locks/replay.py
+          python3 checks/locks/replay.py --sources .lock-sources/docs
       - name: Check matrix, proof witnesses, navigation and failure handling
         run: |
           set -euo pipefail

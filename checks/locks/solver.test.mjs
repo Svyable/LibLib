@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {keyOf,pins,graph,bounds,differences} from '../../docs/locks/solver.mjs';
+import {keyOf,pins,graph,bounds,differences,twoChoices} from '../../docs/locks/solver.mjs';
 
 const rows = ['tracked','discovery'].flatMap(name =>
   JSON.parse(fs.readFileSync('docs/locks/' + name + '.json')).libraries);
@@ -88,4 +88,16 @@ test('observed all-Git manifests, hidden conflicts and complete anchored bounds'
   const [x,y] = ['vlad902/dart-lean','kim-em/exotic-s4'].map(repo => all.table[all.vertices.indexOf(repo)]);
   assert.equal(x.get('leanprover-community/mathlib4'),y.get('leanprover-community/mathlib4'));
   assert.deepEqual(differences(x,y).map(d => d.key),['taucetiproject/tauceti']);
+});
+
+test('only two maximum sets on all pins, no such shortcut on direct pins', () => {
+  const {fixed,alternatives} = twoChoices(all.adj,22);
+  assert.deepEqual(fixed,[2,6,8,10,19,23,29,36,41,45,54,56,58,65,72,75,79,86,97,98,101]);
+  assert.deepEqual(alternatives.map(i => all.vertices[i]),['FormalChem/FormalChem','Svyable/FormalChem']);
+  assert.deepEqual(differences(...alternatives.map(i => all.table[i])).map(c => c.key),['formalchem/chemlib']);
+  assert.equal(twoChoices(direct.adj,27),null);
+  const group = bounds(direct.adj,ids,false).witness;
+  const disjoint = group.flatMap(i => group.filter(j => i<j &&
+    !Array.from(direct.table[i].keys()).some(k => direct.table[j].has(k))));
+  assert.equal(disjoint.length,213);
 });

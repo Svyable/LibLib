@@ -41,11 +41,14 @@ def replay(row, directory):
           f"Manifest projection mismatch for {row['repo']}")
 
 
-def observations(directory):
-    tracked = {(r["repo"], r["head"]) for r in read("registry.json")["libraries"]}
+def observations(directory, sources):
+    def inventory(path):
+        return json.loads((sources / path).read_bytes())
+
+    tracked = {(r["repo"], r["head"]) for r in inventory("registry.json")["libraries"]}
     discovery = {(r["repo"], s["head"])
                  for group in ("cohort", "batch2")
-                 for r in read(f"recon/lean-source-{group}.json")["libraries"]
+                 for r in inventory(f"recon/lean-source-{group}.json")["libraries"]
                  for s in r["sources"] if s["source"] == "gigalean" and s.get("head")}
     seen = set()
     for name, pins in (("tracked", tracked), ("discovery", discovery)):
@@ -117,7 +120,10 @@ def verify(plan, rows):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", metavar="DIR", type=Path)
-    rows = list(observations(parser.parse_args().replay))
+    parser.add_argument("--sources", type=Path, default=DOCS,
+                        help="docs directory at the recorded LibLib source revision")
+    args = parser.parse_args()
+    rows = list(observations(args.replay, args.sources))
     verify(read("locks/plan.json"), rows)
     direct = [dict(r, packages=[p for p in r["packages"] if not p["inherited"]]) for r in rows]
     verify(read("locks/direct.json"), direct)

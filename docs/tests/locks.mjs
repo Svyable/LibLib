@@ -20,10 +20,13 @@ try {
     assert.equal(await read('#largest'),'22');
     assert.equal(await read('#minimum'),'34');
     assert.equal(await read('#total'),'4,710');
-    assert.equal(await get('#members button').count(),22);
+    assert.equal(await get('#members .names button').count(),23);
+    assert.match(await read('#reason'),/exactly two maximum/);
     assert.match(await read('#pair h3'),/^1 revision conflict$/);
     assert.match(await read('#pair .issue'),/taucetiproject\/tauceti/);
     await fits();
+    await get('#members .presets button').click();
+    assert.match(await read('#pair .issue'),/formalchem\/chemlib/);
     await get('#agri').click();
     assert.match(await read('#anchorText'),/22 of 102/);
     assert.equal(await read('#pair h3'),'All shared pins agree');

@@ -1,3 +1,4 @@
+import LibLibTest.LockAlternatives
 import LibLibTest.LockSnapshot
 import LibLibTest.Locks
 import LibLibTest.Batch
@@ -220,3 +221,8 @@ import LibLib.Credit
 #print axioms LibLibTest.LockSnapshot.AllPins.minimumEnvironments
 #print axioms LibLibTest.LockSnapshot.DirectOnly.maximumCohort
 #print axioms LibLibTest.LockSnapshot.DirectOnly.minimumEnvironments
+#print axioms LibLib.LockPacking.eligible_subset
+#print axioms LibLib.LockPacking.perm_packing
+#print axioms LibLib.LockPacking.characterize
+#print axioms LibLibTest.LockSnapshot.AllPins.certificate
+#print axioms LibLibTest.LockSnapshot.AllPins.allMaxima

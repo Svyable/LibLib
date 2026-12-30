@@ -97,3 +97,16 @@ export function certify(rows) {
   return {vertices, edges, cohort:a.witness, cliques:a.blocks,
     obstruction:b.witness, environments:b.blocks};
 }
+
+// A k-set needs k-1 neighbors in the complement. If k+1 vertices
+// survive and only one edge remains, delete precisely one endpoint.
+export function twoChoices(adj, k) {
+  const eligible = adj.map((_,i) => i).filter(i => adj.length-adj[i].size >= k);
+  if (eligible.length !== k + 1) return null;
+  const conflicts = [];
+  for (const i of eligible)
+    for (const j of eligible) if (i < j && adj[i].has(j)) conflicts.push([i,j]);
+  if (conflicts.length !== 1) return null;
+  const alternatives = conflicts[0];
+  return {fixed:eligible.filter(i => !alternatives.includes(i)), alternatives};
+}

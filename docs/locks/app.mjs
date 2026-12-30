@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: 0BSD
-import {graph, certify, differences, bounds} from './solver.mjs';
+import {graph, certify, differences, bounds, twoChoices} from './solver.mjs';
 
 const $ = id => document.getElementById(id);
 const show = (id, text) => { $(id).textContent = text; };
@@ -136,13 +136,26 @@ function start(tracked, discovered, all, direct) {
     const plan = plans[scope];
     const k = plan.cohort.length, m = plan.environments.length;
     const explanations = {
-      cohort:'These ' + k + ' projects agree on every shared source key. This is one maximum group.',
+      cohort:'These ' + k + ' projects agree on every shared source key. In this direct-only group, 213 of 351 pairs share no key.',
       cliques:'Every two projects in each block disagree on a revision. A shared group can take at most one per block, so its size is at most ' + k + '.',
       environments:'Each project appears once in these ' + m + ' groups. All recorded pins within each group agree.',
       obstruction:'Every pair among these ' + m + ' projects disagrees on a dependency. They require at least ' + m + ' separate environments.'
     };
     show('reason',explanations[tab]);
     for (const button of $('tabs').children) button.setAttribute('aria-pressed',String(button.dataset.view === tab));
+    const choices = tab === 'cohort' && twoChoices(graphs[scope].adj,k);
+    if (choices) {
+      const {fixed,alternatives} = choices;
+      show('reason','There are exactly two maximum groups. Both contain the same ' + fixed.length +
+        ' projects. Choose either FormalChem snapshot to reach ' + k + '. Their chemlib revisions differ.');
+      const compare = el('button','Compare the two chemlib pins ↗');
+      compare.onclick = () => { selectPair(...alternatives); $('compare').scrollIntoView(); };
+      const line = el('div',null,'presets');
+      line.append(compare,link('Lean proof ↗','https://github.com/Svyable/LibLib/blob/main/LibLibTest/LockAlternatives.lean'));
+      $('members').replaceChildren(line, el('h3','Choose one of two'),chips(alternatives),
+        el('h3','Common to both groups'),chips(fixed));
+      return;
+    }
     $('members').replaceChildren(tab === 'cliques' || tab === 'environments'
       ? groups(plan[tab],tab === 'cliques' ? 'Block' : 'Environment') : chips(plan[tab]));
   }
