@@ -75,6 +75,8 @@ function article(x){
     if(delta!=='same')tag.append(el('span',changes[delta]))
     text.textContent=path
     links.append(aLocal('Find project','../finder/?repo='+encodeURIComponent(p.repo)))
+    const params=new URLSearchParams({repo:p.repo,q:name,commit:delta==='removed'?p.base:p.sha,sorry_free:'false'})
+    links.append(aLocal('Search header at pin','../declarations/?'+params))
     if(delta!=='removed')links.append(link('Source L'+line,source(p.repo,p.sha,path,line)))
     if(p.base&&(oldLine||delta==='removed'))links.append(link('Earlier '+(statuses[oldStatus]||'source')+' ↗',source(p.repo,p.base,path,oldLine||line)))
   }else if(tab==='proposals'){
