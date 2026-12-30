@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: 0BSD
+name: Mathematical lineage evidence
+on:
+  pull_request:
+    paths:
+      - 'docs/declarations/lineage*'
+      - 'scripts/lineage*'
+      - '.github/workflows/lineage-sources.yml'
+permissions:
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare each source, call line and proof-audit pair
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          node --test scripts/lineage.test.mjs
+          node scripts/lineage-sources.mjs
