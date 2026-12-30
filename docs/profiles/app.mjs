@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {gigaURL} from './links.mjs'
+import {mountActivityTimeline,graphSubjects} from '../contribution-events/timeline.mjs'
 const $=id=>document.getElementById(id)
 const main=$('main'),params=new URLSearchParams(location.search),hero=129682319
 const fmt=n=>Number(n).toLocaleString('en-US')
@@ -119,7 +120,7 @@ function directory(d){
     const value=n=>n?fmt(n):'—'
     paginate(host,filtered,rows=>giga?
       table(['GigaLean','LibLib','Formal files','Declarations','Repos','Papers'],rows.map(([h,kind,f,c,r,p,id])=>[
-        link('@'+h+' ↗',gigaURL(h)),id?link(accounts.get(id)[1],'?id='+id):'—',fmt(f),fmt(c),fmt(r),fmt(p)]),[2,3,4,5]):
+        ([...graphSubjects.values()].includes(h.toLowerCase())?line(link('@'+h+' ↗',gigaURL(h)),link('Bounded graph','../contribution-graph/?login='+encodeURIComponent(h))):link('@'+h+' ↗',gigaURL(h))),id?link(accounts.get(id)[1],'?id='+id):'—',fmt(f),fmt(c),fmt(r),fmt(p)]),[2,3,4,5]):
       table(['Contributor','Primary PRs','Fork PRs','World projects','Credits','GigaLean'],rows.map(([id,name,m,f,w,c])=>[
         link(name,'?id='+id),value(m),value(f),value(w),value(c/1000),linked.has(id)?link('@'+linked.get(id)[0]+' ↗',gigaURL(linked.get(id)[0])):'—']),[1,2,3,4]),25)
   }
@@ -222,7 +223,7 @@ function activity(a,d){
     }
     show()
   }
-  root.append(box('grid',chart,leaders),receipts)
+  root.append(box('grid',chart,leaders),receipts,mountActivityTimeline(a.id))
   range.value=a.merges.some(r=>!r[3]&&Date.parse(r[0])>=end-29*day)?'30 days':'All dates'
   if(!a.main&&a.fork)chooser.lastChild.click()
   else render()
@@ -321,6 +322,7 @@ function display(a,d){
   const id=a.id,info=box('',node('span','Contributor / GitHub '+id,'eyebrow'),node('h1',a.login),
     para((a.place?'#'+fmt(a.place)+' of '+fmt(d.primary)+' by primary PRs · ':'')+fmt(a.main)+' primary merges · '+fmt(a.fork)+' fork merges'))
   const actions=box('actions',link('Find projects','../finder/?q='+encodeURIComponent(a.login+'/'),'action'))
+  if(graphSubjects.has(id))actions.append(link('Contribution graph','../contribution-graph/?id='+id,'action'))
   if(a.giga)actions.append(link('GigaLean ↗',gigaURL(a.giga.handle),'action primary'))
   actions.append(link('GitHub ↗',github(a.login),'action'),button('Share',async()=>{
     const url=new URL('?id='+id,location.href).href
@@ -359,7 +361,7 @@ async function start(){
   const id=params.has('id')?Number(params.get('id')):hero
   const row=d.index.find(x=>x[0]===id)
   if(!row){
-    main.replaceChildren(box('hero',node('h1','Account unavailable'),link('Search the directory →','?directory=1')))
+    main.replaceChildren(box('hero',node('h1','Account unavailable'),link('Search the directory →','?directory=1'),...(graphSubjects.has(id)?[link('Bounded contribution graph','../contribution-graph/?id='+id)]:[])))
     return
   }
   const a=id===hero?await load('svyable.json'):(await load('data/'+id%64+'.json'))[id]
