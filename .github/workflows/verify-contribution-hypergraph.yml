@@ -1,0 +1,45 @@
+name: Held contribution hypergraph verification
+on:
+  push:
+    branches: [verify/contribution-hypergraph]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: be5c8139ea0cfea6bf2be7acdcb22b1342de1c30
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source, graph assembly and evidence model
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = be5c8139ea0cfea6bf2be7acdcb22b1342de1c30
+          test "$(git hash-object docs/contribution-graph/pilot.json)" = 4721f4acda8cb5fbf8d8e97041b026c391047713
+          test "$(git hash-object docs/contribution-graph/observations.json)" = 80168a4576cd3ad5d602fe815069a67126ef862d
+          test "$(git hash-object docs/contribution-graph/model.mjs)" = 2a9a084dccf4883eae2cf487e0273b340095bee8
+          test "$(git hash-object docs/contribution-graph/index.html)" = 7d5df2dc66ff0e9f81369fa7aa9409c285ddeb42
+          test "$(git hash-object docs/contribution-graph/graph.css)" = db50bd3f722bcf0bbd316054080723a4621ee5c6
+          test "$(git hash-object docs/contribution-graph/view.mjs)" = f2994a8801c7b7556a007f4bf24de053d5acb9a3
+          test "$(git hash-object docs/contribution-graph/README.md)" = 517c4ff6febe09f662fd4afa8675ca4061b2550d
+          test "$(git hash-object scripts/contribution-graph.mjs)" = 5561eefe8b29137ecb61ccda6624af412e3f0cac
+          test "$(git hash-object scripts/contribution-graph.test.mjs)" = ce242b0e432de56db38e11b7690d2700b8d979db
+          test "$(git hash-object docs/tests/contribution-graph-browser.mjs)" = 91f0feef9134a855513657d73e8d82858bee5d31
+          node --check docs/contribution-graph/view.mjs
+          node scripts/contribution-graph.mjs --check
+          node --test scripts/contribution-graph.test.mjs scripts/evidence-lanes.test.mjs scripts/profiles.test.mjs
+      - name: Verify interactive graph in narrow and desktop browser
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --directory docs > "$RUNNER_TEMP/graph-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/contribution-graph/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/contribution-graph-browser.mjs
