@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
+import {runLookupTests} from './lookup.mjs';
 import {collectRepo,summarize,snapshotArtifacts} from '../../scripts/ingest.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../'+n,import.meta.url),'utf8'));
 const base='http://127.0.0.1:4173';
@@ -329,4 +330,5 @@ try{
  await noReuse.getByRole('alert').waitFor();assert.match(await noReuse.getByRole('alert').textContent(),/No counts are shown/);assert.equal(await noReuse.locator('.metrics').count(),0);await noReuse.close();
  console.log('LIBLIB_REUSE_ENTRYPOINT_PASS actual Builders contributor anchor; separate reuse page, stable profile links, exact sampled drafts, mobile and missing evidence refusal');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
+ await runLookupTests(browser,base);
 }finally{await browser.close()}
