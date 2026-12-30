@@ -74,9 +74,9 @@ theorem lineage_congr (ws : List Work) (s t : List String)
       have h' : ∀ k, k ∈ w.parents ++ s ↔ k ∈ w.parents ++ t := by
         intro k
         simp only [List.mem_append, h k]
-      simp only [lineage, if_pos hw, if_pos ht, ih _ _ h']
+      simp only [lineage, hw, ht, ↓reduceIte, ih _ _ h']
     · have ht : w.id ∉ t := fun hx => hw ((h w.id).mpr hx)
-      simp only [lineage, if_neg hw, if_neg ht, ih _ _ h]
+      simp only [lineage, hw, ht, ↓reduceIte, ih _ _ h]
 
 theorem lineage_sublist (ws : List Work) (s : List String) :
     (lineage s ws).Sublist ws := by
@@ -85,7 +85,7 @@ theorem lineage_sublist (ws : List Work) (s : List String) :
   | cons w ws ih =>
     rw [lineage]
     split
-    · exact .cons₂ w (ih _)
+    · exact .cons_cons w (ih _)
     · exact .cons w (ih _)
 
 /-- Multiple paths to a shared ancestor cannot repeat its budget. -/

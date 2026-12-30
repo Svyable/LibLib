@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "release": "pilot-1",
+  "release": "pilot-2",
   "profiles": {
     "gh-129682319": [
       "GitHub",
@@ -73,6 +73,82 @@
     "gh-306380": [
       "GitHub",
       "mrocklin"
+    ],
+    "paper-demidenko": [
+      "Paper",
+      "Eugene Demidenko"
+    ],
+    "gh-42078533": [
+      "GitHub",
+      "brandondavid"
+    ],
+    "gh-2307497": [
+      "GitHub",
+      "AGS-Knight"
+    ],
+    "gh-25609742": [
+      "GitHub",
+      "mj-will"
+    ],
+    "x-miltos1": [
+      "X",
+      "miltos1"
+    ],
+    "gh-6381544": [
+      "GitHub",
+      "liyongsea"
+    ],
+    "x-domlet": [
+      "X",
+      "domlet"
+    ],
+    "gh-391313": [
+      "GitHub",
+      "brittag"
+    ],
+    "x-sgowtham": [
+      "X",
+      "sgowtham"
+    ],
+    "gh-620876": [
+      "GitHub",
+      "boegel"
+    ],
+    "x-davidmezzetti": [
+      "X",
+      "DavidMezzetti"
+    ],
+    "gh-3885044": [
+      "GitHub",
+      "rlouf"
+    ],
+    "x-tjmahr": [
+      "X",
+      "tjmahr"
+    ],
+    "gh-3478847": [
+      "GitHub",
+      "javierluraschi"
+    ],
+    "x-oliverjash": [
+      "X",
+      "OliverJAsh"
+    ],
+    "gh-30713": [
+      "GitHub",
+      "ckj"
+    ],
+    "gh-16581819": [
+      "GitHub",
+      "cachar"
+    ],
+    "gh-2789820": [
+      "GitHub",
+      "mhvk"
+    ],
+    "gh-6570539": [
+      "GitHub",
+      "mdhaber"
     ]
   },
   "events": [
@@ -87,7 +163,17 @@
         "gh-129682319": 1000
       },
       "links": [],
-      "status": "documented"
+      "status": "documented",
+      "context": [
+        {
+          "label": "Larkin et al. · Figure 1A and 1C risk tables",
+          "url": "https://doi.org/10.1056/NEJMoa1504030"
+        },
+        {
+          "label": "Audit source notes",
+          "url": "https://github.com/Svyable/FraudLib/blob/ffff179386a25087bc261a88702d77ebaf76f7c0/evidence/citation-review/README.md"
+        }
+      ]
     },
     {
       "id": "bound",
@@ -105,19 +191,49 @@
       "status": "documented"
     },
     {
+      "id": "s1-code",
+      "field": "Biostatistics",
+      "role": "Tool",
+      "title": "Publish the R code for the secondary analysis in the S1 appendix",
+      "source": "https://doi.org/10.1371/journal.pone.0224137.s001",
+      "citation": "https://doi.org/10.1371/journal.pone.0224137",
+      "shares": {
+        "paper-demidenko": 1000
+      },
+      "links": [],
+      "status": "documented",
+      "context": [
+        {
+          "label": "Published software role · PLOS ONE",
+          "url": "https://journals.plos.org/plosone/article/authors?id=10.1371/journal.pone.0224137"
+        },
+        {
+          "label": "Publisher-listed ORCID",
+          "url": "https://orcid.org/0000-0002-6584-1148"
+        }
+      ]
+    },
+    {
       "id": "logrank",
       "field": "FraudLib",
       "role": "Replication",
-      "title": "Replay the supplemental logrank calculation (same contributor)",
+      "title": "Replay the S1 logrank calculation within the same FraudLib audit",
       "source": "https://github.com/Svyable/FraudLib/pull/53",
       "citation": "https://github.com/Svyable/FraudLib/pull/53",
       "shares": {
         "gh-129682319": 1000
       },
       "links": [
-        "steps"
+        "steps",
+        "s1-code"
       ],
-      "status": "documented"
+      "status": "documented",
+      "context": [
+        {
+          "label": "Replay method · S1 pages 9–11",
+          "url": "https://github.com/Svyable/FraudLib/blob/ffff179386a25087bc261a88702d77ebaf76f7c0/evidence/citation-review/README.md"
+        }
+      ]
     },
     {
       "id": "month-nine",
@@ -208,14 +324,57 @@
       "status": "documented"
     },
     {
+      "id": "odds-question",
+      "field": "Statistics",
+      "role": "Question",
+      "title": "Ask whether SciPy could support the conditional odds ratio used in R",
+      "source": "https://github.com/scipy/scipy/issues/11131",
+      "citation": "https://github.com/scipy/scipy/issues/11131",
+      "shares": {
+        "gh-42078533": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "odds",
+      "field": "Statistics",
+      "role": "Tool",
+      "title": "Develop SciPy’s sample and conditional odds ratio function",
+      "source": "https://github.com/scipy/scipy/pull/13340",
+      "citation": "https://github.com/scipy/scipy/pull/13340",
+      "shares": {
+        "gh-321463": 1000
+      },
+      "links": [
+        "odds-question"
+      ],
+      "status": "documented"
+    },
+    {
       "id": "fisher",
       "field": "Statistics",
       "role": "Explanation",
-      "title": "Explain alternatives in SciPy’s Fisher exact test",
+      "title": "Explain Fisher exact test alternatives while the odds ratio PR was in development",
       "source": "https://github.com/scipy/scipy/pull/13867",
       "citation": "https://github.com/scipy/scipy/pull/13867",
       "shares": {
         "gh-321463": 1000
+      },
+      "links": [
+        "odds"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "fisher-report",
+      "field": "Statistics",
+      "role": "Observation",
+      "title": "Identify ambiguous wording about R in the Fisher exact test notes",
+      "source": "https://github.com/scipy/scipy/issues/4667",
+      "citation": "https://github.com/scipy/scipy/issues/4667",
+      "shares": {
+        "gh-2307497": 1000
       },
       "links": [],
       "status": "documented"
@@ -224,11 +383,26 @@
       "id": "doctest",
       "field": "Statistics",
       "role": "Correction",
-      "title": "Fix a Fisher exact test documentation example",
+      "title": "Correct which implementation uses the sample odds ratio in SciPy’s Fisher documentation",
       "source": "https://github.com/scipy/scipy/pull/4771",
       "citation": "https://github.com/scipy/scipy/pull/4771",
       "shares": {
         "gh-10735891": 1000
+      },
+      "links": [
+        "fisher-report"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "redshift-report",
+      "field": "Astronomy",
+      "role": "Observation",
+      "title": "Show that a pandas Series changes the output type of an Astropy distance calculation",
+      "source": "https://github.com/astropy/astropy/issues/15576",
+      "citation": "https://github.com/astropy/astropy/issues/15576",
+      "shares": {
+        "gh-25609742": 1000
       },
       "links": [],
       "status": "documented"
@@ -243,7 +417,9 @@
       "shares": {
         "gh-8949649": 1000
       },
-      "links": [],
+      "links": [
+        "redshift-report"
+      ],
       "status": "documented"
     },
     {
@@ -342,6 +518,243 @@
         "report"
       ],
       "status": "documented"
+    },
+    {
+      "id": "duplicates",
+      "field": "Machine learning",
+      "role": "Observation",
+      "title": "Describe code duplication in a thread cited by CodeParrot",
+      "source": "https://x.com/miltos1/status/1497126435261083649",
+      "citation": "https://github.com/huggingface/transformers/pull/17054",
+      "shares": {
+        "x-miltos1": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "duplicates-pr",
+      "field": "Machine learning",
+      "role": "Tool",
+      "title": "Add optional detection of near duplicates to CodeParrot",
+      "source": "https://github.com/huggingface/transformers/pull/17054",
+      "citation": "https://github.com/huggingface/transformers/pull/17054",
+      "shares": {
+        "gh-6381544": 1000
+      },
+      "links": [
+        "duplicates"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "visitor",
+      "field": "Accessibility",
+      "role": "Observation",
+      "title": "Report difficulty finding visitor accessibility information",
+      "source": "https://x.com/domlet/status/959197539894374400",
+      "citation": "https://github.com/doubleunion/doubleunion-dot-org/pull/59",
+      "shares": {
+        "x-domlet": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "visitor-pr",
+      "field": "Accessibility",
+      "role": "Correction",
+      "title": "Make accessibility information easier to find on Double Union’s visitor page",
+      "source": "https://github.com/doubleunion/doubleunion-dot-org/pull/59",
+      "citation": "https://github.com/doubleunion/doubleunion-dot-org/pull/59",
+      "shares": {
+        "gh-391313": 1000
+      },
+      "links": [
+        "visitor"
+      ],
+      "status": "documented",
+      "context": [
+        {
+          "label": "Issue with a second post in the same thread",
+          "url": "https://github.com/doubleunion/doubleunion-dot-org/issues/57"
+        }
+      ]
+    },
+    {
+      "id": "gettext",
+      "field": "High performance computing",
+      "role": "Observation",
+      "title": "Report a gettext installation problem also raised on Slack",
+      "source": "https://x.com/sgowtham/status/1175219728329166854",
+      "citation": "https://github.com/easybuilders/easybuild-easyconfigs/pull/8957",
+      "shares": {
+        "x-sgowtham": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "gettext-pr",
+      "field": "High performance computing",
+      "role": "Correction",
+      "title": "Isolate the gettext build from global Git settings in EasyBuild",
+      "source": "https://github.com/easybuilders/easybuild-easyconfigs/pull/8957",
+      "citation": "https://github.com/easybuilders/easybuild-easyconfigs/pull/8957",
+      "shares": {
+        "gh-620876": 1000
+      },
+      "links": [
+        "gettext"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "summaries",
+      "field": "Natural language processing",
+      "role": "Observation",
+      "title": "Flag obsolete summarization guidance in Transformers",
+      "source": "https://x.com/DavidMezzetti/status/1204123548966621184",
+      "citation": "https://github.com/huggingface/transformers/pull/2122",
+      "shares": {
+        "x-davidmezzetti": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "summaries-pr",
+      "field": "Natural language processing",
+      "role": "Correction",
+      "title": "Remove documentation for the superseded summarization example",
+      "source": "https://github.com/huggingface/transformers/pull/2122",
+      "citation": "https://github.com/huggingface/transformers/pull/2122",
+      "shares": {
+        "gh-3885044": 1000
+      },
+      "links": [
+        "summaries"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "contents",
+      "field": "Statistical computing",
+      "role": "Observation",
+      "title": "Flag a table of contents display problem in RStudio help",
+      "source": "https://x.com/tjmahr/status/895712793101344769",
+      "citation": "https://github.com/rstudio/rstudio/pull/1441",
+      "shares": {
+        "x-tjmahr": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "contents-pr",
+      "field": "Statistical computing",
+      "role": "Correction",
+      "title": "Repair the help pane’s table of contents in dark mode",
+      "source": "https://github.com/rstudio/rstudio/pull/1441",
+      "citation": "https://github.com/rstudio/rstudio/pull/1441",
+      "shares": {
+        "gh-3478847": 1000
+      },
+      "links": [
+        "contents"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "spacing",
+      "field": "Software engineering",
+      "role": "Observation",
+      "title": "Report cramped statistics on Sentry’s issue page",
+      "source": "https://x.com/OliverJAsh/status/1088391580720025600",
+      "citation": "https://github.com/getsentry/sentry/pull/11858",
+      "shares": {
+        "x-oliverjash": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "spacing-pr",
+      "field": "Software engineering",
+      "role": "Correction",
+      "title": "Add spacing between adjacent issue statistics in Sentry",
+      "source": "https://github.com/getsentry/sentry/pull/11858",
+      "citation": "https://github.com/getsentry/sentry/pull/11858",
+      "shares": {
+        "gh-30713": 1000
+      },
+      "links": [
+        "spacing"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "visitor-test",
+      "field": "Accessibility",
+      "role": "Review",
+      "title": "Test the visitor page locally and report the result",
+      "source": "https://github.com/doubleunion/doubleunion-dot-org/pull/59#pullrequestreview-93905407",
+      "citation": "https://github.com/doubleunion/doubleunion-dot-org/pull/59",
+      "shares": {
+        "gh-16581819": 1000
+      },
+      "links": [
+        "visitor-pr"
+      ],
+      "status": "documented",
+      "context": [
+        {
+          "label": "Revision reviewed",
+          "url": "https://github.com/doubleunion/doubleunion-dot-org/commit/ac25a8478b48382926485606738944d063c99f01"
+        }
+      ]
+    },
+    {
+      "id": "redshift-review",
+      "field": "Astronomy",
+      "role": "Review",
+      "title": "Review the implementation and flag the special case for pandas",
+      "source": "https://github.com/astropy/astropy/pull/15600#pullrequestreview-1729053692",
+      "citation": "https://github.com/astropy/astropy/pull/15600",
+      "shares": {
+        "gh-2789820": 1000
+      },
+      "links": [
+        "redshift"
+      ],
+      "status": "documented",
+      "context": [
+        {
+          "label": "Revision reviewed",
+          "url": "https://github.com/astropy/astropy/commit/778ba49dd5df26166c027c258b5958923a5b29ca"
+        }
+      ]
+    },
+    {
+      "id": "odds-review",
+      "field": "Statistics",
+      "role": "Review",
+      "title": "Request tests for the sample odds ratio and input validation",
+      "source": "https://github.com/scipy/scipy/pull/13340#pullrequestreview-599317637",
+      "citation": "https://github.com/scipy/scipy/pull/13340",
+      "shares": {
+        "gh-6570539": 1000
+      },
+      "links": [
+        "odds"
+      ],
+      "status": "documented",
+      "context": [
+        {
+          "label": "Revision reviewed",
+          "url": "https://github.com/scipy/scipy/commit/0f3936271f7cd46a48f7015abf1efb4050a36d44"
+        }
+      ]
     }
   ]
 }
