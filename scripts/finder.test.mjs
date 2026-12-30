@@ -2,6 +2,7 @@
 import './libraries.test.mjs'
 import './registry-next.test.mjs'
 import './contributor-intake.test.mjs'
+import './giga-intake.test.mjs'
 import './census.test.mjs'
 import './census-reservoir.test.mjs'
 import './census-registry.test.mjs'
