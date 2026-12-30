@@ -8,6 +8,7 @@ import {gigaURL} from '../docs/profiles/links.mjs'
 import {attachEvidence} from './profile-evidence.mjs'
 import {directoryRow} from '../docs/profiles/metrics.mjs'
 import {summarize} from './ingest.mjs'
+import {addIdentityOnly} from './profile-identity.mjs'
 const login=/^[a-z0-9-]{1,39}$/i, slug=/^[a-z0-9-]+\/[a-z0-9._-]+$/i
 const uid=x=>Number.isSafeInteger(x)&&x>0
 const count=x=>Number.isSafeInteger(x)&&x>=0
@@ -83,7 +84,7 @@ export function crosswalk(seed,people){
   return {links,directory}
 }
 
-export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reuse,badgeSeed,graph,projection,activity,inventory,revision}){
+export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reuse,badgeSeed,graph,projection,activity,inventory,revision,identityObservations}){
   const people=new Map(),libs=new Map(registry.libraries.map(l=>[l.id,l]))
   function ensure(id,name,date=''){
     if(!uid(id)||typeof name!=='string'||!login.test(name)||/^(ghost|web-flow|github-actions|dependabot)$/i.test(name))return
@@ -150,7 +151,14 @@ export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reu
     account.reviewedBy.push({repo,number,by:user,sources:events.map(e=>e.source)})
   }
   attachEvidence(people,{badges,badgeSeed,reuse,graph,projection,activity})
+  const identityCount=addIdentityOnly({data:identityObservations,seed,people,ensure})
   const {links,directory}=crosswalk(seed,people)
+  // These accounts were added after all contribution/evidence ingestion. They
+  // may link their external footprint but never acquire a PR, review or score.
+  for(const a of people.values())if(a.identityOnly){
+    if(!links[a.id]||a.main||a.fork||a.credit||a.merges.length||a.world.length||a.reviews.length||a.contributions.length)throw Error('Identity-only observations cannot carry contributor credit')
+    a.giga.match='repository-owner association (discovery-only; no contribution observations)'
+  }
   const all=[...people.values()]
   const active=all.filter(a=>a.main>0),places=positions(active,a=>a.main)
   const index=[],shards=Array.from({length:64},()=>({}))
@@ -173,7 +181,7 @@ export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reu
   })
   const meta={version:3,histories,at:receipts.observedAt,world:world.at,worldStale:!!world.stale,release:ledger.release,
     tracking,sources:tracking.length,complete:tracking.filter(r=>r[2]==='complete').length,
-    gigaAt:seed.generated_at_utc,revision,matched:Object.keys(links).length,accounts:index.length,primary:active.length}
+    gigaAt:seed.generated_at_utc,revision,matched:Object.keys(links).length,accounts:index.length,primary:active.length,identityOnly:identityCount}
   return {meta,index,directory,links,shards}
 }
 
@@ -189,7 +197,8 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
     activity:await parse(join(site,'recon/activity-metrics-pilot.json')),
     badges:await parse(join(site,'badges/evidence.json')),reuse:await parse(join(site,'reuse/pilot.json')),
     reviewed:await parse(join(dir,'reviews.json')),
-    inventory:await parse(inventoryPath),seed:await parse(source),revision})
+    inventory:await parse(inventoryPath),seed:await parse(source),revision,
+    identityObservations:await parse(join(site,'recon/gigalean-owner-associations.json'))})
   const save=(file,data)=>writeFile(join(dir,file+'.json'),JSON.stringify(data)+'\n')
   const sv=shards[user%64][user]
   if(!sv||links[user]!=='svyable'||!sv.giga.files||!sv.giga.decls)throw Error('Inspect Svyable identity or GigaLean format change')
