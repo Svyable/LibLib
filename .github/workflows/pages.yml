@@ -37,6 +37,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
+          node --test scripts/credit.test.mjs
+          node --check docs/credit/app.mjs
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
           python3 scripts/validate-lean-cohort.py
@@ -54,6 +56,16 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
+          node docs/tests/credit.mjs
+      - name: Verify conserved credit on the checked out revision
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build LibLib.Credit
+          lake env leanchecker LibLib.Credit
+          lake env lean scripts/CreditAudit.lean | tee "$RUNNER_TEMP/credit.log"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/credit.log")" -eq 3
       - name: Generate public Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
