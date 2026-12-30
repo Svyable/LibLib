@@ -4,9 +4,13 @@ import assert from 'node:assert/strict';
 
 import {readFileSync} from 'node:fs';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
-const tracked=read('registry.json').libraries.map(l=>l.repo.toLowerCase());
-const sources=read('search/projects.json').map(r=>r[0].toLowerCase());
-const projectCount=new Set([...sources,...tracked]).size.toLocaleString('en-US');
+const registry=read('registry.json').libraries;
+const tracked=registry.map(l=>l.repo.toLowerCase());
+const sources=new Map(read('search/projects.json').map(([repo,head])=>[repo.toLowerCase(),head]));
+const projectCount=new Set([...sources.keys(),...tracked]).size.toLocaleString('en-US');
+const inventoryHead=l=>sources.get(l.repo.toLowerCase());
+const sample=registry.find(l=>l.intakeProbe?.leanPath && inventoryHead(l) && inventoryHead(l)!==l.head);
+assert.ok(sample,'Exercise a sampled Lean path at a different revision from the GigaLean inventory');
 const browser=await chromium.launch();
 const root=process.env.FINDER_TEST_URL||'http://127.0.0.1:4173/';
 try {
@@ -89,6 +93,20 @@ try {
     await page.goBack();
     await page.goBack();
     await get('#detail h2').filter({hasText:'Explore by library'}).waitFor();
+
+    await open('?only=tracked&repo='+encodeURIComponent(sample.repo));
+    await ready(tracked.length.toLocaleString('en-US')+' projects');
+    assert.equal(await page.getByRole('link',{name:'Libraries',exact:true}).getAttribute('href'),'../libraries/');
+    assert.equal(await get('#rows .tag').filter({hasText:/^Tracked$/}).count(),20);
+    const detailLink=text=>get('#detail a').filter({hasText:text}).getAttribute('href');
+    assert.equal(await detailLink('LibLib tree'),sample.source);
+    assert.equal(await detailLink('GigaLean tree'),'https://github.com/'+sample.repo+'/tree/'+inventoryHead(sample));
+    const path=sample.intakeProbe.leanPath.split('/').map(encodeURIComponent).join('/');
+    assert.equal(await detailLink('Sample Lean file'),'https://github.com/'+sample.repo+'/blob/'+sample.head+'/'+path);
+    assert.ok((await get('#detail').textContent()).includes('LibLib counted '+
+      sample.intakeProbe.leanFiles.toLocaleString('en-US')+' Lean files at '+sample.head.slice(0,8)));
+    assert.equal(await detailLink('PR history'),'../?library='+sample.id+'&role=primary#leaderboards');
+    await fits();
 
     if(width===1440){
       await open('?tab=modules&repo=unindexed%2Funindexed');

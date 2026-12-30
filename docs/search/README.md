@@ -38,6 +38,8 @@ A single file contributes the same regardless of line count. Even 131,665 files 
 - **Declarations** searches 270,848 distinct project, name, kind, file and line tuples from the December 8 [declaration snapshot](declarations.json). Mathlib has 238,351, Physlib 28,118 and MEL 4,379. These include definitions, instances and axioms. Declaration links use the declaration source commit, which differs from the module source commit. Name and path search does not perform type unification.
 - **Palomar** searches the latest sampled version of 34 distinct IDs from [LibLib's registration snapshot](../registrations/). [Discovered via Palomar](https://svyable.github.io/LibLib/search/?only=palomar) uses the GigaLean discovery label on 3,355 projects. Use the [full registry](https://palomar-registry.org/) for wider searches. Neither registration nor indexed source locations establish proof validity.
 
+The [tracked filter](https://svyable.github.io/LibLib/search/?only=tracked) shows projects selected for PR history collection. The project panel links both the GigaLean inventory revision and the LibLib registry revision, combining them when they match. Where the registry includes a Lean source sample, the panel links that file at the tracked revision and shows its filtered tree count separately. This count excludes `lakefile.lean` and common dependency, cache and build directories. A source sample alone cannot establish build success or proof validity.
+
 Project search works without downloading any module or declaration shards. A browser worker loads the selected shards on demand, decompresses each gzip payload and checks its uncompressed SHA-256 digest and record count. A failed shard fails that search. Use HTTPS or localhost for the Web Crypto API.
 
 ## Reproduce

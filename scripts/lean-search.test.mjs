@@ -66,6 +66,16 @@ test('overlapping lock and registry projects appear once with the tracked spelli
   const targets=pickerTargets(registry,read('locks/discovery'));
   assert.deepEqual(read('search/breadth').libraries.map(r=>r.repo),targets);
 });
+test('picker coverage matches the GigaLean inventory independently of registry revisions',()=>{
+  const breadth=read('search/breadth');
+  assert.equal(breadth.source.revision,read('search/catalog').source.revision);
+  const inventory=new Map(index.map(row=>[row[0].toLowerCase(),row]));
+  for(const {repo,status,head,files,domains} of breadth.libraries){
+    const row=inventory.get(repo.toLowerCase());
+    if(status==='missing')assert.equal(row,undefined,repo);
+    else assert.deepEqual([repo,head,files,domains,status==='truncated'],row?.slice(0,5),repo);
+  }
+});
 test('links respect source host, pin and path boundaries',()=>{
   assert.equal(sourceUrl('gitlab.com:org/project','a'.repeat(40)),'https://gitlab.com/org/project/-/tree/'+'a'.repeat(40));
   assert.equal(sourceUrl('a/b','c'.repeat(64)),'https://github.com/a/b');
