@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "release": "pilot-1",
+  "profiles": {
+    "gh-129682319": [
+      "GitHub",
+      "Svyable"
+    ],
+    "gh-321463": [
+      "GitHub",
+      "WarrenWeckesser"
+    ],
+    "gh-10735891": [
+      "GitHub",
+      "daggerdagr"
+    ],
+    "gh-8949649": [
+      "GitHub",
+      "nstarman"
+    ],
+    "x-microbiomdigest": [
+      "X",
+      "MicrobiomDigest"
+    ],
+    "x-alexkontorovich": [
+      "X",
+      "AlexKontorovich"
+    ],
+    "x-erictopol": [
+      "X",
+      "EricTopol"
+    ],
+    "paper-david": [
+      "Paper",
+      "David Smith"
+    ],
+    "paper-joseph": [
+      "Paper",
+      "Joseph Samuel Myers"
+    ],
+    "paper-craig": [
+      "Paper",
+      "Craig S. Kaplan"
+    ],
+    "paper-chaim": [
+      "Paper",
+      "Chaim Goodman-Strauss"
+    ],
+    "x-adamtywoniak": [
+      "X",
+      "AdamTywoniak"
+    ]
+  },
+  "events": [
+    {
+      "id": "steps",
+      "field": "FraudLib",
+      "role": "Observation",
+      "title": "Compare melanoma plot steps with normalized risk counts",
+      "source": "https://github.com/Svyable/FraudLib/pull/51",
+      "citation": "https://github.com/Svyable/FraudLib/pull/51",
+      "shares": {
+        "gh-129682319": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "bound",
+      "field": "FraudLib",
+      "role": "Tool",
+      "title": "Estimate minimum censoring from published risk sets",
+      "source": "https://github.com/Svyable/FraudLib/pull/52",
+      "citation": "https://github.com/Svyable/FraudLib/pull/52",
+      "shares": {
+        "gh-129682319": 1000
+      },
+      "links": [
+        "steps"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "logrank",
+      "field": "FraudLib",
+      "role": "Replication",
+      "title": "Replay the supplemental logrank calculation (same contributor)",
+      "source": "https://github.com/Svyable/FraudLib/pull/53",
+      "citation": "https://github.com/Svyable/FraudLib/pull/53",
+      "shares": {
+        "gh-129682319": 1000
+      },
+      "links": [
+        "steps"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "month-nine",
+      "field": "FraudLib",
+      "role": "Correction",
+      "title": "Restore one omitted count in a sensitivity check only, without changing the publication",
+      "source": "https://github.com/Svyable/FraudLib/pull/53",
+      "citation": "https://github.com/Svyable/FraudLib/pull/53",
+      "shares": {
+        "gh-129682319": 1000
+      },
+      "links": [
+        "logrank"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "sharp",
+      "field": "FraudLib",
+      "role": "Proof",
+      "title": "Formalize a sharp censoring bound and an attaining history in Lean",
+      "source": "https://github.com/Svyable/FraudLib/pull/55",
+      "citation": "https://github.com/Svyable/FraudLib/pull/55",
+      "shares": {
+        "gh-129682319": 1000
+      },
+      "links": [
+        "bound",
+        "logrank"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "blots",
+      "field": "FraudLib",
+      "role": "Observation",
+      "title": "Report a contrast boundary in a supplied figure for further review",
+      "source": "https://x.com/MicrobiomDigest/status/1458570137670328322",
+      "citation": "https://d6jxgaftxvagq.cloudfront.net/Uploads/z/l/i/fda2021p09300161_attachment_11_865042.pdf#page=19",
+      "shares": {
+        "x-microbiomdigest": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "access",
+      "field": "FraudLib",
+      "role": "Review",
+      "title": "Ask what data access was available following a Lancet retraction",
+      "source": "https://x.com/EricTopol/status/1268615583395807233",
+      "citation": "https://threadreaderapp.com/thread/1268615583395807233.html",
+      "shares": {
+        "x-erictopol": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "hat",
+      "field": "Geometry",
+      "role": "Proof",
+      "title": "Prove aperiodicity of the hat monotile",
+      "source": "https://arxiv.org/abs/2303.10798",
+      "citation": "https://arxiv.org/abs/2303.10798",
+      "shares": {
+        "paper-david": 250,
+        "paper-joseph": 250,
+        "paper-craig": 250,
+        "paper-chaim": 250
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "tiling",
+      "field": "Geometry",
+      "role": "Explanation",
+      "title": "Explain the discovery and proof problem behind the hat",
+      "source": "https://x.com/AlexKontorovich/status/1640047202763522049",
+      "citation": "https://threadreaderapp.com/thread/1640047202763522049.html",
+      "shares": {
+        "x-alexkontorovich": 1000
+      },
+      "links": [
+        "hat"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "fisher",
+      "field": "Statistics",
+      "role": "Explanation",
+      "title": "Explain alternatives in SciPy’s Fisher exact test",
+      "source": "https://github.com/scipy/scipy/pull/13867",
+      "citation": "https://github.com/scipy/scipy/pull/13867",
+      "shares": {
+        "gh-321463": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "doctest",
+      "field": "Statistics",
+      "role": "Correction",
+      "title": "Fix a Fisher exact test documentation example",
+      "source": "https://github.com/scipy/scipy/pull/4771",
+      "citation": "https://github.com/scipy/scipy/pull/4771",
+      "shares": {
+        "gh-10735891": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "redshift",
+      "field": "Astronomy",
+      "role": "Tool",
+      "title": "Accept Pandas Series as Astropy redshift inputs",
+      "source": "https://github.com/astropy/astropy/pull/15600",
+      "citation": "https://github.com/astropy/astropy/pull/15600",
+      "shares": {
+        "gh-8949649": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "image-check",
+      "field": "FraudLib",
+      "role": "Review",
+      "title": "Apply a clone detector to the same image for review",
+      "source": "https://x.com/AdamTywoniak/status/1458524826428182544",
+      "citation": "https://d6jxgaftxvagq.cloudfront.net/Uploads/z/l/i/fda2021p09300161_attachment_11_865042.pdf#page=20",
+      "shares": {
+        "x-adamtywoniak": 1000
+      },
+      "links": [],
+      "status": "documented"
+    }
+  ]
+}
