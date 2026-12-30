@@ -159,7 +159,7 @@ function showDetail(p) {
   if(p.tracked?.description)box.append(node('p',p.tracked.description));
   if(p.tracked?.role==='fork')box.append(node('p','Registered fork of '+p.tracked.parentRepo));
   const numbers=node('div',null,'numbers');
-  numbers.append(metric(p.files,'Lean files'),metric(p.files==null?null:p.area.length,'topic labels'),metric(p.usage,'manifest users'));
+  numbers.append(metric(p.files,'indexed Lean files'),metric(p.files==null?null:p.area.length,'topic labels'),metric(p.usage,'manifest users'));
   box.append(numbers);
   const actions=node('div',null,'actions');
   if(modules.some(i=>i.repo===p.repo))actions.append(link('Browse modules',URLfor({tab:'modules',repo:p.repo})));
@@ -187,10 +187,23 @@ function showDetail(p) {
   box.append(node('h3','Sources'));
   const sources=node('div',null,'actions');
   sources.append(link('Repository ↗',sourceUrl(p.repo)));
-  if(p.head?.length===40)sources.append(link('Tree '+p.head.slice(0,8)+' ↗',sourceUrl(p.repo,p.head)));
+  const tracked=p.tracked?.head;
+  if(/^[0-9a-f]{40}$/.test(p.head)){
+    const label=p.head===tracked?'GigaLean + LibLib':'GigaLean';
+    sources.append(link(label+' tree '+p.head.slice(0,8)+' ↗',sourceUrl(p.repo,p.head)));
+  }
   else if(p.head)box.append(node('p','A nonstandard revision was reported. No commit link is inferred.'));
   if(sourceRev && p.head && !p.repo.startsWith('gitlab.com:'))sources.append(link('GigaLean card ↗',
     'https://github.com/ricfulop/mit-cba-gigalean/blob/'+sourceRev+'/directory/by-repo/'+p.repo.replace('/','__')+'.md'));
+  if(/^[0-9a-f]{40}$/.test(tracked)){
+    if(tracked!==p.head)sources.append(link('LibLib tree '+tracked.slice(0,8)+' ↗',sourceUrl(p.tracked.repo,tracked)));
+    const probe=p.tracked.intakeProbe;
+    if(probe?.leanPath){
+      sources.append(link('Sample Lean file ↗',sourceUrl(p.tracked.repo,tracked,probe.leanPath)));
+      box.append(node('p','LibLib counted '+fmt(probe.leanFiles)+' Lean files at '+tracked.slice(0,8)+
+        ', excluding lakefile.lean and common build, cache and dependency folders. GigaLean supplies the indexed file and topic counts.'));
+    }
+  }
   box.append(sources,node('p','Manifest users count distinct sampled root projects that pin this source. Each view uses its own revision.'));
 }
 function projectRow(p) {
@@ -204,6 +217,7 @@ function projectRow(p) {
   };
   body.append(a);
   if(p.featured)body.append(node('span','Featured','tag'));
+  if(p.tracked)body.append(node('span','Tracked','tag'));
   if(p.tracked?.role==='fork')body.append(node('span','Fork','tag'));
   body.append(node('p',p.repo,'sub'));
   if(p.area.length)body.append(node('p',p.area.slice(0,2).map(t=>t.replaceAll('-',' ')).join(' · '),'sub'));
