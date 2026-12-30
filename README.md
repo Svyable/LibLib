@@ -2,6 +2,10 @@
 
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
 
+[Lock Atlas](https://svyable.github.io/LibLib/locks/) · [Reproduce the packing certificates](docs/locks/README.md) · [Lean snapshot](LibLibTest/LockSnapshot.lean)
+
+Among 102 selected Lake manifests, the largest group agreeing on all shared dependency pins has 22 members. Covering the sample requires exactly 34 such groups. Dropping inherited entries hides 1,470 conflicting pairs. These results concern the sampled pins only. They do not establish joint builds or change merge rankings.
+
 [Explore the contribution index](https://svyable.github.io/LibLib/credit/) · [Method and API](docs/credit/README.md) · [Trace a post into a merged PR](https://svyable.github.io/LibLib/credit/#work/bins)
 
 The multidisciplinary pilot credits observations, replications, tools, proofs and corrections separately. The existing Lean PR leaderboard keeps its own accounting.
