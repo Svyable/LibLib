@@ -1,7 +1,7 @@
 {
-  "schema": 1,
-  "observedAt": "2026-12-30T22:50:21.278Z",
-  "scope": "Selected source-inspected pilot only. Mechanism grouping is editorial; no canonical owner, global matching, formal equivalence, or new leaderboard credit. Source text is not independently replayed by this feature.",
+  "schema": 2,
+  "observedAt": "2026-12-30T23:10:47.969279Z",
+  "scope": "Selected evidence only. Each PR state was observed at its own pin. No ranking or independent adoption credit.",
   "nodes": [
     {
       "id": "energy-cut",
@@ -370,6 +370,534 @@
       "header": "theorem Real.eq_mul_of_superadditive {g : ℝ≥0 → ℝ} (nonneg : ∀ v, 0 ≤ g v)\n    (le : ∀ s t, g s + g t ≤ g (s + t))\n    (scaling : ∃ᶠ r in atTop, ∀ v, g (r * v) ≤ r * g v) (v : ℝ≥0) : g v = v * g 1 := by",
       "license": "Apache-2.0",
       "pr": null
+    },
+    {
+      "id": "interval",
+      "name": "TokenLib.ReportDecoder.interval_iff",
+      "topic": "Shared interval criterion",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/TokenLib",
+      "revision": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+      "path": "TokenLib/Semantics/ReportDecoder.lean",
+      "blob": "79a50f8984c855e783dcf633d764124a60e98599",
+      "line": 41,
+      "end": 43,
+      "header": "theorem interval_iff (allows : W → R → Prop) (lo hi : W → Int) :\n    (∃ d : R → Int, ∀ x r, allows x r → lo x ≤ d r ∧ d r ≤ hi x) ↔\n      ∀ r x y, allows x r → allows y r → lo x ≤ hi y := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 20,
+        "head": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "spread",
+      "name": "TokenLib.ReportDecoder.spread_iff",
+      "topic": "Asymmetric error budgets",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/TokenLib",
+      "revision": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+      "path": "TokenLib/Semantics/ReportDecoder.lean",
+      "blob": "79a50f8984c855e783dcf633d764124a60e98599",
+      "line": 61,
+      "end": 63,
+      "header": "theorem spread_iff (r : W → R) (u : W → Int) (under over : Nat) :\n    (∃ d : R → Int, ∀ x, u x - under ≤ d (r x) ∧ d (r x) ≤ u x + over) ↔\n      ∀ x y, r x = r y → u y - u x ≤ (under : Int) + over := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 20,
+        "head": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "words",
+      "name": "TokenLib.Transport.approximate_iff",
+      "topic": "Merged words",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/TokenLib",
+      "revision": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+      "path": "TokenLib/Semantics/Recovery.lean",
+      "blob": "d52ef1becc29bb93b0f2b78066dacc827cbcfc01",
+      "line": 11,
+      "end": 14,
+      "header": "theorem approximate_iff {α β : Type} (f : α → β) (u : List α → Int)\n    (under over : Nat) :\n    (∃ v : List β → Int, ∀ xs, u xs - under ≤ pull f v xs ∧ pull f v xs ≤ u xs + over) ↔\n    ∀ xs ys, xs.map f = ys.map f → u ys - u xs ≤ (under : Int) + over :=",
+      "license": "0BSD",
+      "pr": {
+        "number": 20,
+        "head": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "queries",
+      "name": "TokenLib.Correlated.fixed_budget_iff",
+      "topic": "Query cost on four tables",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/TokenLib",
+      "revision": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+      "path": "TokenLib/Semantics/Recovery.lean",
+      "blob": "d52ef1becc29bb93b0f2b78066dacc827cbcfc01",
+      "line": 35,
+      "end": 38,
+      "header": "theorem fixed_budget_iff (budget e : Nat) :\n    (∃ ks : List (List Nat), ks.length ≤ budget ∧ ∃ d : List Int → Int,\n      ∀ w, total w - e ≤ d (ks.map (table w)) ∧ d (ks.map (table w)) ≤ total w + e) ↔\n      2 ≤ e ∨ (1 ≤ budget ∧ 1 ≤ e) ∨ 3 ≤ budget := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 20,
+        "head": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "cast",
+      "name": "ReportRecovery.decoder_spread",
+      "topic": "Integer yields in real units",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "path": "experiments/report-recovery/Harvest.lean",
+      "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+      "line": 20,
+      "end": 22,
+      "header": "theorem decoder_spread :\n    (∃ d : B → ℤ, ∀ i, x i - a ≤ d (r i) ∧ d (r i) ≤ x i + b) ↔\n    ∀ i j, r i = r j → (x j : ℝ) - x i ≤ (a : ℝ) + b := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "risk",
+      "name": "AgriLib.Risk.report_spread_iff",
+      "topic": "Downside per unit mass",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/AgriLib",
+      "revision": "74e35c41d170e6f860496eb7cf3f05fe73904626",
+      "path": "AgriLib/ReportSpread.lean",
+      "blob": "86679688f5f206889ce44374377ec05fd0ed834e",
+      "line": 80,
+      "end": 83,
+      "header": "theorem report_spread_iff :\n    (∀ w : S → ℝ, (∀ i, 0 ≤ w i) → ∀ t : ℝ,\n      4 * (downsideExposure w x t - pooledDownside w x t r) ≤ d * ∑ i, w i) ↔\n    ∀ i j, r i = r j → x j - x i ≤ d := by",
+      "license": "0BSD",
+      "pr": null
+    },
+    {
+      "id": "iff",
+      "name": "ReportRecovery.decoder_iff_downside",
+      "topic": "Decoding iff downside control",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "path": "experiments/report-recovery/Harvest.lean",
+      "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+      "line": 30,
+      "end": 34,
+      "header": "theorem decoder_iff_downside :\n    (∃ d : B → ℤ, ∀ i, x i - a ≤ d (r i) ∧ d (r i) ≤ x i + b) ↔\n    ∀ w : S → ℝ, (∀ i, 0 ≤ w i) → ∀ t : ℝ,\n      4 * (downsideExposure w (fun i => (x i : ℝ)) t -\n        pooledDownside w (fun i => (x i : ℝ)) t r) ≤ ((a : ℝ) + b) * ∑ i, w i :=",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "both",
+      "name": "ReportRecovery.meets_iff",
+      "topic": "Tighter of two caps",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "path": "experiments/report-recovery/Harvest.lean",
+      "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+      "line": 43,
+      "end": 45,
+      "header": "theorem meets_iff (c : ℝ) :\n    Meets x r a b c ↔\n      ∀ i j, r i = r j → (x j : ℝ) - x i ≤ min ((a : ℝ) + b) c := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "packing",
+      "name": "AgriLib.Risk.minimum_report",
+      "topic": "Attaining partition",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/AgriLib",
+      "revision": "74e35c41d170e6f860496eb7cf3f05fe73904626",
+      "path": "AgriLib/ReportCover.lean",
+      "blob": "e9ec6eeab23a07b6491c76931c48badfa31ae422",
+      "line": 59,
+      "end": 63,
+      "header": "theorem minimum_report (hd : 0 ≤ d) :\n    ∃ (a : Finset S) (q : S → S),\n      (univ.image q).card = a.card ∧\n      (∀ i j, q i = q j → x j - x i ≤ d) ∧\n      (∀ i ∈ a, ∀ j ∈ a, x i ≤ x j + d → x j ≤ x i + d → i = j) := by",
+      "license": "0BSD",
+      "pr": null
+    },
+    {
+      "id": "lower",
+      "name": "AgriLib.Risk.packing_lower",
+      "topic": "Packing lower bound",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/AgriLib",
+      "revision": "74e35c41d170e6f860496eb7cf3f05fe73904626",
+      "path": "AgriLib/ReportCover.lean",
+      "blob": "e9ec6eeab23a07b6491c76931c48badfa31ae422",
+      "line": 81,
+      "end": 84,
+      "header": "theorem packing_lower [DecidableEq B] (a : Finset S)\n    (sep : ∀ i ∈ a, ∀ j ∈ a, x i ≤ x j + d → x j ≤ x i + d → i = j)\n    (r : S → B) (hr : ∀ i j, r i = r j → x j - x i ≤ d) :\n    a.card ≤ (univ.image r).card := by",
+      "license": "0BSD",
+      "pr": null
+    },
+    {
+      "id": "optimal",
+      "name": "ReportRecovery.minimum_joint",
+      "topic": "Fewest joint labels",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "path": "experiments/report-recovery/Harvest.lean",
+      "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+      "line": 54,
+      "end": 60,
+      "header": "theorem minimum_joint [DecidableEq S] (c : ℝ) (hc : 0 ≤ c) :\n    ∃ (p : Finset S) (q : S → S),\n      Meets x q a b c ∧ (univ.image q).card = p.card ∧\n      (∀ i ∈ p, ∀ j ∈ p, (x i : ℝ) ≤ x j + min ((a : ℝ) + b) c →\n        (x j : ℝ) ≤ x i + min ((a : ℝ) + b) c → i = j) ∧\n      ∀ (T : Type*) [Fintype T] [DecidableEq T] (s : S → T),\n        Meets x s a b c → p.card ≤ (univ.image s).card := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "least",
+      "name": "FraudLib.minimumTotal_le_iff",
+      "topic": "Half-up minimum total",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/FraudLib",
+      "revision": "b78bcd6c6585df5cc369f243c3234041a6cea984",
+      "path": "FraudLib/CountConsistency.lean",
+      "blob": "4aab0af02336b9d4aeaffdfff72c5b50409a97be",
+      "line": 158,
+      "end": 160,
+      "header": "theorem minimumTotal_le_iff (n scale k lo s : Nat) (hd : 0 < scale) :\n    minimumTotal n scale k lo ≤ s ↔\n      n * lo ≤ s ∧ 2 * k * n ≤ 2 * scale * s + n := by",
+      "license": "0BSD",
+      "pr": null
+    },
+    {
+      "id": "bounds",
+      "name": "ReportRecovery.Rounded.bounds",
+      "topic": "Strict upper midpoint",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "path": "experiments/report-recovery/Rounded.lean",
+      "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+      "line": 23,
+      "end": 25,
+      "header": "theorem bounds (k s : Nat) (hn : 0 < n) (hd : 0 < scale) :\n    n * lo ≤ s ∧ s ≤ n * hi ∧ HalfUpMatches n scale k s ↔\n      minimumTotal n scale k lo ≤ s ∧ s ≤ upper n scale hi k := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "sample",
+      "name": "FraudLib.sampleFor_correct",
+      "topic": "Bounded sample witness",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/FraudLib",
+      "revision": "b78bcd6c6585df5cc369f243c3234041a6cea984",
+      "path": "FraudLib/CountConsistency.lean",
+      "blob": "4aab0af02336b9d4aeaffdfff72c5b50409a97be",
+      "line": 76,
+      "end": 78,
+      "header": "theorem sampleFor_correct (lo hi n s : Nat) (hlu : lo ≤ hi)\n    (hb : n * lo ≤ s ∧ s ≤ n * hi) :\n    BoundedSample n lo hi (sampleFor lo hi n s) ∧ (sampleFor lo hi n s).sum = s := by",
+      "license": "0BSD",
+      "pr": null
+    },
+    {
+      "id": "attain",
+      "name": "ReportRecovery.Rounded.attain",
+      "topic": "Attainable totals",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "path": "experiments/report-recovery/Rounded.lean",
+      "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+      "line": 34,
+      "end": 36,
+      "header": "theorem attain (k s : Nat) (hn : 0 < n) (hd : 0 < scale) (hl : lo ≤ hi) :\n    (∃ xs, BoundedSample n lo hi xs ∧ HalfUpMatches n scale k xs.sum ∧ xs.sum = s) ↔\n      minimumTotal n scale k lo ≤ s ∧ s ≤ upper n scale hi k := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "accept",
+      "name": "FraudLib.checkReport_eq_true_iff",
+      "topic": "Accepted arithmetic reports",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/FraudLib",
+      "revision": "b78bcd6c6585df5cc369f243c3234041a6cea984",
+      "path": "FraudLib/CountConsistency.lean",
+      "blob": "4aab0af02336b9d4aeaffdfff72c5b50409a97be",
+      "line": 173,
+      "end": 174,
+      "header": "theorem checkReport_eq_true_iff (n scale k lo hi : Nat) :\n    checkReport n scale k lo hi = true ↔ ReportPossible n scale k lo hi := by",
+      "license": "0BSD",
+      "pr": null
+    },
+    {
+      "id": "error",
+      "name": "ReportRecovery.Rounded.error_iff",
+      "topic": "Least error by display",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/lightcone",
+      "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+      "path": "experiments/report-recovery/Rounded.lean",
+      "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+      "line": 49,
+      "end": 53,
+      "header": "theorem error_iff (hn : 0 < n) (hd : 0 < scale) (hl : lo ≤ hi) (e : Nat → Nat) :\n    (∃ d : Nat → Int, ∀ k xs, BoundedSample n lo hi xs → HalfUpMatches n scale k xs.sum →\n      (xs.sum : Int) - e k ≤ d k ∧ d k ≤ (xs.sum : Int) + e k) ↔\n    ∀ k, checkReport n scale k lo hi = true →\n      upper n scale hi k - minimumTotal n scale k lo ≤ 2 * e k := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 65,
+        "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "e20",
+      "name": "StrictConvexOn.eq_of_isMinOn",
+      "topic": "Strict convexity",
+      "visibility": "public",
+      "kind": "lemma",
+      "repo": "leanprover-community/mathlib4",
+      "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "path": "Mathlib/Analysis/Convex/Function.lean",
+      "blob": "95bc2ecdbbd0f6eaaf3da667c0fce2eb8dba85bb",
+      "line": 873,
+      "end": 874,
+      "header": "lemma StrictConvexOn.eq_of_isMinOn (hf : StrictConvexOn 𝕜 s f) (hfx : IsMinOn f s x)\n    (hfy : IsMinOn f s y) (hx : x ∈ s) (hy : y ∈ s) : x = y := by",
+      "license": "Apache-2.0",
+      "pr": null,
+      "fileCredit": "Alexander Bentkamp, François Dupuis"
+    },
+    {
+      "id": "e21",
+      "name": "Chemlib.Foundations.JensenConvexity.strict_unique_min",
+      "topic": "Real minimizers",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "FormalChem/chemlib",
+      "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+      "path": "Chemlib/Foundations/JensenConvexity.lean",
+      "blob": "9f7eedef8511c194e82c1c55979ff0e17994d810",
+      "line": 134,
+      "end": 135,
+      "header": "theorem strict_unique_min {s : Set ℝ} {f : ℝ → ℝ} (hf : StrictConvexOn ℝ s f) {x y : ℝ}\n    (hx : x ∈ s) (hy : y ∈ s) (hfx : IsMinOn f s x) (hfy : IsMinOn f s y) : x = y :=",
+      "license": "Apache-2.0",
+      "pr": null,
+      "fileCredit": "FormalChem Contributors"
+    },
+    {
+      "id": "e22",
+      "name": "Chemlib.PolymerAndSoftMatter.FloryHuggins.singlePhase_unique_min_of_lt_chiCrit",
+      "topic": "Single-phase uniqueness",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "FormalChem/chemlib",
+      "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+      "path": "Chemlib/PolymerAndSoftMatter/FloryHuggins.lean",
+      "blob": "4212ac6fed224f35a7a8f0205a3bb7928abe651b",
+      "line": 455,
+      "end": 460,
+      "header": "theorem singlePhase_unique_min_of_lt_chiCrit {N χ μ φ₁ φ₂ : ℝ}\n    (hN : 1 ≤ N) (hχ : χ < chiCrit N)\n    (h₁ : φ₁ ∈ Ioo 0 1) (h₂ : φ₂ ∈ Ioo 0 1)\n    (hm₁ : IsMinOn (fun φ => fhFreeEnergy N χ φ - μ * φ) (Ioo 0 1) φ₁)\n    (hm₂ : IsMinOn (fun φ => fhFreeEnergy N χ φ - μ * φ) (Ioo 0 1) φ₂) :\n    φ₁ = φ₂ := by",
+      "license": "Apache-2.0",
+      "pr": null,
+      "fileCredit": "FormalChem Contributors"
+    },
+    {
+      "id": "e24",
+      "name": "FormalChem.SpectroscopyAndPhotochemistry.SpinEcho.cpmgExponent_closed",
+      "topic": "CPMG exponent",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "FormalChem/FormalChem",
+      "revision": "3f19f873c8fde4cf37b90f1015880b5c9e6654c5",
+      "path": "FormalChem/SpectroscopyAndPhotochemistry/SpinEcho.lean",
+      "blob": "5e76651174e70475f0683acbd4aec1452262e63d",
+      "line": 597,
+      "end": 598,
+      "header": "theorem cpmgExponent_closed (D γ G T : ℝ) {n : ℕ} (hn : 0 < n) :\n    cpmgExponent D γ G T n = D * γ ^ 2 * G ^ 2 * T ^ 3 / (12 * (n : ℝ) ^ 2) := by",
+      "license": "Apache-2.0",
+      "pr": null,
+      "sourceBlock": "theorem cpmgExponent_closed (D γ G T : ℝ) {n : ℕ} (hn : 0 < n) :\n    cpmgExponent D γ G T n = D * γ ^ 2 * G ^ 2 * T ^ 3 / (12 * (n : ℝ) ^ 2) := by\n  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'\n  unfold cpmgExponent\n  field_simp\n  ring"
+    },
+    {
+      "id": "e25",
+      "name": "FormalChem.SpectroscopyAndPhotochemistry.SpinEcho.cpmgExponent_closed",
+      "topic": "Fork copy of exponent",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/FormalChem",
+      "revision": "aeda5f9f3406ec8ef4053679a19ae105e44f3147",
+      "path": "FormalChem/SpectroscopyAndPhotochemistry/SpinEcho.lean",
+      "blob": "006381df3f90dbd291038970cb784c6e292799f4",
+      "line": 592,
+      "end": 593,
+      "header": "theorem cpmgExponent_closed (D γ G T : ℝ) {n : ℕ} (hn : 0 < n) :\n    cpmgExponent D γ G T n = D * γ ^ 2 * G ^ 2 * T ^ 3 / (12 * (n : ℝ) ^ 2) := by",
+      "license": "Apache-2.0",
+      "pr": null,
+      "sourceBlock": "theorem cpmgExponent_closed (D γ G T : ℝ) {n : ℕ} (hn : 0 < n) :\n    cpmgExponent D γ G T n = D * γ ^ 2 * G ^ 2 * T ^ 3 / (12 * (n : ℝ) ^ 2) := by\n  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'\n  unfold cpmgExponent\n  field_simp\n  ring"
+    },
+    {
+      "id": "e26",
+      "name": "FormalChem.SpectroscopyAndPhotochemistry.PulseTiming.cpmg_bridge",
+      "topic": "Pulse-timing penalty",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/FormalChem",
+      "revision": "aeda5f9f3406ec8ef4053679a19ae105e44f3147",
+      "path": "Research/FormalChem/SpectroscopyAndPhotochemistry/PulseTiming.lean",
+      "blob": "02f0f01c774ef4db3788d171bb2aa464c01aeffa",
+      "line": 175,
+      "end": 179,
+      "header": "theorem cpmg_bridge (a h D γ G : ℝ) (ds : List ℝ)\n    (ht : total a ds = ((ds.length : ℝ) + 1) * h) :\n    D * γ ^ 2 * G ^ 2 * geometry a ds -\n      FormalChem.SpectroscopyAndPhotochemistry.SpinEcho.cpmgExponent\n        D γ G (total a ds) (ds.length + 1) = D * γ ^ 2 * G ^ 2 * penalty a h ds := by",
+      "license": "Apache-2.0",
+      "pr": null
+    },
+    {
+      "id": "e07",
+      "name": "MathEconLib.Identification.isPointIdentified_iff",
+      "topic": "Feasible point identification",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+      "path": "MathEconLib/Econometrics/Identification.lean",
+      "blob": "a2684c8badb39067f368398e1dba7fa4fecdf9e4",
+      "line": 49,
+      "end": 51,
+      "header": "theorem isPointIdentified_iff :\n    IsPointIdentified M O T p ↔\n      ∃ m ∈ M, O m = p ∧ ∀ m' ∈ M, O m' = p → T m' = T m := by",
+      "license": "Apache-2.0",
+      "pr": null,
+      "fileCredit": "Tetsuya Kaji"
+    },
+    {
+      "id": "e27",
+      "name": "MathEconLib.Identification.isPointIdentified_linear_iff",
+      "topic": "Linear kernel inclusion",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+      "path": "MathEconLib/Econometrics/Identification/Linear.lean",
+      "blob": "6c524d16a3f85c9df81ea97ea8077f649fd0ef7d",
+      "line": 47,
+      "end": 49,
+      "header": "theorem isPointIdentified_linear_iff (A : B →ₗ[R] Y) (L : B →ₗ[R] V) (p : Y)\n    (hs : ∃ x, A x = p) :\n    IsPointIdentified Set.univ A L p ↔ A.ker ≤ L.ker := by",
+      "license": "Apache-2.0",
+      "pr": null,
+      "fileCredit": "Tetsuya Kaji"
+    },
+    {
+      "id": "e08",
+      "name": "MathEconLib.Identification.isPointIdentified_linear_iff_exists_comp_eq",
+      "topic": "Linear factorization",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+      "path": "MathEconLib/Econometrics/Identification/Linear.lean",
+      "blob": "6c524d16a3f85c9df81ea97ea8077f649fd0ef7d",
+      "line": 91,
+      "end": 93,
+      "header": "theorem isPointIdentified_linear_iff_exists_comp_eq (A : B →ₗ[K] Y) (L : B →ₗ[K] V) (p : Y)\n    (hs : ∃ x, A x = p) :\n    IsPointIdentified Set.univ A L p ↔ ∃ q : Y →ₗ[K] V, q ∘ₗ A = L := by",
+      "license": "Apache-2.0",
+      "pr": null,
+      "fileCredit": "Tetsuya Kaji"
+    },
+    {
+      "id": "wave",
+      "name": "WaveLib.Experiment.factor_iff",
+      "topic": "Signal target recovery",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/WaveLib",
+      "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+      "path": "WaveLib/Seed/DecisionCompression.lean",
+      "blob": "2eaf019aa86a65a8e40843e1a7cb1bb880ed77c5",
+      "line": 27,
+      "end": 29,
+      "header": "theorem factor_iff [Nonempty Y] (live : Θ → Prop) (report : Θ → X) (target : Θ → Y) :\n    RefinesOn live report target ↔\n      ∃ decode : X → Y, ∀ x, live x → decode (report x) = target x := by",
+      "license": "0BSD",
+      "pr": null
     }
   ],
   "edges": [
@@ -525,6 +1053,348 @@
       "to": "abc-expand",
       "kind": "same-name-different-statement",
       "description": "Same qualified identifier and linearity conclusion; fixed r>1 versus frequently-atTop expansions. No proof of equivalence or lineage direction asserted."
+    },
+    {
+      "kind": "source-use",
+      "to": "spread",
+      "description": "Specialize the relation to deterministic reports.",
+      "witness": {
+        "repo": "Svyable/TokenLib",
+        "revision": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+        "path": "TokenLib/Semantics/ReportDecoder.lean",
+        "blob": "79a50f8984c855e783dcf633d764124a60e98599",
+        "line": 64,
+        "text": "have h := interval_iff (fun x b => r x = b) (fun x => u x - under) (fun x => u x + over)"
+      },
+      "resolved": null,
+      "from": "interval"
+    },
+    {
+      "kind": "source-use",
+      "to": "words",
+      "description": "All complete word collisions matter. A single-letter budget need not survive repetition.",
+      "witness": {
+        "repo": "Svyable/TokenLib",
+        "revision": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+        "path": "TokenLib/Semantics/Recovery.lean",
+        "blob": "d52ef1becc29bb93b0f2b78066dacc827cbcfc01",
+        "line": 15,
+        "text": "ReportDecoder.spread_iff (fun xs => xs.map f) u under over"
+      },
+      "resolved": null,
+      "from": "spread"
+    },
+    {
+      "kind": "source-use",
+      "to": "queries",
+      "description": "An empty query list tolerates error two. The route alone reaches one.",
+      "witness": {
+        "repo": "Svyable/TokenLib",
+        "revision": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+        "path": "TokenLib/Semantics/Recovery.lean",
+        "blob": "d52ef1becc29bb93b0f2b78066dacc827cbcfc01",
+        "line": 56,
+        "text": "apply (ReportDecoder.spread_iff _ _ e e).mpr"
+      },
+      "resolved": null,
+      "from": "spread"
+    },
+    {
+      "kind": "source-use",
+      "to": "cast",
+      "description": "Cast the ordered-pair bound on integer yields into the real numbers.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 23,
+        "text": "rw [TokenLib.ReportDecoder.spread_iff]"
+      },
+      "resolved": null,
+      "from": "spread"
+    },
+    {
+      "kind": "source-use",
+      "to": "iff",
+      "description": "The proof composes two equivalences at the same spread cap.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 35,
+        "text": "(decoder_spread x r a b).trans (report_spread_iff _ r _).symm"
+      },
+      "resolved": null,
+      "from": "cast"
+    },
+    {
+      "kind": "source-use",
+      "to": "iff",
+      "description": "The guarantee ranges over all thresholds and nonnegative weights.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 35,
+        "text": "(decoder_spread x r a b).trans (report_spread_iff _ r _).symm"
+      },
+      "resolved": null,
+      "from": "risk"
+    },
+    {
+      "kind": "source-use",
+      "to": "both",
+      "description": "An asymmetric decoder requires spread at most the sum of the two budgets.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 47,
+        "text": "rw [decoder_spread, report_spread_iff]"
+      },
+      "resolved": null,
+      "from": "cast"
+    },
+    {
+      "kind": "source-use",
+      "to": "both",
+      "description": "A separate risk threshold may force a smaller spread.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 47,
+        "text": "rw [decoder_spread, report_spread_iff]"
+      },
+      "resolved": null,
+      "from": "risk"
+    },
+    {
+      "kind": "source-use",
+      "to": "optimal",
+      "description": "The packing construction supplies an attaining report.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 63,
+        "text": "obtain ⟨p, q, eq, hq, sep⟩ := minimum_report (fun i => (x i : ℝ)) hd"
+      },
+      "resolved": null,
+      "from": "packing"
+    },
+    {
+      "kind": "source-use",
+      "to": "optimal",
+      "description": "All rival reports require at least as many used labels.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 66,
+        "text": "exact packing_lower (fun i => (x i : ℝ)) p sep s ((meets_iff x s a b c).mp hs)"
+      },
+      "resolved": null,
+      "from": "lower"
+    },
+    {
+      "kind": "source-use",
+      "to": "optimal",
+      "description": "The tighter cap suffices for the two requirements together.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Harvest.lean",
+        "blob": "31b1c9fc29edb81f4328a3ad03e651aa69ba8b98",
+        "line": 64,
+        "text": "refine ⟨p, q, (meets_iff x q a b c).mpr hq, eq, sep, ?_⟩"
+      },
+      "resolved": null,
+      "from": "both"
+    },
+    {
+      "kind": "source-use",
+      "to": "bounds",
+      "description": "FraudLib supplies the lower endpoint. The strict upper midpoint determines the other endpoint.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Rounded.lean",
+        "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+        "line": 28,
+        "text": "rw [minimumTotal_le_iff _ _ _ _ _ hd, Nat.le_min,"
+      },
+      "resolved": null,
+      "from": "least"
+    },
+    {
+      "kind": "source-use",
+      "to": "attain",
+      "description": "Every total between the endpoints is attained by a hypothetical bounded sample.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Rounded.lean",
+        "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+        "line": 44,
+        "text": "obtain ⟨hx,he⟩ := sampleFor_correct lo hi n s hl ⟨h1,h2⟩"
+      },
+      "resolved": null,
+      "from": "sample"
+    },
+    {
+      "kind": "source-use",
+      "to": "attain",
+      "description": "Integer bounds are equivalent to half-up acceptance under the stated positive scale and sample size.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Rounded.lean",
+        "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+        "line": 37,
+        "text": "rw [← bounds n scale lo hi k s hn hd]"
+      },
+      "resolved": null,
+      "from": "bounds"
+    },
+    {
+      "kind": "source-use",
+      "to": "error",
+      "description": "Both extrema have compatible witnesses.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Rounded.lean",
+        "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+        "line": 58,
+        "text": "have edge := attain n scale lo hi"
+      },
+      "resolved": null,
+      "from": "attain"
+    },
+    {
+      "kind": "source-use",
+      "to": "error",
+      "description": "One decoder must cover all samples with the same display. Error can vary by display.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Rounded.lean",
+        "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+        "line": 56,
+        "text": "have crit := TokenLib.ReportDecoder.interval_iff ok"
+      },
+      "resolved": null,
+      "from": "interval"
+    },
+    {
+      "kind": "source-use",
+      "to": "error",
+      "description": "Empty fibres impose no recovery obligation. Arithmetic compatibility cannot establish intent.",
+      "witness": {
+        "repo": "Svyable/lightcone",
+        "revision": "0f389b3c1e0128ef542a08ac111946280adca6db",
+        "path": "experiments/report-recovery/Rounded.lean",
+        "blob": "66a1d483c6cf74f666ed182ac9dae4e629861515",
+        "line": 61,
+        "text": "obtain ⟨xs, hx, hr⟩ := (checkReport_eq_true_iff _ _ _ _ _).mp hk"
+      },
+      "resolved": null,
+      "from": "accept"
+    },
+    {
+      "kind": "source-use",
+      "to": "e21",
+      "description": "The real-valued specialization invokes Mathlib under the source project’s pinned version.",
+      "witness": {
+        "repo": "FormalChem/chemlib",
+        "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+        "path": "Chemlib/Foundations/JensenConvexity.lean",
+        "blob": "9f7eedef8511c194e82c1c55979ff0e17994d810",
+        "line": 136,
+        "text": "hf.eq_of_isMinOn hfx hfy hx hy"
+      },
+      "resolved": null,
+      "from": "e20"
+    },
+    {
+      "kind": "source-use",
+      "to": "e22",
+      "description": "The tilted free-energy proof supplies the strict convexity hypothesis.",
+      "witness": {
+        "repo": "FormalChem/chemlib",
+        "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+        "path": "Chemlib/PolymerAndSoftMatter/FloryHuggins.lean",
+        "blob": "4212ac6fed224f35a7a8f0205a3bb7928abe651b",
+        "line": 461,
+        "text": "apply Foundations.JensenConvexity.strict_unique_min _ h₁ h₂ hm₁ hm₂"
+      },
+      "resolved": null,
+      "from": "e21"
+    },
+    {
+      "kind": "identical-source",
+      "to": "e25",
+      "description": "Byte-identical declaration and proof text over the two linked spans. Only this span is compared.",
+      "from": "e24"
+    },
+    {
+      "kind": "source-use",
+      "to": "e26",
+      "description": "The timing bridge invokes the fork copy at the same revision.",
+      "witness": {
+        "repo": "Svyable/FormalChem",
+        "revision": "aeda5f9f3406ec8ef4053679a19ae105e44f3147",
+        "path": "Research/FormalChem/SpectroscopyAndPhotochemistry/PulseTiming.lean",
+        "blob": "02f0f01c774ef4db3788d171bb2aa464c01aeffa",
+        "line": 180,
+        "text": "rw [FormalChem.SpectroscopyAndPhotochemistry.SpinEcho.cpmgExponent_closed"
+      },
+      "resolved": null,
+      "from": "e25"
+    },
+    {
+      "kind": "source-use",
+      "to": "e27",
+      "description": "Pass from nonempty identification to the kernel criterion.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+        "path": "MathEconLib/Econometrics/Identification/Linear.lean",
+        "blob": "6c524d16a3f85c9df81ea97ea8077f649fd0ef7d",
+        "line": 50,
+        "text": "rw [isPointIdentified_iff]"
+      },
+      "resolved": null,
+      "from": "e07"
+    },
+    {
+      "kind": "source-use",
+      "to": "e08",
+      "description": "Use the linear criterion with feasibility and the unrestricted domain.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+        "path": "MathEconLib/Econometrics/Identification/Linear.lean",
+        "blob": "6c524d16a3f85c9df81ea97ea8077f649fd0ef7d",
+        "line": 94,
+        "text": "rw [isPointIdentified_linear_iff A L p hs]"
+      },
+      "resolved": null,
+      "from": "e27"
+    },
+    {
+      "kind": "proposed-transfer",
+      "to": "wave",
+      "description": "Compare only on feasible reports and a nonempty target type. No proof call or equivalence has been verified between these statements.",
+      "from": "e07"
     }
   ],
   "families": [
@@ -575,6 +1445,126 @@
         "gln-expand",
         "abc-expand"
       ]
+    },
+    {
+      "id": "report-recovery",
+      "title": "One report, two guarantees",
+      "mechanism": "A common label admits an integer estimate exactly when its largest spread fits the combined error budgets.",
+      "context": "A crop report also bounds hidden downside for every threshold and nonnegative weighting. A rounded sample mean instead constrains attainable totals. The experiment links existing libraries without a new core package or independent adoption claim.",
+      "nodes": [
+        "interval",
+        "spread",
+        "words",
+        "queries",
+        "cast",
+        "risk",
+        "iff",
+        "both",
+        "packing",
+        "lower",
+        "optimal",
+        "least",
+        "bounds",
+        "sample",
+        "attain",
+        "accept",
+        "error"
+      ]
+    },
+    {
+      "id": "convex-phase",
+      "title": "From convexity to phase uniqueness",
+      "mechanism": "Strict convexity permits at most one minimizer on the domain.",
+      "context": "The polymer application assumes N ≥ 1 and χ strictly below the critical value. It compares two attained interior minima of the same tilted potential. Existence is separate.",
+      "nodes": [
+        "e20",
+        "e21",
+        "e22"
+      ]
+    },
+    {
+      "id": "spin-echo",
+      "title": "One spin-echo source in two trees",
+      "mechanism": "A matched declaration in a fork and a timing client.",
+      "context": "These six lines agree exactly. The enclosing files and Lean versions differ. The fork invocation does not imply a second proof, upstream acceptance or portability.",
+      "nodes": [
+        "e24",
+        "e25",
+        "e26"
+      ]
+    },
+    {
+      "id": "target-identification",
+      "title": "Which observations suffice?",
+      "mechanism": "Separate feasibility of a given observation from existence of a total decoder.",
+      "context": "MEL needs a feasible observation. WaveLib uses an inhabited target so unused labels can be filled. The proposed transfer requires proving the correspondence on a common domain.",
+      "nodes": [
+        "e07",
+        "e27",
+        "e08",
+        "wave"
+      ]
     }
-  ]
+  ],
+  "audit": {
+    "head": "0f389b3c1e0128ef542a08ac111946280adca6db",
+    "repo": "Svyable/lightcone",
+    "run": 52858828459,
+    "toolchain": "4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "auditBlob": "c52bb70a108d3d7e0492c0b819d304d3f815941e",
+    "uses": [
+      [
+        "spread",
+        "cast"
+      ],
+      [
+        "risk",
+        "iff"
+      ],
+      [
+        "cast",
+        "both"
+      ],
+      [
+        "risk",
+        "both"
+      ],
+      [
+        "packing",
+        "optimal"
+      ],
+      [
+        "lower",
+        "optimal"
+      ],
+      [
+        "both",
+        "optimal"
+      ],
+      [
+        "least",
+        "bounds"
+      ],
+      [
+        "sample",
+        "attain"
+      ],
+      [
+        "attain",
+        "error"
+      ],
+      [
+        "interval",
+        "error"
+      ],
+      [
+        "accept",
+        "error"
+      ]
+    ],
+    "iff": "iff",
+    "left": "An integer estimate is within the two one-sided yield budgets on every scenario.",
+    "right": "For every nonnegative weighting and real threshold, four times hidden downside is bounded by the combined budgets times total mass."
+  }
 }

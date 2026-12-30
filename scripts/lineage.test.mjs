@@ -2,8 +2,8 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {validateLineage,selectFamilies,actorRelation,sourceURL} from '../docs/declarations/lineage-model.mjs';
 const data=JSON.parse(readFileSync(new URL('../docs/declarations/lineage.json',import.meta.url)));
 const changed=fn=>{const d=structuredClone(data);fn(d);return d};
-test('four selected families, source header grouping and exact direct evidence',()=>{
- assert.equal(validateLineage(data),data);assert.equal(selectFamilies(data).length,4);
+test('eight selected families, source header grouping and exact direct evidence',()=>{
+ assert.equal(validateLineage(data),data);assert.equal(selectFamilies(data).length,8);
  const cut=selectFamilies(data,{family:'directed-cuts'})[0];assert.equal(cut.nodes.length,4);assert.equal(cut.edges.length,2);
  assert.equal(cut.edges.find(e=>e.from==='energy-route').kind,'candidate-correspondence');
  const c=selectFamilies(data,{q:'#1439'})[0];assert.equal(c.id,'production-lots');assert.equal(c.edges.length,4);
@@ -27,4 +27,24 @@ test('source invocation witness and matched blob have exact client pins',()=>{
  assert.throws(()=>validateLineage(changed(d=>d.edges[0].kind='formal-equivalence')),/Unsupported relationship/);
  assert.equal(actorRelation(data.nodes.find(n=>n.id==='lot-opt'),data.nodes.find(n=>n.id==='lot-argmax')),'Distinct observed PR author accounts');
  assert.equal(actorRelation(data.nodes.find(n=>n.id==='portfolio-cov'),data.nodes.find(n=>n.id==='risk-helper')),'Same observed PR author account');
+});
+
+import {reviewedSnapshot} from '../docs/declarations/lineage-model.mjs';
+test('replay evidence is bound to exact reviewed bytes, calls and a single iff',async()=>{
+ const raw=readFileSync(new URL('../docs/declarations/lineage.json',import.meta.url),'utf8');
+ assert.equal((await reviewedSnapshot(raw)).nodes.length,43);
+ const pick=evidence=>selectFamilies(data,{evidence});
+ assert.equal(pick('compiled')[0].edges.length,12);
+ assert.equal(pick('iff')[0].proof.iff,'iff');
+ assert.equal(pick('identical-source')[0].edges.length,1);
+ assert.equal(pick('proposed-transfer')[0].edges.length,1);
+ assert.equal(pick('independent').length,0);
+ assert.equal(selectFamilies(data,{q:'χ < chiCrit N'})[0].id,'convex-phase');
+ assert.equal(selectFamilies(data,{q:data.audit.head})[0].id,'report-recovery');
+ assert.throws(()=>validateLineage(changed(d=>d.audit.head='a'.repeat(40))),/witness/);
+ assert.throws(()=>validateLineage(changed(d=>d.audit.uses[0]=['words','error'])),/Compiled use/);
+ assert.throws(()=>validateLineage(changed(d=>d.nodes.find(n=>n.id==='e24').sourceBlock+=' ')),/Source blocks/);
+ assert.throws(()=>validateLineage(changed(d=>d.edges[1].adoption=true)),/Unsupported adoption/);
+ await assert.rejects(reviewedSnapshot(raw.replace(data.audit.auditBlob,'0'.repeat(40))),/differs/);
+ await assert.rejects(reviewedSnapshot(raw.replace(String(data.audit.run),'123456789')),/differs/);
 });
