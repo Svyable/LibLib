@@ -113,11 +113,11 @@ private theorem search_best (n : Nat) (xs : List Nat) (h : xs.length ≤ n) :
         have le : score weight (search collision weight n xs) ≤
             score weight (x :: search collision weight n xs) :=
           Nat.le_add_left _ _
-        rw [choose, if_pos le] at opt
-        simp only [if_pos he]
+        rw [choose, ite_eq_left le] at opt
+        simp only [ite_eq_left he]
         rw [he]
         exact opt
-      · simpa only [if_neg he] using opt
+      · simpa only [ite_eq_right he] using opt
 
 /-- An exact maximum-weight compatible subsequence. -/
 def solve (xs : List Nat) : List Nat :=
@@ -161,7 +161,7 @@ theorem solve_all (xs : List Nat) (h : Compatible collision xs) :
       simp [safe y hy]
     unfold solve
     rw [List.length_cons, search]
-    simp only [if_pos e]
+    simp only [ite_eq_left e]
     rw [e]
     exact congrArg (List.cons x) (ih tail)
 

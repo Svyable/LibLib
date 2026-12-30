@@ -37,7 +37,9 @@ theorem twoFail (f : Fin 5 → Bool)
   have d := proper 3 4 (by decide)
   have e := proper 4 0 (by decide)
   have odd : ∀ p q r s t : Bool, p ≠ q → q ≠ r → r ≠ s → s ≠ t → t ≠ p → False :=
-    by decide
+    by
+      intro p q r s t
+      cases p <;> cases q <;> cases r <;> cases s <;> cases t <;> decide
   exact odd _ _ _ _ _ a b c d e
 
 theorem threeWork : ∀ i j : Fin 5, cycle i j = true →

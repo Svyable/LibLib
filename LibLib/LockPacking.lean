@@ -40,7 +40,7 @@ theorem uniform_iff (xs : List Nat) :
   constructor
   · intro h x hx y hy hne
     have hxy := List.all_eq_true.mp (List.all_eq_true.mp h x hx) y hy
-    rw [if_neg hne] at hxy
+    rw [ite_eq_right hne] at hxy
     exact of_decide_eq_true hxy
   · intro h
     apply List.all_eq_true.mpr
@@ -48,8 +48,8 @@ theorem uniform_iff (xs : List Nat) :
     apply List.all_eq_true.mpr
     intro y hy
     by_cases he : x = y
-    · rw [if_pos he]
-    · rw [if_neg he]
+    · rw [ite_eq_left he]
+    · rw [ite_eq_right he]
       exact decide_eq_true (h x hx y hy he)
 
 theorem packing_iff (vertices xs : List Nat) :

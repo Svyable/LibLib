@@ -41,7 +41,7 @@ theorem shared_iff (xs : List Nat) :
     have e : Classical.choose h = r := by
       obtain ⟨y, hy, hp⟩ := Classical.choose_spec h
       exact Classical.byContradiction fun ne => free y hy x hx ⟨k, _, _, hp, hr, ne⟩
-    simp only [plan, dif_pos h, e]
+    simp only [plan, dite_eq_left h, e]
 
 /-- Connect the global assignment semantics to the Boolean graph checker.
 Only require the adapter contract on the selected vertices. -/
