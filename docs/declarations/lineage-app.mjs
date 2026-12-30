@@ -36,7 +36,7 @@ function nodeCard(n){
  a.append(el('p',n.topic,'label'),el('h4',n.name),el('span',n.visibility==='private'?'Private source helper — not public API':'Public source header','lineage-badge'),el('span',n.pr?(n.pr.state+' at observation'):'Source snapshot (no PR asserted)','lineage-badge'));
  if(n.fileCredit)a.append(el('p','File credit · '+n.fileCredit));
  if(n.sourceBlock)a.append(link('Compare declaration and proof ↗',sourceURL({...n,end:n.line+5})));
- if(n.pr){a.append(el('p','Observed PR author account: '+n.pr.actor.login),link(receiptTitle(n)+' ↗','https://github.com/'+n.repo+'/pull/'+n.pr.number));}
+ if(n.pr){a.append(el('p','Observed PR author account: '+n.pr.actor.login),link(receiptTitle(n)+' ↗','https://github.com/'+n.repo+'/pull/'+n.pr.number),el('span',' · '),link('PR author profile ↗','../profiles/?id='+n.pr.actor.id));}
  a.append(el('pre',n.header),el('p',n.repo+' · '+n.path+':'+n.line+'–'+n.end+'\ncommit '+n.revision+'\nblob '+n.blob,'source-pin'),link('Pinned source header ↗',sourceURL(n)),el('span',' · '),link(n.license+' source licence ↗',n.repo==='Svyable/lightcone'?sourceURL({...n,line:1,end:1}):'https://github.com/'+n.repo+'/blob/'+n.revision+'/LICENSE'));
  a.append(el('p'),link('Share declaration ↗','?family='+snapshot.families.find(f=>f.nodes.includes(n.id)).id+'#node-'+n.id));
  return a;
