@@ -167,10 +167,10 @@ try{
   assert.match(await social.textContent(),/Followers: 6.*Following: 32/s);
   assert.equal(await social.locator('[data-attention-point]').count(),2);
   assert.equal(await social.locator('[data-attention-series]').count(),0);
-  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('Core contributor proposed'));
+  await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('Project-listed Core contributor'));
   const roles=extra.locator('[data-lane="badges"]');
   assert.match(await roles.textContent(),/GitHub collaborator \(observed\)/);
-  assert.match(await roles.textContent(),/Core contributor proposed \(draft\)/);
+  assert.match(await roles.textContent(),/Project-listed Core contributor/);
   assert.match(await roles.textContent(),/Submitted nonblocking comment review/);
   assert.match(await roles.textContent(),/No GitHub association reported on this record/);
   await attention.waitForFunction(()=>document.querySelector('[data-lane="badges"]')?.textContent.includes('2 sampled draft clients, 6 explicit invocations'));
