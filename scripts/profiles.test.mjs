@@ -9,6 +9,7 @@ import './review-sample.test.mjs'
 import './profile-submissions.test.mjs'
 import './web-index.test.mjs'
 import './profile-research.test.mjs'
+import './profile-identity.test.mjs'
 const person=(id=3)=>({id,login:'Ada',names:['Ada']})
 const p={handle:'different-handle',entity_type:'researcher',avatar_url:'https://avatars.githubusercontent.com/u/3?v=4',
   connected_accounts:[{provider:'github',external_url:'https://github.com/Ada',external_handle:'Ada'}],
