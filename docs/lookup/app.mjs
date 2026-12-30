@@ -12,7 +12,8 @@ function renderRoutes(q,result=null){
   $('routes').replaceChildren(
     card(r.exactProfile?'Open contributor profile':'Search contributor profiles',r.exactProfile?'Indexed numeric GitHub account ID '+r.exactProfile:'Public contributor directory',r.profile),
     card('Find repositories','LibLib library finder',r.repos),
-    card('Search declarations','GigaLean-powered explorer',r.declarations))
+    card('Search declarations','GigaLean-powered explorer',r.declarations),
+    card('Compare declaration names','Exact source and revision comparison',r.comparison))
 }
 function renderIdentity(result){
   const status=$('identityStatus'),host=$('identityResults')

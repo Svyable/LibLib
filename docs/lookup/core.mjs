@@ -34,7 +34,8 @@ export function routes(q,resolution=null){
     profile:profile?'../profiles/?id='+profile:'../profiles/?directory=1&q='+x,
     exactProfile:profile??null,
     repos:'../finder/?q='+x+'&mode=repos',
-    declarations:'../declarations/?q='+x
+    declarations:'../declarations/?q='+x,
+    comparison:'../declarations/compare.html?q='+x
   }
 }
 function safePath(path){
