@@ -111,3 +111,46 @@ footer span{margin-right:auto}
 .focus b{color:var(--sun)}
 .focus a{margin-left:auto}
 @media(max-width:680px){.focus a{margin-left:0}}
+
+/* Profile highlights and comparison tables */
+.highlights,.breakdown{display:flex;gap:4px 17px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.highlights{margin-top:10px}
+.highlights a{border-bottom:1px dashed #4d717b;color:var(--ink)}
+.highlights a:hover{color:var(--mint);text-decoration:none}
+.breakdown{padding:12px 24px;border-block:1px solid #294052;background:#0e1a27}
+.breakdown b{color:var(--ink)}
+.breakdown span:last-child{margin-left:auto}
+.metric a,.sheet>.line a{font-size:14px}
+.sheet>.formal .eyebrow,.sheet>.formal+.metrics small{color:#c1b6ff}
+.sheet>.formal+.metrics strong{font-size:clamp(24px,2.45vw,34px)}
+.definition{white-space:normal;min-width:130px;max-width:50ch}
+.definition small{display:block;line-height:1.4;color:var(--muted);margin-top:4px}
+.focused,.focused:hover{background:#143634;box-shadow:inset 3px 0 0 var(--mint)}
+.focused td:first-child{padding-left:7px}
+.directory-note{font-size:14px;margin-bottom:14px}
+#content,#receipts{scroll-margin-top:12px}
+#profile-evidence .row{flex-wrap:wrap}
+@media(min-width:901px){
+  .identity{flex:1}
+  .hero>.actions{max-width:435px;justify-content:end}
+}
+@media(max-width:680px){
+  .breakdown{padding:10px 14px;font-size:13px;gap:4px 12px}
+  .breakdown span:last-child{margin:0;width:100%;font-size:12px}
+  .highlights{gap:3px 12px;font-size:12px}
+  .metric a,.sheet>.line a{font-size:12px}
+  .sheet>.formal+.metrics strong{font-size:23px}
+  .sheet>.line{gap:3px 9px}
+  .metric,.row,.bar,.kpis{overflow-wrap:anywhere}
+  .sheet .metrics{padding:13px 0;row-gap:12px}
+  .hero .actions{gap:6px}
+}
+.explore{display:flex;flex-wrap:wrap;gap:5px 20px;font-size:14px;margin:14px 0}
+.explore a{color:#bfd2e6;text-decoration:underline;text-decoration-color:#405b72}
+.explore a:hover{color:var(--mint)}
+#plot{margin-top:12px}
+@media(max-width:680px){
+  .highlights{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+  .highlights a{width:fit-content}
+  .explore{font-size:13px;gap:6px 12px}
+}

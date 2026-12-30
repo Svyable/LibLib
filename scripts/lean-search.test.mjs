@@ -36,7 +36,16 @@ test('default order, exact matches and aliases agree across selectors',()=>{
 test('catalog membership, raw size and saved filters are independent of ranking',()=>{
   assert.equal(index.length,7440);
   assert.equal(projects.length,7453);
-  assert.equal(selectProjects(projects,{only:'tracked'}).length,59);
+  const tracked=selectProjects(projects,{only:'tracked'});
+  assert.equal(tracked.length,64);
+  assert.deepEqual(modules.filter(m=>!tracked.some(p=>p.repo===m.repo)),[]);
+  for(const p of tracked.filter(p=>p.tracked.identitySource)){
+    assert.match(p.tracked.head,/^[a-f0-9]{40}$/);
+    assert.equal(p.tracked.source,'https://github.com/'+p.repo+'/tree/'+p.tracked.head);
+    assert.equal(p.tracked.identitySource,'https://api.github.com/repos/'+p.repo);
+    assert.equal(p.tracked.visibility,'public');
+    assert.equal(p.tracked.role,p.tracked.fork?'fork':'primary');
+  }
   assert.equal(selectProjects(projects,{only:'palomar'}).length,3355);
   assert.equal(selectProjects(projects,{sort:'files'})[0].files,991884);
   assert.equal(selectProjects(projects,{sort:'reuse'})[0].usage,99);

@@ -52,7 +52,7 @@ node scripts/lean-search-declarations.mjs --check
 node --test scripts/lean-search.test.mjs
 ```
 
-For a source replay set `GIGA` to a clean Git checkout of [GigaLean at f93da79](https://github.com/ricfulop/mit-cba-gigalean/tree/f93da79ad0e0a372f30e41940da80744e41315c9). The project inventory, path shards and declaration shards must be present. The small picker data reconciles 107 cards out of 120 candidate projects against the larger inventory.
+For a source replay set `GIGA` to a clean Git checkout of [GigaLean at f93da79](https://github.com/ricfulop/mit-cba-gigalean/tree/f93da79ad0e0a372f30e41940da80744e41315c9). The project inventory, path shards and declaration shards must be present. The small picker data reconciles 112 cards out of 125 candidate projects against the larger inventory.
 
 ```sh
 node scripts/lean-search-breadth.mjs "$GIGA" > /tmp/liblib-breadth.json

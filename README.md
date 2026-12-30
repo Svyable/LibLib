@@ -14,6 +14,10 @@ Among 102 selected Lake manifests, the largest group agreeing on all shared depe
 
 [Contributor profiles](https://svyable.github.io/LibLib/profiles/?directory=1) · [Svyable’s coverage audit](https://svyable.github.io/LibLib/profiles/?id=129682319&tab=repositories) · [Profile methodology](docs/profiles/README.md)
 
+[Compare repository breadth](https://svyable.github.io/LibLib/profiles/?directory=1&sort=repos) · [Recent primary activity](https://svyable.github.io/LibLib/profiles/?directory=1&sort=month) · [Credited works](https://svyable.github.io/LibLib/profiles/?directory=1&sort=work)
+
+As of December 30, 2026, the tracked registry covers all 18 projects in the Lean Search module sample. [Five pinned additions](docs/registry.json) close that gap across chemlib, Langlands-lib, Proof Atlas, Erdős 460 and Erdős 650. Three were previously discovery-only and two are new to the galaxy. The combined directory now has 64 tracked repositories and 1,660 discovery-only listings. Counts in earlier dated snapshots describe those earlier cohorts. The same all-branch, repository-and-PR rule applies to every account. Profiles distinguish default branch, other branch and unknown destinations, and link to review, proof reuse and audit samples.
+
 [Explore the contribution index](https://svyable.github.io/LibLib/credit/) · [Method and API](docs/credit/README.md) · [Trace a post into a merged PR](https://svyable.github.io/LibLib/credit/#work/bins)
 
 The multidisciplinary pilot credits observations, replications, tools, proofs and corrections separately. The existing Lean PR leaderboard keeps its own accounting.
