@@ -2,6 +2,8 @@
 
 [Open Lean Search](https://svyable.github.io/LibLib/search/) or press `/` on the [LibLib homepage](https://svyable.github.io/LibLib/). Start typing a project and use the arrow keys and Enter to open a suggestion. Escape dismisses suggestions or clears the Lean Search query. The URL carries the search, selected project, filters and page. Stars are stored in this browser only. A link to the Saved filter uses the recipient's own selection.
 
+For a project's full file inventory or the people behind its merged PRs, choose **Files & contributors**. The [Library finder](../finder/) has its own inventory, with additional GitHub observations and a default order by PR authors. The two views may use different dates. Search by repository name to follow a project between them.
+
 ## Try a real search
 
 | Question | Where to start |

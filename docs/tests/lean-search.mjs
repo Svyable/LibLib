@@ -30,6 +30,7 @@ try {
     await page.keyboard.press('Enter');
     await get('#detail h2').filter({hasText:'MathEconLib'}).waitFor();
     await fits();
+    assert.equal(await get('#detail a').filter({hasText:'Files & contributors'}).getAttribute('href'),'../finder/?repo=matheconlib%2Fmatheconlib');
     await get('#detail a').filter({hasText:'Find declarations'}).click();
     await ready('4,379 declaration locations');
     await get('#q').fill('mul_sup_inf_eq');

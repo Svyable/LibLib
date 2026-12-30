@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library finder · LibLib</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body><header><a href="../"><img src="../mark.svg" alt="" width="32"> LibLib</a><nav><a href="../search/">Lean Search</a><a href="../profiles/?directory=1">Contributors</a><a href="../registrations/">Palomar</a><a href="../credit/world.html">World index</a></nav></header>
+<main>
+<section><div class="label">Library finder &nbsp; / &nbsp; GigaLean × LibLib</div>
+<h1>Find a library.<br>Follow its work.</h1>
+<p id="status" role="status">Reading the repository index…</p>
+<form id="form"><input type="search" id="q" maxlength="180" placeholder="Repository, owner, domain or file path" aria-label="Query"><button class="go">Search</button></form>
+<div class="line"><label>Search in<select id="mode"><option value="repos">Repositories</option><option value="paths">Featured file paths</option></select></label>
+<label>Field<select id="domain"><option value="">All fields</option></select></label>
+<label>Order<select id="order"><option value="authors">PR authors</option><option value="merges">Merged PRs</option><option value="files">GigaLean files</option><option value="name">Name</option></select></label>
+<button id="reset">Reset</button></div>
+<div class="line" id="examples"></div></section>
+<div id="focus" hidden></div>
+<section id="results"><div class="line"><b id="total" aria-live="polite"></b><button id="prev">Previous</button><button id="next">Next</button></div>
+<p id="note"></p><div id="list"></div></section>
+<footer><p id="dates"></p><p>File paths locate source material. They do not attest theorem correctness or authorship. The PR sample excludes accounts without eligible numeric IDs. Missing activity remains unknown. Fork activity is labeled separately.</p>
+<nav><a id="source">GigaLean source</a><a href="../recon/gigalean-cohort-LICENSE.md">MIT license</a><a href="index.json">Repository JSON</a><a href="paths.json">Featured paths</a><a href="https://github.com/Svyable/LibLib/tree/main/docs/finder">Method</a></nav></footer>
+</main></body></html>

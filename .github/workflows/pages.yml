@@ -18,6 +18,8 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule != '47 0 * * *'
     outputs:
+      finder_sha: ${{ steps.profiles.outputs.finder }}
+      paths_sha: ${{ steps.profiles.outputs.paths }}
       profile_sha: ${{ steps.profiles.outputs.sha }}
       world_sha: ${{ steps.world.outputs.sha }}
       credit_sha: ${{ steps.pilot.outputs.sha }}
@@ -43,6 +45,9 @@ jobs:
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
           node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
           node --check docs/profiles/app.mjs
+          node --check docs/finder/app.mjs
+          node --check docs/finder/paths.mjs
+          node --test scripts/finder.test.mjs
           node --check docs/credit/world.mjs
           node --check docs/credit/app.mjs
           node --check docs/galaxy.js
@@ -58,7 +63,7 @@ jobs:
           PR: ${{ github.event.number }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/names"
-          if grep -Eq '^(docs/(credit|profiles)/|scripts/(world|independent-replay|profile|refresh-profiles)|docs/tests/(world|profiles)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
+          if grep -Eq '^(docs/(credit|profiles|finder)/|scripts/(finder|world|independent-replay|profile|refresh-profiles)|docs/tests/(finder|world|profiles)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Check multidisciplinary intake on exact PR head
         if: steps.scope.outputs.live == 'yes'
         env:
@@ -69,7 +74,9 @@ jobs:
         if: steps.scope.outputs.live == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/refresh-profiles.mjs docs verify
+        run: |
+          node scripts/refresh-profiles.mjs docs verify
+          node scripts/finder.mjs docs
       - name: Independently replay FraudLib risk counts
         if: steps.scope.outputs.live == 'yes'
         run: |
@@ -91,6 +98,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
           node docs/tests/credit.mjs
+          if [ -f docs/finder/index.json ]; then node docs/tests/finder.mjs; fi
           if [ -f docs/profiles/index.json ]; then node docs/tests/profiles.mjs; fi
           if [ -f docs/credit/world.json ]; then node docs/tests/world.mjs; fi
       - name: Verify conserved credit on the checked out revision
@@ -159,6 +167,9 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/refresh-profiles.mjs _site publish
+          node scripts/finder.mjs _site
+          echo "finder=$(sha256sum _site/finder/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "paths=$(sha256sum _site/finder/paths.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "sha=$(sha256sum _site/profiles/svyable.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Read immutable social-observation branch
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -196,6 +207,8 @@ jobs:
       - name: Confirm public contribution index and exact ledger bytes
         if: github.event_name == 'push'
         env:
+          FINDER_SHA: ${{ needs.build.outputs.finder_sha }}
+          PATHS_SHA: ${{ needs.build.outputs.paths_sha }}
           PROFILE_SHA: ${{ needs.build.outputs.profile_sha }}
           WORLD_SHA: ${{ needs.build.outputs.world_sha }}
           LEDGER_SHA: ${{ needs.build.outputs.credit_sha }}
@@ -211,6 +224,10 @@ jobs:
                echo "$WORLD_SHA  world.json" | sha256sum -c - &&
                curl -fsSL --max-time 15 "$base/world.html?rev=$GITHUB_SHA" -o world.html &&
                grep -q 'world.mjs' world.html &&
+               curl -fsSL --max-time 30 "$base/../finder/index.json?rev=$GITHUB_SHA" -o finder.json &&
+               echo "$FINDER_SHA  finder.json" | sha256sum -c - &&
+               curl -fsSL --max-time 30 "$base/../finder/paths.json?rev=$GITHUB_SHA" -o paths.json &&
+               echo "$PATHS_SHA  paths.json" | sha256sum -c - &&
                curl -fsSL --max-time 15 "$base/../profiles/svyable.json?rev=$GITHUB_SHA" -o svyable.json &&
                echo "$PROFILE_SHA  svyable.json" | sha256sum -c - &&
                curl -fsSL --max-time 15 "$base/../profiles/?id=129682319&rev=$GITHUB_SHA" -o profile.html &&

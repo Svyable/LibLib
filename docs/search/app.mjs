@@ -164,6 +164,8 @@ function showDetail(p) {
   const actions=node('div',null,'actions');
   if(modules.some(i=>i.repo===p.repo))actions.append(link('Browse modules',URLfor({tab:'modules',repo:p.repo})));
   if(decls.some(i=>i.repo===p.repo))actions.append(link('Find declarations',URLfor({tab:'declarations',repo:p.repo})));
+  if(p.head && !p.repo.startsWith('gitlab.com:'))
+    actions.append(link('Files & contributors','../finder/?'+new URLSearchParams({repo:p.repo})));
   if(locks.has(p.id))actions.append(link('Compare pins','../locks/?'+new URLSearchParams({a:p.repo,b:p.repo===mathlib?tau:mathlib})+'#compare'));
   if(p.tracked)actions.append(link('PR history','../?'+new URLSearchParams({library:p.tracked.id,role:p.tracked.role==='fork'?'fork':'primary'})+'#leaderboards'));
   if(registrations.some(r=>slugKey(r.source.repository)===p.id))
