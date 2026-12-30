@@ -81,7 +81,7 @@ def mask(src):
     return ''.join(parts) + src[i:]
 
 PREFIX = r'(?:@\[[^\n]*?\]\s*)?(?:(?:private|protected|public|noncomputable|unsafe|nonrec|local|scoped|partial|meta)\s+)*'
-COMMAND = re.compile(PREFIX + r'(theorem|lemma|axiom|def|abbrev|inductive|class|structure|instance|opaque|example|namespace|section|end|variable|variables|open|export|attribute|notation|set_option|macro|syntax|alias|initialize|mutual|include|omit|universe|deriving|#\w+)\b')
+COMMAND = re.compile(PREFIX + r'(megatheorem|theorem|lemma|axiom|def|abbrev|inductive|class|structure|instance|opaque|example|namespace|section|end|variable|variables|open|export|attribute|notation|set_option|macro|syntax|alias|initialize|mutual|include|omit|universe|deriving|#\w+)\b')
 NAME = re.compile(r"(?:[\w'!?]+|«[^»]+»)(?:\.(?:[\w'!?]+|«[^»]+»))*")
 GAP = re.compile(r"(?<![.\w'«])(?:sorry|admit)(?![\w'»])")
 def proof_start(block):
@@ -95,7 +95,7 @@ def proof_start(block):
             depth=max(0,depth+(1 if t in '({[⦃' else -1))
     return None
 
-def scan(text, path):
+def scan(text, path, targets=False):
     lines = mask(text).splitlines()
     scopes, commands = [], []
     for i,line in enumerate(lines):
@@ -110,7 +110,7 @@ def scan(text, path):
             scopes.append(local if kind == 'namespace' else '')
         elif kind == 'end' and scopes:
             scopes.pop()
-        if kind in ('theorem','lemma','axiom') and local:
+        if local and (kind in ('theorem','lemma','axiom') or (targets and kind=='megatheorem')):
             full = '.'.join([s for s in scopes if s]+[local])
             if local.startswith('_root_.'):
                 full = local[7:]
@@ -234,9 +234,58 @@ def project(repo,cutoff,out):
                files=files,before=len(old) if old is not None else None,current=len(current),
                gaps=status['gap'],axioms=status['axiom'],bodies=status['body'],statements=status['statement'],
                omitted=len(dups),records=file,catalog=len(catalogs))
+    if base:
+        stats.update(oldGaps=sum(v[2]=='gap' for v in old.values()),
+                     entered=sum(r[4]=='gap' and r[5]!='removed' and r[7]!='gap' for r in rows),
+                     exited=sum(r[7]=='gap' and (r[5]=='removed' or r[4]!='gap') for r in rows))
     for k in ('added','removed','changed','closed','reopened'):
         stats[k]=counts[k] if base else None
     return stats,catalogs
+
+
+def recheck(out,projects):
+    """Resolve historical targets by exact lexical name and original path only."""
+    from urllib.parse import quote
+    targets=json.loads((out/'targets.json').read_text())
+    pins={p['repo']:p['sha'] for p in projects}
+    groups={}
+    for t in targets:
+        groups.setdefault((t['repo'],t['path']),[]).append(t)
+
+    def resolve(repo):
+        try:
+            pins[repo]=commit(repo)[0]
+        except (ValueError,OSError):
+            pins[repo]=None
+
+    def inspect(pair):
+        repo,path=pair
+        pin=pins.get(repo)
+        if not pin:
+            return
+        try:
+            url=f'https://raw.githubusercontent.com/{repo}/{pin}/'+quote(path)
+            records=list(scan(get(url,8_000_000).decode('utf-8-sig'),path,targets=True))
+        except (ValueError,OSError):
+            return
+        for t in groups[pair]:
+            hits=[value for (_,name),value in records if name==t['name']]
+            t['observed']='unmatched'
+            if len(hits)==1:
+                (line,kind,status,_,_),=hits
+                t.update(observed='megatheorem' if kind=='megatheorem' else status, nowLine=line,nowKind=kind)
+
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(resolve,sorted({r for r,_ in groups}-set(pins))))
+        list(pool.map(inspect,groups))
+    for t in targets:
+        t.setdefault('observed','unavailable')
+        t['nowSha']=pins.get(t['repo'])
+    counts=Counter(t['observed'] for t in targets)
+    print('Science target check',dict(counts),flush=True)
+    write(out/'targets.json',targets)
+    return dict(counts)
+
 
 def main(root):
     from llgiga import import_giga
@@ -263,6 +312,7 @@ def main(root):
     print('Science totals',{k:sum(p[k] or 0 for p in projects) for k in ('files','current','added','removed','changed','closed','reopened','gaps','bodies','axioms','statements','omitted')})
     if len(projects)<15 or len(catalogs)<500:
         raise ValueError('Insufficient coverage')
+    extra['observed']=recheck(out,projects)
     write(out/'catalogs.json',catalogs)
     write(out/'index.json',dict(at=now.isoformat(),cutoff=cutoff,days=7,pin=pin,projects=projects,errors=errors,**extra))
 

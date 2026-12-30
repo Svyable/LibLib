@@ -24,11 +24,12 @@
 </div>
 <div id="ready" hidden>
 <dl id="metrics"></dl>
-<p id="guide"><strong class="caution">Source checks only.</strong> A proof body may still depend on assumptions or unfinished work. An explicit gap is a detected <code>sorry</code> or <code>admit</code>. A removed gap marker does not certify a proof.</p>
+<p id="guide"><strong class="caution">Source checks only.</strong> A proof body may still depend on assumptions or unfinished work. An explicit gap is a detected <code>sorry</code> or <code>admit</code>. A removed gap marker does not certify a proof. <a href="https://github.com/Svyable/LibLib/blob/main/LibLib/Frontier.lean">How Lean checks the totals</a></p>
+<div class="line jump"><a href="?delta=closed#browse">Inspect removed gap markers</a><a href="?tab=catalogs&amp;audit=yes#browse">Chemistry caveats</a><a href="?tab=targets&amp;now=gap#browse">Rechecked gaps</a><a href="?repo=Svyable%2FFraudLib#browse">FraudLib</a></div>
 <details id="overview" open>
 <summary><span>Project comparisons</span> <small id="span"></small></summary>
 <div id="projects"></div>
-<p class="note">Select a project to browse its declarations. Dates show the compared commits in UTC. “Baseline” means only one revision is available.</p>
+<p class="note">Select a project to browse its declarations. Dates show the compared commits in UTC. “Baseline” means only one revision is available. Gap exits include removals, renames and changes of statement. The gap → body count requires a matching source header.</p>
 </details>
 <details id="errors" hidden><summary class="caution">Unavailable sources</summary></details>
 <section id="browse" aria-label="Explore the snapshot">
@@ -36,7 +37,7 @@
 <a href="?tab=statements" data-tab="statements">Declarations</a>
 <a href="?tab=catalogs" data-tab="catalogs">Catalogs</a>
 <a href="?tab=papers" data-tab="papers">Papers</a>
-<a href="?tab=targets" data-tab="targets">Open targets</a>
+<a href="?tab=targets" data-tab="targets">Proof targets</a>
 </nav>
 <p id="scope"></p>
 <form id="form" role="search">
@@ -48,11 +49,13 @@
 <div class="line filters">
 <label>Project<select id="repo"><option value="">All projects</option></select></label>
 <label id="filterLabel">Source status<select id="statusFilter">
-<option value="">All statuses</option><option value="body">Proof body</option><option value="gap">Explicit gap</option><option value="axiom">Axiom</option><option value="statement">Statement only</option>
+<option value="">All statuses</option><option value="body">Proof body</option><option value="gap">Explicit gap</option><option value="axiom">Axiom</option><option value="statement">Unclassified</option>
 </select></label>
 <label id="deltaLabel">Change<select id="delta">
 <option value="">Current snapshot</option><option value="edits">All changes</option><option value="added">Added</option><option value="removed">Removed</option><option value="closed">Gap → body</option><option value="reopened">Body → gap</option><option value="changed">Other edits</option><option value="same">Unchanged</option><option value="baseline">Baseline</option>
 </select></label>
+<label id="nowLabel" hidden>Current source<select id="now"><option value="">All targets</option><option value="gap">Explicit gap</option><option value="megatheorem">Megatheorem</option><option value="axiom">Axiom</option><option value="body">Body detected</option><option value="statement">Unclassified</option><option value="unmatched">Name unmatched</option><option value="unavailable">Unavailable</option></select></label>
+<label id="auditLabel" hidden>Catalog notes<select id="audit"><option value="">All entries</option><option value="yes">Documented caveats</option><option value="no">No caveat listed</option></select></label>
 <button type="reset">Reset</button>
 </div>
 </form>

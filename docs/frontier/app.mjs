@@ -7,7 +7,8 @@ function link(label,url){
   try{if(new URL(url).protocol==='https:')return Object.assign(el('a',label),{href:url})}catch{}
   return el('span',label+' unavailable')
 }
-const statuses={body:'Proof body',gap:'Explicit gap',axiom:'Axiom',statement:'Statement only'}
+const aLocal=(text,href)=>Object.assign(el('a',text),{href})
+const statuses={body:'Proof body',gap:'Explicit gap',axiom:'Axiom',statement:'Unclassified',megatheorem:'Megatheorem',unavailable:'Source unavailable',unmatched:'Name unmatched'}
 const changes={closed:'Gap marker removed',reopened:'Gap marker appeared',baseline:'Baseline',same:'Unchanged',changed:'Edited',added:'Added',removed:'Removed'}
 const repoURL=repo=>'https://github.com/'+repo.split('/').map(encodeURIComponent).join('/')
 const source=(repo,pin,path,n)=>repoURL(repo)+'/blob/'+pin+'/'+path.split('/').map(encodeURIComponent).join('/')+(n?'#L'+n:'')
@@ -46,9 +47,16 @@ function overview(){
     const delta=el('div','','delta')
     if(p.base)delta.append(el('span','+'+fmt(p.added)+' added'),el('span','−'+fmt(p.removed)+' removed'))
     delta.append(el('span',fmt(p.gaps)+' gaps','caution'),el('span',fmt(p.axioms)+' axioms'))
+    if(p.closed||p.reopened)delta.append(el('span',p.closed+' gap → body'),el('span',p.reopened+' body → gap'))
+    if(p.base){
+      const explain=el('small','Gaps · '+fmt(p.oldGaps)+' before, '+fmt(p.entered)+' in, '+fmt(p.exited)+' out')
+      explain.className='balance'
+      delta.append(explain)
+    }
     const rev=el('div','','rev')
     rev.append(link(date(p.at)+' ↗',repoURL(p.repo)+'/tree/'+p.sha))
     if(p.base)rev.append(p.base===p.sha?el('small','Same revision'):link('Diff from '+date(p.baseAt),repoURL(p.repo)+'/compare/'+p.base+'...'+p.sha))
+    if(p.omitted)rev.append(el('small',p.omitted+' ambiguous keys omitted'))
     row.append(name,track,delta,rev)
     $('projects').append(row)
   }
@@ -66,6 +74,7 @@ function article(x){
     tag.append(el('small',p.repo+' · '+kind),el('span',statuses[status],status==='gap'||status==='axiom'?'caution':''))
     if(delta!=='same')tag.append(el('span',changes[delta]))
     text.textContent=path
+    links.append(aLocal('Find project','../finder/?repo='+encodeURIComponent(p.repo)))
     if(delta!=='removed')links.append(link('Source L'+line,source(p.repo,p.sha,path,line)))
     if(p.base&&(oldLine||delta==='removed'))links.append(link('Earlier '+(statuses[oldStatus]||'source')+' ↗',source(p.repo,p.base,path,oldLine||line)))
   }else if(tab==='catalogs'){
@@ -75,19 +84,23 @@ function article(x){
     text.textContent=id+' · '+fmt(n)+' declarations'
     const pin=byRepo.get(repo)?.sha
     if(pin&&path)links.append(link('Catalog source ↗',source(repo,pin,path)))
+    if(pin)links.append(link('Semantic metadata ↗',source(repo,pin,'catalog/semantic_metadata.yaml')))
     if(caveat)text.append(el('span',caveat,'caution block'))
   }else if(tab==='papers'){
     const [id,repo,domain,path,url]=x
     tag.append(el('small',domain||'Paper reference'))
     heading.textContent=id
     text.textContent=repo+(path?' · '+path:'')
-    if(url)links.append(link('Reference ↗',url))
-    if(repo)links.append(link('Project ↗',repoURL(repo)))
+    if(url)links.append(link('Indexed project ↗',url))
+    if(/^arXiv:[0-9]{4}\.[0-9]{4,5}(v[0-9]+)?$/.test(id))links.append(link('arXiv ↗','https://arxiv.org/abs/'+id.slice(6)))
+    if(byRepo.has(repo))links.append(aLocal('Project declarations','?repo='+encodeURIComponent(repo)+'#browse'))
   }else{
     tag.append(el('small',x.repo+' · '+x.kind),el('span',x.domain))
     heading.textContent=x.name
     text.textContent=fmt(x.downstream_corollaries)+' downstream corollaries · '+fmt(x.downstream_files)+' files'
     if(x.type_sig)text.append(el('code',x.type_sig,'block'))
+    tag.append(el('span','Current · '+statuses[x.observed],'caution'))
+    if(x.nowSha&&x.nowLine)links.append(link('Rechecked source L'+x.nowLine,source(x.repo,x.nowSha,x.path,x.nowLine)))
     if(x.path&&x.head_sha)links.append(link('Indexed source ↗',source(x.repo,x.head_sha,x.path,x.line)))
   }
   box.append(tag,heading,text,links)
@@ -104,7 +117,7 @@ function show(){
   const items=result.slice((page-1)*pageSize,page*pageSize).map(article)
   $('list').replaceChildren(...(items.length?items:[el('p','No matching records. Try a different project or change filter.')]))
   const u=new URLSearchParams({tab})
-  for(const [k,id] of [['q','q'],['repo','repo'],['status','statusFilter'],['delta','delta']]){
+  for(const [k,id] of [['q','q'],['repo','repo'],['status','statusFilter'],['delta','delta'],['now','now'],['audit','audit']]){
     if($(id).value)u.set(k,$(id).value)
   }
   if(page!==1)u.set('page',page)
@@ -142,7 +155,10 @@ async function search(reset=true,all=null){
     }else{
       const records=all||await load(tab+'.json')
       if(v!==version)return
-      result=records.filter(x=>(!repo||repo===owner(x))&&match(Array.isArray(x)?x:Object.values(x)))
+      result=records.filter(x=>(!repo||repo===owner(x))&&
+        (!$('now').value||x.observed===$('now').value)&&
+        (!$('audit').value||Boolean(x[7])===($('audit').value==='yes'))&&
+        match(Array.isArray(x)?x:Object.values(x)))
     }
     show()
   }catch{if(v===version)$('count').textContent='Unable to load this collection. Retry with Search.'}
@@ -155,13 +171,17 @@ async function switchTab(next,repo='',first=false){
   const info={
     statements:['Name, module, project or field','Current declarations include source bodies and open gaps. Select All changes to include removed declarations.'],
     catalogs:['Catalog title, ID or domain','The upstream projects report these statuses. Read the caveats and source before reusing a result.'],
-    papers:['Paper identifier, project, path or domain',fmt(d.paperCount)+' GigaLean paper links · '+date(d.paperAt)+'. A project link alone does not establish that the paper is fully formalized.'],
-    targets:['Target name, type signature or domain',fmt(d.targetCount)+' historical GigaLean targets · '+date(d.targetAt)+'. Downstream counts reflect that snapshot. Check the source before assuming a target is still open.']
+    papers:['Paper identifier, project, path or domain',fmt(d.paperCount)+' GigaLean links for '+fmt(d.paperIDs)+' distinct IDs · '+date(d.paperAt)+'. A project link alone does not establish that the paper is fully formalized.'],
+    targets:['Target name, type signature or domain',fmt(d.targetCount)+' historical GigaLean targets · '+date(d.targetAt)+'. Downstream counts reflect that snapshot. Current labels use the same path and exact scanned name on '+date(d.at)+'. The statement or assumptions may have changed.']
   }[tab]
   document.querySelectorAll('[data-tab]').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===tab?'page':'false'))
   $('scope').textContent=info[1]
   $('q').placeholder=info[0]
   $('q').value=first?(params.get('q')||'').slice(0,180):''
+  $('nowLabel').hidden=tab!=='targets'
+  $('auditLabel').hidden=tab!=='catalogs'
+  $('now').value=first&&tab==='targets'?params.get('now')||'':''
+  $('audit').value=first&&tab==='catalogs'?params.get('audit')||'':''
   $('filterLabel').hidden=$('deltaLabel').hidden=!lean
   $('statusFilter').value=first&&lean?params.get('status')||'':''
   $('delta').value=first&&lean?params.get('delta')||'':''
@@ -186,7 +206,7 @@ async function init(){
   overview()
   $('ready').hidden=false
   for(const a of document.querySelectorAll('[data-tab]'))a.onclick=e=>{e.preventDefault();switchTab(a.dataset.tab)}
-  for(const id of ['repo','statusFilter','delta'])$(id).onchange=()=>search()
+  for(const id of ['repo','statusFilter','delta','now','audit'])$(id).onchange=()=>search()
   $('form').onsubmit=e=>{e.preventDefault();search()}
   $('form').onreset=e=>{e.preventDefault();switchTab(tab)}
   $('prev').onclick=()=>{page--;show()}
@@ -201,6 +221,7 @@ async function init(){
     a.click()
     setTimeout(()=>URL.revokeObjectURL(url),60000)
   }
+  if(location.hash==='#browse')$('overview').open=false
   const requested=params.get('tab')
   await switchTab(['statements','catalogs','papers','targets'].includes(requested)?requested:'statements',params.get('repo')||'',true)
 }

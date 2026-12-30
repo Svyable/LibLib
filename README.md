@@ -1,5 +1,7 @@
 # LibLib
 
+[Scientific frontier](https://svyable.github.io/LibLib/frontier/) · [Inspect source changes](https://svyable.github.io/LibLib/frontier/?delta=edits#browse) · [Coverage and reproducibility](docs/frontier/README.md)
+
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
 
 [Lean Search](https://svyable.github.io/LibLib/search/) · [Mathlib modules](https://svyable.github.io/LibLib/search/?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach) · [Physlib declarations](https://svyable.github.io/LibLib/search/?tab=declarations&repo=leanprover-community%2Fphyslib&q=euler_lagrange_varGradient) · [MEL](https://svyable.github.io/LibLib/search/?repo=matheconlib%2Fmatheconlib) · [Tau Ceti](https://svyable.github.io/LibLib/search/?repo=TauCetiProject%2FTauCeti) · [Palomar](https://svyable.github.io/LibLib/search/?tab=palomar)
