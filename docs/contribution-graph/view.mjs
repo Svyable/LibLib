@@ -16,6 +16,10 @@ try{
  value("subject",[["","All three subjects"],...data.subjects.map(id=>[id,nodes.get(id).label])]);
  value("relation",[["","All relationships"],...Object.entries(kinds)]);
  $("lane").value="collaboration";
+ const route=new URLSearchParams(location.search),requested=route.has("id")||route.has("login");
+ const matched=data.subjects.filter(id=>{const n=nodes.get(id);return route.has("id")?String(n.githubId)===route.get("id"):n.login.toLowerCase()===route.get("login")?.toLowerCase()});
+ let unknownRoute=requested&&matched.length!==1;
+ if(requested&&!unknownRoute){$("subject").value=matched[0];$("lane").value=""}
  $("stamp").textContent="Profile source observation "+data.profileSnapshot.observedAt+" · GigaLean source "+data.profileSnapshot.gigaAt+" · Reuse pilot "+data.reuseSnapshot.observedAt+" · LibLib source "+data.sourceRevision.slice(0,12)+".";
  for(const id of data.subjects){
   const n=nodes.get(id),p=n.profile,tile=html("article",undefined,"profile-tile");
@@ -27,7 +31,7 @@ try{
   tile.append(grid,html("small","Owner inventory ranks in source snapshot: files #"+p.gigaFileRank+" / declarations #"+p.gigaDeclRank+" of "+data.profileSnapshot.researchers+" researchers. Not author credit."));
   tile.append(html("small",p.profileMatched?"LibLib primary PR rank #"+p.primaryRank+" of "+data.profileSnapshot.primaryAuthors+" eligible authors.":"No numeric profile match in the sampled PR/world index. Activity unknown; GigaLean profile present."));
   tile.append(link("GitHub ↗",n.url),link("GigaLean ↗","https://gigalean.org/@"+p.gigaHandle),link("LibLib profile",p.profileMatched?"../profiles/?id="+n.githubId:"../profiles/?directory=1&view=giga"));
-  const b=html("button","Explore relationships");b.type="button";b.addEventListener("click",()=>{$("subject").value=id;$("lane").value="";$("relation").value="";focus="";render();$("explorer").scrollIntoView({block:"start"})});tile.append(b);
+  const b=html("button","Explore relationships");b.type="button";b.addEventListener("click",()=>{$("subject").value=id;$("lane").value="";$("relation").value="";focus="";unknownRoute=false;render();$("explorer").scrollIntoView({block:"start"})});tile.append(b);
   $("profiles").append(tile);
  }
  function describeEndpoints(e){
@@ -57,8 +61,8 @@ try{
   else $("reset").focus();
  }
  function render(){
-  const g=selectGraph(data,{subject:$("subject").value,lane:$("lane").value,relation:$("relation").value,focus});
-  $("visible").textContent=g.edges.length+" relationship receipts · "+g.nodes.length+" distinct nodes · bounded sample, no rank";
+  const g=unknownRoute?{edges:[],nodes:[]}:selectGraph(data,{subject:$("subject").value,lane:$("lane").value,relation:$("relation").value,focus});
+  $("visible").textContent=unknownRoute?"Requested account is outside this bounded graph; no relationships inferred.":g.edges.length+" relationship receipts · "+g.nodes.length+" distinct nodes · bounded sample, no rank";
   $("focusState").textContent=focus?"Focused node: "+nodes.get(focus).label:"No node selected.";
   $("clearFocus").hidden=!focus;
   const cols=["actor","work","decl","repo"].map(type=>g.nodes.filter(n=>n.type===type)),
@@ -105,8 +109,8 @@ try{
   }));
   if(!g.edges.length)$("receipts").append(html("p","No matching relationship in this bounded sample.","empty"));
  }
- for(const id of ["subject","lane","relation"])$(id).addEventListener("change",()=>{focus="";render()});
- $("reset").addEventListener("click",()=>{for(const id of ["subject","lane","relation"])$(id).value="";focus="";render()});
+ for(const id of ["subject","lane","relation"])$(id).addEventListener("change",()=>{focus="";unknownRoute=false;render()});
+ $("reset").addEventListener("click",()=>{for(const id of ["subject","lane","relation"])$(id).value="";focus="";unknownRoute=false;render()});
  $("clearFocus").addEventListener("click",()=>{focus="";render();$("reset").focus()});
  render();
 }catch(e){$("visible").textContent="Evidence graph unavailable or invalid; no totals inferred.";console.error(e)}
