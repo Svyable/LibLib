@@ -212,11 +212,11 @@ theorem supermodular_iff_principal (f : List α → Bool) (hf : Mono f) :
 
 /-- A successful OR of verified, explicitly supplied alternative bundles.
 No dependency requirement is inferred from graph edges. -/
-def bundleUnlock (bundles : List (List α)) (given : List α) : Bool :=
-  bundles.any fun b=> b.all fun x=>given.contains x
+def bundleUnlock (bundles : List (List α)) (available : List α) : Bool :=
+  bundles.any fun b=> b.all fun x=>available.contains x
 
-theorem bundleUnlock_iff (bundles : List (List α)) (given : List α) :
-    bundleUnlock bundles given=true ↔ LibLib.Ledger.Cut.Hits bundles given := by
+theorem bundleUnlock_iff (bundles : List (List α)) (available : List α) :
+    bundleUnlock bundles available=true ↔ LibLib.Ledger.Cut.Hits bundles available := by
   unfold bundleUnlock LibLib.Ledger.Cut.Hits
   constructor
   · intro h
@@ -235,14 +235,14 @@ theorem bundle_mono (bundles : List (List α)) : Mono (bundleUnlock bundles) := 
   obtain ⟨u,hu,hua⟩ := (bundleUnlock_iff bundles a).mp ha
   exact (bundleUnlock_iff bundles b).mpr ⟨u,hu,fun x hx=>hsub (hua hx)⟩
 
-theorem bundle_prune_preserves (bundles : List (List α)) (given : List α) :
-    bundleUnlock (LibLib.Ledger.Cut.prune bundles) given=bundleUnlock bundles given := by
-  have h : bundleUnlock (LibLib.Ledger.Cut.prune bundles) given=true ↔
-      bundleUnlock bundles given=true := by
+theorem bundle_prune_preserves (bundles : List (List α)) (available : List α) :
+    bundleUnlock (LibLib.Ledger.Cut.prune bundles) available=bundleUnlock bundles available := by
+  have h : bundleUnlock (LibLib.Ledger.Cut.prune bundles) available=true ↔
+      bundleUnlock bundles available=true := by
     rw [bundleUnlock_iff,bundleUnlock_iff,LibLib.Ledger.Cut.hits_prune]
     simp [LibLib.Ledger.Cut.Hits]
-  cases ha : bundleUnlock (LibLib.Ledger.Cut.prune bundles) given <;>
-    cases hb : bundleUnlock bundles given <;> simp_all
+  cases ha : bundleUnlock (LibLib.Ledger.Cut.prune bundles) available <;>
+    cases hb : bundleUnlock bundles available <;> simp_all
 
 def andTwo : List Nat → Bool := bundleUnlock [[0,1]]
 def orTwo : List Nat → Bool := bundleUnlock [[0],[1]]
