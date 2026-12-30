@@ -100,7 +100,7 @@ function route() {
     a.href=URLfor({tab:a.dataset.tab});
   }
   $('examples').replaceChildren(node('span','Try'),...examples[tab].map(([label,q,repo])=>link(label,URLfor({tab,q,repo}))));
-  document.title=(lookup.get(selected)?.name||$('tabs').querySelector('[aria-current]').textContent)+' · Lean Finder · LibLib';
+  document.title=(lookup.get(selected)?.name||$('tabs').querySelector('[aria-current]').textContent)+' · Lean Search · LibLib';
   if (itemMode && repo && !$('scope').value) {
     status('This project has no local '+tab+' index.');
     message('Choose another project or use the full index link below.');

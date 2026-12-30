@@ -38,7 +38,7 @@ try {
       assert.match(await get(sel + ' optgroup').first().textContent(),/leanprover-community\/mathlib4/);
       assert.doesNotMatch(await read(sel),/palomar/i);
     }
-    assert.equal(await get('a[href="../finder/"]').count(),1);
+    assert.equal(await get('a[href="../search/"]').count(),1);
     assert.equal(await get('a[href="../registrations/"]').count(),1);
     await fits();
     await get('#physlib').click();

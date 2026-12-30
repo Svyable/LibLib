@@ -226,7 +226,7 @@ function details(id){
  const ds=[el("p",l.domain||"Library","eyebrow"),el("h3",l.name),el("span",l.status||"Status not recorded","badge"),el("p",l.description||"No description recorded."),el("p",l.scope||"No scope supplied."),el("p","Source pin: "+(l.head||"not recorded"))];
  const ext=el("p");ext.append(link("Repository ↗",repoLink(l))," · ",link("Website ↗",l.site));if(finder?.featured(l.repo||"")){
    const inspect=el("a","Browse Lean files ↗");
-   inspect.href="./finder/?tab=modules&repo="+encodeURIComponent(l.repo);
+   inspect.href="./search/?tab=modules&repo="+encodeURIComponent(l.repo);
    ext.append(" · ",inspect);
  }
  ds.push(ext);
@@ -534,7 +534,7 @@ function drawBoards(){
 }
 async function loadRaw(){if(rawLoaded||rawBusy)return;rawBusy=true;drawBoards();try{const r=await fetch("./receipts.json");if(!r.ok)throw Error(r.status);const rec=await r.json();if(rec.schemaVersion!==1)throw Error("Unexpected schema");data=normalize({libraries:[...data.libs.values()]},rec);rawLoaded=true;rawBusy=false;renderCoverage(true);drawGalaxy();drawBoards()}catch{rawBusy=false;drawBoards();$("ledger").prepend(el("p","Full evidence could not be loaded. Try again; missing data is not zero activity.","empty"))}}
  async function boot(){
- finder=await import("./finder/order.mjs").catch(()=>null);
+ finder=await import("./search/order.mjs").catch(()=>null);
  const discoveryFeeds=[{path:"recon/reservoir-cohort-500.json",label:"Reservoir"},{path:"recon/agda-cohort.json",label:"Agda"},{path:"recon/rocq-cohort.json",label:"Rocq OPAM"},{path:"recon/lean-source-cohort.json",label:"Lean source cohort",adapter:"leanSourceFeed"},{path:"recon/lean-source-batch2.json",label:"Lean source continuation",adapter:"leanSourceFeed"},{path:"registrations/registrations.json",label:"Palomar",adapter:"registrationFeed"}];
  const adapters=await import("./discovery-feeds.mjs?v=e1b40cebe823").catch(()=>null);
  const loaded=await Promise.allSettled(["registry.json","leaderboard.json",...discoveryFeeds.map(d=>d.path),"recon/identity-observations.json"].map(async f=>{let r=await fetch("./"+f+(f==="leaderboard.json"?"?view="+Date.now():""),f==="leaderboard.json"?{cache:"no-store"}:undefined);if(!r.ok)throw Error(r.status);const data=await r.json(),descriptor=discoveryFeeds.find(d=>d.path===f);if(descriptor?.adapter){if(!adapters)throw Error("Discovery adapter unavailable");return adapters[descriptor.adapter](data)}return data}));

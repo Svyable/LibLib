@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {graph, certify, differences, bounds, twoChoices} from './solver.mjs';
-import {orderRepos, nameOf, matches, featured} from '../finder/order.mjs';
+import {orderRepos, nameOf, matches, featured} from '../search/order.mjs';
 
 const $ = id => document.getElementById(id);
 const show = (id, text) => { $(id).textContent = text; };

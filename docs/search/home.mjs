@@ -13,7 +13,7 @@ function close(){
 }
 function add(title,note,params){
   const a=document.createElement('a');
-  a.href='./finder/?'+new URLSearchParams(params);
+  a.href='./search/?'+new URLSearchParams(params);
   a.id='suggestion-'+menu.childElementCount;
   a.setAttribute('role','option');a.setAttribute('aria-selected','false');
   const b=document.createElement('b'),s=document.createElement('span');

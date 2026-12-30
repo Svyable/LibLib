@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: 0BSD
 // Offline. SOURCE is an unpacked copy of the GigaLean revision below.
-//   node scripts/finder-declarations.mjs --check         # local bundle integrity
-//   node scripts/finder-declarations.mjs SOURCE          # full projection replay
-//   node scripts/finder-declarations.mjs --write SOURCE
+//   node scripts/lean-search-declarations.mjs --check         # local bundle integrity
+//   node scripts/lean-search-declarations.mjs SOURCE          # full projection replay
+//   node scripts/lean-search-declarations.mjs --write SOURCE
 // Compare the uncompressed projection, allowing different zlib versions.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 
-const root = new URL('../docs/finder/', import.meta.url);
+const root = new URL('../docs/search/', import.meta.url);
 const metadata = new URL('declarations.json', root);
 const source = {
   repo: 'ricfulop/mit-cba-gigalean',

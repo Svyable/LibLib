@@ -2,9 +2,9 @@
 
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
 
-[Lean Finder](https://svyable.github.io/LibLib/finder/) · [Mathlib modules](https://svyable.github.io/LibLib/finder/?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach) · [Physlib declarations](https://svyable.github.io/LibLib/finder/?tab=declarations&repo=leanprover-community%2Fphyslib&q=euler_lagrange_varGradient) · [MEL](https://svyable.github.io/LibLib/finder/?repo=matheconlib%2Fmatheconlib) · [Tau Ceti](https://svyable.github.io/LibLib/finder/?repo=TauCetiProject%2FTauCeti) · [Palomar](https://svyable.github.io/LibLib/finder/?tab=palomar)
+[Lean Search](https://svyable.github.io/LibLib/search/) · [Mathlib modules](https://svyable.github.io/LibLib/search/?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach) · [Physlib declarations](https://svyable.github.io/LibLib/search/?tab=declarations&repo=leanprover-community%2Fphyslib&q=euler_lagrange_varGradient) · [MEL](https://svyable.github.io/LibLib/search/?repo=matheconlib%2Fmatheconlib) · [Tau Ceti](https://svyable.github.io/LibLib/search/?repo=TauCetiProject%2FTauCeti) · [Palomar](https://svyable.github.io/LibLib/search/?tab=palomar)
 
-Search 7,440 indexed Lean 4 projects and 13 additional tracked repositories. Open a result at its recorded source revision, compare dependency pins or save a project on this device. [Coverage and ordering](docs/finder/README.md) explain the limits of each search.
+Search 7,440 indexed Lean 4 projects and 13 additional tracked repositories. Open a result at its recorded source revision, compare dependency pins or save a project on this device. [Coverage and ordering](docs/search/README.md) explain the limits of each search.
 
 [Lock Atlas](https://svyable.github.io/LibLib/locks/) · [Reproduce the packing certificates](docs/locks/README.md) · [Lean snapshot](LibLibTest/LockSnapshot.lean)
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: 0BSD
-// Check the local file: node scripts/finder-breadth.mjs --check
-// Rebuild from Git objects: node scripts/finder-breadth.mjs /path/to/mit-cba-gigalean [commit]
-// Output is JSON on stdout. Review the diff before replacing docs/finder/breadth.json.
+// Check the local file: node scripts/lean-search-breadth.mjs --check
+// Rebuild from Git objects: node scripts/lean-search-breadth.mjs /path/to/mit-cba-gigalean [commit]
+// Output is JSON on stdout. Review the diff before replacing docs/search/breadth.json.
 // The extractor reads only the selected commit, even in a dirty checkout.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -123,7 +123,7 @@ export function extract(revision, repos, read) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [directory, revision = PIN] = process.argv.slice(2);
   if (directory === '--check') {
-    const snapshot = validate(data('finder/breadth.json'), targets());
+    const snapshot = validate(data('search/breadth.json'), targets());
     console.log('Checked ' + snapshot.libraries.length + ' GigaLean coverage records');
   } else {
     requireThat(directory, 'Supply a GigaLean checkout or --check');

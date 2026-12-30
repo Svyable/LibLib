@@ -16,7 +16,7 @@ try {
       assert.ok(size<=width,'Horizontal overflow '+size+' at '+width+' for '+page.url());
     };
     const ready=async text=>get('#status').filter({hasText:text}).waitFor();
-    const open=async query=>page.goto(root+'finder/'+query);
+    const open=async query=>page.goto(root+'search/'+query);
     const first=get('#rows a.title').first();
 
     await page.goto(root);
@@ -96,7 +96,7 @@ try {
       await ready('7,453 projects');
     }
     assert.deepEqual(errors,[]);
-    console.log(width,'Finder keyboard, shortcuts, pinned sources, filters, saved projects and history OK');
+    console.log(width,'Lean Search keyboard, shortcuts, pinned sources, filters, saved projects and history OK');
     await page.close();
   }
 }finally{await browser.close()}

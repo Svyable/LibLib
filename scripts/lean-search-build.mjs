@@ -17,7 +17,7 @@ const sample = [
   'englib-community/Englib','google-deepmind/formal-quantum-computation','ImperialCollegeLondon/FLT',
   'math-yiluo/Langlands-lib','Svyable/500','Svyable/erdos-460','Svyable/erdos-650'
 ];
-const out='docs/finder';
+const out='docs/search';
 const mode=process.argv[2];
 const dir=process.argv[3];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
