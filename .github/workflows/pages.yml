@@ -66,7 +66,7 @@ jobs:
           PR: ${{ github.event.number }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/names"
-          if grep -Eq '^(docs/(credit|profiles|finder|frontier)/|LibLib/Frontier.lean|scripts/(test_frontier|frontier|llchem|llgiga|finder|world|independent-replay|profile|refresh-profiles)|docs/tests/(frontier|finder|world|profiles)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
+          if grep -Eq '^(docs/(credit|profiles|finder|frontier|contribution-graph)/|LibLib/Frontier.lean|scripts/(test_frontier|frontier|llchem|llgiga|finder|world|independent-replay|profile|refresh-profiles|contribution-graph)|docs/tests/(frontier|finder|world|profiles|contribution-graph)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Check multidisciplinary intake on exact PR head
         if: steps.scope.outputs.live == 'yes'
         env:
