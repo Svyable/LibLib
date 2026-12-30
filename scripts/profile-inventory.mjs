@@ -9,7 +9,7 @@ const owner=129682319, login='Svyable'
 const priority=new Set(['500','energylib','agrilib','wavelib','fraudlib','liblib'])
 const excluded=/^(?:\.lake|lake-packages|\.git|\.cache|build|dist|deps|vendor|vendored|third[-_]?party|node_modules)$/i
 
-export function leanFiles(tree){
+export function leanFiles(tree,output){
   if(tree?.truncated!==false||!Array.isArray(tree.tree)||!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(tree.sha))
     throw Error('Incomplete or invalid tree')
   const paths=new Set()
@@ -21,6 +21,7 @@ export function leanFiles(tree){
     if(!['100644','100755'].includes(entry.mode))throw Error('Invalid file mode')
     const parts=entry.path.split('/')
     if(parts.pop().toLowerCase()==='lakefile.lean'||parts.some(d=>excluded.test(d)))continue
+    if(output&&!paths.has(entry.path))output.push([entry.path,entry.sha])
     paths.add(entry.path)
   }
   return paths.size
@@ -36,7 +37,7 @@ function rank(r){
   return priority.has(r.name.toLowerCase())?0:r.language==='Lean'?1:/lean|^erdos-/.test(r.name.toLowerCase())?2:3
 }
 
-export async function collectInventory({fetchImpl=fetch,token=process.env.GH_TOKEN,at=new Date().toISOString()}={}){
+export async function collectInventory({includePaths=false,fetchImpl=fetch,token=process.env.GH_TOKEN,at=new Date().toISOString()}={}){
   const headers={Accept:'application/vnd.github+json'}
   if(token)headers.Authorization='Bearer '+token
   const errors=[],projects=[],repos=new Map(),deadline=Date.now()+90000
@@ -83,9 +84,10 @@ export async function collectInventory({fetchImpl=fetch,token=process.env.GH_TOK
       try{
         const tree=await read('repos/'+repo+'/git/trees/'+encodeURIComponent(branch)+'?recursive=1')
         if(tree===EMPTY){scanned++;continue}
-        const files=leanFiles(tree)
+        const paths=includePaths?[]:undefined
+        const files=leanFiles(tree,paths)
         scanned++
-        if(files)projects.push({repo,sha:tree.sha,files})
+        if(files)projects.push({repo,sha:tree.sha,files,...(paths?{paths}:{})})
       }catch{
         errors.push(repo+' tree unavailable or incomplete')
       }

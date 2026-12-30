@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: be5c8139ea0cfea6bf2be7acdcb22b1342de1c30
+          ref: a3101ce43e310eb50422f58bc9e7734e877bcdd9
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -19,7 +19,7 @@ jobs:
       - name: Verify exact source, graph assembly and evidence model
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = be5c8139ea0cfea6bf2be7acdcb22b1342de1c30
+          test "$(git rev-parse HEAD)" = a3101ce43e310eb50422f58bc9e7734e877bcdd9
           test "$(git hash-object docs/contribution-graph/pilot.json)" = 4721f4acda8cb5fbf8d8e97041b026c391047713
           test "$(git hash-object docs/contribution-graph/observations.json)" = 80168a4576cd3ad5d602fe815069a67126ef862d
           test "$(git hash-object docs/contribution-graph/model.mjs)" = 2a9a084dccf4883eae2cf487e0273b340095bee8
