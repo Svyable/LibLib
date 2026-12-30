@@ -83,7 +83,7 @@ export function crosswalk(seed,people){
   return {links,directory}
 }
 
-export function compile({registry,receipts,world,ledger,seed,badges,reuse,badgeSeed,graph,projection,activity,inventory,revision}){
+export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reuse,badgeSeed,graph,projection,activity,inventory,revision}){
   const people=new Map(),libs=new Map(registry.libraries.map(l=>[l.id,l]))
   function ensure(id,name,date=''){
     if(!uid(id)||typeof name!=='string'||!login.test(name)||/^(ghost|web-flow|github-actions|dependabot)$/i.test(name))return
@@ -141,6 +141,14 @@ export function compile({registry,receipts,world,ledger,seed,badges,reuse,badgeS
       a.contributions.push([e.id,e.role,e.title,e.shares[row.id]])
     }
   }
+  // The PR author receives the review link, never reviewer or ranking credit.
+  if(reviewed&&reviewed.reviewer.id!==user)throw Error('Review identity mismatch')
+  for(const {repo,number,author,events} of reviewed?.pulls||[]){
+    const account=ensure(author.id,author.login)
+    if(!account||author.id===user)throw Error('Invalid reviewed PR author')
+    account.reviewedBy??=[]
+    account.reviewedBy.push({repo,number,by:user,sources:events.map(e=>e.source)})
+  }
   attachEvidence(people,{badges,badgeSeed,reuse,graph,projection,activity})
   const {links,directory}=crosswalk(seed,people)
   const all=[...people.values()]
@@ -180,6 +188,7 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
     projection:await parse(join(site,'contribution-events/sample-projection.json')),
     activity:await parse(join(site,'recon/activity-metrics-pilot.json')),
     badges:await parse(join(site,'badges/evidence.json')),reuse:await parse(join(site,'reuse/pilot.json')),
+    reviewed:await parse(join(dir,'reviews.json')),
     inventory:await parse(inventoryPath),seed:await parse(source),revision})
   const save=(file,data)=>writeFile(join(dir,file+'.json'),JSON.stringify(data)+'\n')
   const sv=shards[user%64][user]

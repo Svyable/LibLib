@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {measures,formal,standings,directoryRow,outsideNamespace} from './metrics.mjs'
+import {getResearch,research} from './research.mjs'
 import {evidencePanel} from './evidence.mjs'
 import {gigaURL} from './links.mjs'
 import {mountActivityTimeline,graphSubjects} from '../contribution-events/timeline.mjs'
@@ -18,7 +19,7 @@ const para=s=>node('p',s)
 const line=(...children)=>box('line',...children)
 const github=repo=>'https://github.com/'+repo
 const link=(title,href,cls='')=>{
-  const a=node('a',title,cls)
+  const a=node('a',title.replace(/ ↗$/, ' →'),cls)
   const u=new URL(href,location.href)
   if(u.origin!==location.origin&&u.protocol!=='https:')throw Error('Invalid URL')
   a.href=u.href
@@ -163,16 +164,17 @@ function directory(d){
     control(['LibLib','Linked','GigaLean'],view,v=>{focus=0;sort=null;reset(v)},'tabs'),tools,intro,host)
   reset(view)
 }
-function profileHighlights(a){
+function profileHighlights(a,data){
   const links=box('highlights')
   function add(n,singular,plural,tab){
     if(n)links.append(link(fmt(n)+' '+(n===1?singular:plural),'?id='+a.id+'&tab='+tab+'#content'))
   }
   const reviews=(a.evidence?.discussions.filter(x=>x.kind==='review').length||0)+(a.reviews?.length||0)
+  add(a.reviewedBy?.length,'PR reviewed by Svyable','PRs reviewed by Svyable','credits')
   add(a.contributions.length,'credited work','credited works','credits')
-  add(reviews,'sampled review','sampled reviews','credits')
+  if(!data?.reviews)add(reviews,'sampled review','sampled reviews','credits')
   add(a.evidence?.reuse.reduce((n,r)=>n+r.distinctUses,0),'sampled proof use','sampled proof uses','credits')
-  add(a.inventory?.projects.length,'Lean project in scan','Lean projects in scan','repositories')
+  if(!data?.['source-scan'])add(a.inventory?.projects.length,'Lean project in scan','Lean projects in scan','repositories')
   if(!links.children.length)add(a.world.length,'sampled project','sampled projects','world')
   if(!links.children.length&&a.giga)add(a.giga.rows.length,'GigaLean repository','GigaLean repositories','repositories')
   return links
@@ -379,6 +381,14 @@ function credits(a){
     for(const [k,role,title,c] of a.contributions)root.append(box('row',link(role+' · '+title,'../credit/#work/'+k),node('small',fmt(c/1000)+' credits')))
   }else root.append(para('No curated roles recorded yet.'))
   root.append(box('stack',link('Nominate a contribution →','../credit/#submit')))
+  if(a.reviewedBy?.length){
+    const records=node('details')
+    records.append(node('summary','Reviews received from Svyable on '+a.reviewedBy.length+' sampled PRs'),
+      para('These events identify the reviewer. They do not imply approval or add credit to the PR author.'))
+    for(const r of a.reviewedBy)records.append(box('row',node('span',r.repo+' #'+r.number),
+      box('entry-links',...r.sources.map((s,i)=>link('Review '+(i+1)+' ↗',s)))))
+    root.append(records)
+  }
   const evidence=evidencePanel(a)
   if(evidence)root.append(evidence)
   if(a.reviews?.length){
@@ -422,10 +432,13 @@ function compare(a,d){
   root.append(box('stack',link('Explore the GigaLean directory →','?directory=1&view=giga')))
   return root
 }
-function display(a,d,row){
+function display(a,d,row,data){
+  const work=data&&research(a,data,{node,box,para,line,link,kpi,control,paginate,fmt,date})
   document.title=a.login+' · LibLib profile'
   const id=a.id,info=box('',node('span','Contributor / GitHub '+id,'eyebrow'),node('h1',a.login),
-    profileHighlights(a))
+    profileHighlights(a,data))
+  if(a.evidence?.roles.some(x=>x.value==='published'&&x.source==='https://mathecon.dev/'))
+    info.querySelector('h1').after(link('MathEconLib core contributor ↗','https://mathecon.dev/#people','project-role'))
   const actions=box('actions'),explore=box('explore',link('Find projects','../finder/?q='+encodeURIComponent(a.login+'/')))
   if(id===hero)explore.append(link('Explore a documented declaration','../declarations/?repo=matheconlib%2Fmatheconlib&q=%22poisson_variance_eq%22'))
   if(graphSubjects.has(id))explore.append(link('Contribution graph','../contribution-graph/?id='+id))
@@ -437,13 +450,24 @@ function display(a,d,row){
   }))
   const notice=para('');notice.id='notice';notice.setAttribute('role','status')
   const host=box('');host.id='content'
-  const views={Activity:()=>activity(a,d),Repositories:()=>repositories(a,d),Credits:()=>credits(a),World:()=>world(a,d),Compare:()=>box('',rankTable(a,d,row),compare(a,d))}
+  const views={Activity:()=>activity(a,d),...work?.views,Repositories:()=>repositories(a,d),Credits:()=>credits(a),World:()=>world(a,d),Compare:()=>box('',rankTable(a,d,row),compare(a,d))}
   const show=v=>{
     host.replaceChildren(views[v]())
     history.replaceState(null,'','?id='+id+'&tab='+v.toLowerCase())
   }
-  const tab=Object.keys(views).find(v=>v.toLowerCase()===params.get('tab'))||(a.main+a.fork?'Activity':a.contributions.length?'Credits':a.giga?'Repositories':'World')
+  const tab=Object.keys(views).find(v=>v.toLowerCase()===params.get('tab'))||(a.main+a.fork?'Activity':a.contributions.length||a.reviewedBy?.length?'Credits':a.giga?'Repositories':'World')
   const tabs=control(Object.keys(views),tab,show,'tabs')
+  if(work)tabs.id='profile-tabs'
+  if(work)for(const card of work.tiles.querySelectorAll('a')){
+    const key=new URL(card.href).searchParams.get('tab')
+    card.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+      e.preventDefault()
+      tabs.children[Object.keys(views).findIndex(v=>v.toLowerCase()===key)].click()
+      history.replaceState(null,'',card.href)
+      tabs.scrollIntoView()
+    }
+  }
   const highlight=box('focus')
   if(a.inventory?.projects.length&&a.giga){
     const known=new Set(a.giga.rows.map(row=>row[0].toLowerCase()))
@@ -457,7 +481,7 @@ function display(a,d,row){
   if(a.giga)detail.append(para('Matched through a unique public GitHub '+a.giga.match+'. This association does not authenticate the owner.'))
   detail.append(para('Primary and fork PRs use separate repository tracks. “Outside namespace” filters primary repositories by their owner name, without inferring independence. Credit and commit totals stay separate.'),
     box('stack actions',link('Account data',id===hero?'svyable.json':'data/'+id%64+'.json'),link('PR records','../receipts.json'),link('World sample','../credit/world.json'),link('Credit ledger','../credit/v1.json')))
-  main.replaceChildren(box('hero',box('identity',monogram(a.login),info),actions),notice,summary(a,d,row),highlight,explore,tabs,host,
+  main.replaceChildren(box('hero',box('identity',monogram(a.login),info),actions),notice,...(work?[line(node('span','Contribution evidence','eyebrow'),node('small','Separate samples · Open a card for dates and sources','muted')),work.tiles]:[]),summary(a,d,row),highlight,explore,tabs,host,
     node('p','LibLib activity through '+date(d.at)+' UTC · '+d.complete+' of '+d.sources+' tracked libraries reported complete coverage. Missing records can change rankings.','note'),detail)
   host.replaceChildren(views[tab]())
 }
@@ -474,8 +498,9 @@ async function start(){
   if(!a||a.id!==id||a.login!==row[1])throw Error('Snapshot mismatch')
   const calculated=directoryRow(a,d.at)
   if(d.version===3&&(calculated.some((n,i)=>n!==row[i])||a.place!==standings(d.index,2).place(a.main)))throw Error('Inconsistent account metrics')
-  display(a,d,calculated)
-  if(['#receipts','#content'].includes(location.hash))$(location.hash.slice(1))?.scrollIntoView()
+  display(a,d,calculated,await getResearch(a,load))
+  if(location.hash==='#content'&&$('profile-tabs'))$('profile-tabs').scrollIntoView()
+  else if(['#receipts','#content'].includes(location.hash))$(location.hash.slice(1))?.scrollIntoView()
 }
 start().catch(e=>{
   main.replaceChildren(box('hero',node('h2','Profile data unavailable'),link('Return to the contribution ledger','../credit/')))

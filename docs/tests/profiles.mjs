@@ -31,6 +31,16 @@ for(const [id,h] of Object.entries(links)){
   assert.equal(directory.directory.find(r=>r[6]===Number(id))?.[0],h)
 }
 const unmatched=directory.index.find(r=>!links[r[0]])
+const sampledAuthors=new Set()
+for(const {repo,author,number,events} of json('reviews').pulls){
+  if(!sampledAuthors.has(author.id))assert(ids.has(author.id))
+  sampledAuthors.add(author.id)
+  const profile=json('data/'+author.id%64)[author.id]
+  const received=profile.reviewedBy.find(x=>x.repo===repo&&x.number===number)
+  assert.deepEqual(received.sources,events.map(e=>e.source))
+  assert.equal(received.by,sv.id)
+}
+assert.equal(sampledAuthors.size,29)
 const base='http://127.0.0.1:4173/',browser=await chromium.launch()
 try{
   for(const width of [390,1280]){
@@ -46,6 +56,35 @@ try{
     assert.equal(await p.locator('.actions a[href="https://gigalean.org/@svyable"]').count(),1)
     assert((await p.innerText('.sheet')).includes(sv.giga.decls.toLocaleString('en-US')))
     await fits()
+    assert.equal(await p.locator('.project-role').count(),1)
+    assert.equal(await p.locator('.work-tile').count(),5)
+    await p.locator('.work-tile').first().click()
+    await p.waitForSelector('.references')
+    assert.equal(await p.locator('.references .entry').count(),3)
+    await tab('Placeholders')
+    assert.match(await p.innerText('.research .pager'),/of 20/)
+    await p.fill('.research input','no-such-name-999')
+    assert.match(await p.innerText('.research'),/No records/)
+    await fits()
+    await tab('Reviews')
+    await tab('Approvals')
+    assert.equal(await p.locator('.entries a[href*="pullrequestreview-"]').count(),4)
+    await fits()
+    await tab('References')
+    await tab('Palomar')
+    assert.equal(await p.locator('.entries a[href*="palomar-registry.org/entry"]').count(),8)
+    await fits()
+    await tab('Source')
+    await p.fill('.research input','WaveLib')
+    assert(await p.locator('.research .entries a[href*="Svyable/WaveLib/"]').count())
+    await p.locator('.research summary').click()
+    await fits()
+    await tab('Submissions')
+    if(await p.locator('.research').count()){
+      await tab('Issues')
+      await fits()
+    }
+    await tab('Activity')
     await tab('Outside namespace')
     await tab('Forks')
     await p.selectOption('select[aria-label="Activity period"]','All dates')

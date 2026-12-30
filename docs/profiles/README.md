@@ -2,6 +2,20 @@
 
 [Explore Svyable](https://svyable.github.io/LibLib/profiles/?id=129682319) · [Find a contributor](https://svyable.github.io/LibLib/profiles/?directory=1) · [Search GigaLean](https://svyable.github.io/LibLib/profiles/?directory=1&view=giga)
 
+## Contribution evidence
+
+Svyable's profile has five searchable views. Each card opens the source links and states its own observation date. These views overlap. They do not modify ranks, curated credits, GigaLean attribution or the tracked sample.
+
+| View | Evidence | Refresh |
+|---|---|---|
+| [Upstream](upstream.md) | PR landing, first-parent source change, placeholder status and bounded later references | Pinned Git history |
+| [Reviews](reviews.md) | Review event, author of the reviewed PR and reviewed revision. Indexed recipients also get links in Credits. Earlier sampled events overlap. | Dated sample |
+| [References](web-index.md) | Repository citations and separate Palomar registrations. Several records may concern the same result. | Dated sample |
+| [Source](source-scan.md) | Headers and byte-identical Lean files in public projects under the account namespace | Pinned Git trees |
+| [Submissions](submissions.md) | Public PRs and issues outside the namespace in all languages, including drafts | Daily search with bounded fallback |
+
+Project roles link to the [published roster](https://mathecon.dev/#people) when supported by the [recognition records](../badges/README.md). A paper citing a repository does not imply a paper authored by the account. GigaLean paper links remain separate.
+
 ## What each number covers
 
 - **Primary and fork PRs** use the same confirmed public receipts and repository roles as the Lean leaderboard. An author is a GitHub account with a positive numeric ID. Excluded rows include deleted, login-only and marked bot accounts. Each repository and PR number counts once. Fork merges remain separate. Outside namespace filters the primary track by repository owner login. This does not establish independence. Chart dates are in UTC, inclusive through the snapshot date.

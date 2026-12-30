@@ -7,7 +7,7 @@ function element(tag,text='',cls=''){
   return node
 }
 function link(text,href){
-  const a=element('a',text)
+  const a=element('a',text.replace(/ ↗$/, ' →'))
   const url=new URL(href,location.href)
   if(url.origin===location.origin||['https://github.com','https://mathecon.dev'].includes(url.origin))a.href=url.href
   return a
