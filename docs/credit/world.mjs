@@ -12,7 +12,18 @@ function panel(tag,name,detail){
   el.append(node('small',tag),node('h3',name),node('p',detail))
   return el
 }
-function render(d){
+function render(d,ledger){
+  const byAccount=new Set(),byPost=new Map(),byWork=new Map()
+  for(const e of ledger?.events||[]){
+    if(!['documented','reviewed'].includes(e.status))continue
+    for(const k of Object.keys(e.shares))if(k.startsWith('gh-'))byAccount.add(k.slice(3))
+    if(e.source.startsWith('https://x.com/'))byPost.set(e.source.split('/').at(-1),e)
+    if(!byWork.has(e.source))byWork.set(e.source,[])
+    byWork.get(e.source).push(e)
+  }
+  function addWork(el,e){
+    el.append(link('Trace '+e.role.toLowerCase()+' →','./#work/'+e.id))
+  }
   const people=new Map()
   for(const g of d.groups){
     for(const [id,name,n] of g.rows){
@@ -33,7 +44,8 @@ function render(d){
   }
   const fraud=d.pulls.filter(p=>p.url.includes('/Svyable/FraudLib/'))
   $('featured').textContent=fraud.length+' sampled FraudLib PRs'
-  $('coverage').textContent='Up to 300 contributor rows per project. Known bot patterns excluded. Additional automation or multiple accounts may remain. '+matches+' X posts matched publisher metadata. All X links are unscored. Missing data is unknown.'
+  const evidenceDate=(d.evidenceAt||d.at).slice(0,10)
+  $('coverage').textContent='Citations and reviews checked '+evidenceDate+' UTC. '+'Up to 300 contributor rows per project. Known bot patterns excluded. Additional automation or multiple accounts may remain. '+matches+' X posts matched publisher metadata. All X links are unscored. Missing data is unknown.'
   for(const error of d.errors)$('missing').append(node('p',error))
   for(const g of d.groups.filter(g=>g.error||!g.rows.length))$('missing').append(node('p',g.repo+' · '+(g.error||'No eligible rows')))
   const accounts=[...people.values()].sort((a,b)=>b.work.length-a.work.length||a.name.localeCompare(b.name))
@@ -51,6 +63,7 @@ function render(d){
     if(x.work){
       const el=panel('#'+x.position+' · GitHub '+x.id,x.name,x.work.length+' sampled projects')
       el.append(link('Account ID ↗','https://api.github.com/user/'+x.id))
+      if(byAccount.has(String(x.id)))el.append(link('View credited roles →','./#person/gh-'+x.id))
       for(const w of x.work)el.append(link(w.field+' · '+w.n+' commits','https://github.com/'+w.repo+'/commits?author='+encodeURIComponent(w.name)))
       return el
     }
@@ -62,6 +75,8 @@ function render(d){
     if(x.sources){
       const el=panel(x.state,'@'+x.url.split('/')[3],x.publishedHandle?'Publisher · @'+x.publishedHandle+(x.authorId?' · ID '+x.authorId:''):'Unresolved · '+(x.error||'citation only'))
       el.append(link('Post ↗',x.url))
+      const record=byPost.get(x.id)
+      if(record&&x.sources.includes(record.citation))addWork(el,record)
       x.sources.forEach((url,i)=>el.append(link('Citing source '+(i+1)+' ↗',url)))
       return el
     }
@@ -74,13 +89,14 @@ function render(d){
   "778ba49dd5df26166c027c258b5958923a5b29ca": "The change handles pandas inputs and adds tests for Series. This review checked the diff without executing Astropy."
 }
     if(notes[x.head])el.append(node('p','LibLib source check · '+notes[x.head]))
+    for(const e of byWork.get(x.url)||[])if(Object.hasOwn(e.shares,'gh-'+x.id))addWork(el,e)
     if(x.approval)el.append(link('Approval · '+x.approval.by+' ↗',x.approval.source))
     return el
   }
   let mode='Accounts',page=0
   function display(){
     const [rows,scope]=modes[mode],q=$('query').value.trim().toLowerCase()
-    const filtered=rows.filter(x=>(!q||(x.search||(x.rows?x.repo+' '+x.field:JSON.stringify(x)).toLowerCase()).includes(q))&&
+    const filtered=rows.filter(x=>(/^\d+$/.test(q)&&(mode==='Accounts'||mode==='X citations')?String(x.id)===q:!q||(x.search||(x.rows?x.repo+' '+x.field:JSON.stringify(x)).toLowerCase()).includes(q))&&
       (!x.work||!$('field').value||x.work.some(w=>w.field===$('field').value)))
     $('scope').textContent=scope
     $('fieldLabel').hidden=mode!=='Accounts'
@@ -102,5 +118,13 @@ function render(d){
   $('field').onchange=$('query').oninput=()=>{page=0;display()}
   $('focus').onclick=()=>{switchTo('Merged PRs','Svyable/FraudLib');$('index').scrollIntoView()}
   display()
+  function route(){
+    const m=location.hash.match(/^#(post|account)\/([1-9]\d*)$/)
+    if(!m)return
+    switchTo(m[1]==='post'?'X citations':'Accounts',m[2])
+    $('index').scrollIntoView()
+  }
+  window.addEventListener('hashchange',route)
+  route()
 }
-fetch('world.json').then(r=>r.json()).then(render).catch(e=>{$('stamp').textContent='Snapshot unavailable · '+e.message})
+Promise.all([fetch('world.json').then(r=>r.json()),fetch('v1.json').then(r=>r.json()).catch(()=>null)]).then(([d,ledger])=>render(d,ledger)).catch(e=>{$('stamp').textContent='Snapshot unavailable · '+e.message})

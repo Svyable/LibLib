@@ -96,6 +96,17 @@ jobs:
           lake env lean "$RUNNER_TEMP/Pilot.lean"
           lake env lean scripts/CreditAudit.lean | tee "$RUNNER_TEMP/credit.log"
           test "$(grep -Ec "^'LibLib.Credit\\.[a-z_]+' (does not depend on any axioms|depends on axioms: \\[propext\\])$" "$RUNNER_TEMP/credit.log")" -eq 3
+      - name: Replay public attribution sources when ledger evidence changes
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/credit-changes"
+          if grep -Eq '^(docs/credit/(v1\.json|.*-sources\.json|ledger\.mjs)|scripts/trace-sources\.mjs)$' "$RUNNER_TEMP/credit-changes"; then
+            node scripts/trace-sources.mjs
+          fi
       - name: Record tested ledger hash
         id: pilot
         run: echo "sha=$(sha256sum docs/credit/v1.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

@@ -120,7 +120,7 @@ async function trace(){
       }catch(e){errors.push('X API '+e.message)}
     }
   }
-  return {posts:list,pulls,errors}
+  return {posts:list,pulls,errors,ledgerRelease:pilot.release,evidenceAt:new Date().toISOString()}
 }
 async function collect(){
   if(new Set(sources.map(x=>x[1].toLowerCase())).size!==sources.length)throw Error('duplicate source')
@@ -157,9 +157,13 @@ async function main(){
     }catch{console.log('No usable prior release')}
   }
   const fresh=previous&&!previous.stale&&previous.at.slice(0,10)===new Date().toISOString().slice(0,10)
+  // When the credited sources change mid-day, refresh just the references.
+  // Preserve the original sample time for the cached account directory.
   let d=fresh?previous:await collect()
+  if(fresh&&previous.ledgerRelease!==pilot.release)d={...previous,...await trace()}
   console.log('Audit',totals(d.groups),'merged',d.pulls.length,'distinct-author head approvals',d.pulls.filter(p=>p.approval).length,'X posts',d.posts.length,'embed/ID matches',d.posts.filter(p=>p.state.endsWith('matched')).length,'failures',d.errors)
   console.log('X attribution states',Object.fromEntries([...new Set(d.posts.map(p=>p.state))].map(state=>[state,d.posts.filter(p=>p.state===state).length])))
+  for(const p of d.posts.filter(p=>pilot.events.some(e=>e.source===p.url)))console.log('Cited post',p.id,p.state)
   for(const p of d.pulls.filter(p=>p.approval))console.log('Approval',p.url,p.approval.source)
   if(d.accounts<10000||d.fields<100||!d.pulls.some(p=>p.url.startsWith('https://github.com/Svyable/FraudLib/'))||!d.pulls.some(p=>p.approval)){
     if(!previous)throw Error('Coverage gate failed')

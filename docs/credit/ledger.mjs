@@ -8,7 +8,8 @@ export function canonical(s){
   const m=u.pathname.match(/^\/([a-zA-Z0-9_]{1,15})\/status\/([1-9]\d{0,19})\/?$/)
   if(['x.com','twitter.com'].includes(host)&&m)return 'https://x.com/'+m[1]+'/status/'+m[2]
   if(host==='github.com'&&/^\/[\w.-]+\/[\w.-]+\/(pull|issues)\/[1-9]\d*\/?$/.test(u.pathname))
-    return 'https://github.com'+u.pathname.replace(/\/$/,'')
+    return 'https://github.com'+u.pathname.replace(/\/$/,'')+
+      (u.pathname.includes('/pull/')&&/^#pullrequestreview-[1-9]\d*$/.test(u.hash)?u.hash:'')
   if(host==='arxiv.org'&&/^\/abs\/\d{4}\.\d{4,5}$/.test(u.pathname))return u.origin+u.pathname
   if(host==='doi.org'&&/^\/10\.\d{4,9}\/.+/.test(u.pathname))return u.origin+u.pathname
   throw Error('Provide an X status, GitHub PR or issue, DOI or arXiv URL')
@@ -46,11 +47,24 @@ export function validate({version,profiles,events}){
     }
     requireThat(Array.isArray(e.links)&&new Set(e.links).size===e.links.length&&
       e.links.every(i=>ids.has(i)),'Missing or cyclic parent')
+    if(e.context!==undefined){
+      requireThat(Array.isArray(e.context)&&e.context.every(c=>{
+        const u=new URL(c.url)
+        return c.label.trim()&&u.protocol==='https:'&&!u.username&&!u.password
+      }),'Invalid context link')
+    }
+    if(e.source.includes('#pullrequestreview-')){
+      const pr=ids.get(e.links[0])
+      const author=Object.keys(e.shares)
+      requireThat(e.role==='Review'&&pr&&e.links.length===1&&pr.source===e.source.split('#')[0]&&
+        e.citation===pr.source&&author.length===1&&author[0].startsWith('gh-')&&
+        !Object.hasOwn(pr.shares,author[0]),'Expected review of a linked PR by a distinct account')
+    }
     requireThat(['pending','documented','reviewed','disputed','withdrawn'].includes(e.status),'Unknown state')
     if(e.status==='reviewed'){
       const r=e.review
       requireThat(r&&Object.hasOwn(profiles,r.by)&&!Object.hasOwn(e.shares,r.by)&&
-        key(r.source)!==key(e.source)&&r.note.trim()&&r.independent===true,'Independent review required')
+        key(r.source).split('#')[0]!==key(e.source).split('#')[0]&&r.note.trim()&&r.independent===true,'Independent review required')
     }
     ids.set(e.id,e)
     seen.add(k)
@@ -76,4 +90,21 @@ export function rank(data,{field,role,platform,reviewed}={}){
   result.forEach((r,i)=>{if(result[i-1]?.total!==r.total)position=i+1
     r.rank=position})
   return result
+}
+
+// Only accepted work is traversable. Compute shortest distances first, then
+// present parents before children in the original validated ledger order.
+export function ancestry(data,roots){
+  validate(data)
+  const accepted=data.events.filter(e=>e.status==='documented'||e.status==='reviewed')
+  const index=new Map(accepted.map(e=>[e.id,e]))
+  const distance=new Map(),queue=[]
+  function visit(id,d){
+    if(!index.has(id)||distance.has(id))return
+    distance.set(id,d)
+    queue.push(id)
+  }
+  for(const id of roots)visit(id,0)
+  for(const id of queue)for(const parent of index.get(id).links)visit(parent,distance.get(id)+1)
+  return accepted.filter(e=>distance.has(e.id)).map(e=>({...e,distance:distance.get(e.id)}))
 }

@@ -20,6 +20,12 @@ try{
     await p.getByRole('button',{name:'X citations'}).click()
     await p.waitForSelector('#rows a[href^="https://x.com/"]')
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await p.goto('http://127.0.0.1:4173/credit/world.html#post/959197539894374400')
+    await p.waitForSelector('#rows a[href="http://127.0.0.1:4173/credit/#work/visitor"]')
+    assert.equal(await p.locator('#rows .panel').count(),1)
+    await p.goto('http://127.0.0.1:4173/credit/world.html#account/129682319')
+    await p.waitForSelector('#rows a[href="http://127.0.0.1:4173/credit/#person/gh-129682319"]')
+    assert.equal(await p.locator('#rows .panel').count(),1)
     await p.close()
   }
 }finally{await browser.close()}
