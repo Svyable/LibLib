@@ -6,6 +6,7 @@ import {join} from 'node:path'
 import {rank} from '../docs/credit/ledger.mjs'
 import {gigaURL} from '../docs/profiles/links.mjs'
 import {attachEvidence} from './profile-evidence.mjs'
+import {breakdown} from '../docs/profiles/breakdown.mjs'
 import {directoryRow} from '../docs/profiles/metrics.mjs'
 import {summarize} from './ingest.mjs'
 import {addIdentityOnly} from './profile-identity.mjs'
@@ -84,7 +85,7 @@ export function crosswalk(seed,people){
   return {links,directory}
 }
 
-export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reuse,badgeSeed,graph,projection,activity,inventory,revision,identityObservations}){
+export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reuse,badgeSeed,graph,projection,activity,inventory,revision,identityObservations,survey}){
   const people=new Map(),libs=new Map(registry.libraries.map(l=>[l.id,l]))
   function ensure(id,name,date=''){
     if(!uid(id)||typeof name!=='string'||!login.test(name)||/^(ghost|web-flow|github-actions|dependabot)$/i.test(name))return
@@ -110,7 +111,10 @@ export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reu
     const base=!branch||!r.baseRef?'unknown':r.baseRef===branch?'default':'other'
     a.bases??={primary:{default:0,other:0,unknown:0},fork:{default:0,other:0,unknown:0}}
     a.bases[fork?'fork':'primary'][base]++
-    a.merges.push([new Date(r.mergedAt).toISOString().slice(0,10),l.repo,number,Number(fork)])
+    const event=[new Date(r.mergedAt).toISOString().slice(0,10),l.repo,number,Number(fork)]
+    if(['bors-canonical-history','tauceti-queue'].includes(r.mergeEvidence))
+      event.push(r.mergeEvidence,r.mergeCommit)
+    a.merges.push(event)
   }
   const sampled=new Set()
   for(const g of world.groups){
@@ -151,7 +155,7 @@ export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reu
     account.reviewedBy.push({repo,number,by:user,sources:events.map(e=>e.source)})
   }
   attachEvidence(people,{badges,badgeSeed,reuse,graph,projection,activity})
-  const identityCount=addIdentityOnly({data:identityObservations,seed,people,ensure})
+  const identityCount=addIdentityOnly({data:identityObservations,seed,people,ensure,survey,revision})
   const {links,directory}=crosswalk(seed,people)
   // These accounts were added after all contribution/evidence ingestion. They
   // may link their external footprint but never acquire a PR, review or score.
@@ -179,7 +183,7 @@ export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reu
     const c=evidence.get(l.id)
     return [l.repo,c?.recordsCount??null,authors.get(l.repo)?.size||0,c?.unresolvedBors??0]
   })
-  const meta={version:3,histories,at:receipts.observedAt,world:world.at,worldStale:!!world.stale,release:ledger.release,
+  const meta={version:3,breakdown:breakdown(all),histories,at:receipts.observedAt,world:world.at,worldStale:!!world.stale,release:ledger.release,
     tracking,sources:tracking.length,complete:tracking.filter(r=>r[2]==='complete').length,
     gigaAt:seed.generated_at_utc,revision,matched:Object.keys(links).length,accounts:index.length,primary:active.length,identityOnly:identityCount}
   return {meta,index,directory,links,shards}
@@ -198,11 +202,12 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
     badges:await parse(join(site,'badges/evidence.json')),reuse:await parse(join(site,'reuse/pilot.json')),
     reviewed:await parse(join(dir,'reviews.json')),
     inventory:await parse(inventoryPath),seed:await parse(source),revision,
+    survey:await parse(join(site,'census/github.json')),
     identityObservations:await parse(join(site,'recon/gigalean-owner-associations.json'))})
   const save=(file,data)=>writeFile(join(dir,file+'.json'),JSON.stringify(data)+'\n')
   const sv=shards[user%64][user]
   if(!sv||links[user]!=='svyable'||!sv.giga.files||!sv.giga.decls)throw Error('Inspect Svyable identity or GigaLean format change')
-  console.log('Profile directory',JSON.stringify({...meta,histories:undefined,tracking:undefined}),'GigaLean profiles',directory.length)
+  console.log('Profile directory',JSON.stringify({...meta,breakdown:undefined,histories:undefined,tracking:undefined}),'GigaLean profiles',directory.length)
   console.log('Svyable',JSON.stringify({primary:sv.main,fork:sv.fork,place:sv.place,world:sv.world.length,credit:sv.credit,
     files:sv.giga.files,decls:sv.giga.decls,repos:sv.giga.rows.length,papers:sv.giga.papers.length,fileRank:sv.giga.place,
     declRank:sv.giga.declPlace,of:sv.giga.size,inventory:sv.inventory?.projects.length,

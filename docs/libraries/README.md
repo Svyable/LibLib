@@ -1,6 +1,6 @@
 # Formal libraries
 
-[Search all nine systems](https://svyable.github.io/LibLib/libraries/) · [Compare Yoneda results](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [Browse the 83 new Lean projects](https://svyable.github.io/LibLib/libraries/?view=new)
+[Search all nine systems](https://svyable.github.io/LibLib/libraries/) · [Compare Yoneda results](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [Browse the latest Lean additions](https://svyable.github.io/LibLib/libraries/?view=latest)
 
 This directory groups public metadata and points to source files. The December 30 inventory contains the following overlapping kinds of evidence.
 
@@ -22,7 +22,7 @@ The interface counts listings after grouping case-insensitive repository names w
 
 The first cards are curated examples. Exact project names come first in search, then name and package matches, metadata and paths. All terms absent from the listing metadata must occur together in one path. A search for a topic does not inspect file contents. The file viewer filters the matching paths. The release or Git revision behind each result is visible there.
 
-[Lean Search](../search/README.md) supplies the primary file inventory. The generated [census](../census/) adds repositories and path samples from the same published release. If this supplement is unavailable the interface shows a warning. A [newly tracked repository](../census/registry-next.md) uses the sample at its own registry commit even if the GigaLean tree differs. A matching package or inventory does not establish a merged PR. Only the tracked collector affects profile ranks.
+[Lean Search](../search/README.md) supplies the primary file inventory. The generated [census](../census/) adds repositories and path samples from the same published release. If this supplement is unavailable the interface shows a warning. A [newly tracked repository](../census/registry-growth.md) uses the sample at its own registry commit even if the GigaLean tree differs. A matching package or inventory does not establish a merged PR. Only the tracked collector affects profile ranks.
 
 ## Git tree reproduction
 

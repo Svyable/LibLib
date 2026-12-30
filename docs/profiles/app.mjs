@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: 0BSD
+import {concentration} from './breakdown.mjs'
 import {measures,formal,standings,directoryRow,outsideNamespace} from './metrics.mjs'
 import {getResearch,research} from './research.mjs'
 import {evidencePanel} from './evidence.mjs'
@@ -211,7 +212,21 @@ function summary(a,d,row){
     caution.append(node('strong','Sample ranks only. '),'Outside excludes each account’s own namespace. Multi-author requires two observed PR authors. ',
       link(fmt(gaps)+' unresolved merge markers · Inspect coverage →','../census/?id='+a.id))
     stats.append(sub,caution)
+    const audit=concentration(a,d,{node,box,line,link,fmt})
+    if(audit){
+      stats.append(audit)
+      if(location.hash==='#sensitivity'){
+        audit.open=true
+        requestAnimationFrame(()=>audit.scrollIntoView())
+      }
+    }
   }else stats.append(para('World sample · '+date(d.world)+' · Credit ledger · '+d.release))
+  if(a.identityOnly){
+    const r=a.identityAssociation.receipt
+    stats.append(box('info',node('strong','Repository owner · discovery only'),
+      node('span','Public ownership links this account to '+r.repo+'. It does not establish individual authorship or earn PR credit.'),
+      link('Owner record →',a.identityAssociation.source?'../census/?q='+encodeURIComponent(r.repo)+'#results':r.githubMetadataURL)))
+  }
   if(g){
     const cohort=g.entity==='org'?'organizations':'researchers'
     const detail=box('info',document.createTextNode('Repository totals include forks and shared work. Individual authorship is unknown.'),
@@ -314,7 +329,10 @@ function activity(a,d){
       receipts.replaceChildren(line(node('h3','Merge records'),sel))
       if(bucket)receipts.append(button('Clear date filter ×',()=>{bucket=null;for(const c of plot.children)c.setAttribute('aria-pressed','false');readout.textContent=rest;show()}))
       receipts.append(host)
-      paginate(host,matches,page=>table(['Merge date','Repository','Pull request'],page.map(([t,r,k])=>[t,link(r,github(r)),link('#'+k+' ↗',github(r)+'/pull/'+k)])),10)
+      paginate(host,matches,page=>table(['Merge date','Repository','Pull request','Evidence'],page.map(([t,r,k,,method,sha])=>[
+        t,link(r,github(r)),link('#'+k+' ↗',github(r)+'/pull/'+k),
+        method&&/^[0-9a-f]{40}$/.test(sha)?link(method==='tauceti-queue'?'Tau Ceti queue':'Mathlib Bors',github(r)+'/commit/'+sha):'GitHub native'
+      ])),10)
     }
     show()
   }

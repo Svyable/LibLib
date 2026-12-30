@@ -7,6 +7,19 @@ export const fmt = n => n == null ? '—' : n.toLocaleString('en-US');
 const safe = s => /^(gitlab\.com:)?[\w.-]+\/[\w.-]+$/.test(s) &&
   s.split('/').every(p => !['.','..'].includes(p));
 
+// Join a single registry observation to its tracked commit. Inventory
+// revisions can differ from that commit even for matching repository names.
+export function sourceProbe(lib) {
+  if (!lib || !safe(lib.repo) || !/^[0-9a-f]{40}$/.test(lib.head)) return null;
+  const probes=[lib.intakeProbe,lib.contributorProbe,lib.gigaIntakeProbe,lib.growthProbe].filter(Boolean);
+  if(probes.length!==1) return null;
+  const [{leanPath,blob}]=probes;
+  if(!/^[0-9a-f]{40}$/.test(blob) || typeof leanPath!=='string' || !leanPath.endsWith('.lean') ||
+    /[\x00-\x1f\\]/.test(leanPath) || /(^|\/)lakefile\.lean$/i.test(leanPath) ||
+    leanPath.split('/').some(p=>!p||p==='.'||p==='..')) return null;
+  return probes[0];
+}
+
 export function sourceUrl(repo,head,path,line) {
   if (!safe(repo)) throw Error('Invalid source slug');
   const lab = repo.startsWith('gitlab.com:');
@@ -24,10 +37,11 @@ export function makeProject([repo,head,files,domains,truncated,primary,toolchain
   const id=slugKey(repo), tracked=registry?.get(id), usage=consumers[id]||0;
   const name=featured(repo)?nameOf(repo):tracked?.name||repo.split('/')[1];
   const area=Object.keys(domains).sort((a,b)=>domains[b]-domains[a] || compareText(a,b));
-  const text=fold([words(repo),name,tracked?.domain,tracked?.description,toolchain,tier,
+  const sample=sourceProbe(tracked);
+  const text=fold([words(repo),name,tracked?.domain,tracked?.description,toolchain,tier,sample?.leanPath,sample?.toolchain,
     discovery==='palomar_registry'?'Palomar':'',...area].filter(Boolean).join(' '));
   return {id,repo,head,files,domains,truncated,primary,toolchain,cached,tier,discovery,area,name,text,
-    tracked,usage,rank:score(files,Object.values(domains),usage),featured:featured(repo)};
+    tracked,sample,usage,rank:score(files,Object.values(domains),usage),featured:featured(repo)};
 }
 
 export function directory(records,registry) {
@@ -43,7 +57,7 @@ export function directory(records,registry) {
 export function selectProjects(list,{q='',topic='',sort='balanced',only='',saved=new Set()}={}) {
   const query=fold(q), tokens=query.split(' ');
   const matches=list.filter(p=>(!topic||Object.hasOwn(p.domains,topic)) &&
-    (!only || (only==='saved'?saved.has(p.id):only==='tracked'?p.tracked:only==='palomar'?p.discovery==='palomar_registry':true)) &&
+    (!only || (only==='saved'?saved.has(p.id):only==='tracked'?p.tracked:only==='sampled'?p.sample:only==='palomar'?p.discovery==='palomar_registry':true)) &&
     (!query||tokens.every(t=>p.text.includes(t))));
   const priority=new Map();
   if(query && (!sort || sort==='balanced')) for (const p of matches) priority.set(p,relevance(p.repo,query));

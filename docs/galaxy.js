@@ -28,7 +28,7 @@ function counts(d,period="all",metric="merge"){
  });
  const byLib=new Map([...d.libs].map(([id,l])=>[id,{id,name:l.name,merge:0,native:0,canonical:0,defaultCount:0,otherBranchCount:0,unknownBaseCount:0,proof:0,review:0,reuse:0}]));
  const byUser=new Map();
- for(const r of matched){const l=byLib.get(r.library);l[r.kind]++;if(r.kind==="merge"){if(r.mergeEvidence==="bors-canonical-history")l.canonical++;else l.native++;l[baseBucket(r,d.libs.get(r.library))]++}
+ for(const r of matched){const l=byLib.get(r.library);l[r.kind]++;if(r.kind==="merge"){if(["bors-canonical-history","tauceti-queue"].includes(r.mergeEvidence))l.canonical++;else l.native++;l[baseBucket(r,d.libs.get(r.library))]++}
   if(r.actor==="[deleted]")continue;
   const id=r.actorId!==null&&r.actorId!==undefined?"id:"+r.actorId:"login:"+r.actor.toLowerCase();if(!byUser.has(id))byUser.set(id,{id,name:r.actor,merge:0,proof:0,review:0,reuse:0,defaultCount:0,otherBranchCount:0,unknownBaseCount:0,latest:""});
   const user=byUser.get(id);user[r.kind]++;if(r.kind==="merge")user[baseBucket(r,d.libs.get(r.library))]++;if((r.mergedAt||"")>user.latest){user.name=r.actor;user.latest=r.mergedAt}

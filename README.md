@@ -1,12 +1,14 @@
 # LibLib
 
-[Formal libraries](https://svyable.github.io/LibLib/libraries/) · [Search Yoneda across systems](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [83 newly tracked Lean projects](https://svyable.github.io/LibLib/libraries/?view=new) · [Sources and scope](docs/libraries/README.md)
+[Formal libraries](https://svyable.github.io/LibLib/libraries/) · [Search Yoneda across systems](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [40 newly tracked Lean projects](https://svyable.github.io/LibLib/libraries/?view=latest) · [Sources and scope](docs/libraries/README.md)
 
 Search across Lean, Isabelle, Rocq, Agda, Mizar, HOL Light, HOL4, Metamath and ACL2. The directory groups package IDs by repository when supported, indexes individual archive entries and links directly to versioned files. Cross-system discovery is independent of contributor credit.
 
 [Lean coverage and raw files](https://svyable.github.io/LibLib/census/) · [Outside-namespace activity](https://svyable.github.io/LibLib/profiles/?directory=1&sort=outside) · [Repository expansion](docs/census/registry.md)
 
-The tracked sample now includes [203 repositories](docs/census/registry-next.md). The Galaxy has 1,752 entries including 1,549 discovery-only projects. The [source explorer](docs/census/) uses a broader inventory, including the full pinned Reservoir package list, direct dependency leads, GitHub language search, and GigaLean file examples. These lists overlap. PR ranks only describe confirmed events in tracked repositories and cannot establish a worldwide position.
+[Check ranking sensitivity](https://svyable.github.io/LibLib/profiles/?id=129682319#sensitivity) · [Tau Ceti queue evidence](docs/census/queue.md) · [Recent Lean source samples](https://svyable.github.io/LibLib/search/?only=sampled)
+
+The tracked sample now includes [265 repositories](docs/census/registry-growth.md). The Galaxy has 1,766 entries including 1,501 discovery-only projects. The [source explorer](docs/census/) uses a broader inventory, including the full pinned Reservoir package list, direct dependency leads, GitHub language search, and GigaLean file examples. These lists overlap. PR ranks only describe confirmed events in tracked repositories and cannot establish a worldwide position.
 
 [Scientific frontier](https://svyable.github.io/LibLib/frontier/) · [Inspect source changes](https://svyable.github.io/LibLib/frontier/?delta=edits#browse) · [Coverage and reproducibility](docs/frontier/README.md)
 

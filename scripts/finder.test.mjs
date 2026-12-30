@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: 0BSD
 import './libraries.test.mjs'
+import './lean-search.test.mjs'
+import './tau-history.test.mjs'
+import './tau-backfill.test.mjs'
+import './profile-identity.test.mjs'
+import './profile-breakdown.test.mjs'
 import './registry-next.test.mjs'
+import './registry-growth.test.mjs'
 import './contributor-intake.test.mjs'
 import './giga-intake.test.mjs'
 import './census.test.mjs'

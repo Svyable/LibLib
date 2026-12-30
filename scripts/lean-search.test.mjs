@@ -4,7 +4,8 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {major,score,orderRepos,fold} from '../docs/search/order.mjs';
-import {directory,selectProjects,sourceUrl} from '../docs/search/catalog.mjs';
+import {directory,selectProjects,sourceProbe,sourceUrl} from '../docs/search/catalog.mjs';
+import {signals,consumers} from '../docs/search/quick.mjs';
 import {search} from '../docs/search/search.mjs';
 import {pickerTargets} from './lean-search-breadth.mjs';
 const read=name=>JSON.parse(readFileSync('docs/'+name+'.json'));
@@ -70,11 +71,37 @@ test('picker coverage matches the GigaLean inventory independently of registry r
   const breadth=read('search/breadth');
   assert.equal(breadth.source.revision,read('search/catalog').source.revision);
   const inventory=new Map(index.map(row=>[row[0].toLowerCase(),row]));
+  const expectedSignals={};
   for(const {repo,status,head,files,domains} of breadth.libraries){
-    const row=inventory.get(repo.toLowerCase());
+    const key=repo.toLowerCase(),row=inventory.get(key);
     if(status==='missing')assert.equal(row,undefined,repo);
-    else assert.deepEqual([repo,head,files,domains,status==='truncated'],row?.slice(0,5),repo);
+    else{
+      assert.deepEqual([repo,head,files,domains,status==='truncated'],row?.slice(0,5),repo);
+      expectedSignals[key]=[files,Object.values(domains),consumers[key]||0];
+    }
   }
+  assert.deepEqual(signals,expectedSignals,'Regenerate search/quick.mjs when the tracked registry changes');
+});
+test('all registered file observations resolve under the correct revision',()=>{
+  const groups=['intakeProbe','contributorProbe','gigaIntakeProbe','growthProbe'];
+  const samples=selectProjects(projects,{only:'sampled'});
+  const expected=registry.libraries.filter(lib=>groups.some(key=>lib[key]?.leanPath));
+  assert.deepEqual(new Set(samples.map(p=>p.tracked.repo)),new Set(expected.map(r=>r.repo)));
+  for(const p of samples){
+    const lib=p.tracked;
+    const probe=lib[groups.find(key=>lib[key])];
+    assert.equal(p.sample,probe);
+    assert.ok(p.text.includes(fold(probe.leanPath)));
+    assert.equal(sourceUrl(lib.repo,lib.head,p.sample.leanPath),
+      'https://github.com/'+lib.repo+'/blob/'+lib.head+'/'+probe.leanPath.split('/').map(encodeURIComponent).join('/'));
+  }
+  assert.equal(first({only:'sampled',q:'Metatheory/Lambda/Confluence.lean'}),'Arthur742Ramos/Metatheory');
+  const lib=expected[0], probe=sourceProbe(lib);
+  assert.equal(sourceProbe({...lib,head:'main'}),null);
+  for(const patch of [{leanPath:'../old.lean'},{leanPath:'X/lakefile.lean'},{leanPath:'A\\B.lean'},
+    {leanPath:'A//B.lean'},{leanPath:'bad.txt'},{blob:'missing'}])
+    assert.equal(sourceProbe({...lib,intakeProbe:{...probe,...patch}}),null);
+  assert.equal(sourceProbe({...lib,gigaIntakeProbe:probe}),null);
 });
 test('links respect source host, pin and path boundaries',()=>{
   assert.equal(sourceUrl('gitlab.com:org/project','a'.repeat(40)),'https://gitlab.com/org/project/-/tree/'+'a'.repeat(40));

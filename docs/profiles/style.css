@@ -193,3 +193,11 @@ footer span{margin-right:auto}
  .research .entry-links{font-size:13px}
  .research .chips button{padding:6px 8px}
 }
+
+.rank-check{margin:0 20px 18px;border:1px solid var(--line);background:#0c1723;border-radius:12px;padding:12px 15px;overflow-wrap:anywhere;scroll-margin-top:16px}
+.rank-check summary{color:var(--mint);font-weight:650;cursor:pointer}
+.rank-check p,.rank-check small{color:#b6c7da;margin:12px 0 6px;display:block}
+.rank-check select{width:100%;max-width:500px;font-size:16px}
+.rank-check .line{justify-content:flex-start;margin-top:9px}
+.rank-check strong{color:var(--sun);font-size:18px}
+@media(max-width:680px){.rank-check{margin:0 8px 12px;padding:10px}.rank-check .line{flex-direction:column;align-items:start;gap:4px}}

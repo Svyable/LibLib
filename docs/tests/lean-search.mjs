@@ -108,6 +108,21 @@ try {
     assert.equal(await detailLink('PR history'),'../?library='+sample.id+'&role=primary#leaderboards');
     await fits();
 
+    const extra=['contributorProbe','gigaIntakeProbe','growthProbe'];
+    const sampled=registry.filter(lib=>lib.intakeProbe||extra.some(key=>lib[key]));
+    for(const key of extra){
+      const lib=registry.find(l=>l[key] && inventoryHead(l)!==l.head)||registry.find(l=>l[key]);
+      if(!lib)continue;
+      const probe=lib[key];
+      await open('?only=sampled&repo='+encodeURIComponent(lib.repo));
+      await ready(sampled.length.toLocaleString('en-US')+' projects');
+      const url=lib.repo+'/'+lib.head+'/'+probe.leanPath.split('/').map(encodeURIComponent).join('/');
+      assert.equal(await detailLink('Raw Lean'),'https://raw.githubusercontent.com/'+url);
+      assert.equal(await detailLink('Sample Lean file'),'https://github.com/'+url.replace(lib.repo+'/',lib.repo+'/blob/'));
+      assert.ok(!(await get('#detail').textContent()).includes('LibLib counted —'));
+      await fits();
+    }
+
     if(width===1440){
       await open('?tab=modules&repo=unindexed%2Funindexed');
       await ready('no local modules index');
