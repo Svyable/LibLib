@@ -8,6 +8,10 @@ on:
       - 'LibLibTest.lean'
       - 'LibLibTest/**'
       - 'checks/**'
+      - 'docs/locks/**'
+      - 'docs/tests/locks.mjs'
+      - 'docs/registry.json'
+      - 'docs/recon/lean-source-*.json'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - '.github/workflows/verify-lean.yml'
@@ -65,3 +69,32 @@ jobs:
           cd checks/exemplar
           lean -DwarningAsError=true -o ExemplarLedger.olean ExemplarLedger.lean
           leanchecker -v ExemplarLedger
+
+  lock-atlas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild masks and certificates and replay from manifest buckets
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test checks/locks/solver.test.mjs
+          node checks/locks/generate.mjs
+          python3 checks/locks/replay.py
+      - name: Check matrix, proof witnesses, navigation and failure handling
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/lock-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/locks/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/locks.mjs

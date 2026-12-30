@@ -1,3 +1,4 @@
+import LibLibTest.LockSnapshot
 import LibLibTest.Locks
 import LibLibTest.Batch
 import LibLibTest.Antichain
@@ -210,3 +211,7 @@ import LibLibTest.ConsumerLock
 #print axioms LibLibTest.Locks.triangleFree
 #print axioms LibLibTest.Locks.twoFail
 #print axioms LibLibTest.Locks.threeWork
+#print axioms LibLibTest.LockSnapshot.AllPins.maximumCohort
+#print axioms LibLibTest.LockSnapshot.AllPins.minimumEnvironments
+#print axioms LibLibTest.LockSnapshot.DirectOnly.maximumCohort
+#print axioms LibLibTest.LockSnapshot.DirectOnly.minimumEnvironments
