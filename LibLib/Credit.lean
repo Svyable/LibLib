@@ -42,11 +42,11 @@ theorem partition (p : Share → Bool) (xs : List Share) :
   | cons x xs ih =>
     cases h : p x with
     | false =>
-      rw [List.filter_cons, List.filter_cons, h, show (fun a => !(p a)) x = !false from congrArg Bool.not h]
+      rw [List.filter_cons, List.filter_cons, h]
       change total (xs.filter p) + (x.2 + total (xs.filter (fun a => !(p a)))) = x.2 + total xs
       rw [Nat.add_left_comm, ih]
     | true =>
-      rw [List.filter_cons, List.filter_cons, h, show (fun a => !(p a)) x = !true from congrArg Bool.not h]
+      rw [List.filter_cons, List.filter_cons, h]
       change (x.2 + total (xs.filter p)) + total (xs.filter (fun a => !(p a))) = x.2 + total xs
       rw [Nat.add_assoc, ih]
 

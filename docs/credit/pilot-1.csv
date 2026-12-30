@@ -1,0 +1,17 @@
+event,collection,role,contributor,milliCredits,source
+steps,FraudLib,Observation,gh-129682319,1000,https://github.com/Svyable/FraudLib/pull/51
+bound,FraudLib,Tool,gh-129682319,1000,https://github.com/Svyable/FraudLib/pull/52
+logrank,FraudLib,Replication,gh-129682319,1000,https://github.com/Svyable/FraudLib/pull/53
+month-nine,FraudLib,Correction,gh-129682319,1000,https://github.com/Svyable/FraudLib/pull/53
+sharp,FraudLib,Proof,gh-129682319,1000,https://github.com/Svyable/FraudLib/pull/55
+blots,FraudLib,Observation,x-microbiomdigest,1000,https://x.com/MicrobiomDigest/status/1458570137670328322
+access,FraudLib,Review,x-erictopol,1000,https://x.com/EricTopol/status/1268615583395807233
+hat,Geometry,Proof,paper-david,250,https://arxiv.org/abs/2303.10798
+hat,Geometry,Proof,paper-joseph,250,https://arxiv.org/abs/2303.10798
+hat,Geometry,Proof,paper-craig,250,https://arxiv.org/abs/2303.10798
+hat,Geometry,Proof,paper-chaim,250,https://arxiv.org/abs/2303.10798
+tiling,Geometry,Explanation,x-alexkontorovich,1000,https://x.com/AlexKontorovich/status/1640047202763522049
+fisher,Statistics,Explanation,gh-321463,1000,https://github.com/scipy/scipy/pull/13867
+doctest,Statistics,Correction,gh-10735891,1000,https://github.com/scipy/scipy/pull/4771
+redshift,Astronomy,Tool,gh-8949649,1000,https://github.com/astropy/astropy/pull/15600
+image-check,FraudLib,Review,x-adamtywoniak,1000,https://x.com/AdamTywoniak/status/1458524826428182544
