@@ -18,6 +18,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule != '47 0 * * *'
     outputs:
+      science_sha: ${{ steps.science.outputs.sha }}
       finder_sha: ${{ steps.profiles.outputs.finder }}
       paths_sha: ${{ steps.profiles.outputs.paths }}
       profile_sha: ${{ steps.profiles.outputs.sha }}
@@ -45,6 +46,8 @@ jobs:
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
           node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
           node --check docs/profiles/app.mjs
+          node --check docs/frontier/app.mjs
+          node --check scripts/frontier-cert.mjs
           node --check docs/finder/app.mjs
           node --check docs/finder/paths.mjs
           node --test scripts/finder.test.mjs
@@ -63,7 +66,7 @@ jobs:
           PR: ${{ github.event.number }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/names"
-          if grep -Eq '^(docs/(credit|profiles|finder)/|scripts/(finder|world|independent-replay|profile|refresh-profiles)|docs/tests/(finder|world|profiles)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
+          if grep -Eq '^(docs/(credit|profiles|finder|frontier)/|LibLib/Frontier.lean|scripts/(test_frontier|frontier|llchem|llgiga|finder|world|independent-replay|profile|refresh-profiles)|docs/tests/(frontier|finder|world|profiles)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Check multidisciplinary intake on exact PR head
         if: steps.scope.outputs.live == 'yes'
         env:
@@ -77,6 +80,14 @@ jobs:
         run: |
           node scripts/refresh-profiles.mjs docs verify
           node scripts/finder.mjs docs
+      - name: Compare scientific revisions on the checked out head
+        if: steps.scope.outputs.live == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m pip install --quiet --target "$RUNNER_TEMP/yaml" PyYAML==6.0.3
+          PYTHONPATH="$RUNNER_TEMP/yaml" python3 scripts/test_frontier.py
+          PYTHONPATH="$RUNNER_TEMP/yaml" python3 scripts/frontier.py docs
       - name: Independently replay FraudLib risk counts
         if: steps.scope.outputs.live == 'yes'
         run: |
@@ -98,6 +109,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
           node docs/tests/credit.mjs
+          if [ -f docs/frontier/index.json ]; then node docs/tests/frontier.mjs; fi
           if [ -f docs/finder/index.json ]; then node docs/tests/finder.mjs; fi
           if [ -f docs/profiles/index.json ]; then node docs/tests/profiles.mjs; fi
           if [ -f docs/credit/world.json ]; then node docs/tests/world.mjs; fi
@@ -112,6 +124,9 @@ jobs:
           lake env lean "$RUNNER_TEMP/Pilot.lean"
           lake env lean scripts/CreditAudit.lean | tee "$RUNNER_TEMP/credit.log"
           test "$(grep -Ec "^'LibLib.Credit\\.[a-z_]+' (does not depend on any axioms|depends on axioms: \\[propext\\])$" "$RUNNER_TEMP/credit.log")" -eq 3
+      - name: Verify frontier accounting on the PR snapshot
+        if: steps.scope.outputs.live == 'yes'
+        run: bash scripts/frontier-verify.sh docs
       - name: Replay public attribution sources when ledger evidence changes
         if: github.event_name == 'pull_request'
         env:
@@ -171,6 +186,32 @@ jobs:
           echo "finder=$(sha256sum _site/finder/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "paths=$(sha256sum _site/finder/paths.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "sha=$(sha256sum _site/profiles/svyable.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Set UTC science snapshot key
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        id: sciencekey
+        run: |
+          revision=$(node -p 'require("./_site/profiles/index.json").revision')
+          echo "id=$(date -u +%F)-$revision" >> "$GITHUB_OUTPUT"
+      - name: Reuse today's scientific records for this index revision
+        if: steps.sciencekey.outputs.id != ''
+        id: sciencecache
+        uses: actions/cache@v4
+        with:
+          path: _site/frontier/**/*.json
+          key: science-${{ steps.sciencekey.outputs.id }}-${{ hashFiles('scripts/frontier*.py', 'scripts/llchem.py', 'scripts/llgiga.py') }}
+      - name: Build daily scientific comparison
+        if: steps.sciencekey.outputs.id != '' && steps.sciencecache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m pip install --quiet --target "$RUNNER_TEMP/yaml" PyYAML==6.0.3
+          PYTHONPATH="$RUNNER_TEMP/yaml" python3 scripts/frontier.py _site
+      - name: Record science snapshot hash
+        if: steps.sciencekey.outputs.id != ''
+        id: science
+        run: |
+          bash scripts/frontier-verify.sh _site
+          echo "sha=$(sha256sum _site/frontier/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Read immutable social-observation branch
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/checkout@v4
@@ -207,6 +248,7 @@ jobs:
       - name: Confirm public contribution index and exact ledger bytes
         if: github.event_name == 'push'
         env:
+          SCIENCE_SHA: ${{ needs.build.outputs.science_sha }}
           FINDER_SHA: ${{ needs.build.outputs.finder_sha }}
           PATHS_SHA: ${{ needs.build.outputs.paths_sha }}
           PROFILE_SHA: ${{ needs.build.outputs.profile_sha }}
@@ -225,6 +267,10 @@ jobs:
                curl -fsSL --max-time 15 "$base/world.html?rev=$GITHUB_SHA" -o world.html &&
                grep -q 'world.mjs' world.html &&
                curl -fsSL --max-time 30 "$base/../finder/index.json?rev=$GITHUB_SHA" -o finder.json &&
+               curl -fsSL --max-time 20 "$base/../frontier/index.json?rev=$GITHUB_SHA" -o science.json &&
+               echo "$SCIENCE_SHA  science.json" | sha256sum -c - &&
+               curl -fsSL --max-time 20 "$base/../frontier/?rev=$GITHUB_SHA" -o science.html &&
+               grep -q 'Scientific frontier' science.html &&
                echo "$FINDER_SHA  finder.json" | sha256sum -c - &&
                curl -fsSL --max-time 30 "$base/../finder/paths.json?rev=$GITHUB_SHA" -o paths.json &&
                echo "$PATHS_SHA  paths.json" | sha256sum -c - &&
