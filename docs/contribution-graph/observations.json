@@ -577,6 +577,120 @@
       "ci": null,
       "mergeCommit": "c2af96a281c6a25c58bf29ff8fd49128088c50a0",
       "objectKind": "pr"
+    },
+    {
+      "id": "gh:375011991",
+      "type": "actor",
+      "label": "constantterm (anonymous)",
+      "login": "constantterm",
+      "githubId": 375011991,
+      "url": "https://github.com/constantterm"
+    },
+    {
+      "id": "repo:constantterm/gln",
+      "type": "repo",
+      "label": "constantterm/gln",
+      "slug": "constantterm/gln",
+      "role": "primary",
+      "url": "https://github.com/constantterm/gln"
+    },
+    {
+      "id": "candidate:gln-convexon-bounded",
+      "type": "work",
+      "objectKind": "branch-candidate",
+      "label": "GL(n) Convex/Bounded.lean at 9924a353 · ConvexOn.apply_add_eq_of_le_on_line (branch candidate)",
+      "number": null,
+      "repo": "repo:constantterm/gln",
+      "author": "gh:375011991",
+      "url": "https://github.com/constantterm/gln/commit/9924a353b78b2920c20fdf585ae0e302d6206451",
+      "head": "9924a353b78b2920c20fdf585ae0e302d6206451",
+      "status": "candidate-unverified",
+      "ci": null,
+      "mergeCommit": null
+    },
+    {
+      "id": "issue:matheconlib/matheconlib#1978",
+      "type": "work",
+      "label": "MEL #1978 · Design: reusable mathematics from the anonymous GL(n) Lean release",
+      "number": 1978,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/issues/1978",
+      "head": null,
+      "status": "open-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "issue"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#1352",
+      "type": "work",
+      "label": "MEL #1352 · Inventory decision losses from two approximate comparisons",
+      "number": 1352,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1352",
+      "head": "327e5ba135b09de52946e632258f6debde9c7fe9",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#2026",
+      "type": "work",
+      "label": "MEL #2026 · Bound finite-interval losses from neighboring comparisons",
+      "number": 2026,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:1121490",
+      "url": "https://github.com/matheconlib/matheconlib/pull/2026",
+      "head": "bb5b3699a9051e04be57a7e9a329f8df33bd79eb",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#2029",
+      "type": "work",
+      "label": "MEL #2029 · Identify shortfall slack with the attained utility gap",
+      "number": 2029,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/2029",
+      "head": "30f0a98f1226524d5092812128923c2cdc52ca90",
+      "status": "open-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:svyable/matheconlib#367",
+      "type": "work",
+      "label": "Fork #367 · Shortfall slack braid: bottom masses and the attained utility gap",
+      "number": 367,
+      "repo": "repo:svyable/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/Svyable/matheconlib/pull/367",
+      "head": "36beaf5c6c658d795c421f8de8e8d7c88cc4b770",
+      "status": "draft-at-observation",
+      "ci": "https://github.com/Svyable/matheconlib/actions/runs/52822225586",
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:svyable/matheconlib#375",
+      "type": "work",
+      "label": "Fork #375 · Curvature–reserve braid: heterogeneous second-difference violations",
+      "number": 375,
+      "repo": "repo:svyable/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/Svyable/matheconlib/pull/375",
+      "head": "e30a44b60b507f6044ff8560df31f846be3b2181",
+      "status": "draft-at-observation",
+      "ci": "https://github.com/Svyable/matheconlib/actions/runs/52847514022",
+      "mergeCommit": null,
+      "objectKind": "pr"
     }
   ],
   "edges": [
@@ -1920,6 +2034,284 @@
         }
       ],
       "status": "merged-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#1352",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1352",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1352"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#2026",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:1121490",
+        "pr:matheconlib/matheconlib#2026",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2026"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#2029",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#2029",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2029"
+        }
+      ],
+      "status": "open-at-observation"
+    },
+    {
+      "id": "authored:pr:svyable/matheconlib#367",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:svyable/matheconlib#367",
+        "repo:svyable/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/Svyable/matheconlib/pull/367"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:svyable/matheconlib#375",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:svyable/matheconlib#375",
+        "repo:svyable/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/Svyable/matheconlib/pull/375"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "issue-opened:issue:matheconlib/matheconlib#1978",
+      "kind": "issue-opened",
+      "nodes": [
+        "gh:129682319",
+        "issue:matheconlib/matheconlib#1978",
+        "repo:matheconlib/matheconlib"
+      ],
+      "eventActor": "gh:129682319",
+      "work": "issue:matheconlib/matheconlib#1978",
+      "at": "2026-12-29T14:09:56Z",
+      "label": "Issue opened",
+      "detail": "Design discussion opened by the issue author; it solicits isolated GL(n) ports with economic consumers and does not itself port or verify any donor theorem.",
+      "sources": [
+        {
+          "label": "Issue",
+          "url": "https://github.com/matheconlib/matheconlib/issues/1978"
+        }
+      ],
+      "status": "open-at-observation"
+    },
+    {
+      "id": "invocation:367:1704",
+      "kind": "source-invocation",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1704",
+        "pr:svyable/matheconlib#367",
+        "repo:matheconlib/matheconlib",
+        "repo:svyable/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1704",
+      "client": "pr:svyable/matheconlib#367",
+      "label": "Braid composes #1704's merged shortfall declarations",
+      "detail": "Fork #367's composed theorem shortfallSlack_braid is stated over the least-shortfall-slack declarations of merged #1704 (Jingyuan Li–Sven Benson; merge commit pinned on the #1704 node) and consumes them in the fork stack. Same-author composition in a fork draft: not independent reuse, not adoption by another author, and excluded from the source-observed reuse pilot by that pilot's same-author rule.",
+      "sources": [
+        {
+          "label": "Provider PR #1704 (merged)",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1704"
+        },
+        {
+          "label": "Client fork PR #367",
+          "url": "https://github.com/Svyable/matheconlib/pull/367"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "invocation:367:2029",
+      "kind": "source-invocation",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#2029",
+        "pr:svyable/matheconlib#367",
+        "repo:matheconlib/matheconlib",
+        "repo:svyable/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#2029",
+      "client": "pr:svyable/matheconlib#367",
+      "label": "Braid invokes #2029's ShortfallUtility module",
+      "detail": "Fork #367 is stacked on the fork branch upstream/shortfall-utility carrying draft #2029's content and its ShortfallBraid module imports ShortfallUtility: an actual source invocation in the fork. Same-author composition, not independent reuse; #2029 itself remains an open upstream draft at the pinned head.",
+      "sources": [
+        {
+          "label": "Provider PR #2029",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2029"
+        },
+        {
+          "label": "Client fork PR #367",
+          "url": "https://github.com/Svyable/matheconlib/pull/367"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "transfer:367:1929",
+      "kind": "proposed-transfer",
+      "nodes": [
+        "gh:129682319",
+        "gh:1121490",
+        "pr:svyable/matheconlib#367",
+        "pr:matheconlib/matheconlib#1929",
+        "repo:svyable/matheconlib",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "pr:svyable/matheconlib#367",
+      "client": "pr:matheconlib/matheconlib#1929",
+      "label": "Shortfall braid proposed to the #1929 bottom-mass lane · not adopted",
+      "detail": "Fork #367 proves, kernel-verified with hosted CI success at its settled head 36beaf5c, that #1704's least shortfall slack is attained simultaneously as a bottom-mass difference and as #2029's attained utility gap, so #1929's bottom-mass characterization would follow as a corollary. Proposed transfer only: #1929 has not invoked, adopted or consumed the braid, and no upstream offer has been made. This is not a native-use triple and earns no reuse count.",
+      "sources": [
+        {
+          "label": "Fork PR #367",
+          "url": "https://github.com/Svyable/matheconlib/pull/367"
+        },
+        {
+          "label": "Exact-head CI at settled head 36beaf5c",
+          "url": "https://github.com/Svyable/matheconlib/actions/runs/52822225586"
+        },
+        {
+          "label": "Target PR #1929 (not consumed)",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1929"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "invocation:375:1352",
+      "kind": "source-invocation",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1352",
+        "pr:svyable/matheconlib#375",
+        "repo:matheconlib/matheconlib",
+        "repo:svyable/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1352",
+      "client": "pr:svyable/matheconlib#375",
+      "label": "Curvature client invokes #1352's DynamicReserve interfaces",
+      "detail": "Fork #375 is based exactly on #1352's pinned head 327e5ba1, and its client module CurvedReserve invokes #1352's DynamicReserve interfaces (model/feasible/payoff and the Bellman attained/fixed receipts) on that base: an actual source invocation in the fork. Same-author work, not independent reuse. Hosted CI passed at the exact head e30a44b6.",
+      "sources": [
+        {
+          "label": "Provider PR #1352",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1352"
+        },
+        {
+          "label": "Client fork PR #375",
+          "url": "https://github.com/Svyable/matheconlib/pull/375"
+        },
+        {
+          "label": "Exact-head CI at e30a44b6",
+          "url": "https://github.com/Svyable/matheconlib/actions/runs/52847514022"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "interface:375:2026",
+      "kind": "interface-mirror",
+      "nodes": [
+        "gh:1121490",
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#2026",
+        "pr:svyable/matheconlib#375",
+        "repo:matheconlib/matheconlib",
+        "repo:svyable/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#2026",
+      "client": "pr:svyable/matheconlib#375",
+      "label": "Curvature braid mirrors #2026's certificate as an η=0 interface · no source invocation",
+      "detail": "Bo Cowgill's #2026 module is absent from the fork (checked main and all remote branches), so fork #375 copies nothing: it restates #2026's signed neighboring-gain certificate as an η=0 interface in #2026's form over ℝ, recovers it as the zero-violation corollary, and generalizes it to heterogeneous second-difference bounds. Same-statement interface only; no #2026 source text or declaration is invoked, and Bo's draft is unaltered.",
+      "sources": [
+        {
+          "label": "Interface source PR #2026",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2026"
+        },
+        {
+          "label": "Client fork PR #375",
+          "url": "https://github.com/Svyable/matheconlib/pull/375"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "transfer:gln-convexon:1978",
+      "kind": "proposed-transfer",
+      "nodes": [
+        "gh:375011991",
+        "gh:129682319",
+        "candidate:gln-convexon-bounded",
+        "issue:matheconlib/matheconlib#1978",
+        "repo:constantterm/gln",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "candidate:gln-convexon-bounded",
+      "client": "issue:matheconlib/matheconlib#1978",
+      "label": "Proposed GL(n) ConvexOn port into MEL · blocked, not ported",
+      "detail": "Donor declaration ConvexOn.apply_add_eq_of_le_on_line in ForMathlib/Convex/Bounded.lean at constantterm/gln commit 9924a353 (Apache-2.0, anonymous donor authors; classical convex-analysis context). Proposed target: MEL's ForMathlib/Analysis/Convex API, under the design discussion in issue #1978. Status at observation: proposed only and blocked pending the repository owner's plain-words go-ahead for the port workspace. No MEL module exists, nothing has been ported or build-verified, and no claim about the donor repository's broader headline results is recorded or endorsed.",
+      "sources": [
+        {
+          "label": "Donor file at pinned commit",
+          "url": "https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Convex/Bounded.lean"
+        },
+        {
+          "label": "Design discussion issue #1978",
+          "url": "https://github.com/matheconlib/matheconlib/issues/1978"
+        }
+      ],
+      "status": "open-at-observation"
     }
   ]
 }
