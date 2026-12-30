@@ -2,6 +2,10 @@
 
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
 
+[Explore the contribution index](https://svyable.github.io/LibLib/credit/) · [Method and API](docs/credit/README.md) · [Trace a post into a merged PR](https://svyable.github.io/LibLib/credit/#work/bins)
+
+The multidisciplinary pilot credits observations, replications, tools, proofs and corrections separately. The existing Lean PR leaderboard keeps its own accounting.
+
 [Explore the galaxy](https://svyable.github.io/LibLib/) · [Public contributor tasks](https://svyable.github.io/LibLib/contribute.html) · [Contributing](CONTRIBUTING.md) · [Registry](docs/registry.json) · [LibLicense](LIBLICENSE.md) · [Snowball](https://github.com/Svyable/snowball) · [Lightcone](https://github.com/Svyable/lightcone)
 
 ## First mission: 50/100
