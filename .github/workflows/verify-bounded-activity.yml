@@ -1,0 +1,36 @@
+name: Verify bounded contribution events
+on: push
+permissions:
+  contents: read
+jobs:
+  activity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and deterministic projection
+        run: |
+          test "$(git hash-object scripts/contribution-events.mjs)" = 5bc387e5a369f16cb6674eabad3cecee13223fa8
+          test "$(git hash-object scripts/contribution-events.test.mjs)" = fb35013168e81302f18efcf536d8bbbcce89bd67
+          test "$(git hash-object scripts/contribution-events-check.mjs)" = c354fa067736a324065d2a53927c4610bffa1fce
+          test "$(git hash-object docs/contribution-events/sample-2026-12-30.json)" = ed7f46b1a07f31c24989dd9db0120a34b097086d
+          test "$(git hash-object docs/contribution-events/sample-projection.json)" = e49d7c403e3bc7c9287f224c9686868ef7a3eaa2
+          test "$(git hash-object docs/contribution-events/timeline.mjs)" = 51813946023b4b0caee61c2278f3ba46210d6f01
+          test "$(git hash-object docs/contribution-events/README.md)" = 9b52ad805eb999add1fec710d0fc422b269f7b2f
+          test "$(git hash-object docs/profiles/app.mjs)" = 864b227266fcb813bc35cfb3406398207bb8e09a
+          test "$(git hash-object docs/contribution-graph/view.mjs)" = 441e6d0488f45d330cc845ef278d92a4562ed9f4
+          test "$(git hash-object docs/tests/activity-events-browser.mjs)" = 471cab1ff8a6699e59be84db8073323f1bd1c0f8
+          test "$(git hash-object scripts/contribution-event-scope.mjs)" = f79286034e15786888d56e60d3aaefb7e9de7ae5
+          test "$(git hash-object scripts/contribution-event-scope.test.mjs)" = 1f8d6afc4ed6bafb14bf2920abcdcc73eb5d9311
+          node --test scripts/contribution-events.test.mjs scripts/contribution-event-scope.test.mjs scripts/contribution-graph.test.mjs
+          node scripts/contribution-events-check.mjs
+          node --check docs/profiles/app.mjs
+          node --check docs/contribution-graph/view.mjs
+      - name: Browser profile and graph flow
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --directory docs >/tmp/liblib-activity-http.log 2>&1 &
+          node docs/tests/activity-events-browser.mjs
