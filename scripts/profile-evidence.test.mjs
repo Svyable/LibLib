@@ -32,8 +32,8 @@ test('actor IDs and source URLs distinguish review events, authors, citations an
   const cited=get(tetsuya).discussions.filter(e=>e.source.endsWith('issuecomment-8217386890'))
   assert.equal(cited.length,1)
   assert.match(cited[0].followup,/\/pull\/2019$/)
-  assert(a.roles.some(b=>b.value==='proposed'))
-  assert(!a.roles.some(b=>['published','NONE'].includes(b.value)))
+  assert(a.roles.some(b=>b.value==='published'))
+  assert(!a.roles.some(b=>['proposed','NONE'].includes(b.value)))
   assert(get(bo).roles.some(b=>b.value==='published'))
 })
 test('reuse preserves direction and draft status, audits retain unknown theorem counts',()=>{
