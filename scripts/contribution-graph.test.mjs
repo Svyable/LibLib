@@ -8,7 +8,7 @@ const d=JSON.parse(await readFile(new URL("../docs/contribution-graph/pilot.json
 const map=graphMap(d),by=id=>d.edges.find(e=>e.id===id),clone=()=>structuredClone(d);
 test("exact offline regeneration from pinned reuse plus audited observations",async()=>{
  const built=await generate({check:true});assert.deepEqual(built,d);
- assert.equal(d.nodes.length,42);assert.equal(d.edges.length,69);
+ assert.equal(d.nodes.length,54);assert.equal(d.edges.length,89);
 });
 test("owner inventory and five fork comparisons never assert personal math attribution",()=>{
  const fork=d.edges.filter(e=>e.kind==="fork-lineage");
@@ -27,9 +27,9 @@ test("event actor independent of PR author and merger/close not two merges",()=>
  assert.equal(i.actor,"gh:1121490");assert.equal(map.get(i.work).author,"gh:129682319");
  assert.equal(edgeAttribution(by("pr-opened:pr:matheconlib/matheconlib#2018")??by("opened:pr:matheconlib/matheconlib#2018"),map).actor,"gh:98733450");
 });
-test("six exact invocation triples, separate adoption/review and open status",()=>{
+test("twelve exact invocation triples, separate adoption/review and open status",()=>{
  const uses=d.edges.filter(e=>e.kind==="native-use");
- assert.equal(uses.length,6);assert.equal(uses.filter(e=>e.status.includes("draft")).length,6);
+ assert.equal(uses.length,12);assert.equal(uses.filter(e=>e.status.includes("draft")).length,12);
  assert.equal(d.edges.filter(e=>e.kind==="review-adoption").length,1);
  assert.equal(d.edges.filter(e=>e.kind==="substantive-comment").length,1);
  let bad=clone();const e=bad.edges.find(x=>x.kind==="native-use");bad.edges.push({...e,id:"different-alias"});assert.throws(()=>validateGraph(bad),/Duplicate native-use triple/);

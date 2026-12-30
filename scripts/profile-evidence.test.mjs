@@ -41,7 +41,7 @@ test('reuse preserves direction and draft status, audits retain unknown theorem 
   reuse.groups.push(reuse.groups[0])
   const get=records({...sample,reuse}),a=get(sv)
   const [r]=a.reuse
-  assert.deepEqual([r.provider.id,r.consumer.id,r.distinctUses,r.draftClients,r.landedClients],[String(sv),String(bo),6,2,0])
+  assert.deepEqual([r.provider.id,r.consumer.id,r.distinctUses,r.draftClients,r.landedClients],[String(sv),String(bo),12,5,0])
   assert.deepEqual(a.reuse,get(bo).reuse)
   assert.equal(get(tetsuya).reuse.length,0)
   assert.equal(a.audits.length,3)

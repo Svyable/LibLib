@@ -51,7 +51,7 @@ test("missing metrics and days remain unknown; duplicate or stale proof refuses"
  assert.equal(activityLane(activity,{library:true,key:"agri",repo:"Svyable/Other",role:"primary"}).totals,null);
 });
 test("reuse relationship attaches only to exact scoped provider/client identities, not generic builders",()=>{
- const r=reuseLane(reuse,sven);assert.equal(r.length,1);assert.equal(r[0].provider.id,"129682319");assert.equal(r[0].consumer.id,"1121490");assert.equal(r[0].draftClients,2);assert.equal(r[0].landedClients,0);assert.equal(r[0].invocations,6);assert.equal(r[0].distinctUses,6);
+ const r=reuseLane(reuse,sven);assert.equal(r.length,1);assert.equal(r[0].provider.id,"129682319");assert.equal(r[0].consumer.id,"1121490");assert.equal(r[0].draftClients,5);assert.equal(r[0].landedClients,0);assert.equal(r[0].invocations,12);assert.equal(r[0].distinctUses,12);
  assert.equal(reuseLane(reuse,{library:false,key:"id:1121490"}).length,1);
  assert.deepEqual(reuseLane(reuse,{library:false,key:"id:477956"}),[]);
  assert.deepEqual(reuseLane(reuse,mathlib),[]);

@@ -14,9 +14,9 @@
     "primaryAuthors": 2073
   },
   "reuseSnapshot": {
-    "url": "https://github.com/Svyable/LibLib/blob/fe2c0af516211072a0519cc346a5f4563fd20625/docs/reuse/pilot.json",
-    "observedAt": "2026-12-29T04:51:03.590Z",
-    "blob": "5b03236063dfa493e48cedd9b7f6dbda3ec7da33"
+    "url": "https://github.com/Svyable/LibLib/blob/e5d74b421526d68022611911de587551db20c3cf/docs/reuse/pilot.json",
+    "observedAt": "2026-12-30T18:33:00Z",
+    "blob": "cc0120b8b720b3fe44cceb1139f524b44333526b"
   },
   "subjects": [
     "gh:129682319",
@@ -160,6 +160,96 @@
         "blob": "3f4330174ddab13933ea5aea69097cae7b4230c1",
         "line": 245,
         "url": "https://github.com/matheconlib/matheconlib/blob/86c96a60e5a8f285c3ae5c88df07da25f1a35e67/MathEconLib/ComparativeStatics/MilgromShannon.lean#L245"
+      }
+    },
+    {
+      "id": "decl:1439:MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+      "type": "decl",
+      "label": "MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+      "provider": "pr:matheconlib/matheconlib#1439",
+      "repo": "repo:matheconlib/matheconlib",
+      "source": {
+        "repository": "matheconlib/matheconlib",
+        "revision": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+        "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+        "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+        "line": 44,
+        "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L44"
+      }
+    },
+    {
+      "id": "decl:1439:MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+      "type": "decl",
+      "label": "MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+      "provider": "pr:matheconlib/matheconlib#1439",
+      "repo": "repo:matheconlib/matheconlib",
+      "source": {
+        "repository": "matheconlib/matheconlib",
+        "revision": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+        "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+        "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+        "line": 65,
+        "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L65"
+      }
+    },
+    {
+      "id": "decl:1487:MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+      "type": "decl",
+      "label": "MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+      "provider": "pr:matheconlib/matheconlib#1487",
+      "repo": "repo:matheconlib/matheconlib",
+      "source": {
+        "repository": "matheconlib/matheconlib",
+        "revision": "3501c71786d686dc28538a5cde6a891188fec414",
+        "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+        "blob": "fddb8d17802edf01deef34d17571892ac5483453",
+        "line": 51,
+        "url": "https://github.com/matheconlib/matheconlib/blob/3501c71786d686dc28538a5cde6a891188fec414/MathEconLibExamples/Choice/Debottleneck.lean#L51"
+      }
+    },
+    {
+      "id": "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+      "type": "decl",
+      "label": "MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+      "provider": "pr:matheconlib/matheconlib#1704",
+      "repo": "repo:matheconlib/matheconlib",
+      "source": {
+        "repository": "matheconlib/matheconlib",
+        "revision": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+        "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+        "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+        "line": 176,
+        "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L176"
+      }
+    },
+    {
+      "id": "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+      "type": "decl",
+      "label": "MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+      "provider": "pr:matheconlib/matheconlib#1704",
+      "repo": "repo:matheconlib/matheconlib",
+      "source": {
+        "repository": "matheconlib/matheconlib",
+        "revision": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+        "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+        "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+        "line": 148,
+        "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L148"
+      }
+    },
+    {
+      "id": "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+      "type": "decl",
+      "label": "MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+      "provider": "pr:matheconlib/matheconlib#1704",
+      "repo": "repo:matheconlib/matheconlib",
+      "source": {
+        "repository": "matheconlib/matheconlib",
+        "revision": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+        "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+        "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+        "line": 166,
+        "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L166"
       }
     },
     {
@@ -393,6 +483,20 @@
       "objectKind": "pr"
     },
     {
+      "id": "pr:matheconlib/matheconlib#1439",
+      "type": "work",
+      "label": "MEL #1439 · Optimal integer production lots",
+      "number": 1439,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1439",
+      "head": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+      "status": "merged-at-observation",
+      "ci": null,
+      "mergeCommit": "c2af96a281c6a25c58bf29ff8fd49128088c50a0",
+      "objectKind": "pr"
+    },
+    {
       "id": "pr:matheconlib/matheconlib#1451",
       "type": "work",
       "label": "MEL #1451 · Stationary reward regression",
@@ -404,6 +508,34 @@
       "status": "draft-at-observation",
       "ci": null,
       "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#1487",
+      "type": "work",
+      "label": "MEL #1487 · Optimal serial thresholds",
+      "number": 1487,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1487",
+      "head": "3501c71786d686dc28538a5cde6a891188fec414",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#1704",
+      "type": "work",
+      "label": "MEL #1704 · Finite shortfall slack (Li and Benson)",
+      "number": 1704,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:129682319",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1704",
+      "head": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+      "status": "merged-at-observation",
+      "ci": null,
+      "mergeCommit": "8532720f9c94542cc0f921f96a712f0512816049",
       "objectKind": "pr"
     },
     {
@@ -435,6 +567,20 @@
       "objectKind": "pr"
     },
     {
+      "id": "pr:matheconlib/matheconlib#1929",
+      "type": "work",
+      "label": "MEL #1929 · Lorenz bottom-mass shortfall",
+      "number": 1929,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:1121490",
+      "url": "https://github.com/matheconlib/matheconlib/pull/1929",
+      "head": "3032f58657327ae05bbe119af24a29f5fc602f74",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
       "id": "pr:matheconlib/matheconlib#1958",
       "type": "work",
       "label": "MEL #1958 · feat(Statistics): add limits on confidence regions and estimators from indistinguishable laws",
@@ -459,6 +605,20 @@
       "head": "558dfe5a34d0e6bfef5349865b7956c5a223279b",
       "status": "draft-at-observation",
       "ci": "https://github.com/matheconlib/matheconlib/actions/runs/52630833680",
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#2003",
+      "type": "work",
+      "label": "MEL #2003 · Tight expansion-group certificate",
+      "number": 2003,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:1121490",
+      "url": "https://github.com/matheconlib/matheconlib/pull/2003",
+      "head": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+      "status": "draft-at-observation",
+      "ci": null,
       "mergeCommit": null,
       "objectKind": "pr"
     },
@@ -501,6 +661,20 @@
       "head": "7a1121261356289147c6de277d27bd99457669b0",
       "status": "draft-at-observation",
       "ci": "https://github.com/matheconlib/matheconlib/actions/runs/52761419478",
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:matheconlib/matheconlib#2025",
+      "type": "work",
+      "label": "MEL #2025 · Optimal fixed-size production packs",
+      "number": 2025,
+      "repo": "repo:matheconlib/matheconlib",
+      "author": "gh:1121490",
+      "url": "https://github.com/matheconlib/matheconlib/pull/2025",
+      "head": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+      "status": "draft-at-observation",
+      "ci": null,
       "mergeCommit": null,
       "objectKind": "pr"
     },
@@ -707,6 +881,24 @@
       "status": "open-at-observation"
     },
     {
+      "id": "authored:pr:matheconlib/matheconlib#1439",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1439",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1439"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
       "id": "authored:pr:matheconlib/matheconlib#1451",
       "kind": "authored-pr",
       "nodes": [
@@ -723,6 +915,42 @@
         }
       ],
       "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#1487",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1487",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1487"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#1704",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:matheconlib/matheconlib#1704",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1704"
+        }
+      ],
+      "status": "merged-at-observation"
     },
     {
       "id": "authored:pr:matheconlib/matheconlib#1747",
@@ -761,6 +989,24 @@
       "status": "draft-at-observation"
     },
     {
+      "id": "authored:pr:matheconlib/matheconlib#1929",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:1121490",
+        "pr:matheconlib/matheconlib#1929",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/1929"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
       "id": "authored:pr:matheconlib/matheconlib#1958",
       "kind": "authored-pr",
       "nodes": [
@@ -792,6 +1038,24 @@
         {
           "label": "Pull request",
           "url": "https://github.com/matheconlib/matheconlib/pull/1993"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#2003",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:1121490",
+        "pr:matheconlib/matheconlib#2003",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2003"
         }
       ],
       "status": "draft-at-observation"
@@ -846,6 +1110,24 @@
         {
           "label": "Pull request",
           "url": "https://github.com/matheconlib/matheconlib/pull/2019"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:matheconlib/matheconlib#2025",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:1121490",
+        "pr:matheconlib/matheconlib#2025",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/matheconlib/matheconlib/pull/2025"
         }
       ],
       "status": "draft-at-observation"
@@ -1133,6 +1415,114 @@
         }
       ],
       "status": "open-at-observation"
+    },
+    {
+      "id": "defines:decl:1439:MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+      "kind": "definition-source",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1439",
+        "decl:1439:MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Exact declaration in provider source",
+      "detail": "Pinned source attribution; does not assign sole authorship.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L44"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "defines:decl:1439:MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+      "kind": "definition-source",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1439",
+        "decl:1439:MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Exact declaration in provider source",
+      "detail": "Pinned source attribution; does not assign sole authorship.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L65"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "defines:decl:1487:MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+      "kind": "definition-source",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1487",
+        "decl:1487:MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Exact declaration in provider source",
+      "detail": "Pinned source attribution; does not assign sole authorship.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3501c71786d686dc28538a5cde6a891188fec414/MathEconLibExamples/Choice/Debottleneck.lean#L51"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "defines:decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+      "kind": "definition-source",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Exact declaration in provider source",
+      "detail": "Pinned source attribution; does not assign sole authorship.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L176"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "defines:decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+      "kind": "definition-source",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Exact declaration in provider source",
+      "detail": "Pinned source attribution; does not assign sole authorship.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L148"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "defines:decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+      "kind": "definition-source",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Exact declaration in provider source",
+      "detail": "Pinned source attribution; does not assign sole authorship.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L166"
+        }
+      ],
+      "status": "merged-at-observation"
     },
     {
       "id": "defines:decl:1993:MathEconLib.Probability.FinDist.tv_map_le",
@@ -1490,6 +1880,40 @@
       "status": "merged-at-observation"
     },
     {
+      "id": "landed:pr:matheconlib/matheconlib#1439",
+      "kind": "upstream-merge",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1439",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Merged upstream at observation",
+      "detail": "Separate from authorship, proof validity and independent reuse.",
+      "sources": [
+        {
+          "label": "Merge commit",
+          "url": "https://github.com/matheconlib/matheconlib/commit/c2af96a281c6a25c58bf29ff8fd49128088c50a0"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
+      "id": "landed:pr:matheconlib/matheconlib#1704",
+      "kind": "upstream-merge",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "repo:matheconlib/matheconlib"
+      ],
+      "label": "Merged upstream at observation",
+      "detail": "Separate from authorship, proof validity and independent reuse.",
+      "sources": [
+        {
+          "label": "Merge commit",
+          "url": "https://github.com/matheconlib/matheconlib/commit/8532720f9c94542cc0f921f96a712f0512816049"
+        }
+      ],
+      "status": "merged-at-observation"
+    },
+    {
       "id": "native-use:pr:matheconlib/matheconlib#1130|decl:1130:MathEconLib.Probability.FinDist.poisson_variance_eq|pr:matheconlib/matheconlib#1451",
       "kind": "native-use",
       "nodes": [
@@ -1689,6 +2113,210 @@
         {
           "label": "Exact-head client CI",
           "url": "https://github.com/matheconlib/matheconlib/actions/runs/52448605699"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "native-use:pr:matheconlib/matheconlib#1439|decl:1439:MathEconLib.Examples.Choice.ProductionLot.cost_gap|pr:matheconlib/matheconlib#2025",
+      "kind": "native-use",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1439",
+        "decl:1439:MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+        "pr:matheconlib/matheconlib#2025",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1439",
+      "client": "pr:matheconlib/matheconlib#2025",
+      "declaration": "decl:1439:MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+      "label": "Observed native invocation",
+      "detail": "Bo Cowgill resizes the merged integer production-lot theory to fixed-size packs, using global optimality and the exact cost gap. Client and provider statuses reflect the pinned reuse pilot.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L44"
+        },
+        {
+          "label": "Resolved client definition",
+          "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLot.lean#L44"
+        },
+        {
+          "label": "Client invocation",
+          "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLotPacks.lean#L86"
+        },
+        {
+          "label": "Exact-head client CI",
+          "url": "https://github.com/matheconlib/matheconlib/actions/runs/52781789808"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "native-use:pr:matheconlib/matheconlib#1439|decl:1439:MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff|pr:matheconlib/matheconlib#2025",
+      "kind": "native-use",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1439",
+        "decl:1439:MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+        "pr:matheconlib/matheconlib#2025",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1439",
+      "client": "pr:matheconlib/matheconlib#2025",
+      "declaration": "decl:1439:MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+      "label": "Observed native invocation",
+      "detail": "Bo Cowgill resizes the merged integer production-lot theory to fixed-size packs, using global optimality and the exact cost gap. Client and provider statuses reflect the pinned reuse pilot.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L65"
+        },
+        {
+          "label": "Resolved client definition",
+          "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLot.lean#L65"
+        },
+        {
+          "label": "Client invocation",
+          "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLotPacks.lean#L71"
+        },
+        {
+          "label": "Exact-head client CI",
+          "url": "https://github.com/matheconlib/matheconlib/actions/runs/52781789808"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "native-use:pr:matheconlib/matheconlib#1487|decl:1487:MathEconLib.Examples.Choice.SerialExpansion.rate_spec|pr:matheconlib/matheconlib#2003",
+      "kind": "native-use",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1487",
+        "decl:1487:MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+        "pr:matheconlib/matheconlib#2003",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1487",
+      "client": "pr:matheconlib/matheconlib#2003",
+      "declaration": "decl:1487:MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+      "label": "Observed native invocation",
+      "detail": "Bo Cowgill extends the serial capacity application. The explicit budget equality invocation is from open provider #1487, built on the merged #1440 foundation, not a declaration from #1440 itself. Client and provider statuses reflect the pinned reuse pilot.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3501c71786d686dc28538a5cde6a891188fec414/MathEconLibExamples/Choice/Debottleneck.lean#L51"
+        },
+        {
+          "label": "Resolved client definition",
+          "url": "https://github.com/matheconlib/matheconlib/blob/fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3/MathEconLibExamples/Choice/Debottleneck.lean#L51"
+        },
+        {
+          "label": "Client invocation",
+          "url": "https://github.com/matheconlib/matheconlib/blob/fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3/MathEconLibExamples/Choice/Debottleneck.lean#L109"
+        },
+        {
+          "label": "Exact-head client CI",
+          "url": "https://github.com/matheconlib/matheconlib/actions/runs/52631875323"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "native-use:pr:matheconlib/matheconlib#1704|decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff|pr:matheconlib/matheconlib#1929",
+      "kind": "native-use",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+        "pr:matheconlib/matheconlib#1929",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1704",
+      "client": "pr:matheconlib/matheconlib#1929",
+      "declaration": "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+      "label": "Observed native invocation",
+      "detail": "Bo Cowgill reuses the jointly authored Jingyuan Li–Sven Hardy Benson shortfall-slack threshold, nonnegativity and zero-budget results to characterize Lorenz bottom masses. Client and provider statuses reflect the pinned reuse pilot.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L176"
+        },
+        {
+          "label": "Resolved client definition",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L176"
+        },
+        {
+          "label": "Client invocation",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/LorenzOrder.lean#L64"
+        },
+        {
+          "label": "Exact-head client CI",
+          "url": "https://github.com/matheconlib/matheconlib/actions/runs/52449252414"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "native-use:pr:matheconlib/matheconlib#1704|decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_le_iff|pr:matheconlib/matheconlib#1929",
+      "kind": "native-use",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+        "pr:matheconlib/matheconlib#1929",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1704",
+      "client": "pr:matheconlib/matheconlib#1929",
+      "declaration": "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+      "label": "Observed native invocation",
+      "detail": "Bo Cowgill reuses the jointly authored Jingyuan Li–Sven Hardy Benson shortfall-slack threshold, nonnegativity and zero-budget results to characterize Lorenz bottom masses. Client and provider statuses reflect the pinned reuse pilot.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L148"
+        },
+        {
+          "label": "Resolved client definition",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L148"
+        },
+        {
+          "label": "Client invocation",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/LorenzOrder.lean#L43"
+        },
+        {
+          "label": "Exact-head client CI",
+          "url": "https://github.com/matheconlib/matheconlib/actions/runs/52449252414"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "native-use:pr:matheconlib/matheconlib#1704|decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_nonneg|pr:matheconlib/matheconlib#1929",
+      "kind": "native-use",
+      "nodes": [
+        "pr:matheconlib/matheconlib#1704",
+        "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+        "pr:matheconlib/matheconlib#1929",
+        "repo:matheconlib/matheconlib"
+      ],
+      "provider": "pr:matheconlib/matheconlib#1704",
+      "client": "pr:matheconlib/matheconlib#1929",
+      "declaration": "decl:1704:MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+      "label": "Observed native invocation",
+      "detail": "Bo Cowgill reuses the jointly authored Jingyuan Li–Sven Hardy Benson shortfall-slack threshold, nonnegativity and zero-budget results to characterize Lorenz bottom masses. Client and provider statuses reflect the pinned reuse pilot.",
+      "sources": [
+        {
+          "label": "Provider declaration",
+          "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L166"
+        },
+        {
+          "label": "Resolved client definition",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L166"
+        },
+        {
+          "label": "Client invocation",
+          "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/LorenzOrder.lean#L65"
+        },
+        {
+          "label": "Exact-head client CI",
+          "url": "https://github.com/matheconlib/matheconlib/actions/runs/52449252414"
         }
       ],
       "status": "draft-at-observation"
