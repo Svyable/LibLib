@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: 0BSD
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({headless:true})
-const base=process.env.BASE_URL||'http://127.0.0.1:4178'
+import {fileURLToPath} from 'node:url'
+import {resolve} from 'node:path'
+export async function runLookupTests(browser,base){
 for(const width of [320,390,1280]){
  const page=await browser.newPage({viewport:{width,height:900}})
  const errors=[];page.on('pageerror',error=>errors.push(error.message))
+ await page.goto(base+'/')
+ const entry=page.getByRole('link',{name:'Universal lookup',exact:true})
+ assert.equal(await entry.getAttribute('href'),'./lookup/')
+ await entry.click();await page.waitForURL(base+'/lookup/')
+ await page.locator('#status').filter({hasText:'14 selected headers'}).waitFor()
  await page.goto(base+'/lookup/?Svyable')
  await page.getByRole('link',{name:'Open contributor profile'}).waitFor()
  assert.ok((await page.getByRole('link',{name:'Open contributor profile'}).getAttribute('href')).includes('129682319'))
@@ -32,4 +38,17 @@ for(const width of [320,390,1280]){
  console.log(width+'px: bare URL, direct profile, exact collision/history/private replacement, detail expansion and bounded no-match pass')
  await page.close()
 }
-await browser.close()
+ const failed=await browser.newPage({viewport:{width:390,height:844}})
+ await failed.route('**/lookup/pending.json',r=>r.fulfill({status:503,body:'unavailable'}))
+ await failed.goto(base+'/lookup/?q=exists_bottomMass_cutoff')
+ await failed.locator('#status').filter({hasText:'Pending snapshot unavailable'}).waitFor()
+ assert.equal(await failed.locator('.receipt').count(),0)
+ assert.ok(await failed.getByRole('link',{name:'Search declarations'}).count())
+ await failed.close()
+ console.log('LIBLIB_LOOKUP_ENTRYPOINT_PASS home nav, 320/390/1280, historical/private source receipts and unavailable-snapshot refusal')
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const browser=await chromium.launch({headless:true})
+ try{await runLookupTests(browser,process.env.BASE_URL||'http://127.0.0.1:4178')}
+ finally{await browser.close()}
+}
