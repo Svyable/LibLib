@@ -49,6 +49,30 @@
     "x-adamtywoniak": [
       "X",
       "AdamTywoniak"
+    ],
+    "x-thequantummage": [
+      "X",
+      "TheQuantumMage"
+    ],
+    "gh-1300499": [
+      "GitHub",
+      "story645"
+    ],
+    "x-matplotlib": [
+      "X",
+      "matplotlib"
+    ],
+    "gh-3212351": [
+      "GitHub",
+      "hasanrashid"
+    ],
+    "x-jreback": [
+      "X",
+      "jreback"
+    ],
+    "gh-306380": [
+      "GitHub",
+      "mrocklin"
     ]
   },
   "events": [
@@ -233,6 +257,90 @@
         "x-adamtywoniak": 1000
       },
       "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "bins",
+      "field": "Visualization",
+      "role": "Observation",
+      "title": "Prompt a clarification about histogram binning",
+      "source": "https://x.com/TheQuantumMage/status/1568037678670659587",
+      "citation": "https://github.com/matplotlib/matplotlib/pull/23841",
+      "shares": {
+        "x-thequantummage": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "bins-pr",
+      "field": "Visualization",
+      "role": "Explanation",
+      "title": "Clarify how Matplotlib bins raw observations",
+      "source": "https://github.com/matplotlib/matplotlib/pull/23841",
+      "citation": "https://github.com/matplotlib/matplotlib/pull/23841",
+      "shares": {
+        "gh-1300499": 1000
+      },
+      "links": [
+        "bins"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "alt",
+      "field": "Visualization",
+      "role": "Explanation",
+      "title": "Publish plot descriptions later reused for accessibility",
+      "source": "https://x.com/matplotlib/status/1588567713034534913",
+      "citation": "https://github.com/matplotlib/matplotlib/pull/24878",
+      "shares": {
+        "x-matplotlib": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "alt-pr",
+      "field": "Visualization",
+      "role": "Reuse",
+      "title": "Adapt plot descriptions into alt text for the 3.6 release notes",
+      "source": "https://github.com/matplotlib/matplotlib/pull/24878",
+      "citation": "https://github.com/matplotlib/matplotlib/pull/24878",
+      "shares": {
+        "gh-3212351": 1000
+      },
+      "links": [
+        "alt"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "report",
+      "field": "Data science",
+      "role": "Question",
+      "title": "Request guidance on minimal bug reports",
+      "source": "https://x.com/jreback/status/976242019864588294",
+      "citation": "https://github.com/pandas-dev/pandas/pull/20431",
+      "shares": {
+        "x-jreback": 1000
+      },
+      "links": [],
+      "status": "documented"
+    },
+    {
+      "id": "report-pr",
+      "field": "Data science",
+      "role": "Explanation",
+      "title": "Link a practical bug reporting guide from pandas documentation",
+      "source": "https://github.com/pandas-dev/pandas/pull/20431",
+      "citation": "https://github.com/pandas-dev/pandas/pull/20431",
+      "shares": {
+        "gh-306380": 1000
+      },
+      "links": [
+        "report"
+      ],
       "status": "documented"
     }
   ]

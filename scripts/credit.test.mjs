@@ -11,7 +11,7 @@ test('reproduce release and conserve every share',()=>{
   assert.equal(rows.reduce((n,r)=>n+r.total,0),1000*data.events.length)
   assert.equal(rank(data,{field:'Geometry',platform:'Paper'})[0].total,250)
   assert.equal(rank(data,{reviewed:true}).length,0)
-  assert.equal(rank(data,{platform:'X'}).length,4)
+  assert.equal(rank(data,{platform:'X'}).length,7)
 })
 test('reject double counts, cycles, self-review and invalid allocations',()=>{
   for(const change of [e=>e.links.push(e.id),e=>e.shares.a=1,e=>e.shares['gh-129682319']=999,
@@ -34,4 +34,17 @@ test('quarantine contested work and filter independent receipts',()=>{
 test('handle renames, query strings and hostile URLs',()=>{
   assert.equal(key('https://twitter.com/old/status/123?s=20'),key('https://x.com/new/status/123'))
   for(const s of ['javascript:alert(0)','https://x.com.evil.com/a/status/1','https://x.com@evil.co/a/status/1'])assert.throws(()=>canonical(s))
+})
+
+import {candidates} from './credit-candidates.mjs'
+test('cross-platform leads stay pending and collapse repeated status IDs',()=>{
+  const pr={merged_at:'2024-01-01',html_url:'https://github.com/team/demo/pull/1',user:{id:25,login:'example'},body:'https://twitter.com/old/status/123 https://x.com/name/status/123'}
+  assert.equal(candidates([pr,pr]).length,1)
+  assert.equal(candidates([pr])[0].status,'pending')
+  assert.deepEqual(candidates([{...pr,merged_at:null}]),[])
+})
+test('CSV matches every allocation and source',()=>{
+  const csv=readFileSync('docs/credit/'+data.release+'.csv','utf8').trim().split('\n').slice(1)
+  assert.deepEqual(csv,data.events.flatMap(e=>Object.entries(e.shares).map(([id,n])=>
+    [e.id,e.field,e.role,id,n,e.source].join(','))))
 })
