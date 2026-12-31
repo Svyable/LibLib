@@ -343,5 +343,5 @@ try{
 }finally{await browser.close()}
 
 // The ordinary Pages browser gate also verifies the provider adapters and gateway.
-execFileSync(process.execPath,['--test','scripts/recon/provider-lineage.test.mjs','scripts/recon/scholarly-pilot.test.mjs','docs/declarations/semantic-model.test.mjs','docs/declarations/software-heritage.test.mjs','docs/declarations/providers.test.mjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['--test','scripts/recon/provider-lineage.test.mjs','scripts/recon/historical-dojo.test.mjs','scripts/recon/scholarly-pilot.test.mjs','docs/declarations/semantic-model.test.mjs','docs/declarations/software-heritage.test.mjs','docs/declarations/providers.test.mjs'],{stdio:'inherit'});
 await import('./providers-browser.mjs');
