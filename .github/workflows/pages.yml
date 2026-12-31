@@ -55,6 +55,7 @@ jobs:
           node --check docs/credit/app.mjs
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
+          node --test scripts/palomar-catalog.test.mjs
           python3 scripts/validate-lean-cohort.py
           python3 scripts/validate-lean-source-batch2.py
           node --input-type=module -e 'import fs from "node:fs"; import {validateRegistry} from "./scripts/ingest.mjs"; validateRegistry(JSON.parse(fs.readFileSync("docs/registry.json","utf8")));'
@@ -66,6 +67,7 @@ jobs:
           PR: ${{ github.event.number }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/names"
+          if grep -Eq '^(docs/(registrations/catalog|search/|tests/palomar-catalog)|scripts/palomar-catalog)' "$RUNNER_TEMP/names"; then echo 'palomar=yes' >> "$GITHUB_OUTPUT"; fi
           if grep -Eq '^(docs/(credit|profiles|finder|frontier|contribution-graph)/|LibLib/Frontier.lean|scripts/(test_frontier|frontier|llchem|llgiga|finder|world|independent-replay|profile|refresh-profiles|contribution-graph)|docs/tests/(frontier|finder|world|profiles|contribution-graph)|.github/workflows/pages)' "$RUNNER_TEMP/names"; then echo 'live=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Check multidisciplinary intake on exact PR head
         if: steps.scope.outputs.live == 'yes'
@@ -96,6 +98,10 @@ jobs:
             sudo apt-get install -y poppler-utils
           fi
           python3 scripts/independent-replay.py
+      - name: Traverse public Palomar catalog at one exact release
+        if: steps.scope.outputs.palomar == 'yes'
+        timeout-minutes: 8
+        run: node scripts/palomar-catalog.mjs "$RUNNER_TEMP/palomar-catalog.json" --require
       - name: Verify directory coverage in desktop and mobile browser
         if: github.event_name == 'pull_request'
         run: |
@@ -108,6 +114,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
+          if [ -f "$RUNNER_TEMP/palomar-catalog.json" ]; then PALOMAR_TEST_CATALOG="$RUNNER_TEMP/palomar-catalog.json" node docs/tests/palomar-catalog.mjs; fi
           node docs/tests/credit.mjs
           if [ -f docs/frontier/index.json ]; then node docs/tests/frontier.mjs; fi
           if [ -f docs/finder/index.json ]; then node docs/tests/finder.mjs; fi
@@ -147,6 +154,10 @@ jobs:
           mkdir -p _site
           cp -R docs/. _site/
           rm -rf _site/tests
+      - name: Refresh complete public Palomar catalog
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        timeout-minutes: 8
+        run: node scripts/palomar-catalog.mjs _site/registrations/catalog.json
       - name: Refresh multidisciplinary index once per UTC date
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
