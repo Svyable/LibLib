@@ -5,7 +5,7 @@ import {fold, words} from '../search/order.mjs'
 export const systems = ['Lean','Isabelle','Rocq','Agda','Mizar','HOL Light','HOL4','Metamath','ACL2']
 export const sources = {
   projects:'../search/projects.json', registry:'../registry.json', census:'../census/index.json',
-  gigaCoverage:'gigalean-coverage.json', declarationBundle:'../search/declarations.json',
+  gigaCoverage:'gigalean-coverage.json', declarationBundle:'../search/declarations.json', legacy:'../census/legacy.json',
   agda:'../recon/agda-cohort.json', rocq:'rocq.json', afp:'afp.json', theories:'afp-files.json',
   mizar:'mizar.json', agdaPaths:'paths-agda.json', rocqPaths:'paths-rocq.json',
   acl2Paths:'paths-acl2.json', otherPaths:'paths-other.json'
@@ -92,6 +92,35 @@ export function declarationCoverage(giga,bundle) {
     localRows:localKnown?[...map.values()].reduce((n,r)=>n+(r.local??0),0):null}
 }
 
+
+// A historical registry name is an evidence class of its own: neither a
+// current Git tree nor a Lean4/GigaLean observation.
+export function legacyCoverage(legacy) {
+  if (!legacy) return null
+  const s=legacy.source
+  if (legacy.schemaVersion!==1||s?.repo!=='leanprover-contrib/leanprover-contrib'||
+      s.path!=='projects/projects.yml'||!sha(s.revision)||!sha(s.blob)||!Array.isArray(legacy.entries))
+    throw Error('Invalid legacy registry receipt')
+  const entries=new Map(),ids=new Set()
+  const pathOK=p=>typeof p==='string'&&p.endsWith('.lean')&&!/(^|\/)lakefile\.lean$/i.test(p)&&p.split('/').every(x=>x&&x!=='.'&&x!=='..'&&!/[\\\u0000-\u001f]/.test(x))
+  for (const entry of legacy.entries) {
+    const repo=entry?.repo,i=entry?.identity
+    if (!githubSlug(repo)||entries.has(repo.toLowerCase())) throw Error('Invalid or duplicate legacy name')
+    if (i!==null) {
+      if (!i||!positive(i.githubId)||ids.has(i.githubId)||!githubSlug(i.canonicalRepo)||
+          i.canonicalRepo.toLowerCase()!==repo.toLowerCase()||i.public!==true||typeof i.archived!=='boolean'||
+          typeof i.defaultBranch!=='string'||!i.defaultBranch||!/^\d{4}-\d{2}-\d{2}$/.test(i.observedDate)||
+          !sha(i.head)||!sha(i.tree)||!sha(i.packageBlob)||i.packagePath!=='leanpkg.toml'||
+          !/^leanprover-community\/lean:3\.\d+\.\d+$/.test(i.leanVersion)||i.license!==null||
+          !Array.isArray(i.files)||!i.files.length||!i.files.every(x=>Array.isArray(x)&&x.length===2&&pathOK(x[0])&&sha(x[1]))||
+          new Set(i.files.map(x=>x[0])).size!==i.files.length) throw Error('Invalid legacy identity')
+      ids.add(i.githubId)
+    }
+    entries.set(repo.toLowerCase(),{repo,identity:i})
+  }
+  return {source:s,entries}
+}
+
 export function coverageSummary(rows,census) {
   const lean=rows.filter(r=>r.system==='Lean')
   const count=state=>lean.filter(r=>r.historyStatus===state).length
@@ -102,7 +131,8 @@ export function coverageSummary(rows,census) {
     dependencyLeads:lean.filter(r=>!r.tracked&&r.dependency).length,
     surveyOnly:lean.filter(r=>r.discoveryOnlySource==='survey').length,
     dependencyOnly:lean.filter(r=>r.discoveryOnlySource==='dependency').length,
-    surveyAndDependency:lean.filter(r=>r.discoveryOnlySource==='survey+dependency').length}
+    surveyAndDependency:lean.filter(r=>r.discoveryOnlySource==='survey+dependency').length,
+    legacy:lean.filter(r=>r.legacy).length,legacyPinned:lean.filter(r=>r.legacy?.identity).length}
 }
 
 export function build(data) {
@@ -173,6 +203,33 @@ export function build(data) {
     r.links.push(['Coverage','../census/?q='+encode(repo)+'#results'])
   }
 
+
+  // Use the curated historical receipt separately, even before the generated
+  // census is refreshed. Join exact casefolded slugs only, never opaque IDs.
+  const legacy=legacyCoverage(data.legacy)
+  for (const {repo,identity} of legacy?.entries.values()||[]) {
+    const r=repository('Lean',repo)
+    if (identity&&((r.survey&&r.survey.repositoryId!==identity.githubId)||
+        [...repos.values()].some(x=>x!==r&&x.survey?.repositoryId===identity.githubId))) {
+      // Conflicting identity remains historical-name evidence only.
+      r.legacy={identity:null,identityConflict:true}
+    } else {
+      r.legacy={identity}
+      if (identity&&!r.files.length) {
+        r.fileHead=identity.head
+        r.head??=identity.head
+        r.files=identity.files.map(([path])=>path)
+        r.legacyFiles=true
+      }
+    }
+    const s=legacy.source
+    r.links.push(['Pinned Lean 3 registry','https://github.com/'+s.repo+'/blob/'+s.revision+'/'+s.path])
+    if (r.legacy.identity) {
+      const i=r.legacy.identity
+      r.links.push(['Pinned Lean 3 package',sourceUrl(r.repo,i.head,i.packagePath)])
+    }
+  }
+
   const declaration=declarationCoverage(data.gigaCoverage,data.declarationBundle)
   for (const row of declaration?.map.values()||[]) {
     const r=repository('Lean',row.repo)
@@ -234,7 +291,7 @@ export function build(data) {
     r.topics=[...new Set(r.topics.filter(Boolean))]
     r.key=fold([r.name,r.id,...(r.keywords?.slice(0,1)||[]),...r.packages.map(([id])=>id)].join(' '))
     r.text=fold([r.key,r.system,r.system==='Rocq'?'Coq':'',r.description,
-      ...r.topics,...(r.keywords||[])].join(' '))
+      ...r.topics,...(r.keywords||[]),r.legacy?'Lean 3 era community registry':'',r.legacy?.identity?.leanVersion].join(' '))
     r.paths=r.files.map(fold)
   }
   return rows.sort((a,b)=>a.order-b.order||a.name.localeCompare(b.name,'en')||a.id.localeCompare(b.id,'en'))
@@ -253,7 +310,9 @@ const filters={
   unavailable:r=>r.historyStatus==='unavailable', unrecorded:r=>r.historyStatus==='not-recorded',
   survey:r=>r.historyStatus==='discovery'&&r.survey,
   dependency:r=>r.historyStatus==='discovery'&&r.dependency,
-  declarations:r=>!!r.declaration
+  declarations:r=>!!r.declaration,
+  legacy:r=>!!r.legacy,
+  'legacy-pinned':r=>!!r.legacy?.identity
 }
 export function search(rows,{q='',system='',view='all'}={}) {
   const query=fold(q), terms=query?query.split(' '):[]

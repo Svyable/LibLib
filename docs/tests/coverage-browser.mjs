@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import {runLookupTests} from './lookup.mjs';
 import {runImpactTests} from './impact.mjs';
@@ -340,3 +341,7 @@ try{
  else console.log('LIBLIB_LOOKUP_DEFERRED profiles/index.json not generated for this change scope; lookup identity assertions run in the live scope');
  await runImpactTests(browser,base);
 }finally{await browser.close()}
+
+// The ordinary Pages browser gate also verifies the provider adapters and gateway.
+execFileSync(process.execPath,['--test','scripts/recon/provider-lineage.test.mjs','scripts/recon/scholarly-pilot.test.mjs','docs/declarations/semantic-model.test.mjs','docs/declarations/software-heritage.test.mjs','docs/declarations/providers.test.mjs'],{stdio:'inherit'});
+await import('./providers-browser.mjs');

@@ -6,7 +6,7 @@ This directory groups public metadata and points to source files. The December 3
 
 | System | Coverage | File links |
 | --- | --- | ---: |
-| Lean | 10,139 repository-name listings (dated expanded census observation; live counts refresh) | source links only where observed |
+| Lean | 10,140 repository-name listings (dated expanded census + legacy registry observation; live counts refresh) | source links only where observed |
 | Isabelle | [1,080 AFP entries](afp.md) and the Isabelle distribution | 10,866 + 1,958 |
 | Rocq / Coq | [616 package IDs](rocq.md), 37 selected Git trees | 8,530 |
 | Agda | [24 package records](../recon/agda-cohort.json), 25 selected Git trees | 9,217 |
@@ -25,19 +25,24 @@ showed only 7,502 Lean names. It omitted 2,637 already recorded discovery
 leads: 2,414 GitHub survey-only entries, 194 historical Reservoir dependency-only
 entries, and 29 with both. The expanded directory joins these names without
 creating PRs or source-file observations. Alongside the census, Lean Search has
-19 GitLab-hosted Lean project names, yielding 10,139 Lean listings at that
-observation. Actual source overlaps and listing totals can change.
+19 GitLab-hosted Lean project names, yielding 10,139 Lean listings before the historical Lean 3 addition described below. Actual source overlaps and listing totals can change.
 
 The same snapshot has 265 tracked PR histories: 262 complete, two partial,
 one unavailable, and no unrecorded tracked history. Complete refers to the
 collector's history scope, not an independent verification of mathematical
-content. The remaining 9,874 Lean listings are discovery-only. A missing census
+content. The historical Lean 3 join adds one distinct name; the corresponding 10,140 listing snapshot has 9,875 discovery-only names. A missing census
 does not mean zero complete histories. The cards distinguish a GitHub survey
 metadata observation (with its numeric repository ID and date) from a historical
 package dependency. Neither establishes present source availability, authorship,
 proof quality, or an accepted contribution. All ranking formulas and tracked
 registry rows remain unchanged. Search, filters and counts use the same joined
 listing model. No additional GitHub crawl is performed.
+
+## Historical Lean 3 registry and benchmark
+
+The independent [historical registry receipt](../census/legacy.json) contributes 20 listed names, one verified public repository identity and pinned native Lean 3.34.0 package (`gebner/super2`), and 27 exact source-path/blob metadata records. Nineteen other registry names already overlap other directory evidence; no current identity or version is inferred from a historical listing. The single additional name is not counted as GigaLean, Git tree ingestion, or tracked PR history. Source licence is unknown and no current build is claimed. The directory exposes a dedicated historical registry filter, distinct badges and links to its exact source. Current GitHub source paths are shown only if actually pinned. A missing registry input yields an unavailable note, never implicit complete coverage.
+
+See the [dated benchmark](../recon/coverage-benchmark.md) for historical independent denominators, not an assertion that all mathematics is indexed. Its earlier Palomar deployment observation predates the successful 31 December production release; at 17:36 UTC the generated public Palomar catalog independently passed validation for 4,677 unique current result IDs, 3,496 provider-reported projects, no omitted source pins, and the recorded dataset digest. Its benchmark snapshot is preserved as historical evidence, not silently rewritten.
 
 ## Declaration coverage
 

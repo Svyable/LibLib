@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: 0BSD
-import {build, coverageSummary, declarationCoverage, fileUrl, search, sources, systems} from './model.mjs?v=coverage-20261231'
+import {build, coverageSummary, declarationCoverage, legacyCoverage, fileUrl, search, sources, systems} from './model.mjs?v=coverage-legacy-20261231'
 import {fold} from '../search/order.mjs'
 const $=id=>document.getElementById(id)
 const fmt=n=>n.toLocaleString('en-US')
@@ -64,6 +64,7 @@ function card({row:r,found}) {
   else if (r.system==='Lean') notes.push('No tracked PR history')
   if (r.survey) notes.push('GitHub survey '+r.survey.at.slice(0,10)+' · repository ID '+r.survey.repositoryId)
   if (r.dependency) notes.push('Historic Reservoir dependency of '+r.dependency.consumer+' · '+r.dependency.head.slice(0,8))
+  if (r.legacy) notes.push(r.legacy.identity?'Historical Lean 3 registry · pinned '+r.legacy.identity.leanVersion+' · repository ID '+r.legacy.identity.githubId+' · licence unknown · no current build claim':r.legacy.identityConflict?'Historical Lean 3 registry · identity conflict unresolved':'Historical Lean 3 registry · current version and identity not independently verified')
   if (r.declaration) notes.push(fmt(r.declaration.rows)+' reported declaration rows · pinned '+r.declaration.head.slice(0,8)+
     (r.declaration.local===null?' · manifest metadata only':' · '+fmt(r.declaration.local)+' rows in local projection'))
   if (r.at) notes.push('Tree dated '+r.at)
@@ -78,7 +79,7 @@ function card({row:r,found}) {
     const box=el('div',null,'source')
     const first=link(found[0],fileUrl(r,found[0]),'filename')
     const caption=found.length<r.files.length?plural(found.length,'match','matches'):
-      r.system==='Lean'?plural(found.length,'sample'):plural(found.length,'file')
+      r.system==='Lean'&&!r.legacyFiles?plural(found.length,'sample'):plural(found.length,'file')
     const button=el('button','View '+caption)
     button.onclick=()=>showFiles(r,found)
     box.append(first,button)
@@ -100,6 +101,7 @@ function coveragePanel(data,rows,manifest) {
     ['Partial histories',c.partial,'partial'],['Unavailable histories',c.unavailable,'unavailable'],
     ['Not recorded',c.notRecorded,'unrecorded']
   ]
+  if (data.legacy) stats.push(['Historical Lean 3 names',c.legacy,'legacy'],['Pinned Lean 3 identities',c.legacyPinned,'legacy-pinned'])
   for (const [label,n,view] of stats) {
     const tile=el(view?'a':'div',null,'coverage-stat')
     if (view) tile.href='?system=Lean&view='+view
@@ -114,6 +116,7 @@ function coveragePanel(data,rows,manifest) {
     fmt(c.dependencyOnly)+' historical Reservoir dependency only, '+fmt(c.surveyAndDependency)+
     ' both. '+(data.census?'These were already present in the census; source files and PR history are not implied.':'Census missing, so these counts cannot describe the full discovery cohort.')
   if (!data.census) $('discoverySources').textContent='GitHub survey and historical dependency supplement unavailable.'
+  $('legacyScope').textContent=data.legacy?'Historical Lean 3 registry: '+fmt(c.legacy)+' listed names, '+fmt(c.legacyPinned)+' independently pinned repository/package identities. Legacy listing does not imply current Lean4, source availability, or a verified build.':'Historical Lean 3 registry unavailable; no coverage inferred.'
   if (!manifest) {
     $('manifestScope').textContent='Pinned GigaLean declaration manifest unavailable.'
     return
@@ -144,6 +147,7 @@ function start(data) {
   let manifest=null
   const warnings=[]
   if (!data.census) warnings.push('Lean census supplement unavailable')
+  try {if (!legacyCoverage(data.legacy)) warnings.push('Historical Lean 3 registry unavailable')} catch {data.legacy=null;warnings.push('Invalid historical Lean 3 registry receipt')}
   try {
     manifest=declarationCoverage(data.gigaCoverage,data.declarationBundle)
     if (!manifest) warnings.push('GigaLean declaration manifest unavailable')
@@ -222,7 +226,7 @@ Promise.all(Object.entries(sources).map(async ([key,url])=>{
     if (!res.ok) throw Error(url)
     return [key,await res.json()]
   } catch (err) {
-    if (['census','gigaCoverage','declarationBundle'].includes(key)) return [key,null]
+    if (['census','gigaCoverage','declarationBundle','legacy'].includes(key)) return [key,null]
     throw err
   }
 })).then(entries=>start(Object.fromEntries(entries))).catch(err=>{

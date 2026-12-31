@@ -5,7 +5,7 @@ import './libraries-mizar.test.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {test} from 'node:test'
-import {build,coverageSummary,declarationCoverage,fileUrl,search,sources,systems} from '../docs/libraries/model.mjs'
+import {build,coverageSummary,declarationCoverage,legacyCoverage,fileUrl,search,sources,systems} from '../docs/libraries/model.mjs'
 
 const read=path=>JSON.parse(readFileSync(new URL('../docs/libraries/'+path,import.meta.url)))
 const data=Object.fromEntries(Object.entries(sources).map(([key,path])=>[key,key==='census'?null:read(path)]))
@@ -143,4 +143,37 @@ test('survey and historic dependency additions stay discovery-only, missing hist
   assert.equal(search(expanded,{q:'Fixture/New',view:'dependency'}).results.length,2)
   assert.equal(coverageSummary(rows,null).complete,null)
   assert.equal(search(expanded,{q:'Fixture/BadPage'}).results.length,0)
+})
+
+test('historical Lean 3 registry has distinct evidence, no invented GigaLean or Git tree status',()=>{
+  const cert=legacyCoverage(data.legacy)
+  assert.equal(cert.entries.size,20)
+  assert.equal(query('', 'Lean','legacy').length,20)
+  assert.deepEqual(query('', 'Lean','legacy-pinned').map(x=>x.row.repo),['gebner/super2'])
+  const [result]=query('gebner/super2','Lean','legacy')
+  const r=result.row
+  assert.equal(r.legacy.identity.githubId,225600688)
+  assert.equal(r.legacy.identity.leanVersion,'leanprover-community/lean:3.34.0')
+  assert.equal(r.files.length,27)
+  assert.equal(r.fileHead,'9bc5256c31750021ab97d6b59b7387773e54b384')
+  assert.equal(r.gigaSource,undefined)
+  assert.equal(r.at,undefined)
+  assert.equal(r.tracked,undefined)
+  assert.equal(r.historyStatus,'discovery')
+  assert.equal(r.inSearch,undefined)
+  assert.ok(fileUrl(r,r.files[0]).includes('/blob/'+r.fileHead+'/'))
+  assert.equal(coverageSummary(rows,null).legacy,20)
+  assert.equal(coverageSummary(rows,null).legacyPinned,1)
+  assert.equal(query('asouther4/lean-social-choice','Lean','legacy')[0].row.legacy.identity,null)
+  assert.equal(search(build({...data,legacy:null}),{view:'legacy'}).results.length,0)
+  const duplicate=structuredClone(data.legacy)
+  duplicate.entries.push(duplicate.entries[0])
+  assert.throws(()=>legacyCoverage(duplicate))
+  const unsafe=structuredClone(data.legacy);unsafe.entries.find(x=>x.identity).identity.files[0][0]='../escape.lean'
+  assert.throws(()=>legacyCoverage(unsafe))
+  const conflict=build({...data,census:{githubPages:[['2026',1,'2026-12-31T12:00:00Z',10,'a'.repeat(64)]],rows:[{repo:'gebner/super2',gh:[999,1,false,0]}]}})
+  const bad=conflict.find(r=>r.repo==='gebner/super2')
+  assert.equal(bad.legacy.identity,null)
+  assert.equal(bad.legacy.identityConflict,true)
+  assert.equal(bad.legacyFiles,undefined)
 })
