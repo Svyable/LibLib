@@ -32,7 +32,8 @@ async function json(path){
 const filters={
   all:()=>true,tracked:r=>r.track,gaps:r=>r.track&&r.track[1]!=='complete',direct:r=>r.tree,
   github:r=>r.gh,users:r=>r.gh&&!r.gh[2],untracked:r=>!r.track,other:r=>!r.giga,
-  reservoir:r=>r.pkg,hints:r=>r.dependency,giga:r=>r.giga,raw:r=>r.tree||r.giga?.[2]
+  reservoir:r=>r.pkg,hints:r=>r.dependency,giga:r=>r.giga,legacy:r=>r.legacy,
+  raw:r=>r.tree||r.giga?.[2]||r.legacy?.identity?.files.length
 }
 function show(data,profiles){
   if(profiles.version!==3||profiles.at!==data.at||profiles.revision!==data.revision)throw Error('Snapshot mismatch')
@@ -66,7 +67,7 @@ function show(data,profiles){
     const details=el('details'),head=el('summary')
     const state=r.track?.[1],count=r.track?.[2],problem=state&&state!=='complete'
     const scope=r.track?r.track[0]+' · '+state+(r.track[4]?' · '+fmt(r.track[4])+' unresolved':''):'Outside merge tracking'
-    const sources=[r.tree?'Git tree':null,r.giga?'GigaLean':null,r.pkg?'Reservoir':null,r.dependency?'Dependency':null,r.gh?'GitHub':null].filter(Boolean)
+    const sources=[r.tree?'Git tree':null,r.giga?'GigaLean':null,r.pkg?'Reservoir':null,r.dependency?'Dependency':null,r.gh?'GitHub':null,r.legacy?'Lean 3 registry':null].filter(Boolean)
     head.append(el('b',r.repo),el('small',sources.join(' · ')||'Registry'),el('small',scope,problem?'status':''))
     details.append(head)
     const repo=gh+r.repo
@@ -96,6 +97,17 @@ function show(data,profiles){
       details.append(box('line',link(path,repo+'/blob/'+sha+'/'+encode(path),'path'),
         link('Raw Lean ↗','https://raw.githubusercontent.com/'+r.repo+'/'+sha+'/'+encode(path))))
     }
+    if(r.legacy){
+      const s=data.legacySource,i=r.legacy.identity
+      note('Listed in the historical Lean 3 community registry; current version, build and authorship are not inferred.')
+      if(s)links.append(link('Pinned legacy registry ↗',gh+s.repo+'/blob/'+s.revision+'/'+s.path))
+      if(i){
+        note('Observed GitHub repository '+i.githubId+' · '+i.observedDate+' · '+i.leanVersion+
+          ' · '+fmt(i.files.length)+' Lean source paths at a fixed revision · license unknown.')
+        links.append(link('Lean 3 package ↗',repo+'/blob/'+i.head+'/'+i.packagePath))
+        for(const [path] of i.files.slice(0,4))example(i.head,path)
+      }
+    }
     if(r.giga){
       const [n,sha,path,partial,cached]=r.giga
       note('GigaLean · '+fmt(n)+' files'+(partial?' · truncated':'')+(cached?' · cached':'')+(sha?' · '+sha.slice(0,12):' · no standard commit pin'))
@@ -118,7 +130,7 @@ function show(data,profiles){
   function update(){
     const term=q.value.trim().toLowerCase()
     const rows=sorted.filter(r=>filters[filter.value](r)&&(!term||
-      [r.repo,r.pkg?.[0],r.dependency?.[0],r.gh?.[1],r.giga?.[2],...(r.tree?.[2]||[]).map(x=>x[0])]
+      [r.repo,r.pkg?.[0],r.dependency?.[0],r.gh?.[1],r.giga?.[2],...(r.tree?.[2]||[]).map(x=>x[0]),r.legacy?.identity?.leanVersion,...(r.legacy?.identity?.files||[]).map(x=>x[0])]
         .some(s=>s&&String(s).toLowerCase().includes(term))))
     const start=page*size
     $('count').textContent=rows.length?fmt(start+1)+'–'+fmt(Math.min(start+size,rows.length))+' of '+fmt(rows.length):'No matching projects'

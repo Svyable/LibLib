@@ -9,7 +9,47 @@ export function pathOK(p){
   return typeof p==='string'&&p.endsWith('.lean')&&!/[\x00-\x1f\\]/.test(p)&&
     p.split('/').every(s=>s&&s!=='.'&&s!=='..')&&!/(^|\/)lakefile\.lean$/i.test(p)
 }
-export function combine({registry,github,reservoir,trees,profile,world,inventory}){
+function joinLegacy(projects,ensure,legacy){
+  if(!legacy)return
+  const s=legacy.source
+  if(legacy.schemaVersion!==1||s?.repo!=='leanprover-contrib/leanprover-contrib'||
+      s.path!=='projects/projects.yml'||!sha(s.revision)||!sha(s.blob)||!Array.isArray(legacy.entries))
+    throw Error('Invalid legacy registry receipt')
+  const seen=new Set()
+  const ids=new Map()
+  // Never decode opaque provider IDs or merge uncertain name aliases.
+  for(const [key,r] of projects){
+    const id=r.id??r.gh?.[0]
+    if(id!==undefined&&id!==null){
+      if(!ids.has(id))ids.set(id,new Set())
+      ids.get(id).add(key)
+    }
+  }
+  for(const {repo,identity} of legacy.entries){
+    if(!validName(repo)||seen.has(lower(repo)))throw Error('Invalid or duplicate legacy name '+repo)
+    const key=lower(repo)
+    seen.add(key)
+    const r=ensure(repo)
+    if(identity!==null){
+      const i=identity
+      if(!i||!natural(i.githubId)||!validName(i.canonicalRepo)||lower(i.canonicalRepo)!==key||
+          i.public!==true||typeof i.archived!=='boolean'||!i.defaultBranch||
+          !/^\d{4}-\d{2}-\d{2}$/.test(i.observedDate)||!sha(i.head)||!sha(i.tree)||!sha(i.packageBlob)||
+          i.packagePath!=='leanpkg.toml'||!/^leanprover-community\/lean:3\.\d+\.\d+$/.test(i.leanVersion)||
+          i.license!==null||!Array.isArray(i.files)||!i.files.length||
+          !i.files.every(([p,h])=>pathOK(p)&&sha(h))||
+          new Set(i.files.map(([p])=>p)).size!==i.files.length)
+        throw Error('Invalid legacy identity evidence '+repo)
+      const old=r.id??r.gh?.[0]
+      if((old!=null&&old!==i.githubId)||[...(ids.get(i.githubId)||[])].some(name=>name!==key))
+        throw Error('Conflicting legacy numeric repository ID '+repo)
+      ids.set(i.githubId,new Set([key]))
+      r.id=i.githubId
+    }
+    r.legacy={sourceName:repo,identity}
+  }
+}
+export function combine({registry,github,reservoir,trees,profile,world,inventory,legacy}){
   const projects=new Map(),ghIDs=new Set(),users=new Map(),orgs=new Set()
   function ensure(name){
     if(!validName(name))throw Error('Bad repository name '+name)
@@ -53,6 +93,7 @@ export function combine({registry,github,reservoir,trees,profile,world,inventory
         !paths.length||!paths.every(([p,h])=>pathOK(p)&&sha(h)))throw Error('Invalid tree '+repo)
     r.tree=[head,n,paths,distinct,exclusive]
   }
+  joinLegacy(projects,ensure,legacy)
   const primary=new Set(),sampled=new Set()
   for(const g of world.groups){
     const r=projects.get(lower(g.repo))
@@ -64,7 +105,8 @@ export function combine({registry,github,reservoir,trees,profile,world,inventory
   for(const row of profile.index)if(row[2])primary.add(row[0])
   const rows=[...projects.values()]
   const totals={names:rows.length,tracked:tracking.size,primary:primary.size,
-    raw:rows.filter(r=>r.giga?.[2]||r.tree).length,github:ghIDs.size,
+    raw:rows.filter(r=>r.giga?.[2]||r.tree||r.legacy?.identity?.files.length).length,github:ghIDs.size,
+    legacy:rows.filter(r=>r.legacy).length,legacyPinned:rows.filter(r=>r.legacy?.identity).length,
     packages:reservoir.rows.length,hints:reservoir.dependencies.length,
     contributorProjects:rows.filter(r=>r.contributors).length,
     sampled:sampled.size,sampleOnly:[...sampled].filter(id=>!primary.has(id)).length,
@@ -72,12 +114,12 @@ export function combine({registry,github,reservoir,trees,profile,world,inventory
     outsideGiga:rows.filter(r=>!r.giga).length,unresolved:rows.reduce((n,r)=>n+(r.track?.[4]||0),0),
     paths:trees.rows.reduce((n,r)=>n+r[2],0),distinct:trees.distinct,shared:trees.shared}
   return {at:profile.at,revision:profile.revision,gigaAt:inventory.checked_at_utc,
-    reservoir:reservoir.revision,githubPages:github.pages,totals,rows}
+    reservoir:reservoir.revision,githubPages:github.pages,legacySource:legacy?.source??null,totals,rows}
 }
 export async function buildCensus(root,inventory){
   const read=async f=>JSON.parse(await readFile(join(root,f+'.json'),'utf8'))
   const data=combine({registry:await read('registry'),profile:await read('profiles/index'),world:await read('credit/world'),
-    github:await read('census/github'),reservoir:await read('census/reservoir'),trees:await read('census/trees'),inventory})
+    github:await read('census/github'),reservoir:await read('census/reservoir'),trees:await read('census/trees'),legacy:await read('census/legacy'),inventory})
   console.log('Lean source coverage',JSON.stringify(data.totals))
   await writeFile(join(root,'census/index.json'),JSON.stringify(data)+'\n')
 }
