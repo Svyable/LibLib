@@ -4,6 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {runLookupTests} from './lookup.mjs';
+import {runImpactTests} from './impact.mjs';
 import {collectRepo,summarize,snapshotArtifacts} from '../../scripts/ingest.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../'+n,import.meta.url),'utf8'));
 const base='http://127.0.0.1:4173';
@@ -337,4 +338,5 @@ try{
  // its designed unavailable state and there is no identity data to test.
  if(existsSync(new URL('../profiles/index.json',import.meta.url))){await runLookupTests(browser,base)}
  else console.log('LIBLIB_LOOKUP_DEFERRED profiles/index.json not generated for this change scope; lookup identity assertions run in the live scope');
+ await runImpactTests(browser,base);
 }finally{await browser.close()}
