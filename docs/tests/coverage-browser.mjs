@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {runLookupTests} from './lookup.mjs';
+import {runImpactTests} from './impact.mjs';
 import {collectRepo,summarize,snapshotArtifacts} from '../../scripts/ingest.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../'+n,import.meta.url),'utf8'));
 const base='http://127.0.0.1:4173';
@@ -331,4 +332,5 @@ try{
  console.log('LIBLIB_REUSE_ENTRYPOINT_PASS actual Builders contributor anchor; separate reuse page, stable profile links, exact sampled drafts, mobile and missing evidence refusal');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
  await runLookupTests(browser,base);
+ await runImpactTests(browser,base);
 }finally{await browser.close()}
