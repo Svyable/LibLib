@@ -13,6 +13,11 @@ try{for(const width of [320,390,1280]){
  page.on("pageerror",e=>errors.push(e.message));
  assert.equal(new URL(page.url()).pathname,"/declarations/providers.html");
  for(const id of ["papers","traces","archive","discovery","works"])assert.equal(await page.locator("#"+id).count(),1);
+ for(const id of ["trace-archive","trace-viewer","trace-native"])assert.equal(await page.locator("#"+id).count(),1);
+ assert.match(await page.locator("#trace-archive").textContent(),/2,000 archived rows · 898 with nonempty premise annotations/);
+ assert.match(await page.locator("#trace-archive").textContent(),/Live LeanDojo-v2 unavailable/);
+ assert.equal(await page.locator("#trace-native li").count(),1);
+ assert.match(await page.locator("#trace-native li").textContent(),/Source lines 134, 136/);
  const query=page.locator("#provider-query"),consent=page.locator("#provider-consent"),links=page.locator("#provider-links"),go=page.getByRole("button",{name:"Prepare direct link"});
  await query.fill("Nat.add_comm");await go.click();assert.equal(await links.isHidden(),true);
  await consent.focus();await page.keyboard.press("Space");assert.equal(await consent.isChecked(),true);

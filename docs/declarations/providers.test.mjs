@@ -8,7 +8,14 @@ const search=readFileSync(new URL("../search/index.html",import.meta.url),"utf8"
 test("gateway preserves distinct provider evidence, explicit limitations and existing search entry",()=>{
  for(const id of ["papers","traces","archive","discovery","works","provider-form","provider-status","provider-consent"])assert.match(html,new RegExp('id="'+id+'"'));
  assert.match(search,/href="\.\.\/declarations\/providers\.html">Evidence sources/);
- assert.match(html,/0 actual dataset rows observed/);
+ assert.match(html,/2,000 archived rows · 898 with nonempty premise annotations/);
+ assert.match(html,/Live LeanDojo-v2 unavailable/);
+ assert.match(html,/1,102 rows without a nonempty premise annotation are not evidence of no dependencies/);
+ for(const id of ["trace-archive","trace-viewer","trace-native"])assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(html,/Raw trace · definition simplification/);
+ assert.match(html,/Viewer trace · definition unfold/);
+ assert.match(html,/one relationship, two occurrences/);
+ assert.match(html,/Source lines 134, 136/);
  assert.match(html,/Unproven/);assert.match(html,/Exact ref/);
  assert.match(html,/HTTP 530 probe/);assert.match(html,/no independent kernel replay/i);
  assert.match(html,/2 provider observations · 1 DOI/);
