@@ -45,3 +45,13 @@ test('partial, inconsistent, looped, duplicate and over-budget traversal fail cl
   await assert.rejects(collect(async()=>page([row(1)],'c',26),{now,maxPages:1}),/configured coverage/);
   assert.throws(()=>pageIdentity({...first,next:'x'.repeat(4097)}),/cursor/);
 });
+
+test('canonical ID search is exact even when folded tokens match other rows',()=>{
+  const fold=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s._/+:–—-]+/g,' ').trim();
+  const first=projectRow(row(1));
+  const other=projectRow(row(2,{title:'An analysis of result '+first.id}));
+  const rows=[other,first];
+  assert.deepEqual(searchCatalog(rows,'  '+first.id.toLowerCase()+'  ',fold),[first]);
+  assert.deepEqual(searchCatalog(rows,'PALOMAR-2026-12-25-999999',fold),[]);
+  assert.equal(searchCatalog(rows,'analysis of result',fold).length,1);
+});

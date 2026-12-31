@@ -74,6 +74,8 @@ export async function collect(fetchPage,{first,now=()=>new Date().toISOString(),
 export const sameRelease=(c,p)=>c?.revision===p.revision&&c.release===p.release&&
   c.reportedTotals?.results===p.totals.results&&c.reportedTotals?.projects===p.totals.projects;
 export function searchCatalog(rows,q,fold){
+  const exact=q.trim().toUpperCase();
+  if(idOK(exact))return rows.filter(r=>r.id===exact);
   const terms=fold(q).split(/\s+/).filter(Boolean);
   return rows.filter(r=>terms.every(t=>fold([r.title,...r.authors,r.id,r.source?.repository||'',...(r.theoremNames||[]),
     ...(r.arxiv||[]),...(r.msc||[])].join(' ')).includes(t)));
