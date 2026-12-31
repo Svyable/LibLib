@@ -5,7 +5,7 @@ import './libraries-mizar.test.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {test} from 'node:test'
-import {build,fileUrl,search,sources,systems} from '../docs/libraries/model.mjs'
+import {build,coverageSummary,declarationCoverage,fileUrl,search,sources,systems} from '../docs/libraries/model.mjs'
 
 const read=path=>JSON.parse(readFileSync(new URL('../docs/libraries/'+path,import.meta.url)))
 const data=Object.fromEntries(Object.entries(sources).map(([key,path])=>[key,key==='census'?null:read(path)]))
@@ -68,14 +68,79 @@ test('Lean case aliases merge, and different inventory pins cannot replace intak
   assert.equal(query('',null,'latest').length,data.registry.libraries.filter(x=>x.growthProbe).length)
   assert.ok(added.every(x=>x.row.tracked==='primary'&&x.row.files.length===1))
   const first=added[0].row
-  const census={rows:[{repo:first.repo.toUpperCase(),track:['primary','partial',5,1,2],
-    giga:[100,'a'.repeat(40),'Unrelated.lean'],pkg:['org/pkg',null]},
-    {repo:'Language/Only',gh:[1,2,3,4]}]}
+  const census={githubPages:[['2026',1,'2026-12-30T12:00:00Z',120,'b'.repeat(64)]],
+    rows:[{repo:first.repo.toUpperCase(),track:['primary','partial',5,1,2],
+      giga:[100,'a'.repeat(40),'Unrelated.lean'],pkg:['org/pkg',null]},
+      {repo:'Language/Only',gh:[1,2,false,0]},
+      {repo:'Dependency/Only',dependency:['consumer/pkg','a'.repeat(40),2]},
+      {repo:'Both/Lead',gh:[3,4,true,0],dependency:['consumer/pkg','a'.repeat(40),1]},
+      {repo:'Malformed/Lead',gh:[0,2,false,0]},
+      {repo:'language/only',gh:[1,2,false,0]}]}
   const next=build({...data,census})
-  assert.equal(next.length,rows.length)
+  assert.equal(next.length,rows.length+3)
   const row=next.find(r=>r.id===first.id)
   assert.deepEqual(row.files,first.files)
   assert.equal(row.fileHead,first.fileHead)
   assert.equal(row.history[2],5)
   assert.equal(row.packages[0][0],'org/pkg')
+})
+
+test('GigaLean manifest metadata binds all 31 historical repository pins, not author credit',()=>{
+  const coverage=declarationCoverage(data.gigaCoverage,data.declarationBundle)
+  assert.equal(coverage.manifest.repoCount,31)
+  assert.equal(coverage.manifest.rowCount,4367585)
+  assert.equal(coverage.source.totalRepositories,7444)
+  assert.equal(coverage.source.lean4Repositories,7440)
+  assert.equal(coverage.source.gitLabLeanRepositories,19)
+  assert.equal(coverage.localRepositories,3)
+  assert.equal(coverage.localRows,270848)
+  assert.equal(query('', 'Lean','declarations').length,31)
+  const mathlib=rows.find(r=>r.id.toLowerCase()==='leanprover-community/mathlib4')
+  assert.equal(mathlib.declaration.head,'9f5e3ee2890d150b4b0cd169c90365256c03287b')
+  assert.equal(mathlib.links.filter(([name])=>name==='Search local declarations').length,1)
+  const lex=rows.find(r=>r.id==='lexifina/lean-us-law')
+  assert.equal(lex.declaration.rows,3677434)
+  assert.equal(lex.declaration.local,null)
+  assert.equal(lex.links.some(([name])=>name==='Search local declarations'),false)
+  const changed=structuredClone(data.declarationBundle)
+  changed.projects[0].head='f'.repeat(40)
+  assert.equal(declarationCoverage(data.gigaCoverage,changed).localRepositories,2)
+  assert.equal(declarationCoverage(data.gigaCoverage,null).localRows,null)
+  const duplicate=structuredClone(data.gigaCoverage)
+  duplicate.declarationManifest.repositories[0]=duplicate.declarationManifest.repositories[1]
+  assert.throws(()=>declarationCoverage(duplicate,data.declarationBundle))
+  const total=structuredClone(data.gigaCoverage)
+  total.declarationManifest.rowCount++
+  assert.throws(()=>declarationCoverage(total,data.declarationBundle))
+})
+test('survey and historic dependency additions stay discovery-only, missing histories never become complete',()=>{
+  const repo='Fixture/NewSurvey',consumer='Fixture/Consumer'
+  const census={githubPages:[['2026',1,'2026-12-30T12:00:00Z',10,'c'.repeat(64)]],
+    rows:[{repo,gh:[9,11,false,0]}, {repo:'Fixture/NewDependency',dependency:[consumer,'e'.repeat(40),1]},
+      {repo:'Fixture/NewBoth',gh:[10,11,false,0],dependency:[consumer,'e'.repeat(40),1]},
+      {repo:'Fixture/BadPage',gh:[12,11,false,9]}]}
+  const expanded=build({...data,census})
+  const c=coverageSummary(expanded,census)
+  assert.equal(c.listings,coverageSummary(rows,null).listings+3)
+  assert.equal(c.tracked,data.registry.libraries.length)
+  assert.equal(c.complete,0)
+  assert.equal(c.notRecorded,c.tracked)
+  assert.equal(c.surveyOnly,1)
+  assert.equal(c.dependencyOnly,1)
+  assert.equal(c.surveyAndDependency,1)
+  assert.equal(c.tracked+c.discovery,c.listings)
+  const matches=search(expanded,{q:'Fixture/New',view:'discovery'}).results
+  assert.equal(matches.length,3)
+  for (const {row} of matches) {
+    assert.equal(row.tracked,undefined)
+    assert.equal(row.history,undefined)
+    assert.equal(row.head,undefined)
+    assert.equal(row.files.length,0)
+    assert.equal(row.inSearch,undefined)
+    assert.equal(row.historyStatus,'discovery')
+  }
+  assert.equal(search(expanded,{q:'Fixture/New',view:'survey'}).results.length,2)
+  assert.equal(search(expanded,{q:'Fixture/New',view:'dependency'}).results.length,2)
+  assert.equal(coverageSummary(rows,null).complete,null)
+  assert.equal(search(expanded,{q:'Fixture/BadPage'}).results.length,0)
 })

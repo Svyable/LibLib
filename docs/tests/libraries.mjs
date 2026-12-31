@@ -14,6 +14,15 @@ try {
     assert.equal(await p.locator('h2').first().textContent(),'Mathlib')
     assert.equal(await p.locator('#systems button').count(),10)
     await fits()
+    assert.ok(await p.locator('#coverage').isVisible())
+    await p.click('#declarationMethod summary')
+    assert.match(await p.locator('#manifestScope').textContent(),/7,444 reported repositories/)
+    assert.match(await p.locator('#declarationCoverage').textContent(),/4,367,585/)
+    await fits()
+    await p.locator('#manifestLinks a').first().click()
+    await p.waitForSelector('article')
+    assert.match(await p.locator('#count').textContent(),/^31 listings/)
+    await p.click('#reset')
     await p.fill('#q','Yoneda')
     await p.locator('#systems button').filter({hasText:'Agda'}).click()
     assert.ok(p.url().includes('system=Agda'))
@@ -47,6 +56,34 @@ try {
     await fits()
     assert.deepEqual(errors,[])
     await p.close()
+    const fixture=await browser.newPage({viewport:{width,height:860}})
+    const certErrors=[]
+    fixture.on('pageerror',e=>certErrors.push(e.message))
+    await fixture.route('**/census/index.json',r=>r.fulfill({json:{
+      at:'2026-12-30T12:00:00Z',githubPages:[['2026',1,'2026-12-30T12:00:00Z',10,'a'.repeat(64)]],
+      rows:[{repo:'leanprover-community/mathlib4',track:['primary','complete',10,2,0]},
+        {repo:'matheconlib/matheconlib',track:['primary','partial',5,1,0]},
+        {repo:'Fixture/NewSurvey',gh:[123,456,false,0]},
+        {repo:'Fixture/NewDependency',dependency:['Fixture/Consumer','b'.repeat(40),1]}]
+    }}))
+    await fixture.goto(url+'?q=Fixture%2FNew&system=Lean&view=discovery')
+    await fixture.waitForSelector('article')
+    assert.equal(await fixture.locator('article').count(),2)
+    assert.match(await fixture.locator('article').first().textContent(),/Discovery only/)
+    assert.match(await fixture.locator('#discoverySources').textContent(),/1 GitHub survey only, 1 historical Reservoir dependency only/)
+    await fixture.selectOption('#view','survey')
+    assert.equal(await fixture.locator('article').count(),1)
+    assert.match(await fixture.locator('article').first().textContent(),/repository ID 123/)
+    assert.equal(await fixture.locator('article .filename').count(),0)
+    assert.equal(await fixture.locator('article a').filter({hasText:'Repository'}).getAttribute('href'),'https://github.com/Fixture/NewSurvey')
+    await fixture.click('#reset')
+    await fixture.locator('#leanCoverage a').filter({hasText:'Complete histories'}).click()
+    await fixture.waitForSelector('article')
+    assert.equal(await fixture.locator('article').count(),1)
+    assert.match(await fixture.locator('article').first().textContent(),/PR history complete/)
+    assert.ok(await fixture.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    assert.deepEqual(certErrors,[])
+    await fixture.close()
   }
   console.log('Formal library search, sources and pagination passed at 390, 1280 and 320px')
 } finally {

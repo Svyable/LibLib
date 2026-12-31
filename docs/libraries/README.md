@@ -6,7 +6,7 @@ This directory groups public metadata and points to source files. The December 3
 
 | System | Coverage | File links |
 | --- | --- | ---: |
-| Lean | 7,502 repository names including the registry, GigaLean, direct trees and Reservoir | 7,519 samples |
+| Lean | 10,139 repository-name listings (dated expanded census observation; live counts refresh) | source links only where observed |
 | Isabelle | [1,080 AFP entries](afp.md) and the Isabelle distribution | 10,866 + 1,958 |
 | Rocq / Coq | [616 package IDs](rocq.md), 37 selected Git trees | 8,530 |
 | Agda | [24 package records](../recon/agda-cohort.json), 25 selected Git trees | 9,217 |
@@ -15,6 +15,48 @@ This directory groups public metadata and points to source files. The December 3
 | HOL4 | HOL distribution | 1,604 |
 | Metamath | set.mm repository | 9 |
 | ACL2 | Community Books | 15,865 |
+
+## Discovery and history coverage
+
+The December 31, 2026 public census observation at 15:20:02 UTC
+(`1c7920a762d71ddc1cd0bdd33f770a1372ed95ea` GigaLean source revision)
+contains 10,120 case-insensitive repository names. The earlier directory
+showed only 7,502 Lean names. It omitted 2,637 already recorded discovery
+leads: 2,414 GitHub survey-only entries, 194 historical Reservoir dependency-only
+entries, and 29 with both. The expanded directory joins these names without
+creating PRs or source-file observations. Alongside the census, Lean Search has
+19 GitLab-hosted Lean project names, yielding 10,139 Lean listings at that
+observation. Actual source overlaps and listing totals can change.
+
+The same snapshot has 265 tracked PR histories: 262 complete, two partial,
+one unavailable, and no unrecorded tracked history. Complete refers to the
+collector's history scope, not an independent verification of mathematical
+content. The remaining 9,874 Lean listings are discovery-only. A missing census
+does not mean zero complete histories. The cards distinguish a GitHub survey
+metadata observation (with its numeric repository ID and date) from a historical
+package dependency. Neither establishes present source availability, authorship,
+proof quality, or an accepted contribution. All ranking formulas and tracked
+registry rows remain unchanged. Search, filters and counts use the same joined
+listing model. No additional GitHub crawl is performed.
+
+## Declaration coverage
+
+The [pinned GigaLean metadata receipt](gigalean-coverage.json) is derived from
+the official [repository export summary](https://github.com/ricfulop/mit-cba-gigalean/blob/1c7920a762d71ddc1cd0bdd33f770a1372ed95ea/api/summary.json)
+and [declaration manifest](https://github.com/ricfulop/mit-cba-gigalean/blob/1c7920a762d71ddc1cd0bdd33f770a1372ed95ea/index/decls_manifest.json).
+The December 30 repository export has 7,444 unique reported repositories:
+7,440 Lean4 and four other entries, including 19 GitLab-hosted Lean repositories.
+The historical declaration manifest is dated December 8 and has 31 repositories
+and 4,367,585 reported parsed declaration rows. The existing local [Lean Search
+projection](../search/declarations.json) covers only three exact historical
+repository-source pins and 270,848 deduplicated location rows. A manifest row
+does not make the declaration bodies locally searchable; the provider's live API
+can have a different serving snapshot. This is not a proof or attribution count.
+One repository alone accounts for 3,677,434 of those reported rows, illustrating
+why declaration volume is not a merit ranking. Links retain the distinct
+repository and declaration source commits. Metadata is licensed under
+[the upstream MIT license](../recon/gigalean-cohort-LICENSE.md).
+Source files retain their own licenses.
 
 ## Interpretation
 

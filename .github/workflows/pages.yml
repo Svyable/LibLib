@@ -114,6 +114,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
+          node docs/tests/libraries.mjs
           if [ -f "$RUNNER_TEMP/palomar-catalog.json" ]; then PALOMAR_TEST_CATALOG="$RUNNER_TEMP/palomar-catalog.json" node docs/tests/palomar-catalog.mjs; fi
           node docs/tests/credit.mjs
           if [ -f docs/frontier/index.json ]; then node docs/tests/frontier.mjs; fi

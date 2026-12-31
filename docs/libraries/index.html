@@ -5,7 +5,7 @@
 <title>Formal libraries · LibLib</title>
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../profiles/style.css">
-<link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script>
+<link rel="stylesheet" href="style.css?v=coverage-20261231"><script type="module" src="app.mjs?v=coverage-20261231"></script>
 </head><body>
 <header><div class="wrap">
 <a class="brand" href="../"><img src="../mark.svg" alt="" width="32">LibLib</a>
@@ -19,6 +19,19 @@
 </section>
 <div id="message" role="status">Loading public indexes…</div>
 <noscript>Enable JavaScript for search or <a href="https://github.com/Svyable/LibLib/tree/main/docs/libraries">browse the source data</a>.</noscript>
+<section id="coverage" class="coverage-panel" hidden aria-labelledby="coverage-heading">
+<h2 id="coverage-heading">Lean coverage</h2>
+<div id="leanCoverage" class="coverage-grid"></div>
+<p id="coverageScope" class="coverage-note"></p>
+<p id="discoverySources" class="coverage-note"></p>
+<details id="declarationMethod" class="coverage-declarations">
+<summary>GigaLean declaration coverage and source pins</summary>
+<p id="manifestScope" class="coverage-note"></p>
+<div id="declarationCoverage" class="coverage-grid small"></div>
+<p id="manifestNote" class="coverage-note"></p>
+<div id="manifestLinks" class="links"></div>
+</details>
+</section>
 <section id="controls" hidden aria-label="Find libraries">
 <form id="form" role="search">
 <div class="fields">
@@ -31,6 +44,14 @@
 <option value="latest">Latest Lean additions</option>
 <option value="new">All recent additions</option>
 <option value="tracked">All tracked Lean</option>
+<option value="discovery">Discovery-only Lean</option>
+<option value="complete">Complete PR histories</option>
+<option value="partial">Partial PR histories</option>
+<option value="unavailable">Unavailable PR histories</option>
+<option value="unrecorded">History not recorded</option>
+<option value="survey">GitHub survey leads</option>
+<option value="dependency">Historical dependency leads</option>
+<option value="declarations">GigaLean declaration manifest</option>
 </select>
 <button class="primary" type="submit">Search</button>
 </div>
@@ -42,7 +63,7 @@
 <details id="method">
 <summary>What do the counts mean?</summary>
 <p>A listing is a repository, an AFP entry, a Mizar file or a package without a single GitHub match. Packages sharing a repository are grouped by system. Mirrors, forks and renamed repositories may overlap.</p>
-<p>Search covers names, metadata and indexed paths. Lean file links are samples. The other systems use selected source trees and archive releases. Tools, examples and tests can appear. A path alone cannot establish that a proof builds or who deserves credit.</p>
+<p>Lean discovery includes GitHub survey and historical package dependency names even when no source snapshot or PR history is available. Search covers names, metadata and indexed paths. Lean file links are samples. The other systems use selected source trees and archive releases. Tools, examples and tests can appear. A path alone cannot establish that a proof builds or who deserves credit.</p>
 <div id="summary"></div>
 <a href="https://github.com/Svyable/LibLib/tree/main/docs/libraries">Sources, limits and reproduction steps</a>
 </details>

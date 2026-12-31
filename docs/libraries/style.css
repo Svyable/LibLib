@@ -70,3 +70,23 @@ dialog .pager{margin:16px 0 0}
   .pager span{font-size:13px}
   .filename{font-size:12px}
 }
+
+/* Coverage counts are separate evidence units, not one score. */
+.coverage-panel{background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 22px}
+.coverage-panel h2{font-size:20px;margin:0 0 14px}
+.coverage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.coverage-stat{display:flex;flex-direction:column;justify-content:center;min-height:62px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#0a1420;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.coverage-stat strong{font-size:clamp(18px,2.1vw,24px);color:var(--mint);font-variant-numeric:tabular-nums}
+.coverage-stat span{font-size:12px;color:var(--muted)}
+a.coverage-stat:hover,a.coverage-stat:focus-visible{border-color:var(--mint)}
+.coverage-note{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0}
+.coverage-declarations{margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.coverage-declarations summary{color:var(--mint);font-size:14px;padding:6px 0;min-height:44px}
+.coverage-declarations .links{gap:10px 14px;overflow-wrap:anywhere}
+.discovery-badge{margin-left:auto;color:var(--muted);font-size:12px}
+@media(max-width:760px){
+  .coverage-panel{padding:12px;margin-bottom:18px}
+  .coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coverage-stat{min-height:52px;padding:6px 8px}
+  .fields select{min-width:0;width:100%}
+}

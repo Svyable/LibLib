@@ -5,6 +5,7 @@ import {fold, words} from '../search/order.mjs'
 export const systems = ['Lean','Isabelle','Rocq','Agda','Mizar','HOL Light','HOL4','Metamath','ACL2']
 export const sources = {
   projects:'../search/projects.json', registry:'../registry.json', census:'../census/index.json',
+  gigaCoverage:'gigalean-coverage.json', declarationBundle:'../search/declarations.json',
   agda:'../recon/agda-cohort.json', rocq:'rocq.json', afp:'afp.json', theories:'afp-files.json',
   mizar:'mizar.json', agdaPaths:'paths-agda.json', rocqPaths:'paths-rocq.json',
   acl2Paths:'paths-acl2.json', otherPaths:'paths-other.json'
@@ -26,6 +27,83 @@ const priority = new Map(highlights.map(([id,name],i)=>[id.toLowerCase(),{name,i
 const sha = value => /^[0-9a-f]{40}$/.test(value)
 const encode = encodeURIComponent
 const newRow = (system,id,kind,name=id)=>({system,id,kind,name,topics:[],packages:[],links:[],files:[]})
+
+const positive = n=>Number.isSafeInteger(n)&&n>0
+const natural = n=>Number.isSafeInteger(n)&&n>=0
+const githubSlug = r=>typeof r==='string'&&/^[\w-]+\/[\w.-]+$/.test(r)&&
+  r.split('/').every(p=>p!=='.'&&p!=='..')
+const historyStates = new Set(['complete','partial','unavailable','not-recorded'])
+function surveyObservation(gh,pages) {
+  if (!Array.isArray(gh)||gh.length!==4||!positive(gh[0])||!positive(gh[1])||
+      typeof gh[2]!=='boolean'||!natural(gh[3])) return null
+  const page=pages?.[gh[3]]
+  if (!Array.isArray(page)||!Number.isFinite(Date.parse(page[2]))||
+      !/^[a-f0-9]{64}$/.test(page[4])) return null
+  return {repositoryId:gh[0],ownerId:gh[1],organization:gh[2],at:page[2],pageSHA256:page[4]}
+}
+function dependencyObservation(dep) {
+  if (!Array.isArray(dep)||dep.length!==3||!githubSlug(dep[0])||!sha(dep[1])||!positive(dep[2]))
+    return null
+  return {consumer:dep[0],head:dep[1],count:dep[2]}
+}
+
+// This is manifest metadata, not a complete declaration mirror or live
+// API coverage. Local searchable counts are exact-revision matches only.
+export function declarationCoverage(giga,bundle) {
+  if (!giga) return null
+  const p=giga.source,m=giga.declarationManifest
+  if (giga.schemaVersion!==1||p?.repo!=='ricfulop/mit-cba-gigalean'||!sha(p.revision)||
+      !sha(p.summaryBlob)||!sha(p.repositoriesBlob)||!sha(p.licenseBlob)||
+      p.summaryPath!=='api/summary.json'||p.repositoriesPath!=='api/repos.json'||p.license!=='MIT'||
+      !Number.isFinite(Date.parse(p.checkedAt))||!natural(p.totalRepositories)||
+      !natural(p.lean4Repositories)||!natural(p.otherRepositories)||
+      p.lean4Repositories+p.otherRepositories!==p.totalRepositories||
+      !natural(p.gitLabLeanRepositories)||p.gitLabLeanRepositories>p.lean4Repositories||
+      !natural(p.reportedLean4Files)||m?.path!=='index/decls_manifest.json'||!sha(m.blob)||
+      !Number.isFinite(Date.parse(m.checkedAt))||!positive(m.repoCount)||!positive(m.rowCount)||
+      !Array.isArray(m.repositories)||m.repositories.length!==m.repoCount)
+    throw Error('Invalid GigaLean coverage receipt')
+  const map=new Map()
+  for (const row of m.repositories) {
+    if (!githubSlug(row.repo)||!sha(row.head)||!positive(row.rows)||!positive(row.shards)||
+        map.has(row.repo.toLowerCase())) throw Error('Invalid or duplicate declaration manifest row')
+    map.set(row.repo.toLowerCase(),{...row,local:null})
+  }
+  if ([...map.values()].reduce((n,r)=>n+r.rows,0)!==m.rowCount) throw Error('Declaration row total mismatch')
+  // The existing local projection may have a different catalogue revision.
+  // A matching repo and exact declaration-source commit and input count binds it.
+  let localKnown=false
+  if (bundle?.schemaVersion===1 && Array.isArray(bundle.projects)) {
+    const seen=new Set()
+    localKnown=bundle.projects.every(x=>{
+      if (!githubSlug(x.repo)||!sha(x.head)||!positive(x.inputCount)||!natural(x.count)||
+          x.count>x.inputCount||seen.has(x.repo.toLowerCase())) return false
+      seen.add(x.repo.toLowerCase())
+      return true
+    })&&
+      natural(bundle.count)&&bundle.projects.reduce((n,x)=>n+x.count,0)===bundle.count
+    if (localKnown) for (const x of bundle.projects) {
+      const row=map.get(x.repo.toLowerCase())
+      if (row?.head===x.head&&row.rows===x.inputCount) row.local=x.count
+    }
+  }
+  return {map,source:p,manifest:m,localKnown,
+    localRepositories:localKnown?[...map.values()].filter(r=>r.local!==null).length:null,
+    localRows:localKnown?[...map.values()].reduce((n,r)=>n+(r.local??0),0):null}
+}
+
+export function coverageSummary(rows,census) {
+  const lean=rows.filter(r=>r.system==='Lean')
+  const count=state=>lean.filter(r=>r.historyStatus===state).length
+  return {listings:lean.length,tracked:lean.filter(r=>r.tracked).length,
+    discovery:count('discovery'),complete:census?count('complete'):null,
+    partial:census?count('partial'):null,unavailable:census?count('unavailable'):null,
+    notRecorded:count('not-recorded'),surveyLeads:lean.filter(r=>!r.tracked&&r.survey).length,
+    dependencyLeads:lean.filter(r=>!r.tracked&&r.dependency).length,
+    surveyOnly:lean.filter(r=>r.discoveryOnlySource==='survey').length,
+    dependencyOnly:lean.filter(r=>r.discoveryOnlySource==='dependency').length,
+    surveyAndDependency:lean.filter(r=>r.discoveryOnlySource==='survey+dependency').length}
+}
 
 export function build(data) {
   const rows=[], repos=new Map()
@@ -67,14 +145,22 @@ export function build(data) {
     }
   }
   // Use each path only at the revision at which it was observed.
-  for (const {repo,track,pkg,giga,tree} of data.census?.rows||[]) {
-    if (!pkg&&!tree&&!giga&&!track) continue
+  for (const {repo,track,pkg,giga,tree,gh,dependency} of data.census?.rows||[]) {
+    const survey=surveyObservation(gh,data.census?.githubPages)
+    const dep=dependencyObservation(dependency)
+    if (!pkg&&!tree&&!giga&&!track&&!survey&&!dep) continue
+    if (!githubSlug(repo)) continue
     const r=repository('Lean',repo)
+    if (survey) r.survey=survey
+    if (dep) r.dependency=dep
+    if (!pkg&&!tree&&!giga&&!track&&!r.inventory&&!r.tracked)
+      r.discoveryOnlySource=survey&&dep?'survey+dependency':survey?'survey':'dependency'
+    r.gigaSource=!!giga
     if (pkg) {
       r.packages.push([pkg[0],'https://reservoir.lean-lang.org/@'+pkg[0].split('/').map(encode).join('/')])
       if (sha(pkg[1])) r.head??=pkg[1]
     }
-    if (r.tracked&&track) r.history=track
+    if (r.tracked&&track?.[0]===r.tracked&&historyStates.has(track[1])) r.history=track
     if (!r.files.length) {
       if (tree && sha(tree[0])) {
         r.fileHead=tree[0]
@@ -85,6 +171,15 @@ export function build(data) {
       }
     }
     r.links.push(['Coverage','../census/?q='+encode(repo)+'#results'])
+  }
+
+  const declaration=declarationCoverage(data.gigaCoverage,data.declarationBundle)
+  for (const row of declaration?.map.values()||[]) {
+    const r=repository('Lean',row.repo)
+    r.declaration=row
+    r.links.push(['Declaration source tree',sourceUrl(row.repo,row.head)])
+    if (row.local!==null) r.links.push(['Search local declarations','../search/?tab=declarations&repo='+encode(row.repo)])
+    r.links.push(['GigaLean declaration search','../declarations/?repo='+encode(row.repo)+'&commit='+row.head])
   }
 
   for (const [pkg,versions,repo,topics] of data.rocq.rows) {
@@ -132,6 +227,7 @@ export function build(data) {
   for (const r of rows) {
     const example=priority.get(r.id.toLowerCase())
     if (example?.name && r.repo) r.name=example.name
+    if (r.system==='Lean') r.historyStatus=r.tracked?(r.history?.[1]||'not-recorded'):'discovery'
     r.order=example?.i??(r.added?30:r.tracked?31:r.files.length?32:33)
     if (r.inSearch) r.links.unshift(['Lean Search','../search/?repo='+encode(r.repo)])
     if (r.repo&&!r.links.some(([,url])=>url===sourceUrl(r.repo,r.head))) r.links.push([r.head?'Source tree':'Repository',sourceUrl(r.repo,r.head)])
@@ -151,7 +247,13 @@ export function fileUrl(r,path) {
 
 const filters={
   all:()=>true, source:r=>r.files.length>0, packages:r=>r.packages.length>0,
-  new:r=>r.added, latest:r=>r.cohort==='latest', tracked:r=>r.tracked, archive:r=>!r.repo&&!r.packages.length
+  new:r=>r.added, latest:r=>r.cohort==='latest', tracked:r=>r.tracked, archive:r=>!r.repo&&!r.packages.length,
+  discovery:r=>r.historyStatus==='discovery',
+  complete:r=>r.historyStatus==='complete', partial:r=>r.historyStatus==='partial',
+  unavailable:r=>r.historyStatus==='unavailable', unrecorded:r=>r.historyStatus==='not-recorded',
+  survey:r=>r.historyStatus==='discovery'&&r.survey,
+  dependency:r=>r.historyStatus==='discovery'&&r.dependency,
+  declarations:r=>!!r.declaration
 }
 export function search(rows,{q='',system='',view='all'}={}) {
   const query=fold(q), terms=query?query.split(' '):[]
