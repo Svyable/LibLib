@@ -4,7 +4,7 @@
     "id": 129682319,
     "login": "Svyable"
   },
-  "observedAt": "2026-12-31T15:07:08Z",
+  "observedAt": "2026-12-31T22:17:35Z",
   "scope": "Three manually source-inspected independent-author review adoptions. This is positive-evidence coverage, not an exhaustive census, conversion rate, citation count, or ranking. Review-source dates and consumer commit dates are distinct; acknowledgment date is an observation when an explicit time is not established.",
   "cases": [
     {
@@ -49,9 +49,13 @@
         "url": "https://github.com/kent-tokyo/chematic/actions/runs/52981790249",
         "status": "success"
       },
-      "merge": null,
-      "state": "open",
-      "description": "Error-order equivalence at the 8/9-cut BFS/low-link switch: same ring or duplicate first error. The original #2668 merged, but the follow-up #2674 is the distinct consumer. PR actor kent-tokyo; commit actor claude."
+      "merge": {
+        "sha": "59e9718a53f6e4acaa7737adbb5d4ff2d2214456",
+        "at": "2026-12-31T21:52:27Z",
+        "url": "https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456"
+      },
+      "state": "merged",
+      "description": "Error-order equivalence at the 8/9-cut BFS/low-link switch: same ring or duplicate first error. The original #2668 merge is not counted as a landing; the distinct consumer #2674 merged at the exact recorded commit, which retains the identical regression blob. Exact reviewed suggestion is explicitly acknowledged in #2674. Native CI (52981790249), CodeQL (52981790327) and Security Audit (52981790369) passed at the consumer head. PR actor kent-tokyo; commit actor claude."
     },
     {
       "id": "matheconlib/matheconlib#2018",

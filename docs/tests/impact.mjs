@@ -10,7 +10,7 @@ export async function runImpactTests(browser,base){
     await p.waitForURL(/\/impact\/\?id=129682319/);await p.locator('#impact').waitFor({state:'visible'});
     assert.equal(await p.locator('.case').count(),3);
     const c=p.locator('[data-case="kent-tokyo/chematic#2674"]');
-    assert.match(await c.textContent(),/Open consumer; not merged/);assert.match(await c.textContent(),/commit actor: @claude/);
+    assert.match(await c.textContent(),/2026-12-31 21:52:27 UTC/);assert.equal(await c.locator('.stage a').nth(3).getAttribute('href'),'https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456');assert.match(await c.textContent(),/commit actor: @claude/);
     assert.equal(await c.locator('.stage a').nth(0).getAttribute('href'),'https://github.com/kent-tokyo/chematic/pull/2668#pullrequestreview-6574216937');
     assert.match(await c.locator('.stage a').nth(2).getAttribute('href'),/9a4fa916b60829575e81635eeb160ee1e0e10b9d/);
     await p.selectOption('#period','7');await p.selectOption('#repo','kent-tokyo/chematic');await p.selectOption('#group','week');await p.selectOption('#mode','cumulative');
