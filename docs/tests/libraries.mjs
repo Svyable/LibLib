@@ -11,7 +11,7 @@ try {
     const fits=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await p.goto(url)
     await p.waitForSelector('article')
-    assert.equal(await p.locator('h2').first().textContent(),'Mathlib')
+    assert.equal(await p.locator('#list article h2').first().textContent(),'Mathlib')
     assert.equal(await p.locator('#systems button').count(),10)
     await fits()
     assert.ok(await p.locator('#coverage').isVisible())
