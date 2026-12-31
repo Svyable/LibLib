@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
-// Built into the account shard. No per-profile API requests.
+// Account-shard evidence plus optional static source receipts; no external API calls.
+import {mountCreditExplorer} from './credit-observatory.mjs';
 function element(tag,text='',cls=''){
   const node=document.createElement(tag)
   node.textContent=text
@@ -29,12 +30,12 @@ function stamp(at,withTime=false){
 }
 
 export function evidencePanel(a){
-  if(!a.evidence)return null
-  const {roles,reuse,discussions,audits}=a.evidence
+  if(!a?.id||!a.login)return null
+  const {roles=[],reuse=[],discussions=[],audits=[]}=a.evidence||{}
   const panel=element('section','','stack')
   panel.id='profile-evidence'
   panel.append(element('h2','Evidence beyond merges'),
-    element('p','These samples link to individual public records. They leave credit allocations and ranks unchanged.'))
+    element('p','These samples link to individual public records. They leave credit allocations and ranks unchanged.'),mountCreditExplorer(a))
   const heading=label=>panel.append(element('h3',label,'stack'))
   if(reuse.length){
     heading('Lean proof reuse')
