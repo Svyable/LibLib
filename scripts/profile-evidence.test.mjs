@@ -61,3 +61,36 @@ test('omit missing or ambiguous events and reject conflicting identities or unbo
   review.source='https://example.com/'
   assert.throws(()=>records({projection}),/Unbound discussion/)
 })
+
+import {buildEvidence,filterEvidence} from '../docs/profiles/credit-evidence-model.mjs'
+const raw={credit:await read('credit/v1'),reviews:await read('profiles/reviews'),adoptions:await read('impact/adoptions'),reuse:sample.reuse,activity:sample.activity,integrations:await read('profiles/integrations')}
+const liveProfile=(id,login)=>{
+ const e=records()(id),contributions=raw.credit.events.filter(x=>x.shares['gh-'+id]&&['documented','reviewed'].includes(x.status)).map(x=>[x.id,x.role,x.title,x.shares['gh-'+id]]);
+ return {id,login,evidence:e,contributions,reviews:[],reviewedBy:raw.reviews.pulls.filter(p=>p.author.id===id).map(p=>({repo:p.repo,number:p.number,by:sv,sources:p.events.map(e=>e.source)}))};
+}
+test('separate exact allocations, review events, adoption, reuse, audit and role records',()=>{
+ const a=liveProfile(sv,'Svyable'),m=buildEvidence(a,raw);
+ assert.equal(m.counts.allocated,5);assert.equal(m.allocatedShare,5000);
+ assert.equal(m.counts.submitted+m.counts.approval,128);assert.equal(m.counts.adopted,3);assert.equal(m.adoptionLanded,0);
+ assert.equal(m.counts.reuseOut,12);assert.equal(m.counts.reuseIn,null);
+ assert.equal(m.counts.audits,3);assert.equal(m.counts.roles,3);assert.equal(m.counts.integrations,1);
+ const audit=filterEvidence(m,{lane:'audits',query:'continuous_action'})[0];assert.equal(audit.names.length,23);assert.match(audit.detail,/Source theorem count unknown/);
+ assert(audit.links.some(l=>l.url.endsWith('/EnergyLib/Reliability/WarningCapital.lean')));
+ assert.equal(filterEvidence(m,{lane:'adopted',counterpart:'98733450'}).length,2);
+ assert.equal(filterEvidence(m,{lane:'reuseOut',counterpart:String(bo)}).length,12);
+ assert.equal(new Set(m.rows.map(r=>r.key)).size,m.rows.length);
+});
+test('same evidence records point in opposite direction on real counterpart profiles; no invented credit',()=>{
+ const b=buildEvidence(liveProfile(bo,'bocowgill'),raw),y=buildEvidence(liveProfile(98733450,'zianyan233'),raw),t=buildEvidence(liveProfile(tetsuya,'kajitetsuya'),raw);
+ assert.equal(b.counts.allocated,0);assert.equal(b.counts.reuseIn,12);assert.equal(b.counts.reuseOut,null);assert.equal(b.counts.implemented,null);assert.equal(b.counts.comment,4);assert.equal(b.counts.approval,1);
+ assert.equal(y.counts.implemented,2);assert.equal(y.counts.adopted,null);assert.equal(y.counts.allocated,0);assert(y.counts.received>0);
+ assert.equal(t.counts.comment,8);assert.equal(t.counts.implemented,null);
+ const no=buildEvidence({id:9999,login:'Unknown'},{});assert(Object.values(no.counts).every(x=>x===null));
+ const shard=buildEvidence(liveProfile(sv,'Svyable'),{});assert.equal(shard.counts.adopted,null);assert.equal(shard.counts.reuseOut,null);assert.equal(shard.counts.allocated,5);
+});
+test('duplicate source snapshots cannot inflate reuse or review counts; malformed adoption fails closed',()=>{
+ const a=liveProfile(sv,'Svyable'),v=structuredClone(raw),orig=buildEvidence(a,raw);
+ v.reuse.groups.push(structuredClone(v.reuse.groups[0]));v.reviews.pulls.push(structuredClone(v.reviews.pulls[0]));
+ const d=buildEvidence(a,v);assert.equal(d.counts.reuseOut,orig.counts.reuseOut);assert.equal(d.counts.submitted+d.counts.approval,orig.counts.submitted+orig.counts.approval);
+ v.adoptions.cases[0].actor.id=sv;assert.equal(buildEvidence(a,v).counts.adopted,null);
+});

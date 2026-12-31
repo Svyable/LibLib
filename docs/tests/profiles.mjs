@@ -181,4 +181,36 @@ try{
     console.log('Profile navigation, data reconciliation, missing match and viewport passed',width)
     await p.close()
   }
+
+  for(const width of [320,390,1280]){
+    const p=await browser.newPage({viewport:{width,height:900}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+    for(const id of [129682319,1121490,98733450,66352028]){
+      await p.goto(base+'profiles/?id='+id+'&tab=credits#content');
+      const root=p.locator('#credit-observatory');await root.waitFor({state:'visible'});
+      const badge=k=>root.locator('#ce-metrics [data-lane="'+k+'"] strong');
+      if(id===129682319){
+        await root.locator('#ce-metrics [data-lane="adopted"]').getByText('3',{exact:true}).waitFor();
+        assert.equal(await badge('allocated').textContent(),'5');assert.equal(await badge('reuseOut').textContent(),'12');assert.equal(await badge('audits').textContent(),'3');
+        assert.equal(await root.getByRole('link',{name:'Impact time series',exact:true}).count(),1);
+        await root.locator('[data-lane="adopted"]').first().click();await root.locator('#ce-person').selectOption('98733450');assert.equal(await root.locator('.ce-record').count(),2);
+        await root.locator('#ce-query').fill('bounded pareto');assert.equal(await root.locator('.ce-record').count(),1);assert.match(await root.locator('.ce-record').innerText(),/action required/);
+        await root.locator('#ce-clear').click();await root.locator('#ce-lane').selectOption('audits');await root.locator('#ce-query').fill('continuous_action');assert.equal(await root.locator('.ce-record').count(),1);
+        await root.locator('.ce-record summary').click();assert.match(await root.locator('.ce-record details').innerText(),/EnergyLib.WarningCapital.continuous_action/);
+      }else if(id===1121490){
+        await root.locator('#ce-metrics [data-lane="reuseIn"]').getByText('12',{exact:true}).waitFor();
+        await root.locator('#ce-lane').selectOption('reuseIn');await root.locator('#ce-person').selectOption('129682319');
+        assert.match(await root.locator('#ce-status').innerText(),/12 matching/);
+        assert.match(await root.locator('.ce-record').first().innerText(),/Open draft client/);
+      }else if(id===98733450){
+        await root.locator('#ce-metrics [data-lane="implemented"]').getByText('2',{exact:true}).waitFor();assert.equal(await badge('adopted').textContent(),'—');
+        await root.locator('#ce-lane').selectOption('implemented');assert.equal(await root.locator('.ce-record').count(),2);
+        assert.equal(await root.locator('.ce-record').first().locator('a[href*="id=129682319"]').count(),1);
+      }else{
+        assert.equal(await badge('implemented').textContent(),'—');assert.equal(await badge('comment').textContent(),'8');
+      }
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'credits viewport overflow '+width+' '+id);
+    }assert.deepEqual(errors,[]);await p.close();
+  }
+  console.log('LIBLIB_CREDIT_OBSERVATORY_PASS real Svyable, Bo, Yuanhongde, Tetsuya profile URLs; source filters, exact audit names, missing coverage at 320/390/1280');
+
 }finally{await browser.close()}
