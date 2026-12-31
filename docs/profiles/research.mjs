@@ -7,7 +7,7 @@ const lower=x=>String(x).toLowerCase()
 const unique=xs=>new Set(xs).size
 const count=(xs,state)=>xs.filter(x=>x.state===state).length
 const pathURL=(repo,sha,path,line)=>github+repo+'/blob/'+sha+'/'+path.split('/').map(encodeURIComponent).join('/')+(line?'#L'+line:'')
-export const files=['upstream','reviews','web-index','source-scan','submissions']
+export const files=['upstream','reviews','web-index','source-scan','submissions','integrations']
 export async function getResearch(a,load){
   if(a.id!==129682319||lower(a.login)!=='svyable')return null
   const data={}
@@ -22,7 +22,7 @@ export async function getResearch(a,load){
 }
 
 export function research(a,data,{node,box,para,line,link,kpi,control,paginate,fmt,date}){
-  const {upstream:u,reviews:r,'web-index':w,'source-scan':s,submissions:q}=data
+  const {upstream:u,reviews:r,'web-index':w,'source-scan':s,submissions:q,integrations:i}=data
   const docs=github+'Svyable/LibLib/blob/main/docs/profiles/'
   const tiles=box('work-strip'),views={}
   const jump=label=>'?id='+a.id+'&tab='+lower(label)+'#content'
@@ -158,9 +158,41 @@ export function research(a,data,{node,box,para,line,link,kpi,control,paginate,fm
       return p
     })
   }
+  if(i){
+    const verified=i.records.filter(r=>r.status==='verified'||r.status==='stale')
+    const headers=verified.reduce((n,r)=>n+r.modules.reduce((s,m)=>s+m.declarations.length,0),0)
+    const stale=i.records.some(r=>r.status!=='verified')
+    tile('Integrations',verified.length||null,'Maintainer integrations',fmt(headers)+' source theorem headers'+(stale?' · check incomplete':''),()=>{
+      const p=box('panel research',node('h2','Maintainer integrations'),para('A maintainer merged a contribution with another PR author while preserving these authored source commits. Separate evidence, never extra primary merge points.'),
+        box('entry-links',link('Method',docs+'integrations.md'),link('JSON','integrations.json')))
+      for(const r of i.records){
+        if(r.status==='unavailable'){
+          p.append(row(node('b',short(r.repo)+' #'+r.number),para('Integration evidence unavailable · attempted '+date(r.lastAttempt)),pr(r.repo,r.number)))
+          continue
+        }
+        const count=r.modules.reduce((n,m)=>n+m.declarations.length,0)
+        p.append(row(node('b',short(r.repo)+' · '+fmt(count)+' theorem headers'),para('PR author @'+r.integrator.login+' · source commit author @'+r.author.login+' · merged '+date(r.mergedAt)+' · last verified '+r.lastVerified.replace('T',' ').replace('Z',' UTC')+(r.status==='stale'?' · stale (latest check incomplete)':'')),
+          pr(r.repo,r.number),info('Exact merge',github+r.repo+'/commit/'+r.merge),
+          ...r.runs.map((run,n)=>info('Exact-head CI '+(n+1),github+r.repo+'/actions/runs/'+run))))
+        for(const m of r.modules){
+          const detail=node('details')
+          detail.append(node('summary',m.path.split('/').at(-1)+' · '+fmt(m.declarations.length)+' headers'),
+            box('entry-links',info('Authored commit',github+r.repo+'/commit/'+m.commit),info('Identical landed source',pathURL(r.repo,r.merge,m.path)),
+            info('Original #'+m.original+' closed unmerged',github+r.repo+'/pull/'+m.original)))
+          for(const [name,line] of m.declarations){
+            const title=para(name)
+            title.style.overflowWrap='anywhere'
+            detail.append(title,box('entry-links',info('Source L'+line,pathURL(r.repo,r.merge,m.path,line))))
+          }
+          p.append(detail)
+        }
+      }
+      return p
+    })
+  }
   for(const name of files){
     if(!data[name]||name==='submissions'&&!views.Submissions){
-      const label={upstream:'Upstream',reviews:'Reviews','web-index':'References','source-scan':'Source',submissions:'Submissions'}[name]
+      const label={upstream:'Upstream',reviews:'Reviews','web-index':'References','source-scan':'Source',submissions:'Submissions',integrations:'Integrations'}[name]
       tiles.append(box('work-tile',node('span',label),node('b','—'),node('small','Sample unavailable')))
       views[label]=()=>box('panel',node('h2',label),para('This sample is unavailable. Please try again after the next refresh.'))
     }
