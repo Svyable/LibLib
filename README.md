@@ -32,6 +32,8 @@ At the 64-repository checkpoint on December 30, 2026, the tracked registry cover
 
 The multidisciplinary pilot credits observations, replications, tools, proofs and corrections separately. The existing Lean PR leaderboard keeps its own accounting.
 
+Every LibLib board is held to one [leaderboard standard](docs/leaderboard-standard.md): pinned snapshots with a checker that fails on a perturbed number, denominators and coverage on every rate, exact verification and reuse labels, no fork/alias inflation, and claim and verification as separate fields. The standard includes an audit of every current board against those clauses. The [comparator study](docs/comparators.md) records how OpenAlex, Crossref/OpenCitations, Palomar, isitsolved and others count, what LibLib adopted or rejected from each, and the costed backlog. Erdős problem statuses are cross-referenced from a [pinned source desk](docs/erdos-status/README.md), never from a drifting live page.
+
 [Explore the galaxy](https://svyable.github.io/LibLib/) · [Public contributor tasks](https://svyable.github.io/LibLib/contribute.html) · [Contributing](CONTRIBUTING.md) · [Registry](docs/registry.json) · [LibLicense](LIBLICENSE.md) · [Snowball](https://github.com/Svyable/snowball) · [Lightcone](https://github.com/Svyable/lightcone)
 
 ## First mission: 50/100
