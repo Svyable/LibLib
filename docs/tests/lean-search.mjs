@@ -15,6 +15,11 @@ assert.ok(sample,'Exercise a sampled Lean path at a different revision from the 
 const declared=read('search/declarations.json');
 const native=read('search/native-declarations.json');
 const totalDeclarations=declared.count+native.count;
+const graph=native.projects.find(p=>p.repo==='Appozai/Graph-Pebbling');
+const graphPayload=JSON.parse(gunzipSync(readFileSync(new URL('../search/'+graph.file,import.meta.url))));
+const graphNames=new Map();for(const r of graphPayload.rows)graphNames.set(r[0],(graphNames.get(r[0])||0)+1);
+const graphRow=graphPayload.rows.find(r=>r[1]==='theorem'&&graphNames.get(r[0])===1);
+const graphURL='https://github.com/'+graph.repo+'/blob/'+graph.head+'/'+graphPayload.paths[graphRow[2]].split('/').map(encodeURIComponent).join('/')+'#L'+graphRow[3];
 const cancer=native.projects.find(p=>p.repo==='Svyable/CancerLib');
 const cancerPayload=JSON.parse(gunzipSync(readFileSync(new URL('../search/'+cancer.file,import.meta.url))));
 const cancerRow=cancerPayload.rows.find(r=>r[1]==='theorem'&&cancerPayload.rows.filter(x=>x[0]===r[0]).length===1);
@@ -189,6 +194,17 @@ try {
     await get('#kind').selectOption('theorem');
     await first.filter({hasText:cancerRow[0]}).waitFor();
     assert.equal(await first.getAttribute('href'),cancerURL);
+    assert.match(await get('#rows article').first().textContent(),/Source header/);
+    await fits();
+
+    await open('?tab=declarations&repo='+encodeURIComponent(graph.repo));
+    await ready(graph.count.toLocaleString('en-US')+' declaration locations');
+    assert.match(await get('#scopeNote').textContent(),/Repeated byte-identical source paths: 910 locations/);
+    assert.equal(await get('#scope option[value="Appozai/Graph-Pebbling"]').count(),1);
+    await get('#q').fill(graphRow[0]);
+    await get('#kind').selectOption('theorem');
+    await first.filter({hasText:graphRow[0]}).waitFor();
+    assert.equal(await first.getAttribute('href'),graphURL);
     assert.match(await get('#rows article').first().textContent(),/Source header/);
     await fits();
 

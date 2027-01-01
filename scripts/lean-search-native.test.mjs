@@ -10,6 +10,8 @@ import {search} from '../docs/search/search.mjs';
 const read=name=>JSON.parse(readFileSync(new URL('../docs/'+name,import.meta.url)));
 const historical=read('search/declarations.json'),native=read('search/native-declarations.json');
 const pins=read('recon/lean-native-source-pins.json');
+const added=read('recon/lean-native-source-pins-2.json');
+const allPins=[...pins.projects,...added.projects];
 
 test('conservative lexical headers exclude comments, strings and anonymous declarations',()=>{
   const src=[
@@ -37,20 +39,28 @@ test('conservative lexical headers exclude comments, strings and anonymous decla
   ]);
 });
 test('native source pins, counts and blob scope stay independent of historical denominator',()=>{
-  assert.ok(validNativeBundle(native));assert.equal(native.projects.length,5);
-  assert.equal(native.count,2501);assert.equal(historical.count,4367585);
+  assert.ok(validNativeBundle(native));assert.equal(native.projects.length,7);
+  assert.equal(validNativeBundle({...native,projects:{}}),false);
+  assert.equal(native.count,48109);assert.equal(historical.count,4367585);
+  assert.equal(native.projects.slice(0,5).reduce((n,p)=>n+p.count,0),2501);
+  assert.equal(allPins.reduce((n,p)=>n+p.files.length,0),2599);
   assert.equal(historical.projects.length,31);assert.equal(pins.projects.reduce((n,p)=>n+p.files.length,0),192);
   assert.equal(pins.projects.reduce((n,p)=>n+p.files.reduce((s,f)=>s+f.size,0),0),1227090);
-  const combined=combineDeclarationBundles(historical,native);assert.equal(combined.length,36);
-  assert.equal(combined.reduce((n,p)=>n+p.count,0),4370086);
-  assert.equal(flattenProjects(combined).length,183);
+  const combined=combineDeclarationBundles(historical,native);assert.equal(combined.length,38);
+  assert.equal(combined.reduce((n,p)=>n+p.count,0),4415694);
+  assert.equal(flattenProjects(combined).length,185);
   assert.deepEqual(combined.slice(0,31),historical.projects);
   for(const [i,p] of native.projects.entries()){
-    const pin=pins.projects[i];assert.equal(p.repo,pin.repo);assert.equal(p.head,pin.head);
+    const pin=allPins[i];assert.equal(p.repo,pin.repo);assert.equal(p.head,pin.head);
     assert.equal(p.sourceFiles,pin.files.length);assert.equal(p.licenseBlob,pin.license.sha);
-    assert.ok(pin.files.every(f=>f.path===pin.root+'.lean'||f.path.startsWith(pin.root+'/')));
+    assert.ok(pin.files.every(f=>pin.root==='Graph-Pebbling'?f.path.startsWith('core/')||f.path.startsWith('results/'):f.path===pin.root+'.lean'||f.path.startsWith(pin.root+'/')));
     assert.match(pin.tree,/^[a-f0-9]{40}$/);
   }
+  const graph=native.projects[5],chem=native.projects[6];
+  assert.deepEqual([graph.sourceFiles,graph.distinctSourceBlobs,graph.duplicateSourceLocations,graph.count,graph.uniqueBlobHeaderLocations,graph.duplicateBlobHeaderLocations],[2098,1188,910,33489,19899,13590]);
+  assert.deepEqual([chem.sourceFiles,chem.distinctSourceBlobs,chem.duplicateSourceLocations,chem.count,chem.uniqueBlobHeaderLocations,chem.duplicateBlobHeaderLocations],[309,309,0,12119,12119,0]);
+  const wrongDuplicates=structuredClone(native);wrongDuplicates.projects[5].duplicateBlobHeaderLocations++;assert.equal(validNativeBundle(wrongDuplicates),false);
+  const missingPins=structuredClone(native);delete missingPins.additionalPins;assert.equal(validNativeBundle(missingPins),false);
   const broken=structuredClone(native);broken.projects[0].evidence='proof';assert.equal(validNativeBundle(broken),false);
   const duplicate=structuredClone(native);duplicate.projects[0].repo=historical.projects[0].repo;
   assert.throws(()=>combineDeclarationBundles(historical,duplicate));
@@ -59,10 +69,12 @@ test('native source pins, counts and blob scope stay independent of historical d
 });
 test('native query, kind filter, source pins and last page use the real shared search engine',()=>{
   const payloads=native.projects.map(p=>[p,JSON.parse(gunzipSync(readFileSync(new URL('../docs/search/'+p.file,import.meta.url))))]);
-  const all=search(payloads,'declarations','','',125,20);assert.equal(all.count,2501);assert.equal(all.rows.length,1);
+  const all=search(payloads,'declarations','','',2405,20);assert.equal(all.count,48109);assert.equal(all.rows.length,9);
+  const prior=search(payloads.slice(0,5),'declarations','','',125,20);assert.equal(prior.count,2501);assert.equal(prior.rows.length,1);
   const first=search(payloads,'declarations','','',0,20);assert.equal(first.rows[0].repo,'Svyable/EnergyLib');
   for(const [p,data] of payloads){
-    const candidate=data.rows.find(r=>r[1]==='theorem'&&data.rows.filter(x=>x[0]===r[0]).length===1);
+    const counts=new Map();for(const r of data.rows)counts.set(r[0],(counts.get(r[0])||0)+1);
+    const candidate=data.rows.find(r=>r[1]==='theorem'&&counts.get(r[0])===1);
     const match=search([[p,data]],'declarations',candidate[0],'theorem',0,20);
     assert.equal(match.rows[0].title,candidate[0]);assert.equal(match.rows[0].head,p.head);
     assert.equal(match.rows[0].path,data.paths[candidate[2]]);assert.equal(match.rows[0].line,candidate[3]);
@@ -81,9 +93,9 @@ test('actual worker loads native payloads, checks bytes and preserves query resu
   try{
     await import('../docs/search/search.mjs?native-actual-worker');
     const items=flattenProjects(native.projects);
-    await self.onmessage({data:{id:1,tab:'declarations',items,q:'',kind:'',page:125,size:20}});
-    assert.equal(events.at(-1).count,2501);assert.equal(events.at(-1).rows.length,1);
-    assert.deepEqual(calls,['native-fraudlib.bin']);
+    await self.onmessage({data:{id:1,tab:'declarations',items,q:'',kind:'',page:2405,size:20}});
+    assert.equal(events.at(-1).count,48109);assert.equal(events.at(-1).rows.length,9);
+    assert.deepEqual(calls,['native-formalchem.bin']);
     calls=[];events.length=0;
     const cancer=items.find(p=>p.repo==='Svyable/CancerLib');
     await self.onmessage({data:{id:2,tab:'declarations',items:[cancer],q:'fixed_min',kind:'theorem',page:0,size:20}});

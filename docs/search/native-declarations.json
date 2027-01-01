@@ -1,9 +1,12 @@
 {
   "schemaVersion": 1,
   "evidence": "source-header",
-  "scope": "Only production .lean paths in own library root and root umbrella; exclusions include tests, evidence, docs, bridges, vendored code, other source revisions",
+  "scope": "Only production .lean paths in own library root and root umbrella; exclusions include tests, evidence, docs, bridges, vendored code, other source revisions Additional cohort: exact per-project selections; Graph-Pebbling includes core/results Lean paths and retains repeated byte-identical path locations.",
   "pins": "../recon/lean-native-source-pins.json",
-  "count": 2501,
+  "additionalPins": [
+    "../recon/lean-native-source-pins-2.json"
+  ],
+  "count": 48109,
   "projects": [
     {
       "id": "native-energylib",
@@ -118,6 +121,69 @@
       "bytes": 3039,
       "sha256": "f55627ce48231f0cc8d93e0a292c3ce4496cf2e168d5952b05dbceb9813b897d",
       "jsonSha256": "380008920693ad78a4bd470e2ce99116fcb8b48c480788cb23a818aed341d46b"
+    },
+    {
+      "id": "native-graph-pebbling",
+      "repo": "Appozai/Graph-Pebbling",
+      "head": "834ba555884a4e38f516cab622b033887e21a4c6",
+      "evidence": "source-header",
+      "sourceFiles": 2098,
+      "sourceBytes": 43436491,
+      "licenseBlob": "54d850b2302879a22ba261751b1ce35bf0a260f1",
+      "inputCount": 33489,
+      "count": 33489,
+      "paths": 2046,
+      "kindCounts": {
+        "def": 6829,
+        "theorem": 24518,
+        "structure": 618,
+        "abbrev": 341,
+        "inductive": 370,
+        "lemma": 757,
+        "instance": 55,
+        "class": 1
+      },
+      "distinctSourceBlobs": 1188,
+      "duplicateSourceLocations": 910,
+      "uniqueBlobHeaderLocations": 19899,
+      "duplicateBlobHeaderLocations": 13590,
+      "file": "decls/native-graph-pebbling.bin",
+      "bytes": 290871,
+      "sha256": "8e4418e3d8675fcf54cffb0c1162b5fa05d36724f92cb058a56e9fac6fef85f0",
+      "jsonSha256": "d201ed7078ce0a9488f0bff4da80d4485c2238487c97df6a01b32fbe0ba656b8",
+      "selection": "All .lean paths under core/ and results/; repeated blobs kept as separate source locations.",
+      "licenseType": "Apache-2.0 (code), CC-BY-4.0 (manuscripts/docs)"
+    },
+    {
+      "id": "native-formalchem",
+      "repo": "FormalChem/FormalChem",
+      "head": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+      "evidence": "source-header",
+      "sourceFiles": 309,
+      "sourceBytes": 6604178,
+      "licenseBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "inputCount": 12119,
+      "count": 12119,
+      "paths": 308,
+      "kindCounts": {
+        "def": 3097,
+        "theorem": 8245,
+        "structure": 285,
+        "inductive": 23,
+        "abbrev": 272,
+        "lemma": 193,
+        "instance": 4
+      },
+      "distinctSourceBlobs": 309,
+      "duplicateSourceLocations": 0,
+      "uniqueBlobHeaderLocations": 12119,
+      "duplicateBlobHeaderLocations": 0,
+      "file": "decls/native-formalchem.bin",
+      "bytes": 118236,
+      "sha256": "62521e051d216d8820361e2652bee7b0fabf0dcf24f44cd195fd2bba983e923c",
+      "jsonSha256": "458b7f7354a15852a97eecbf0a44c47021ce8674d981f4e61fe2196ab540df5f",
+      "selection": "Production root FormalChem/ and FormalChem.lean only; no examples/tests/vendors.",
+      "licenseType": "Apache-2.0"
     }
   ]
 }

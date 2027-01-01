@@ -9,7 +9,12 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {validNativeBundle} from '../docs/search/native.mjs';
 const root=new URL('../docs/search/',import.meta.url);
-const pins=JSON.parse(readFileSync(new URL('../docs/recon/lean-native-source-pins.json',import.meta.url)));
+const originalPins=JSON.parse(readFileSync(new URL('../docs/recon/lean-native-source-pins.json',import.meta.url)));
+const extraPins=JSON.parse(readFileSync(new URL('../docs/recon/lean-native-source-pins-2.json',import.meta.url)));
+const pins={scope:originalPins.scope+' Additional cohort: exact per-project selections; Graph-Pebbling includes core/results Lean paths and retains repeated byte-identical path locations.',
+  projects:[...originalPins.projects,...extraPins.projects]};
+const repoKeys=pins.projects.map(p=>p.repo.toLowerCase());
+assert.equal(new Set(repoKeys).size,repoKeys.length);
 const metadata=new URL('native-declarations.json',root);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
@@ -68,11 +73,12 @@ function fetchSource(dir){
   console.log(files,'source/license blobs,',bytes,'bytes');
 }
 function sourceProjection(dir,p){
-  const paths=[],rows=[];
+  const paths=[],rows=[],byBlob=new Map();
   for(const f of p.files){
     const src=readFileSync(resolve(dir,p.root,f.path));assert.equal(blob(src),f.sha);
     assert.equal(src.length,f.size);
-    const found=sourceHeaders(new TextDecoder('utf-8',{fatal:true}).decode(src));
+    let found=byBlob.get(f.sha);
+    if(!found){found=sourceHeaders(new TextDecoder('utf-8',{fatal:true}).decode(src));byBlob.set(f.sha,found);}
     if(found.length){const index=paths.length;paths.push(f.path);for(const [name,k,line] of found)rows.push([name,k,index,line]);}
   }
   const lic=readFileSync(resolve(dir,p.root,p.license.path));assert.equal(blob(lic),p.license.sha);
@@ -82,37 +88,54 @@ function readProjection(raw,p){
   const {paths,rows}=JSON.parse(raw);assert.ok(rows.length&&paths.length);
   const files=new Set(p.files.map(f=>f.path));assert.equal(new Set(paths).size,paths.length);
   assert.ok(paths.every(path=>files.has(path)));
-  const seen=new Set(),used=new Set(),kindCounts={};
+  const seen=new Set(),used=new Set(),kindCounts={},blobHeaders=new Set();
+  const sourceBlobs=new Map(p.files.map(f=>[f.path,f.sha]));
   for(const r of rows){
     const [name,k,index,line]=r;
     assert.ok(r.length===4&&typeof name==='string'&&name.trim()&&new Set(kinds.split('|')).has(k));
     assert.ok(Number.isSafeInteger(index)&&index>=0&&index<paths.length&&Number.isSafeInteger(line)&&line>0);
     const key=JSON.stringify(r);assert.ok(!seen.has(key));seen.add(key);used.add(index);
     kindCounts[k]=(kindCounts[k]||0)+1;
+    if(p.selection)blobHeaders.add(JSON.stringify([sourceBlobs.get(paths[index]),name,k,line]));
   }
   assert.equal(used.size,paths.length);
-  return {count:rows.length,paths:paths.length,kindCounts};
+  const stats={count:rows.length,paths:paths.length,kindCounts};
+  if(p.selection){
+    const distinctSourceBlobs=new Set(p.files.map(f=>f.sha)).size;
+    Object.assign(stats,{distinctSourceBlobs,duplicateSourceLocations:p.files.length-distinctSourceBlobs,
+      uniqueBlobHeaderLocations:blobHeaders.size,duplicateBlobHeaderLocations:rows.length-blobHeaders.size});
+  }
+  return stats;
 }
 export function run(args){
   const mode=args[0];if(mode==='--fetch'){assert.equal(args.length,2);fetchSource(args[1]);return;}
-  const write=mode==='--write',local=mode==='--check';const dir=write?args[1]:mode;
+  const extend=mode==='--extend',write=mode==='--write'||extend,local=mode==='--check';
+  const dir=write?args[1]:mode;
+  const prior=extend?JSON.parse(readFileSync(metadata)):null;
+  const existing=new Map(prior?.projects.map(p=>[p.id,p])||[]);
+  if(prior){assert.equal(existing.size,prior.projects.length);
+    assert.ok(prior.projects.every((p,i)=>p.repo===pins.projects[i]?.repo&&p.head===pins.projects[i]?.head),'Existing native pin changed');}
   assert.ok(local?args.length===1:write?args.length===2:args.length===1);
   const projects=[];
   for(const p of pins.projects){
     const file='decls/native-'+p.root.toLowerCase()+'.bin',url=new URL(file,root);
     const expected=local?null:sourceProjection(dir,p);
-    const compressed=write?gzipSync(expected,{level:9}):readFileSync(url);
+    const keep=extend&&existing.has('native-'+p.root.toLowerCase());
+    const compressed=write&&!keep?gzipSync(expected,{level:9}):readFileSync(url);
     const raw=gunzipSync(compressed,{maxOutputLength:32*1024*1024});
     if(expected)assert.ok(expected.equals(raw));
     const stats=readProjection(raw,p);
-    projects.push({id:'native-'+p.root.toLowerCase(),repo:p.repo,head:p.head,evidence:'source-header',
+    const record={id:'native-'+p.root.toLowerCase(),repo:p.repo,head:p.head,evidence:'source-header',
       sourceFiles:p.files.length,sourceBytes:p.files.reduce((n,f)=>n+f.size,0),licenseBlob:p.license.sha,
-      inputCount:stats.count,...stats,file,bytes:compressed.length,sha256:sha(compressed),jsonSha256:sha(raw)});
-    if(write)writeFileSync(url,compressed);
+      inputCount:stats.count,...stats,file,bytes:compressed.length,sha256:sha(compressed),jsonSha256:sha(raw)};
+    if(p.selection)Object.assign(record,{selection:p.selection,licenseType:p.licenseType});
+    if(keep)assert.deepEqual(record,existing.get(record.id),'Existing native project receipt changed');
+    projects.push(record);
+    if(write&&!keep)writeFileSync(url,compressed);
     console.log(p.repo,stats.count,'source header locations',p.files.length,'source paths',compressed.length,'bytes');
   }
   const bundle={schemaVersion:1,evidence:'source-header',scope:pins.scope,
-    pins:'../recon/lean-native-source-pins.json',count:projects.reduce((n,p)=>n+p.count,0),projects};
+    pins:'../recon/lean-native-source-pins.json',additionalPins:['../recon/lean-native-source-pins-2.json'],count:projects.reduce((n,p)=>n+p.count,0),projects};
   assert.ok(validNativeBundle(bundle));
   if(write)writeFileSync(metadata,JSON.stringify(bundle,null,2)+'\n');else assert.deepEqual(bundle,JSON.parse(readFileSync(metadata)));
 }

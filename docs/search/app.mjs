@@ -346,6 +346,8 @@ function render() {
   if(tab==='declarations'){
     const native=items.filter(v=>v.evidence==='source-header');
     if(native.length)note.append(' Native supplement: '+fmt(native.reduce((n,p)=>n+p.count,0))+' lexical source-header locations in '+fmt(native.length)+' repository pin(s). Surface names, not elaborated names or proof certificates. ');
+    const repeated=native.reduce((n,p)=>n+(p.duplicateSourceLocations||0),0);
+    if(repeated)note.append(' Repeated byte-identical source paths: '+fmt(repeated)+' locations; these are not additional distinct blobs or proofs. ');
     if(nativeUnavailable)note.append(' Native supplement unavailable; historical data remain separate. ');
   }
   note.append(link('GigaLean ↗','https://gigalean.org/#'+(tab==='modules'?'modules':'typesearch')));

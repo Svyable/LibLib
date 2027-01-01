@@ -137,7 +137,7 @@ until independently pinned and replayed (for example AgriLib's later
 cbd96013 is outside this snapshot). Native supplement licenses are linked by
 exact blob in the receipt. No author contribution or leaderboard is inferred.
 
-The combined search has 4,370,086 indexed locations across 36 disjoint
+The first native cohort yielded 4,370,086 indexed locations across 36 disjoint
 repository pins, of which 4,367,585 locations across 31 belong to the unchanged
 historical provider denominator. The five new gzip payloads total 24,945 bytes.
 Native source-header rows have their own badge and source links; they cannot
@@ -159,3 +159,51 @@ The native source parser is separate from the provider generator; do not
 change the historical provider counts or revision when adding native sources.
 A future elaborated declaration catalog, e.g. FormalChem's versioned type
 index, requires a separate evidence class and native export validation.
+
+### Second native cohort: independent research sources
+
+The [second immutable source-pin set](../recon/lean-native-source-pins-2.json)
+is additive; the first five source pins and generated payloads remain
+byte-identical.
+
+| Repository | Exact source revision | Selected Lean paths | Distinct source blobs | Lexical header locations | Distinct blob/line/name/kind keys |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Graph-Pebbling](https://github.com/Appozai/Graph-Pebbling/tree/834ba555884a4e38f516cab622b033887e21a4c6) | 834ba555 | 2,098 | 1,188 | 33,489 | 19,899 |
+| [FormalChem](https://github.com/FormalChem/FormalChem/tree/0f47d9e3f78fde66016814cc2162f1d185449d44) | 0f47d9e3 | 309 | 309 | 12,119 | 12,119 |
+
+Graph-Pebbling selects all Lean paths under its core and results roots.
+Its 910 repeated source-path locations account for 13,590 repeated
+blob/line/name/kind header locations. The search retains exact source
+path links to these occurrences; neither the file nor header counts are
+independent proofs. The code is Apache-2.0, and the linked manuscript
+material is CC BY 4.0; no source or manuscripts are copied into LibLib.
+FormalChem selects its production library root and umbrella only,
+excluding examples, test and tooling paths. Its lexical headers are
+distinct from the upstream elaborated native type catalog and from proof
+verification receipts. The Apache-2.0 source license is pinned in the
+intake record.
+
+The native supplement now has 48,109 lexical locations across seven
+repositories and 2,599 selected Lean files. Combined search contains
+4,415,694 indexed locations across 38 distinct repository pins,
+including the unchanged historical GigaLean 31-project, 4,367,585-location
+provider denominator. Two added gzip assets total 409,107 bytes.
+These are location counts, not theorem or contribution counts.
+
+For source replay of large cohorts, obtain detached sparse Git checkouts
+of only the exact selected public Lean roots and LICENSE at each pinned
+revision, in the source directory under the matching root names.
+No Lean build or donor program is needed. The generator's
+`--extend SOURCE` mode preserves existing payload bytes and receipt
+entries; it validates the old source projection before adding new ones.
+The independent streaming Python verifier reads and hashes every
+selected source, checks each source-line/name/kind location, and when
+a Git checkout is available checks the complete selected tree against
+the commit and tree pins with lazy network fetching disabled.
+
+```sh
+node scripts/lean-search-native.mjs --extend /path/to/pinned-sources
+node scripts/lean-search-native.mjs /path/to/pinned-sources
+python3 -B scripts/verify-native-source-lines.py /path/to/pinned-sources
+node scripts/lean-search-native.mjs --check
+```
