@@ -12,7 +12,8 @@ const read=name=>JSON.parse(readFileSync('docs/'+name+'.json'));
 const index=read('search/projects');
 const registry=read('registry');
 const projects=directory(index,registry);
-const modules=read('search/catalog').modules, decls=read('search/declarations').projects;
+const modules=read('search/catalog').modules, declarationBundle=read('search/declarations'),
+  decls=declarationBundle.projects;
 const load=p=>JSON.parse(gunzipSync(readFileSync('docs/search/'+p.file)));
 const first=opts=>selectProjects(projects,opts)[0].repo;
 test('bounded signals, missing observations and single-topic concentration',()=>{
@@ -135,5 +136,37 @@ test('declarations use their own pin, exact names first, kind and paging work',(
       assert.equal(rows[0].title,'map_add');
       assert.deepEqual(search(data,'declarations',q,'',1,10).rows,rows.slice(10,20));
     }
+  }
+});
+
+test('expanded declaration cohort preserves existing receipts and binds every new source pin',()=>{
+  assert.deepEqual(declarationBundle.coverage,{providerProjects:31,providerRows:4367585,
+    indexedProjects:10,indexedInputRows:355459});
+  assert.deepEqual(decls.slice(0,3).map(p=>[p.id,p.count,p.sha256]),[
+    ['mathlib',238351,'25ae23c1c9f5df7b6751765e405ea58bf8d0c48e8eb18a898de343f904e1a420'],
+    ['physlib',28118,'75d80aa13c40a1b155a82b47c249e07a25a797ed6e5aea94862c948e84405237'],
+    ['mel',4379,'af701218f7def71b1ad90762a7a0cd90942237aa83c7f8432da2590792f626c1']
+  ]);
+  const expected=[
+    ['google-deepmind/formal-conjectures','599cfdfc8758de33186b134b3da34563305b7e9c',14462],
+    ['teorth/equational_theories','3cd33898195c4ac283b3e6fa98619110da1d7f72',14473],
+    ['TensorLean/TensorLean','2f70cfcd6bdf9ef804e23318dd339e2d5136addd',11917],
+    ['AlexKontorovich/PrimeNumberTheoremAnd','471f10c8164d59ed782680c5cd5d884e632e43c9',8934],
+    ['TauCetiProject/TauCetiRoadmap','f5d7192e22afd03119a99cb3df07bdd00febb89b',29608],
+    ['QECLean/QECLean','47876ae4e0e204e850ae30993d12a3c22c6e4511',2903],
+    ['Timeroot/Lean-QuantumInfo','56e83a9288a3c616285038748e273b3c0e1a36bf',2314]
+  ];
+  assert.deepEqual(decls.slice(3).map(p=>[p.repo,p.head,p.inputCount]),expected);
+  for(const p of decls.slice(3)){
+    const payload=load(p);
+    assert.equal(payload.rows.length,p.count);
+    const multiplicity=new Map();
+    for(const row of payload.rows)multiplicity.set(row[0],(multiplicity.get(row[0])||0)+1);
+    const row=payload.rows.find(r=>r[1]==='theorem'&&multiplicity.get(r[0])===1);
+    assert.ok(row,p.repo);
+    const found=search([[p,payload]],'declarations',row[0],'theorem',0,20).rows[0];
+    assert.deepEqual([found.title,found.head,found.path,found.line],
+      [row[0],p.head,payload.paths[row[2]],row[3]]);
+    assert.ok(sourceUrl(found.repo,found.head,found.path,found.line).includes('/blob/'+p.head+'/'));
   }
 });

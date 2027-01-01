@@ -35,7 +35,7 @@ A single file contributes the same regardless of line count. Even 131,665 files 
 
 - **Projects** joins the 7,440 Lean 4 entries in the December 30 GigaLean manifest with the latest [tracked registry](../registry.json). Matching repository names count once, ignoring case. See [columns and source pins](catalog.json). Records with nonstandard revisions link to the repository without inferring a commit. Truncation and cached-source warnings appear on the project panel.
 - **Modules** searches 265,649 distinct repository/path pairs from 18 selected projects on December 30. The displayed module name comes from the path. Examples and tests can occur, and a path alone does not guarantee importability.
-- **Declarations** searches 270,848 distinct project, name, kind, file and line tuples from the December 8 [declaration snapshot](declarations.json). Mathlib has 238,351, Physlib 28,118 and MEL 4,379. These include definitions, instances and axioms. Declaration links use the declaration source commit, which differs from the module source commit. Name and path search does not perform type unification.
+- **Declarations** searches 355,459 distinct project, name, kind, file and line tuples from 10 of 31 exact repository pins in the December 8 [declaration snapshot](declarations.json), or 355,459 of 4,367,585 provider-reported parsed source rows (8.14%). The original Mathlib (238,351), Physlib (28,118) and MEL (4,379) compressed projections remain byte-identical. The January 1 expansion adds 84,611 locations from Formal Conjectures (14,462), equational theories (14,473), TensorLean (11,917), PrimeNumberTheoremAnd (8,934), Tau Ceti (29,608), QECLean (2,903) and Lean-QuantumInfo (2,314). Each source shard is Git-blob checked at the exact original manifest revision. These include definitions, instances and axioms, not independently verified proofs. Declaration links use the declaration source commit, which can differ from the module source commit. Name and path search does not perform type unification. The unindexed 21 repository pins are not counted as locally searchable.
 - **Palomar** searches the latest active version of every ID in the last complete public registry traversal. The published catalog is generated from the official CC0 [public API](https://data.palomar-registry.org/api/v1/results) and cursor chain, not scraped web pages. A single consistent revision and release, unique stable IDs, the terminal null cursor, and the exact provider-reported result count are required before publication. The UI reports fetched and attempted times, and preserves the prior complete snapshot as stale if the latest check fails. If none is available, the historical 34-ID sample is labeled explicitly. Exact version links remain distinct from authorship and independent proof verification. Search uses bounded listing summaries (title, listed author names, source repository, theorem names and subjects); provider-abbreviated fields may be incomplete. Use the [full registry](https://palomar-registry.org/) for wider searches and historical versions. [Discovered via Palomar](https://svyable.github.io/LibLib/search/?only=palomar) remains the separate GigaLean discovery label; no ranking changes.
 
 The [tracked filter](https://svyable.github.io/LibLib/search/?only=tracked) shows projects selected for PR history collection. The project panel links both the GigaLean inventory revision and the LibLib registry revision, combining them when they match.
@@ -63,6 +63,18 @@ node scripts/lean-search-breadth.mjs "$GIGA" > /tmp/liblib-breadth.json
 diff -u docs/search/breadth.json /tmp/liblib-breadth.json
 node scripts/lean-search-build.mjs --replay "$GIGA"
 node scripts/lean-search-declarations.mjs "$GIGA"
+```
+
+The declaration replay can instead fetch only the selected public metadata
+shards, with bounded responses and exact Git blob checks (no donor checkout
+or execution). Append-only extension preserves existing compressed blobs
+and their receipts when their uncompressed projections still match.
+
+```sh
+node scripts/lean-search-declarations.mjs --fetch "$GIGA"
+node scripts/lean-search-declarations.mjs "$GIGA"
+node scripts/lean-search-declarations.mjs --extend "$GIGA"
+node scripts/lean-search-declarations.mjs --check
 ```
 
 A refresh is deliberate. Update the reviewed upstream pins and sample, regenerate breadth and both projections with the matching scripts, run `node scripts/lean-search-quick.mjs --write`, and review changed coverage and examples. For browser tests serve `docs` at `http://127.0.0.1:4173/` and run `node docs/tests/lean-search.mjs` and `node docs/tests/locks.mjs` with Playwright Chromium installed.
