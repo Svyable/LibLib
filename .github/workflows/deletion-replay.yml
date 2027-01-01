@@ -30,5 +30,15 @@ jobs:
           EOF
           lake env lean "$RUNNER_TEMP/Check.lean" | tee "$RUNNER_TEMP/axioms"
           ! grep -Eq 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms" || exit 1
+          mkdir "$RUNNER_TEMP/minus"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/minus"
+          (
+            cd "$RUNNER_TEMP/minus"
+            sed -i '/^theorem promotion_fails_iff /,/^end LibLib.Ledger/{ /^end LibLib.Ledger/!d; }' LibLib/Antichain.lean
+            lake build LibLib.Antichain
+            if lake env lean LibLib/DeletionAudit.lean > minus.log 2>&1; then exit 1; fi
+            cat minus.log
+            grep -i 'unknown identifier.*promotion_fails_iff' minus.log
+          )
           lake env leanchecker --fresh --verbose LibLibTest.DeletionAudit
           lake env leanchecker --fresh --verbose LibLib.DeletionAudit
