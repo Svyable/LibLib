@@ -27,6 +27,8 @@ Project roles link to the [published roster](https://mathecon.dev/#people) when 
 
 Open [Rank sensitivity](https://svyable.github.io/LibLib/profiles/?id=129682319#sensitivity) on any profile with primary PRs. The default removes the account’s largest primary project from every account, recalculates the positive-count population and uses the same rules for ties. Select any other primary project with eligible records. The independent native-only comparison excludes canonical [Tau Ceti queue](../census/queue.md) and Mathlib Bors receipts from everyone. The main comparison still includes all confirmed primary PRs. Each Activity receipt links the PR and, for these queue records, the exact canonical commit.
 
+[Budget sensitivity](../../checks/rank.md) is a separate Lean calculation for every account. With the subject and cohort fixed, it gives the fewest additional competitor receipts that can cause a given drop in rank. It leaves the published ranking unchanged.
+
 ## Repository owner matches
 
 The existing pinned observations are supplemented by the [GitHub survey](../census/github.json). An additional association requires agreement between an individual owner ID in the survey, a matching repository-owner attribution, the public GitHub account URL and handle, the GigaLean ID or login and the numeric GitHub avatar ID. Ambiguous identities and conflicts with observed accounts are held out. A survey match supplies a discovery link only. It cannot add PRs or credit. Source dates can differ and a public handle does not authenticate a person.

@@ -11,3 +11,4 @@ import LibLibTest.Policy
 import LibLibTest.Antichain
 import LibLibTest.Batch
 import LibLibTest.Locks
+import LibLibTest.RankSensitivity

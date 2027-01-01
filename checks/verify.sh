@@ -4,7 +4,7 @@ set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$HERE"
 lake build LibLib LibLibTest
-for file in LibLib/LockAlternatives.lean LibLibTest/LockAlternatives.lean LibLibTest/LockSnapshot.lean LibLib/LockPacking.lean LibLib/LockModel.lean LibLib/LockFrontier.lean LibLibTest/Locks.lean checks/batch/Index.lean LibLib/Batch.lean LibLibTest/Batch.lean checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
+for file in LibLib/RankSensitivity.lean LibLibTest/RankSensitivity.lean LibLib/LockAlternatives.lean LibLibTest/LockAlternatives.lean LibLibTest/LockSnapshot.lean LibLib/LockPacking.lean LibLib/LockModel.lean LibLib/LockFrontier.lean LibLibTest/Locks.lean checks/batch/Index.lean LibLib/Batch.lean LibLibTest/Batch.lean checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
   lake env lean -DwarningAsError=true "$file"
 done
 out="$(mktemp)"
@@ -49,3 +49,5 @@ lake env leanchecker --verbose LibLibTest.Locks
 lake env leanchecker --verbose LibLibTest.LockSnapshot
 lake env leanchecker --verbose LibLib.LockAlternatives
 lake env leanchecker --verbose LibLibTest.LockAlternatives
+lake env leanchecker --verbose LibLib.RankSensitivity
+lake env leanchecker --verbose LibLibTest.RankSensitivity

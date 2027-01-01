@@ -1,3 +1,4 @@
+import LibLibTest.RankSensitivity
 import LibLibTest.LockAlternatives
 import LibLibTest.LockSnapshot
 import LibLibTest.Locks
@@ -226,3 +227,7 @@ import LibLib.Credit
 #print axioms LibLib.LockPacking.characterize
 #print axioms LibLibTest.LockSnapshot.AllPins.certificate
 #print axioms LibLibTest.LockSnapshot.AllPins.allMaxima
+#print axioms LibLib.RankSensitivity.Reachable.bound
+#print axioms LibLib.RankSensitivity.cutoff_iff
+#print axioms LibLib.RankSensitivity.reachable_iff
+#print axioms LibLibTest.RankSensitivity.place26
