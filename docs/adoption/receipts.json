@@ -735,6 +735,128 @@
     }
    },
    "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: EnergyLib (energy systems) and AgriLib (agriculture), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "energy systems",
+   "edge": {
+    "callee": {
+     "declaration": "EnergyLib.PriceCertificate.share_le_priceBound",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "EnergyLib.Planning.PriceCertificate",
+     "revision": "a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f",
+     "signatureDigest": "95db526cd8cefe00634ccce29ef5b93ced01c4065e6e397ae53ccd66619a5b83",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "AgriLib.WholeFields.margin_le_shadowBound",
+     "dependencyDigest": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "AgriLib"
+     },
+     "moduleName": "Bridges.WholeFields",
+     "revision": "cc120e08b663eb69ea187556c5da6eb1644146ac",
+     "signatureDigest": "26e7295db868648f1e105b3b41c0b75b784f9fbb55a0b9ff8f54032e3b3c34d3",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "price-bound-to-shadow-bound",
+   "issuer": "AgriLib whole-fields workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from an energy systems library to an agriculture library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module imports only Mathlib and EnergyLib.Foundations.Planning; both were compiled from their pinned source in AgriLib's environment, which has the same toolchain and Mathlib revision. AgriLib's default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. The EnergyLib dependency digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit; AgriLib's is that of lake-manifest.json. That rounding a basic solution loses at most one item per budget is classical (Dantzig; Pritchard, arXiv:1005.3324, Lemma 3).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "agriculture",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned source, donor and bridge recompiled, bridge file unchanged: https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', job bridge (controls), first compile, warnings fatal: https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only share_le_priceBound was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name share_le_priceBound: https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: EnergyLib (energy systems) and AgriLib (agriculture), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "energy systems",
+   "edge": {
+    "callee": {
+     "declaration": "EnergyLib.PriceCertificate.exists_certificate",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "EnergyLib.Planning.PriceCertificate",
+     "revision": "a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f",
+     "signatureDigest": "c51fc9f2615de01607b70c5d4f97581551a682fb4d39803dbfb41863e32ff0c5",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "AgriLib.WholeFields.exists_whole_plan",
+     "dependencyDigest": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "AgriLib"
+     },
+     "moduleName": "Bridges.WholeFields",
+     "revision": "cc120e08b663eb69ea187556c5da6eb1644146ac",
+     "signatureDigest": "2a5b62decd71d39f32aecfb0b0eab19daaa49290470c728a6fc9c51f20bd4eb9",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "price-certificate-to-whole-field-plan",
+   "issuer": "AgriLib whole-fields workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from an energy systems library to an agriculture library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module imports only Mathlib and EnergyLib.Foundations.Planning; both were compiled from their pinned source in AgriLib's environment, which has the same toolchain and Mathlib revision. AgriLib's default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. The EnergyLib dependency digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit; AgriLib's is that of lake-manifest.json. That rounding a basic solution loses at most one item per budget is classical (Dantzig; Pritchard, arXiv:1005.3324, Lemma 3).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "agriculture",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned source, donor and bridge recompiled, bridge file unchanged: https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', job bridge (controls), first compile, warnings fatal: https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_certificate was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_certificate: https://github.com/Svyable/AgriLib/actions/runs/53193007872",
+     "result": "fail"
+    }
+   },
+   "status": "active"
   }
  ],
  "levels": [
