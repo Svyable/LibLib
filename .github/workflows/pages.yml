@@ -62,6 +62,7 @@ jobs:
           fi
       - name: Test merge ingestion and interface
         run: |
+          python3 scripts/check-social-preview.py docs
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
