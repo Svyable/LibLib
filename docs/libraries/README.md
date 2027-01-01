@@ -52,11 +52,15 @@ and [declaration manifest](https://github.com/ricfulop/mit-cba-gigalean/blob/1c7
 The December 30 repository export has 7,444 unique reported repositories:
 7,440 Lean4 and four other entries, including 19 GitLab-hosted Lean repositories.
 The historical declaration manifest is dated December 8 and has 31 repositories
-and 4,367,585 reported parsed declaration rows. The existing local [Lean Search
-projection](../search/declarations.json) covers only three exact historical
-repository-source pins and 270,848 deduplicated location rows. A manifest row
-does not make the declaration bodies locally searchable; the provider's live API
-can have a different serving snapshot. This is not a proof or attribution count.
+and 4,367,585 reported parsed declaration rows. The January 1 local [Lean Search
+projection](../search/declarations.json) covers ten exact historical
+repository-source pins and 355,459 deduplicated location rows (8.14% of the
+pinned provider row count). The original three project projections are unchanged;
+seven added repositories supply 84,611 location rows. A manifest row alone
+does not make declarations locally searchable; the provider's live API can have
+a different serving snapshot. Only parsed names and locations are indexed, not
+declaration bodies. This is not a proof or attribution count. The earlier
+three-project observation in the dated benchmark remains historical.
 One repository alone accounts for 3,677,434 of those reported rows, illustrating
 why declaration volume is not a merit ranking. Links retain the distinct
 repository and declaration source commits. Metadata is licensed under

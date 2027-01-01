@@ -11,7 +11,13 @@
   "license": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/LICENSE",
   "scope": "Parsed declaration locations at the indicated source revisions. Names can recur. The index includes definitions, instances and axioms. It does not certify proofs, completeness, attribution or current status.",
   "format": "Gzip JSON with paths and rows. Each row contains the reported name, kind, zero-based path index and one-based line. Identical tuples within a project collapse. No proof bodies or documentation are copied.",
-  "count": 270848,
+  "count": 355459,
+  "coverage": {
+    "providerProjects": 31,
+    "providerRows": 4367585,
+    "indexedProjects": 10,
+    "indexedInputRows": 355459
+  },
   "projects": [
     {
       "id": "mathlib",
@@ -61,6 +67,112 @@
       "bytes": 51505,
       "sha256": "af701218f7def71b1ad90762a7a0cd90942237aa83c7f8432da2590792f626c1",
       "jsonSha256": "a126b4ecf32e36d9baa0990aaa72a2682179469eab5dd739bf70cb5bc624820f"
+    },
+    {
+      "id": "fc",
+      "repo": "google-deepmind/formal-conjectures",
+      "head": "599cfdfc8758de33186b134b3da34563305b7e9c",
+      "inputCount": 14462,
+      "blobs": [
+        "ac014ce0b18b05d8f6b5db405f11705b698eef55"
+      ],
+      "file": "decls/fc.bin",
+      "count": 14462,
+      "paths": 2196,
+      "bytes": 158297,
+      "sha256": "e975818203e3c816c3b5276740888cccde417130cc5b2ba3998cf87d86a28332",
+      "jsonSha256": "9345571b7c7ce23de439befd1fd0bc6f2ab5e8299b3a4725facf48dcd90de349"
+    },
+    {
+      "id": "equational",
+      "repo": "teorth/equational_theories",
+      "head": "3cd33898195c4ac283b3e6fa98619110da1d7f72",
+      "inputCount": 14473,
+      "blobs": [
+        "9549a8bc0f1723073dd956532524257546461aca"
+      ],
+      "file": "decls/equational.bin",
+      "count": 14473,
+      "paths": 241,
+      "bytes": 114155,
+      "sha256": "80a7ce4b7bfe55cdcab27b3b40497fc392065182b7279f8c751705f148b77680",
+      "jsonSha256": "6286d891293a73219bca298c320bae75df7dbeaa216e93dd9adb885863bf58ba"
+    },
+    {
+      "id": "tensorlean",
+      "repo": "TensorLean/TensorLean",
+      "head": "2f70cfcd6bdf9ef804e23318dd339e2d5136addd",
+      "inputCount": 11917,
+      "blobs": [
+        "815f289c88867536a6e84183c96f556692857859"
+      ],
+      "file": "decls/tensorlean.bin",
+      "count": 11917,
+      "paths": 171,
+      "bytes": 122362,
+      "sha256": "910ca432bdd77ea3428ae502e7a3c40c2637056ee2370eccf12c29652cec497a",
+      "jsonSha256": "d7e17ce4b25d5d467c032849d765ded29c83e4ba2d4c9d61e7b661b9e398a64b"
+    },
+    {
+      "id": "pnt",
+      "repo": "AlexKontorovich/PrimeNumberTheoremAnd",
+      "head": "471f10c8164d59ed782680c5cd5d884e632e43c9",
+      "inputCount": 8934,
+      "blobs": [
+        "61fd430da2004ac35ae77a93ca3b2d63b49c34cd"
+      ],
+      "file": "decls/pnt.bin",
+      "count": 8934,
+      "paths": 226,
+      "bytes": 76102,
+      "sha256": "f99cb74af155b38e84ba7f524c87e83745a9f06ebdb23760426e5610186cefb5",
+      "jsonSha256": "1bfeebbbed12a5bb40c091f67bbeff9fe914158483b3d3d12b8c380cf6bf6da5"
+    },
+    {
+      "id": "tau",
+      "repo": "TauCetiProject/TauCetiRoadmap",
+      "head": "f5d7192e22afd03119a99cb3df07bdd00febb89b",
+      "inputCount": 29608,
+      "blobs": [
+        "7f78b8c5747ab68e6183d2df41b43cfb7b5ef9c7",
+        "bf91b1e607bf953f309e037959850ad76468578b"
+      ],
+      "file": "decls/tau.bin",
+      "count": 29608,
+      "paths": 953,
+      "bytes": 403466,
+      "sha256": "fc94e3318477e01dd7eb65ada6b1aa2b05dc01626d5aca1861b9ac34023e3901",
+      "jsonSha256": "a0ca33d9d86e2bab64ad8ec6a0b31e44cbba326ffc3786f49e83d9c3d8dd373e"
+    },
+    {
+      "id": "qeclean",
+      "repo": "QECLean/QECLean",
+      "head": "47876ae4e0e204e850ae30993d12a3c22c6e4511",
+      "inputCount": 2903,
+      "blobs": [
+        "439dadb9f21e8dd04be492542e4d4c80fc9a1bb0"
+      ],
+      "file": "decls/qeclean.bin",
+      "count": 2903,
+      "paths": 184,
+      "bytes": 30541,
+      "sha256": "b293cc05a5b1adb3f32cc9c969c2e863e83fa92e57d01b1548d88500c9f6f778",
+      "jsonSha256": "798a506437f21995758d50df80d4a3966b18c5e5c486f65b7aa7349355fa53a4"
+    },
+    {
+      "id": "quantuminfo",
+      "repo": "Timeroot/Lean-QuantumInfo",
+      "head": "56e83a9288a3c616285038748e273b3c0e1a36bf",
+      "inputCount": 2314,
+      "blobs": [
+        "39c85f33b0eeb1f72b315c4b93872d9d7d2ef337"
+      ],
+      "file": "decls/quantuminfo.bin",
+      "count": 2314,
+      "paths": 81,
+      "bytes": 23125,
+      "sha256": "3e978c30bc6536a601cab74de9b5e90137ea5cc53b80c681b7a75784566421a3",
+      "jsonSha256": "49fc5e5df5752388f765744427bef8cc46b118eda72a8675af0289034c30ebf4"
     }
   ]
 }

@@ -41,7 +41,7 @@ const examples={
 };
 let projects=[],lookup=new Map(),modules=[],decls=[],locks=new Set(),registrations=[],dataReady=false;
 let tab='projects',page=0,selected='',serial=0,worker,delay,saved=new Set(),kinds=[];
-let sourceRev='',dates={},failures=new Set(),palomarCatalog=null,palomarLoad=null;
+let sourceRev='',dates={},failures=new Set(),palomarCatalog=null,palomarLoad=null,declCoverage=null;
 function loadPalomar(){
   if(!palomarLoad)palomarLoad=json('../registrations/catalog.json').then(validateCatalog).catch(()=>null);
   return palomarLoad;
@@ -99,7 +99,10 @@ function route() {
   $('scope').value=itemMode?data.find(i=>slugKey(i.repo)===slugKey(repo))?.repo||'':'';
   const kind=tab==='declarations'?args.get('kind')||'':'';
   updateKinds(kind?[kind]:[],kind);
-  page=Math.max(0,Math.min(15000,Math.floor(Number(args.get('page'))||1)-1));
+  const rowCap=itemMode?data.filter(p=>!$('scope').value||p.repo===$('scope').value)
+    .reduce((n,p)=>n+p.count,0):0;
+  const pageCap=itemMode?Math.max(0,Math.ceil(rowCap/size)-1):15000;
+  page=Math.max(0,Math.min(pageCap,Math.floor(Number(args.get('page'))||1)-1));
   for(const a of $('tabs').children) {
     if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     a.href=URLfor({tab:a.dataset.tab});
@@ -321,6 +324,10 @@ function render() {
   const items=(tab==='modules'?modules:decls).filter(i=>!scope||i.repo===scope);
   note.textContent=fmt(items.reduce((n,v)=>n+v.count,0))+' indexed '+(tab==='modules'?'paths':'locations')+
     ' · '+dates[tab]+' · '+(tab==='modules'?'Path-derived names can include examples, tests and vendored files.':'Parsed names include axioms. Source pins can differ from module pins.')+' ';
+  if(tab==='declarations'&&declCoverage)note.append(
+    ' Local projection coverage: '+fmt(declCoverage.indexedProjects)+' / '+fmt(declCoverage.providerProjects)+
+    ' exact repository pins; '+fmt(declCoverage.indexedInputRows)+' / '+fmt(declCoverage.providerRows)+
+    ' parsed source rows in the pinned manifest. Not a proof count. ');
   note.append(link('GigaLean ↗','https://gigalean.org/#'+(tab==='modules'?'modules':'typesearch')));
   status('Searching '+items.length+' project'+(items.length===1?'':'s')+'…');
   message('Preparing the local index…');
@@ -356,6 +363,11 @@ async function init(){
   if(!info)failures.add('declarations');
   sourceRev=catalog?.source.revision||info?.source.revision;
   modules=catalog?.modules||[];decls=info?.projects||[];
+  const cov=info?.coverage;
+  if(cov&&[cov.providerProjects,cov.providerRows,cov.indexedProjects,cov.indexedInputRows]
+      .every(n=>Number.isSafeInteger(n)&&n>=0)&&cov.indexedProjects===decls.length&&
+      cov.indexedInputRows===decls.reduce((n,p)=>n+p.inputCount,0)&&
+      cov.indexedProjects<=cov.providerProjects&&cov.indexedInputRows<=cov.providerRows)declCoverage=cov;
   dates={modules:catalog?.observedAt.slice(0,10)||'a pinned snapshot',declarations:info?.source.checkedAt.slice(0,10)};
   locks=new Set(plan?.vertices.map(slugKey)||[]);
   registrations=results?[...summarize(results.entries).ids.values()]:[];
