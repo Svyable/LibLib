@@ -12,33 +12,69 @@ const batch2=read("recon/lean-source-batch2.json"),continuation=leanSourceFeed(b
 const before=applyIdentityOverlay(catalog(reg,reservoir,agda,rocq),overlay,reservoir.extension.trackedIdentities);
 const pilot=applyIdentityOverlay(catalog(reg,reservoir,agda,rocq,lean,pal),overlay,reservoir.extension.trackedIdentities);
 const after=applyIdentityOverlay(catalog(reg,reservoir,agda,rocq,lean,continuation,pal),overlay,reservoir.extension.trackedIdentities);
-assert.equal(before.size,1126);assert.equal(pilot.size,1222);assert.equal(after.size,1722);assert.equal(continuation.libraries.length,500);
+const slug=l=>l.repo.toLowerCase();
+const registry=new Map(reg.libraries.map(l=>[slug(l),l.id]));
+assert.equal(registry.size,reg.libraries.length);
+const trackedId=l=>registry.get(slug(l));
+const bySlug=l=>after.get(trackedId(l)??"discovery:"+slug(l));
+function checkUnion(directory,...extra){
+  const expected=new Set([reg,reservoir,agda,rocq,...extra].flatMap(feed=>feed.libraries.map(slug)));
+  assert.equal(directory.size,expected.size);
+  assert.deepEqual(new Set([...directory.values()].map(slug)),expected);
+  assert.deepEqual(new Set(filterCatalog(directory,"","","tracked").map(r=>r.id)),new Set(registry.values()));
+  assert.equal(coverageFunnel(directory,normalize(reg,summary).coverage).discoveryOnly,expected.size-registry.size);
+}
+checkUnion(before);
+checkUnion(pilot,lean,pal);
+checkUnion(after,lean,continuation,pal);
+assert.equal(continuation.libraries.length,500);
 assert.equal(lean.libraries.length,73);assert.equal(pal.libraries.length,25);
-assert.equal(filterCatalog(after,"","","tracked").length,59);
 assert.deepEqual(filterCatalog(after,"","","tracked").map(x=>x.id),filterCatalog(before,"","","tracked").map(x=>x.id));
-assert.equal(coverageFunnel(after,normalize(reg,summary).coverage).discoveryOnly,1663);
 for(const [label,n] of [["GigaLean",571],["Direct source",1],["Mathlib downstream",2],["Reservoir",997],["Palomar",25]])assert.equal(sortCatalog(after,{sourceFilter:label}).length,n,label);
-assert.equal(sortCatalog(after,{sourceFilter:"Palomar",status:"discovered"}).length,23);
+const registeredTracked=pal.libraries.filter(trackedId);
+assert.equal(sortCatalog(after,{sourceFilter:"Palomar",status:"discovered"}).length,pal.libraries.length-registeredTracked.length);
 const tracked=sortCatalog(after,{sourceFilter:"Palomar",status:"tracked"});
-assert.deepEqual(tracked.map(x=>x.id).sort(),["fc","fork--svyable--formal-conjectures"]);
-assert.equal(tracked.flatMap(x=>x.registrationEvidence).length,2);
+assert.deepEqual(tracked.map(x=>x.id).sort(),registeredTracked.map(trackedId).sort());
+for(const id of ["erdos-460","fc","fork--svyable--formal-conjectures","proof-atlas"])assert(tracked.some(x=>x.id===id));
+assert.equal(tracked.flatMap(x=>x.registrationEvidence).length,registeredTracked.flatMap(x=>x.registrationEvidence).length);
 const exact=after.get("discovery:amlalabs/fictionet-sdk");
 assert.deepEqual(sourceLabels(exact).sort(),["GigaLean","Reservoir"]);
 assert.equal(exact.identityObservation.githubRepositoryId,"1398378063");
 assert.notEqual(exact.discoverySources[0].head,exact.discoverySources[1].head);
-assert.equal(after.get("discovery:cslib-community/cslib-frontier").identityObservation,null);
-assert.equal(after.get("discovery:svyable/500").registrationEvidence.length,3);
-assert.equal(after.get("discovery:svyable/500").registrationIdentity.githubRepositoryId,"1494411170");
+const cslib=lean.libraries.find(l=>slug(l)==="cslib-community/cslib-frontier");
+assert.equal(cslib.identityObservation,null);
+assert(bySlug(cslib).discoverySources.some(s=>s.head===cslib.discoverySources[0].head));
+assert.equal(after.get("proof-atlas").registrationEvidence.length,3);
+assert.equal(after.get("proof-atlas").registrationIdentity.githubRepositoryId,"1494411170");
 assert.equal([...after.values()].flatMap(x=>x.registrationEvidence||[]).length,34);
 assert.equal(new Set([...after.values()].flatMap(x=>x.registrationEvidence||[]).map(r=>r.id+"@"+r.version)).size,34);
-const added=continuation.libraries.map(l=>after.get("discovery:"+l.repo.toLowerCase()));
+const langlands=after.get("langlands");
+assert.equal(langlands.catalogStatus,"tracked");
+assert.deepEqual(sourceLabels(langlands),["GigaLean"]);
+assert.equal(langlands.discoverySources[0].head,batch2.libraries.find(l=>l.repo===langlands.repo).sources[0].head);
+assert.equal(after.has("discovery:math-yiluo/langlands-lib"),false);
+// Every promoted source keeps its original provenance, independently of
+// the tracked head. Unpromoted entries must still carry no proof audit.
+const added=continuation.libraries.filter(l=>!trackedId(l)).map(bySlug);
 assert(added.every(l=>l&&l.catalogStatus==="discovered"&&l.buildStatus==="not-assessed"&&l.proofAuditStatus==="not-assessed"));
-assert.equal(added.filter(l=>!l.identityObservation).length,499);
-assert.equal(new Set(added.map(l=>l.repo.toLowerCase())).size,500);
-assert(added.every(l=>l.discoverySources.length===1&&/^[a-f0-9]{40}$/.test(l.discoverySources[0].head)&&l.discoverySources[0].headURL.endsWith(l.discoverySources[0].head)));
-assert.equal(sortCatalog(after,{sourceFilter:"GigaLean",domain:"Lean · Unknown Lean source"}).length,204);
-assert.equal(sortCatalog(after,{sourceFilter:"GigaLean",domain:"Lean · Package or dependency candidate"}).length,26);
-assert.equal(sortCatalog(after,{domain:"Lean · Research result or corpus candidate"}).length,143);
+assert.equal(continuation.libraries.filter(l=>!l.identityObservation).length,499);
+assert.equal(added.filter(l=>!l.identityObservation).length,continuation.libraries.filter(l=>!trackedId(l)&&!l.identityObservation).length);
+assert.equal(new Set(added.map(slug)).size,500-continuation.libraries.filter(trackedId).length);
+for(const candidate of [...lean.libraries,...continuation.libraries]){
+  const row=bySlug(candidate);
+  assert.equal(row.catalogStatus,trackedId(candidate)?"tracked":"discovered");
+  if(trackedId(candidate))assert(!after.has("discovery:"+slug(candidate)));
+  for(const evidence of candidate.discoverySources){
+    assert.match(evidence.head,/^[a-f0-9]{40}$/);
+    assert(evidence.headURL.endsWith(evidence.head));
+    assert(row.discoverySources.some(s=>s.source===evidence.source&&s.head===evidence.head&&s.headURL===evidence.headURL));
+  }
+}
+for(const [domain,n,sourceFilter] of [["Lean · Unknown Lean source",204,"GigaLean"],["Lean · Package or dependency candidate",26,"GigaLean"],["Lean · Research result or corpus candidate",143,""]]){
+  const rows=continuation.libraries.filter(l=>l.domain===domain);
+  assert.equal(rows.length,n);
+  assert.deepEqual(new Set(sortCatalog(after,{sourceFilter,domain}).map(slug)),new Set(rows.filter(l=>!trackedId(l)).map(slug)));
+}
 const burton=after.get("discovery:peterburton1728/sets-of-uniqueness");
 assert.deepEqual(sourceLabels(burton),["Direct source"]);
 assert.equal(burton.identityObservation.githubRepositoryId,"1515850928");
@@ -60,8 +96,9 @@ assert.throws(()=>leanSourceFeed(wrap([{...direct,sources:[{...direct.sources[0]
 const alias={...direct,repo:"other/alias",identitySource:"https://api.github.com/repos/other/alias",sources:[{...direct.sources[0],repo:"other/alias",treeSource:"https://api.github.com/repos/other/alias/git/trees/"+bp.head+"?recursive=1"}]};
 assert.throws(()=>leanSourceFeed(wrap([direct,alias])),/duplicate repository identity/);
 assert.equal(filterCatalog(after,"PALOMAR-2026-12-25-000244").length,1);
-assert.match(resolveHistoryRoute("?repo=svyable%2F500",after,summary).error,/Discovery-only/);
-assert.equal(counts(normalize(reg,summary)).libraries.length,59);
+assert.equal(resolveHistoryRoute("?repo=svyable%2F500",after,summary).id,"proof-atlas");
+assert.match(resolveHistoryRoute("?repo=svyable%2Ferdos-514-ii-palomar",after,summary).error,/Discovery-only/);
+assert.equal(counts(normalize(reg,summary)).libraries.length,registry.size);
 assert.throws(()=>leanSourceFeed({schemaVersion:1,kind:"lean-source-metadata-pilot",libraries:[{repo:"bad/source",candidateKind:"tooling",buildStatus:"verified",proofAuditStatus:"not-assessed"}]}),/Invalid/);
 assert.throws(()=>registrationFeed({schemaVersion:1,entries:[{...read("registrations/registrations.json").entries[0],source:{repository:"PalomarArchive/copied",commit:"0".repeat(40)}}]}),/Preservation/);
-console.log("Source feed conservation: 1722 entries, 59 tracked, 1663 discovery, 34 exact registration records over 25 original repos; source labels and rank isolation checked");
+console.log("Source feed conservation",after.size,"entries",registry.size,"tracked",after.size-registry.size,"discovery, 34 exact registration records over 25 original repos, source labels and rank isolation checked");

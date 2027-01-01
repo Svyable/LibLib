@@ -1,0 +1,8 @@
+'Coverage.reconstruct' depends on axioms: [propext, Quot.sound]
+'Coverage.query' depends on axioms: [propext, Quot.sound]
+'Coverage.reject' depends on axioms: [propext]
+'Coverage.headline' does not depend on any axioms
+'Coverage.shadow' depends on axioms: [propext, Quot.sound]
+'Coverage.mutual_test' does not depend on any axioms
+'Coverage.local_sound' depends on axioms: [propext]
+'Coverage.present' depends on axioms: [propext]

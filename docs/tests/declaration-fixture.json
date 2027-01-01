@@ -1,0 +1,76 @@
+{
+  "response": {
+    "snapshot_id": "snap-e74846439bb3dfdf",
+    "count": 1,
+    "index_stats": {
+      "built_at_utc": "2026-12-30T08:36:24Z"
+    },
+    "hits": [
+      {
+        "repo": "matheconlib/matheconlib",
+        "path": "MathEconLib/Probability/FinDist/StationaryEnergy.lean",
+        "head_sha": "aca55a5f3b99acce6c22ef64f3a56c278854c041",
+        "snapshot_id": "snap-e74846439bb3dfdf",
+        "line": 94,
+        "name": "MathEconLib.Probability.FinDist.poisson_variance_eq",
+        "kind": "theorem",
+        "source": "gigalean_decls",
+        "pinned": true,
+        "is_private": false,
+        "decl_id": "gld1.WyJtYXRoZWNvbmxpYi9tYXRoZWNvbmxpYiIsImFjYTU1YTVmM2I5OWFjY2U2YzIyZWY2NGYzYTU2YzI3ODg1NGMwNDEiLCJNYXRoRWNvbkxpYi9Qcm9iYWJpbGl0eS9GaW5EaXN0L1N0YXRpb25hcnlFbmVyZ3kubGVhbiIsOTQsIk1hdGhFY29uTGliLlByb2JhYmlsaXR5LkZpbkRpc3QucG9pc3Nvbl92YXJpYW5jZV9lcSJd",
+        "sorry_scan_scope": "indexed_syntax_window",
+        "sorry_free": true,
+        "transitive_status": "unknown",
+        "module": "MathEconLib.Probability.FinDist.StationaryEnergy",
+        "module_inferred": true,
+        "lean_toolchain": "leanprover/lean4:v4.36.0",
+        "type_sig": "(hμ : finMixture μ P = μ) {r v w : α → ℝ} {g : ℝ} (hv : ∀ i, 0 < μ.pmf i → r i + ((P i).expect v - v i) = g) (hw : ∀ i, 0 < μ.pmf i → r i + ((P i).expect w - w i) = g) : μ.expect (fun i ↦ (P i).expect fun j ↦ (v j - (P i).expect v) ^ 2) = μ.expect (fun i ↦ (P i).expect fun j ↦ (w j - (P i).expect w) ^ 2)"
+      }
+    ]
+  },
+  "detail": {
+    "repo": "matheconlib/matheconlib",
+    "path": "MathEconLib/Probability/FinDist/StationaryEnergy.lean",
+    "head_sha": "aca55a5f3b99acce6c22ef64f3a56c278854c041",
+    "snapshot_id": "snap-e74846439bb3dfdf",
+    "line": 94,
+    "name": "MathEconLib.Probability.FinDist.poisson_variance_eq",
+    "kind": "theorem",
+    "source": "gigalean_decls",
+    "pinned": true,
+    "is_private": false,
+    "decl_id": "gld1.WyJtYXRoZWNvbmxpYi9tYXRoZWNvbmxpYiIsImFjYTU1YTVmM2I5OWFjY2U2YzIyZWY2NGYzYTU2YzI3ODg1NGMwNDEiLCJNYXRoRWNvbkxpYi9Qcm9iYWJpbGl0eS9GaW5EaXN0L1N0YXRpb25hcnlFbmVyZ3kubGVhbiIsOTQsIk1hdGhFY29uTGliLlByb2JhYmlsaXR5LkZpbkRpc3QucG9pc3Nvbl92YXJpYW5jZV9lcSJd",
+    "sorry_scan_scope": "indexed_syntax_window",
+    "sorry_free": true,
+    "transitive_status": "unknown",
+    "module": "MathEconLib.Probability.FinDist.StationaryEnergy",
+    "module_inferred": true,
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "type_sig": "(hμ : finMixture μ P = μ) {r v w : α → ℝ} {g : ℝ} (hv : ∀ i, 0 < μ.pmf i → r i + ((P i).expect v - v i) = g) (hw : ∀ i, 0 < μ.pmf i → r i + ((P i).expect w - w i) = g) : μ.expect (fun i ↦ (P i).expect fun j ↦ (v j - (P i).expect v) ^ 2) = μ.expect (fun i ↦ (P i).expect fun j ↦ (w j - (P i).expect w) ^ 2)",
+    "ok": true,
+    "header_status": "complete",
+    "source_header": "theorem poisson_variance_eq (hμ : finMixture μ P = μ) {r v w : α → ℝ} {g : ℝ}\n    (hv : ∀ i, 0 < μ.pmf i → r i + ((P i).expect v - v i) = g)\n    (hw : ∀ i, 0 < μ.pmf i → r i + ((P i).expect w - w i) = g) :\n    μ.expect (fun i ↦ (P i).expect fun j ↦ (v j - (P i).expect v) ^ 2) =\n      μ.expect (fun i ↦ (P i).expect fun j ↦ (w j - (P i).expect w) ^ 2)",
+    "elaborated_type": null
+  },
+  "file": {
+    "repo": "matheconlib/matheconlib",
+    "path": "MathEconLib/Probability/FinDist/StationaryEnergy.lean",
+    "head_sha": "aca55a5f3b99acce6c22ef64f3a56c278854c041",
+    "snapshot_id": "snap-e74846439bb3dfdf",
+    "sorry_scan_scope": "file_syntax",
+    "sorry_free": true,
+    "axiom_count": 0,
+    "truncated": true,
+    "next_cursor": "fixture-next",
+    "declarations": [
+      {
+        "name": "stationary_energy",
+        "qualified_name": "MathEconLib.Probability.FinDist.stationary_energy",
+        "line": 36,
+        "kind": "theorem",
+        "signature": "theorem stationary_energy (hμ : finMixture μ P = μ) (v : α → ℝ) :\n    μ.expect (fun i ↦ (P i).expect fun j ↦ (v j - v i) ^ 2) =\n      2 * μ.expect (fun i ↦ v i * (v i - (P i).expect v))",
+        "header_status": "complete"
+      }
+    ]
+  }
+}

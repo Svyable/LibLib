@@ -1,0 +1,12 @@
+cov.ndjson 15081 562f17c446901dde4e7ac2f081b8c929baebc3deabe591b79bdabc52e440a216
+leaves 5 groups 48 mutual 1
+shadow ordinal 14372 name ID 2148 types 11471 10537
+shadow rejected record mismatch 14372
+omitted rejected missing worker
+duplicate rejected wrong record schedule
+same count rejected obligations
+split mutual rejected record mismatch 15072
+{"cmd": ["con-ron", "--verified", "--jobs=1", "cov.ndjson"], "exit": 0, "wall": 0.9624443669999891, "cpu": 0.641898, "rssKiB": 49940, "out": "con-ron: accepted 345 declarations (--verified)\n"}
+{"cmd": ["con-ron", "--verified", "--jobs=1", "left.ndjson"], "exit": 0, "wall": 1.8151185659990006, "cpu": 1.337274, "rssKiB": 39636, "out": "con-ron: accepted 343 declarations (--verified)\n"}
+{"cmd": ["con-ron", "--verified", "--jobs=1", "right.ndjson"], "exit": 0, "wall": 2.035777049999524, "cpu": 1.3422420000000002, "rssKiB": 38072, "out": "con-ron: accepted 343 declarations (--verified)\n"}
+{"cmd": ["con-ron", "--verified", "--jobs=1", "shadow.ndjson"], "exit": 0, "wall": 0.7251954900002602, "cpu": 0.463889, "rssKiB": 38620, "out": "con-ron: accepted 343 declarations (--verified)\n"}

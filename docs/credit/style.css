@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#7de3c8;--line:#2b4056}
+body{margin:0;background:#091421;color:#eff6fa;font:16px/1.55 system-ui,sans-serif}
+header,main{width:min(1120px,92%);margin:auto}
+header,footer,.filters,#summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:.91rem}
+header a:first-child{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:bold;font-size:1.2rem;color:white}
+section{border-top:1px solid var(--line);padding:48px 0;scroll-margin:18px}
+.intro{background:radial-gradient(ellipse at right top,#143849,transparent 62%)}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.08;margin:16px 0;overflow-wrap:anywhere}
+h1{font-size:clamp(46px,8vw,90px)}h2{font-size:clamp(32px,5vw,48px)}h3{font-size:26px}
+p{max-width:75ch;color:#b7c9d9}
+a,.kicker,small,#summary{color:var(--mint)}
+a{text-underline-offset:4px}header a{text-decoration:none}
+.kicker,.labels,small{font:600 .78rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+#summary{font-size:1.08rem;font-weight:600}
+.filters{margin:24px 0}label{display:block;flex:1;min-width:min(100%,180px);color:#bccfde;font-size:.9rem}
+input,textarea,select,button,article,.panel{border:1px solid var(--line);background:#102237;color:inherit;border-radius:12px;padding:12px;font:inherit}
+input,textarea,select{width:100%;margin-top:6px;color:white;text-overflow:ellipsis}
+button{cursor:pointer;text-align:left;overflow-wrap:anywhere}
+button:hover,button.active,:focus-visible{border-color:var(--mint);color:var(--mint)}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.split>*{min-width:0}
+.row{display:grid;width:100%;grid-template-columns:44px 1fr 68px;padding:13px;gap:6px;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.row :last-child{text-align:right}.labels{color:#9bb2c4}
+article,.panel{padding:22px}article{position:sticky;top:16px;border-top:3px solid var(--mint)}
+article button,.panel button,#draft a{display:block;margin:10px 0}
+#trail{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;margin-top:18px}
+#trail>*{min-width:0;overflow-wrap:anywhere}
+.panel a{display:inline-block;margin:6px 12px 0 0}
+form{max-width:740px}form button{background:var(--mint);color:#0c1a2b;font-weight:700;margin-top:12px}
+form button:hover{color:#0c1a2b;background:white}
+@media(max-width:760px){.split,#trail{grid-template-columns:1fr}article{position:static}header{gap:10px;font-size:.8rem}.panel{padding:15px}}
+@media print{header,section:not(:has(#card)),.filters,.split>div,footer,#card button,.split~*,section>p,section>h2{display:none}.split{display:block}body,article,small,.kicker{background:white;color:black}}
+.start,.byline{display:flex;flex-wrap:wrap;gap:8px 16px}
+.start{margin:22px 0}
+.start a{background:#112d3a;border:1px solid #255252;padding:8px 14px;border-radius:24px;text-decoration:none}
+.lookup{margin:0 0 16px}
+#board,#card{overflow-y:auto;max-height: min(74vh,720px);scrollbar-color:#385368 #102237}
+#origins{margin-top:32px;padding:26px;border:1px solid var(--line);border-radius:16px}
+#origins ol{list-style:none;margin:20px 0 0;padding:0}
+#origins li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:16px;align-items:start;border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+#origins li:last-child{padding-bottom:0}
+.ordinal{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px solid #41647b;color:#bacedb;font:600 .88rem ui-monospace,monospace}
+#origins li:last-child .ordinal{color:#081520;background:var(--mint);border-color:var(--mint)}
+#origins small{display:block;color:#a5bacb}
+#origins small+a{display:block;color:#eff6fa;font-weight:600;margin:4px 0 8px;text-decoration:none}
+#origins small+a:hover{text-decoration:underline}
+.byline a,#origins li>a{font-size:.9rem}
+@media(max-width:760px){
+  #board{max-height:42vh}
+  #card{max-height:none}
+  #origins{padding:15px}
+  #origins li{grid-template-columns:32px minmax(0,1fr);gap:10px}
+  #origins li>a{grid-column:2}
+}
+@media print{#card{max-height:none;overflow:visible}.lookup{display:none}}
+.mismatch{color:#ffcc86;border-left:3px solid currentColor;padding-left:12px}
