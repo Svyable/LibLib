@@ -21,10 +21,10 @@ not by being noticed.
 
 State at the 2027-01-01 update, computed from the files below:
 **L1 = 12 distinct declaration edges, L2 = 12, L3 = 3 edges inside
-the one independently replayed client, L4 = 8 receipts, L5 = 0
+the one independently replayed client, L4 = 11 receipts, L5 = 0
 recorded.** L3 is recorded at client granularity in the pilot, not
 per-edge. The L4 tier was empty at launch because the controlled
-donor-removal experiment had never been run; three experiments have
+donor-removal experiment had never been run; four experiments have
 now run. Experiment #1 (2027-01-01) issued three
 receipts on the #1487 `rate_spec` × #2003 chain — `rate_spec` →
 `rate_eq_bound_iff`, `rate_spec` → `plan_iff`, and
@@ -43,6 +43,14 @@ the cost of trades under decaying price impact gives the best average
 of sensor readings with correlated noise. Both are SELF receipts: one
 account owns both repositories. The experiment runs in public CI, in
 WaveLib's `correlated-noise.yml`, on every change to the adapter.
+Experiment #4 (2027-01-01) issued three more, from WaveLib into
+EnergyLib: `abs_unwrap_sub_le` → `tracksFlowWithin_unwrap`,
+`min_le_error` → `min_le_flowError` and `exists_bounded_error_iff` →
+`exists_bounded_flowError_iff`. The exact noise limit for recovering a
+wrapped phase decides when line flow can be followed from the voltage
+angles reported at its two ends. These are SELF receipts too. They run
+in EnergyLib's `phasor-angle.yml`, which also withdraws an unrelated
+donor theorem and requires the unchanged bridge to pass.
 L5 is recorded as zero under an open reading of the
 standard: several receipts are cross-author (Bo Cowgill's #2003
 incorporating Sven's `rate_spec`; his #1929 incorporating the #1704
@@ -99,8 +107,8 @@ candidate queue and the exclusions. Exactly how it differs:
   were computed for the receipts at landing time and the
   `rate_spec` signature digest is identical at the provider pin and
   the client head, as the pilot's exact-block match requires. WaveLib
-  commits no `lake-manifest.json`; for its two artifacts the dependency
-  digest uses `lakefile.toml`, which pins Mathlib to a full commit, and
+  and EnergyLib commit no `lake-manifest.json`; for their artifacts the
+  dependency digest uses `lakefile.toml`, which pins Mathlib to a full commit, and
   the receipts say so.
 - One receipt's caller is an anonymous `example` block, which has no
   declaration name for an `ArtifactId` to key on. Following the
@@ -128,25 +136,28 @@ The page's profile panel implements the standard's §4 exactly: **each
 metric is computed only from active (unretracted) L4 receipts**, with
 its basis stated, and never summed into a composite score. Since the
 first experiments, the six slots read: verified downstream
-declarations **7** (the distinct caller keys on the eight receipts —
+declarations **10** (the distinct caller keys on the eleven receipts —
 for the donor `rate_spec` itself, its two verified downstream
 declarations are `rate_eq_bound_iff` and `plan_iff`; the #1704
 shortfall-slack declarations of Jingyuan Li and Sven Benson add the
 two Lorenz-order characterization theorems of #1929, and
 `rate_eq_bound_iff` adds the budget-eight applications, and the
-convex-decay donors add two WaveLib theorems); distinct
-independent adopters **1** (bocowgill; three receipts are SELF
+convex-decay donors add two WaveLib theorems, and the phase-unwrapping
+donors add three EnergyLib theorems); distinct
+independent adopters **1** (bocowgill; six receipts are SELF
 receipts — Bo's own applications consuming Bo's characterization, and
-the two MathFinLib → WaveLib edges inside Sven's account — reported
-separately and never counted as an adoption); distinct
-downstream libraries **2** (fork recipients excluded; six receipts
-are intra-library, in matheconlib, and two reach WaveLib); longest verified
+the two MathFinLib → WaveLib and three WaveLib → EnergyLib edges
+inside Sven's account — reported separately and never counted as an adoption); distinct
+downstream libraries **3** (fork recipients excluded; six receipts
+are intra-library, in matheconlib, two reach WaveLib and three reach
+EnergyLib); longest verified
 dependency chain **2** (§4.4 counts edges: `rate_spec` →
 `rate_eq_bound_iff` → the applications; the chain spans three
 declarations, and the standard §7 candidate chain's third edge — the
 #1440 → #1487 foundation link — has not been removal-tested);
-cross-disciplinary transfers **2** (the two cross-library L4 receipts,
-mathematical finance → signal processing, one pair of libraries);
+cross-disciplinary transfers **5** (the five cross-library L4 receipts,
+but only two transfers between fields: mathematical finance → signal
+processing and signal processing → energy systems);
 reuse surviving upstream revisions **0** (0 survival checks run).
 The pilot's L1–L3 observations — 12 declarations referenced, 12
 checked, 3 inside the replayed client; 1 independent adopter
@@ -179,5 +190,5 @@ AI assistance disclosed; all pins were verified against the repository
 at observation time (2026-12-31). The first six L4 receipts were
 landed 2027-01-01 from the two removal experiments' records; their
 pins and digests were re-verified against the pinned sources at
-landing time. The two cross-library receipts were added 2027-01-01
+landing time. The five cross-library receipts were added 2027-01-01
 from public CI runs, with Claude's assistance.
