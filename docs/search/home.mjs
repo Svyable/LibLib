@@ -55,7 +55,7 @@ tab.onchange=()=>{close();input.placeholder=placeholders[tab.value];input.focus(
 document.addEventListener('pointerdown',e=>{if(!form.contains(e.target))close()});
 form.addEventListener('focusout',e=>{if(e.relatedTarget&&!form.contains(e.relatedTarget))close()});
 document.addEventListener('keydown',e=>{
-  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,select,textarea,dialog,[contenteditable]')){
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input:not(#pause-lib-motion),select,textarea,dialog,[contenteditable]')){
     e.preventDefault();input.focus();input.select();
   }
 });

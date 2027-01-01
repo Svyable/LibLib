@@ -55,9 +55,14 @@ async function checkLivingHero(page,reduced,width){
     assert.equal(await page.locator('.lib-motion-toggle').isVisible(),false);
   }else{
     assert.ok(state.every(([name,play])=>name!=='none'&&play==='running'));
-    await page.getByLabel('Pause motion').check();
+    await page.locator('#finderForm button[type=submit]').focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'pause-lib-motion','Pause control follows search in keyboard order');
+    await page.keyboard.press('Space');
+    assert.equal(await page.getByLabel('Pause motion').isChecked(),true);
     assert.ok((await motion()).every(([,play])=>play==='paused'),'Pause all animations');
-    await page.getByLabel('Pause motion').uncheck();
+    await page.keyboard.press('Space');
+    assert.equal(await page.getByLabel('Pause motion').isChecked(),false);
     assert.ok((await motion()).every(([,play])=>play==='running'),'Resume animations');
   }
   await page.waitForTimeout(700);
