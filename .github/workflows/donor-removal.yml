@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: 0BSD
+name: Replay pinned MEL dependencies
+on:
+  pull_request:
+    paths:
+      - 'checks/removal/**'
+      - 'docs/reuse/pilot.json'
+      - 'docs/reuse/removal.json'
+      - '.github/workflows/donor-removal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  removal:
+    name: MEL client ${{ matrix.client }}
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [2003, 1920, 1929, 2025, 1451]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pinned Lean release
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          curl -fL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check pins, compile, replay and compare each removal
+        run: python3 checks/removal/replay.py --client ${{ matrix.client }}
