@@ -46,3 +46,22 @@ test('history uses the same accepted merge stream, role, stable actor namespace 
 });
 
 test('explicit empty known scope, unavailable source is not synthesized; unknown branch and future date excluded from dated range',()=>{const g={schemaVersion:1,libraries:[l,other]},a={...receipt(l,p,at),baseRef:'main'},future={...a,id:a.id+'future',mergedAt:'2027-01-01T00:00:00Z'};const {history}=snapshotArtifacts(g,[a,future],[],at);assert.deepEqual(history.entries['library:'+other.id].all,{total:0,undated:0,points:[]});assert.deepEqual(history.entries['library:'+l.id].all,{total:2,undated:1,points:[['2026-12-25',1,0,0,1,1,0]]});assert.equal(history.entries['library:'+l.id]['30'].total,1);assert.equal(history.entries['author:fork:id:1'].all.total,0)});
+
+test('deleted-account placeholder stays in repository totals but never creates a contributor',async()=>{
+ const current=receipt(l,{...p,user:{id:10137,login:'ghost'}},at)
+ assert.equal(current.actor,'[deleted]')
+ assert.equal(current.actorId,null)
+ const old={...current,actor:'ghost',actorId:10137}
+ const cached=await collectRepo({lib:l,prior:[old],previous:{lastTraversalAt:before},observedAt:at,readPage:async()=>[]})
+ assert.deepEqual(cached.records,[current])
+ const author=receipt(other,{...p,user:{id:42,login:'ghostwriter'}},at)
+ const {summary,history,snapshot}=snapshotArtifacts(registry,[old,old,author],[],at)
+ assert.equal(summary.totals.records,2)
+ assert.equal(summary.totals.deletedAuthorRecords,1)
+ assert.deepEqual(summary.users.map(u=>u.actor),['ghostwriter'])
+ assert.deepEqual(snapshot.records,[current,author])
+ assert.equal(history.entries['library:mel'].all.total,1)
+ assert(!history.entries['author:primary:id:10137'])
+ assert.equal(history.entries['author:primary:id:42'].all.total,1)
+ assert.equal(old.actor,'ghost')
+})

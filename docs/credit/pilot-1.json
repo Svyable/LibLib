@@ -1,0 +1,24 @@
+{
+  "release": "pilot-1",
+  "unit": 1000,
+  "scores": {
+    "gh-129682319": 5000,
+    "x-microbiomdigest": 1000,
+    "x-erictopol": 1000,
+    "paper-david": 250,
+    "paper-joseph": 250,
+    "paper-craig": 250,
+    "paper-chaim": 250,
+    "x-alexkontorovich": 1000,
+    "gh-321463": 1000,
+    "gh-10735891": 1000,
+    "gh-8949649": 1000,
+    "x-adamtywoniak": 1000,
+    "x-thequantummage": 1000,
+    "gh-1300499": 1000,
+    "x-matplotlib": 1000,
+    "gh-3212351": 1000,
+    "x-jreback": 1000,
+    "gh-306380": 1000
+  }
+}

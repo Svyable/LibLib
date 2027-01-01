@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "scope": "Condensed index of the Svyable/lightcone chemistry cohort (50 targets) plus two non-cohort estate artifacts. Registry statuses are the lightcone registry's, pinned; owner updates are recorded separately and never overwrite the registry field.",
+  "registrySnapshot": "2026-12-31T22:03:55Z",
+  "targets": [
+    {
+      "id": "CHEM-001",
+      "group": "NMR & spectroscopy",
+      "title": "Balanced CPMG timing × convexity",
+      "registryStatus": "verified",
+      "destination": "WaveLib.Refocusing; FormalChem companion only after maintainer scope",
+      "consumer": "NMR pulse schedule and timing error design",
+      "proofReceipt": {
+        "repo": "Svyable/WaveLib",
+        "revision": "ca969660997f0f2ec77cc4fa9cef455674879dfc",
+        "path": "WaveLib/Research/Refocusing.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/WaveLib/blob/ca969660997f0f2ec77cc4fa9cef455674879dfc/WaveLib/Research/Refocusing.lean",
+        "blob": "5e2f8405c280c33c90a611aa9a88b85670876216",
+        "run": "https://github.com/Svyable/WaveLib/actions/runs/52630866407/job/162868615596",
+        "scope": "Exact source checkout; strict native build, 12 named standard-only audits, independent fresh kernel replay. Semantic source distinct from verifier commit 8ce9201d.",
+        "adoption": "Verified hosted, historical held source; current upstream FormalChem inclusion is not asserted."
+      }
+    },
+    {
+      "id": "CHEM-002",
+      "group": "NMR & spectroscopy",
+      "title": "Positive FID × Vandermonde moment identification",
+      "registryStatus": "verified",
+      "destination": "FormalChem spectroscopy companion using Mathlib polynomial/Vandermonde; WaveLib application, no dependency on unmerged chemistry source",
+      "consumer": "Positive-component spectral reconstruction from FID",
+      "proofReceipt": {
+        "repo": "Svyable/WaveLib",
+        "revision": "60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac",
+        "path": "WaveLib/PositivePhaseMoments.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/WaveLib/blob/60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac/WaveLib/PositivePhaseMoments.lean",
+        "blob": "7149089e827742e777567cff592e3bc09eb45d87",
+        "run": "https://github.com/Svyable/WaveLib/actions/runs/52636155392/job/162886298145",
+        "scope": "Historical exact Lean 4.36 / Mathlib fc4f59e5: 4,331 native jobs, all three source leaves warning-fatal, 24 named standard-only/axiom-free audits, fresh independent replay of PositivePhaseDamping and PositivePhaseMomentsSharp. The older written note's 'uncompiled' label is superseded by this exact successful receipt; no direct FormalChem bridge or current-toolchain recheck.",
+        "adoption": "Recovered hosted-verified held historical WaveLib source, not asserted merged or registered upstream."
+      }
+    },
+    {
+      "id": "CHEM-003",
+      "group": "NMR & spectroscopy",
+      "title": "Chemical shift × two sampling clocks",
+      "registryStatus": "proposed",
+      "destination": "FormalChem spectroscopy companion; generic alias lattice in WaveLib if useful",
+      "consumer": "Unambiguous single-line chemical shift acquisition"
+    },
+    {
+      "id": "CHEM-004",
+      "group": "NMR & spectroscopy",
+      "title": "Kubo relaxation × parameter identification",
+      "registryStatus": "written",
+      "destination": "FormalChem.SpectroscopyAndPhotochemistry.LineShapeIdentification",
+      "consumer": "Distinguish fast and slow fluctuation models from ideal short-time data"
+    },
+    {
+      "id": "CHEM-005",
+      "group": "NMR & spectroscopy",
+      "title": "Signal averaging × correlated noise",
+      "registryStatus": "proposed",
+      "destination": "FormalChem analytical companion with native covariance matrix; WaveLib correlated sensor client",
+      "consumer": "NMR/spectroscopy acquisition combining correlated scans"
+    },
+    {
+      "id": "CHEM-006",
+      "group": "Analytical inverse problems",
+      "title": "Beer–Lambert × dimensional quantities",
+      "registryStatus": "verified",
+      "destination": "FormalChem.AnalyticalChemistry.BeerLambert companion, reusable chains per maintainer design",
+      "consumer": "Unit-safe spectrometer calibration and multi-component absorbance",
+      "proofReceipt": {
+        "repo": "Svyable/FormalChem",
+        "revision": "51b9005774a44451a182a7ac094d1eea2deb59e1",
+        "path": "FormalChem/AnalyticalChemistry/BeerLambertQuantities.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/FormalChem/blob/51b9005774a44451a182a7ac094d1eea2deb59e1/FormalChem/AnalyticalChemistry/BeerLambertQuantities.lean",
+        "blob": "c5da0e79139c30dbb887cd51a65d4fde17de33f9",
+        "run": "https://github.com/Svyable/FormalChem/actions/runs/52332219244/job/161853941988",
+        "scope": "Historical Lean 4.36, Mathlib fc4f59e5, chemlib 7bf6c287: 8,012 native jobs, warning-fatal leaf, 17 named standard-only audits and independent fresh kernel replay passed. Byte-identical older held integration 492bee63 passed full native/repository checks; final corpus exporter failed for missing independent semantic metadata in run 52335248901. Current Lean 4.37.1 / chemlib v0.35.0 compatibility not reverified.",
+        "adoption": "Historical hosted-verified held TASK-44 source; do not infer upstream merge, registered status, or maintainer scope approval."
+      }
+    },
+    {
+      "id": "CHEM-007",
+      "group": "Analytical inverse problems",
+      "title": "Photometry × exact bounded-error inversion",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.PhotometricInterval",
+      "consumer": "Instrument reports exact concentration range, no division by near-zero reading"
+    },
+    {
+      "id": "CHEM-008",
+      "group": "Analytical inverse problems",
+      "title": "Absorbance × target-only observability",
+      "registryStatus": "proposed",
+      "destination": "FormalChem analytical client; reuse generic linear-completion proof only if native dependency compatible",
+      "consumer": "Select wavelengths to estimate a total class of species"
+    },
+    {
+      "id": "CHEM-009",
+      "group": "Analytical inverse problems",
+      "title": "Standard addition × blank ambiguity",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.StandardAdditionPartialIdentification",
+      "consumer": "Calibration report separates analyte uncertainty from unknown background"
+    },
+    {
+      "id": "CHEM-010",
+      "group": "Analytical inverse problems",
+      "title": "Weighted regression × optimal calibration design",
+      "registryStatus": "proposed",
+      "destination": "Chemlib calibration-design companion or generic Mathlib lemma plus chemistry client",
+      "consumer": "Choose standards under a fixed total precision budget"
+    },
+    {
+      "id": "CHEM-011",
+      "group": "Film & transport",
+      "title": "Two-film mass transfer × series resistance",
+      "registryStatus": "verified",
+      "destination": "FormalChem.ChemicalEngineering.FilmInterfacialResistance",
+      "consumer": "Gas-liquid mass transfer and resistance decomposition",
+      "proofReceipt": {
+        "repo": "FormalChem/FormalChem",
+        "revision": "f0443acc4a758041d05677f74671838794d794bf",
+        "path": "FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/FormalChem/FormalChem/blob/f0443acc4a758041d05677f74671838794d794bf/FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+        "blob": "1c4a7cbbc7e439627f75078376f36cf11de87491",
+        "run": "https://github.com/FormalChem/FormalChem/actions/runs/52862790950/job/163648300339",
+        "scope": "Registered merge #194; maintainer native build/strict repository check, semantic audits and review gate. Original proof authorship preserved; no independent fresh replay of this exact merge claimed.",
+        "adoption": "Merged and registered in FormalChem #194."
+      }
+    },
+    {
+      "id": "CHEM-012",
+      "group": "Film & transport",
+      "title": "Axial dispersion × outlet moment balance",
+      "registryStatus": "verified",
+      "destination": "FormalChem.ChemicalEngineering.AxialDispersionOpenMoments",
+      "consumer": "Tracer experiments and boundary-condition-aware dispersion estimation",
+      "proofReceipt": {
+        "repo": "FormalChem/FormalChem",
+        "revision": "f0443acc4a758041d05677f74671838794d794bf",
+        "path": "FormalChem/ChemicalEngineering/AxialDispersionOpenMoments.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/FormalChem/FormalChem/blob/f0443acc4a758041d05677f74671838794d794bf/FormalChem/ChemicalEngineering/AxialDispersionOpenMoments.lean",
+        "blob": "df6122ac34baec8d5eca792b3b4c30501452a774",
+        "run": "https://github.com/FormalChem/FormalChem/actions/runs/52862790950/job/163648300339",
+        "scope": "Registered merge #194; exact source preserved from author commit with doc migration, native repository and semantic review passed; no independent fresh replay of this exact merge claimed.",
+        "adoption": "Merged and registered in FormalChem #194."
+      }
+    },
+    {
+      "id": "CHEM-013",
+      "group": "Film & transport",
+      "title": "Two-film transfer × signed raw noise",
+      "registryStatus": "verified",
+      "destination": "FormalChem.ChemicalEngineering.FilmRawNoiseIdentifiability",
+      "consumer": "Resistance parameter estimation with signed noisy flows",
+      "proofReceipt": {
+        "repo": "Svyable/FormalChem",
+        "revision": "c3bb587de266b86c4084c3b11e641d3342563c3b",
+        "path": "FormalChem/ChemicalEngineering/FilmRawNoiseIdentifiability.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/FormalChem/blob/c3bb587de266b86c4084c3b11e641d3342563c3b/FormalChem/ChemicalEngineering/FilmRawNoiseIdentifiability.lean",
+        "blob": "5837cf21f62abc86891adc7303d3190db6ab542b",
+        "run": "https://github.com/Svyable/FormalChem/actions/runs/52988278083/job/164064130604",
+        "scope": "6,008 jobs, warning-fatal leaf, 22 named standard-only audits, fresh kernel replay and scoped lint passed; full catalog and independent semantic review pending.",
+        "adoption": "Open draft #198."
+      }
+    },
+    {
+      "id": "CHEM-014",
+      "group": "Film & transport",
+      "title": "Two-film transfer × constant sensor bias",
+      "registryStatus": "verified",
+      "destination": "FormalChem.ChemicalEngineering.FilmBiasedFluxCalibration",
+      "consumer": "Self-calibrating flux sensor and experimental design",
+      "proofReceipt": {
+        "repo": "Svyable/FormalChem",
+        "revision": "c9988c38c0257610ecd7ceeca0fd9b45bf5456a3",
+        "path": "FormalChem/ChemicalEngineering/FilmBiasedFluxCalibration.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/FormalChem/blob/c9988c38c0257610ecd7ceeca0fd9b45bf5456a3/FormalChem/ChemicalEngineering/FilmBiasedFluxCalibration.lean",
+        "blob": "0b66760fcbfedd0efdf8f253021b9c7c7812e2e1",
+        "run": "https://github.com/Svyable/FormalChem/actions/runs/52990378576/job/164071170460",
+        "scope": "6,008 native jobs, strict leaf, 24 named standard-only audits, independent fresh kernel replay and lint passed. Full maintainer registration and independent semantic review pending.",
+        "adoption": "Held source under shared proposal #197; not submitted as #198."
+      }
+    },
+    {
+      "id": "CHEM-015",
+      "group": "Film & transport",
+      "title": "Film diffusion × first-order chemical reaction",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.ChemicalEngineering.FilmReactionEnhancement",
+      "consumer": "Reaction-enhanced gas absorption, design of liquid-film uptake"
+    },
+    {
+      "id": "CHEM-016",
+      "group": "Process systems & kinetics",
+      "title": "Nonlinear interface × tangent resistance",
+      "registryStatus": "proposed",
+      "destination": "FormalChem chemical engineering nonlinear interface companion",
+      "consumer": "Check when linear film resistance approximates nonlinear flux"
+    },
+    {
+      "id": "CHEM-017",
+      "group": "Process systems & kinetics",
+      "title": "Heat exchanger × inverse NTU calibration",
+      "registryStatus": "proposed",
+      "destination": "Chemlib heat-exchanger identification companion",
+      "consumer": "Calibrate effective heat-transfer surface, distinguish U and A"
+    },
+    {
+      "id": "CHEM-018",
+      "group": "Process systems & kinetics",
+      "title": "Residence time × first-order conversion",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.ChemicalEngineering.ResidenceConversion",
+      "consumer": "Tracer-to-reactor conversion design"
+    },
+    {
+      "id": "CHEM-019",
+      "group": "Process systems & kinetics",
+      "title": "Ergun packed beds × convex flow allocation",
+      "registryStatus": "proposed",
+      "destination": "FormalChem chemical engineering or passive-network nonlinear companion",
+      "consumer": "Parallel packed-bed hydraulic balancing"
+    },
+    {
+      "id": "CHEM-020",
+      "group": "Process systems & kinetics",
+      "title": "Arrhenius kinetics × interval experiment design",
+      "registryStatus": "proposed",
+      "destination": "Chemlib or FormalChem activation-energy calibration client",
+      "consumer": "Choose temperature span to control worst-case Ea resolution"
+    },
+    {
+      "id": "CHEM-021",
+      "group": "Equilibria & electrochemistry",
+      "title": "Detailed balance × minimum cycle repair",
+      "registryStatus": "proposed",
+      "destination": "Chemlib.Kinetics.DetailedBalance calibration companion",
+      "consumer": "Reconcile inconsistent laboratory equilibrium ratios"
+    },
+    {
+      "id": "CHEM-022",
+      "group": "Equilibria & electrochemistry",
+      "title": "Reversible first-order reaction × relaxation inverse",
+      "registryStatus": "proposed",
+      "destination": "Chemlib reversible kinetics inverse companion",
+      "consumer": "Determine both directions of a reaction from equilibrium and transient data",
+      "ownerUpdate": {
+        "status": "certified-staged",
+        "note": "Certified 2026-12-31 in a standalone gate at the estate pin (Lean v4.36.0 / Mathlib fc4f59e5): the registry row's claim is proved in full — recovery formulas, uniqueness, realization, and both halves of the falsifier — in leaf ReversibleFirstOrderInverse.lean (213 lines, SHA-256 f35f31c5ade7682da5fb1765158764f2b6b12f369ea2489a1a8f0995fa0ba556), 12 headline declarations on exactly [propext, Classical.choice, Quot.sound], no sorry; a fresh replay from pristine copies reproduced all 12 axiom records identically, and checker check_chem022.py passes 5,109 exact-rational checks with 0 failures, including under python3 -O. The equilibrium and deviation-decay relations enter as named hypotheses matching the donor's statements at the registry pin (FormalChem/chemlib @ 2ffd3133), not re-derived from the ODE; three reading choices are recorded in the packet's SPEC.md, none widening the claim. Staged packet only (~/workspace/chem022-20261231/: SPEC.md, REPORT.md, leaf, AxiomAudit.lean, checker, build/audit/replay logs): no branch, no PR, no push — not landed in FormalChem or chemlib, so the owner count records it as certifiedStaged, not certifiedLandedHeld. Registry row still reads proposed; updating the lightcone registry is a separate step, not done here."
+      }
+    },
+    {
+      "id": "CHEM-023",
+      "group": "Equilibria & electrochemistry",
+      "title": "Gibbs phase hull × certified perturbation",
+      "registryStatus": "proposed",
+      "destination": "Chemlib thermodynamic hull companion",
+      "consumer": "Robust phase equilibrium under uncertain thermochemical energy model"
+    },
+    {
+      "id": "CHEM-024",
+      "group": "Equilibria & electrochemistry",
+      "title": "Onsager transport × Schur complement",
+      "registryStatus": "proposed",
+      "destination": "FormalChem thermodynamic reduced transport companion with shared Schur complement",
+      "consumer": "Effective conduction under a blocked mass or heat flux"
+    },
+    {
+      "id": "CHEM-025",
+      "group": "Equilibria & electrochemistry",
+      "title": "Warburg impedance × selective concentration probes",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.Electrochemistry.WarburgIdentification",
+      "consumer": "Distinguish oxidized/reduced species transport from impedance data"
+    },
+    {
+      "id": "CHEM-026",
+      "group": "NMR & spectroscopy",
+      "title": "Steady Bloch power broadening × two-drive identification",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.SpectroscopyAndPhotochemistry.PowerBroadeningIdentification",
+      "consumer": "NMR Desk independent CW relaxation calibration",
+      "ownerUpdate": {
+        "status": "certified-landed-held",
+        "note": "Owner statement (2026-12-31 16:08 CST) is broader than the registry target text (adds endpoint-spread error-bound optimality and the zero-drive clause): same name, different statement. Certified in a standalone gate (leaf SHA-256 5e5efa58…, axioms exactly [propext, Classical.choice, Quot.sound], checker 3,522 exact-rational checks all pass) and landed as held draft Svyable/FormalChem#2 @ 5a569a066390356c869b93567030b3103f8f9483, landed leaf SHA-256 8d60f6b1… (three linter renames only, mechanically diffed). Registry row still reads proposed; updating the lightcone registry is a separate step, not done here."
+      }
+    },
+    {
+      "id": "CHEM-027",
+      "group": "NMR & spectroscopy",
+      "title": "Doppler line × Gaussian instrument deconvolution",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.SpectroscopyAndPhotochemistry.GaussianInstrumentWidth",
+      "consumer": "Separate instrument width from sample temperature in benign optical spectroscopy"
+    },
+    {
+      "id": "CHEM-028",
+      "group": "Analytical inverse problems",
+      "title": "Binary isotope envelopes × moment identification",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.BinaryEnvelopeIdentification",
+      "consumer": "Automated isotope-peak assignment quality check"
+    },
+    {
+      "id": "CHEM-029",
+      "group": "Analytical inverse problems",
+      "title": "Isotope dilution × exact finite-error amount interval",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.IsotopeDilutionBounds",
+      "consumer": "Analytical sample mass uncertainty reporting"
+    },
+    {
+      "id": "CHEM-030",
+      "group": "Analytical inverse problems",
+      "title": "Conductometric equivalence × interval intersection",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.ConductometricEndpointBounds",
+      "consumer": "Endpoint uncertainty rather than nominal intersection in titration desk"
+    },
+    {
+      "id": "CHEM-031",
+      "group": "Analytical inverse problems",
+      "title": "Polyprotic buffer × sharp variance sensitivity",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.BufferSensitivity",
+      "consumer": "Bound calibration impact of pH error on mean protonation"
+    },
+    {
+      "id": "CHEM-032",
+      "group": "Analytical inverse problems",
+      "title": "Unknown covariance × extremal analytical variance",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.WorstCaseCovariance",
+      "consumer": "Uncertainty Desk reports dependence-sensitive bound"
+    },
+    {
+      "id": "CHEM-033",
+      "group": "Process systems & kinetics",
+      "title": "Van Deemter curve × three-velocity recovery",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.AnalyticalChemistry.VanDeemterCalibration",
+      "consumer": "Derive plate-height coefficients from three experimental conditions"
+    },
+    {
+      "id": "CHEM-034",
+      "group": "Process systems & kinetics",
+      "title": "Repeated solvent extraction × fixed-solvent allocation",
+      "registryStatus": "proposed",
+      "destination": "Chemlib.AnalyticalChemistry.ExtractionAllocation",
+      "consumer": "Fixed-total solvent use comparison for analytical sample preparation"
+    },
+    {
+      "id": "CHEM-035",
+      "group": "Process systems & kinetics",
+      "title": "Flash equilibrium × monotone uncertainty certificate",
+      "registryStatus": "proposed",
+      "destination": "Chemlib.ChemicalEngineering.FlashUncertainty",
+      "consumer": "Phase-split measurement interval under uncertain equilibrium ratios"
+    },
+    {
+      "id": "CHEM-036",
+      "group": "Process systems & kinetics",
+      "title": "Pinch utility × finite stream perturbation",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.ChemicalEngineering.PinchDutyRobustness",
+      "consumer": "Plant heat-accounting error certificate for EnergyLib downstream review"
+    },
+    {
+      "id": "CHEM-037",
+      "group": "Film & transport",
+      "title": "Falling-rate drying × three-sample geometric identification",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.ChemicalEngineering.DryingCalibration",
+      "consumer": "Infer equilibrium moisture and decay from benign drying sensor data"
+    },
+    {
+      "id": "CHEM-038",
+      "group": "Process systems & kinetics",
+      "title": "Consecutive reaction peak × rate-ratio inverse",
+      "registryStatus": "proposed",
+      "destination": "Chemlib.ChemicalEngineering.ConsecutivePeakIdentification",
+      "consumer": "Check inferred kinetic ratios from harmless tracer conversion curves"
+    },
+    {
+      "id": "CHEM-039",
+      "group": "Equilibria & electrochemistry",
+      "title": "Cottrell charge × current consistency",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.Electrochemistry.CottrellConsistency",
+      "consumer": "Cross-check current and charge channels in benign electrochemical calibration"
+    },
+    {
+      "id": "CHEM-040",
+      "group": "Equilibria & electrochemistry",
+      "title": "Donnan potential × osmotic sign ambiguity",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.Electrochemistry.DonnanReadout",
+      "consumer": "Pair independent benign membrane-sensor readings for charge sign"
+    },
+    {
+      "id": "CHEM-041",
+      "group": "Equilibria & electrochemistry",
+      "title": "Cottrell × Levich cross-protocol identification",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.Electrochemistry.DiffusivityCrossProtocol",
+      "consumer": "Reconcile two independent measurement instruments for transport inference"
+    },
+    {
+      "id": "CHEM-042",
+      "group": "Equilibria & electrochemistry",
+      "title": "Kohlrausch dilution × transport-number mixture",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.Electrochemistry.ConductivityMixtureBounds",
+      "consumer": "Validate dilute water-quality conductivity consistency"
+    },
+    {
+      "id": "CHEM-043",
+      "group": "Equilibria & electrochemistry",
+      "title": "BET adsorption × affine feasibility polytope",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.SurfaceAndCatalysis.BETFeasibleCalibration",
+      "consumer": "Validate adsorption measurement consistency without arbitrary unconstrained fit"
+    },
+    {
+      "id": "CHEM-044",
+      "group": "Equilibria & electrochemistry",
+      "title": "Heterogeneous adsorption × log-sum curvature",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.SurfaceAndCatalysis.HeterogeneousVanHoff",
+      "consumer": "Diagnose inadequacy of constant-enthalpy adsorption fit"
+    },
+    {
+      "id": "CHEM-045",
+      "group": "Equilibria & electrochemistry",
+      "title": "Jarzynski work × sharp bounded-support envelope",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.StatisticalMechanics.BoundedWorkEnvelope",
+      "consumer": "Report honest free-energy uncertainty from bounded finite-model work observations"
+    },
+    {
+      "id": "CHEM-046",
+      "group": "Equilibria & electrochemistry",
+      "title": "Yukawa structure factor × two-wavevector inverse",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.StatisticalMechanics.YukawaIdentification",
+      "consumer": "Infer liquid correlation length from two idealized scattering readings"
+    },
+    {
+      "id": "CHEM-047",
+      "group": "Equilibria & electrochemistry",
+      "title": "Ideal osmotic pressure × controlled dilute approximation",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.Thermodynamics.ColligativeRemainder",
+      "consumer": "Quantify dilute approximation error for ordinary solution measurements"
+    },
+    {
+      "id": "CHEM-048",
+      "group": "Equilibria & electrochemistry",
+      "title": "Finite grand-canonical lattice × discrete pressure",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.Composition.DiscreteLatticePressure",
+      "consumer": "Concrete finite-particle osmotic pressure client and thermodynamic-limit comparison"
+    },
+    {
+      "id": "CHEM-049",
+      "group": "Process systems & kinetics",
+      "title": "Poisson stationary counts × overdispersion falsifier",
+      "registryStatus": "proposed",
+      "destination": "Chemlib.Kinetics.StationaryCountMoments",
+      "consumer": "Model-checking diagnostics for benign stochastic reaction networks"
+    },
+    {
+      "id": "CHEM-050",
+      "group": "NMR & spectroscopy",
+      "title": "Linear-molecule normal modes × rigid-motion rank",
+      "registryStatus": "proposed",
+      "destination": "FormalChem.ComputationalChemistry.LinearNormalModes",
+      "consumer": "Correct vibrational degree count for ordinary linear molecules"
+    }
+  ],
+  "additionalArtifacts": [
+    {
+      "id": "design-matrix-packet",
+      "title": "Arbitrary-design criterion for two-film thickness experiments (ThicknessDesignMatrix.lean)",
+      "status": "kernel-verified-local-unlanded",
+      "note": "Kernel-verified locally at Svyable/FormalChem pin 412fc98ba0206c73aaa7fb02d622c1002d5667fa under Lean v4.37.1 (the pin's own toolchain; the packet SPEC named v4.36.0), modulo 10 enumerated proof-script repairs (Mathlib drift only; no statement, definition or hypothesis changed; diff preserved in the manifest lane). 17 headline declarations on exactly the standard three axioms; checker 7,485 checks, 0 failures. Staged at the estate packet only: no branch, no PR, no upstream task claim. Not a registry row; not counted in the 50."
+    },
+    {
+      "id": "two-film-molecule",
+      "title": "Two-film identifiability molecule (Sven's lane)",
+      "status": "held-source-upstream-draft-verify-failing",
+      "note": "Held source in Svyable/FormalChem at pin 412fc98b; upstream form is FormalChem/FormalChem PR #198 (draft, head c3bb587de266b86c4084c3b11e641d3342563c3b, branch upstream/film-raw-noise-identifiability), whose verify check FAILS at observation (run 52990530013) while review-gate passes. CHEM-013's proof receipt pins the same head. Owner's lane; recorded here for coverage only."
+    }
+  ]
+}

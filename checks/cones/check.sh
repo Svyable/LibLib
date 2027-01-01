@@ -9,7 +9,7 @@ cd "$tmp"
 export LEAN_PATH=.
 for m in Cone Mutual; do
   lean -DwarningAsError=true -o "$m.olean" "$m.lean"
-  leanchecker --verbose "$m"
+  leanchecker --fresh "$m"
 done
 lean -DwarningAsError=true Named.lean | tee named.log
 test "$(grep -c 'does not depend on any axioms$' named.log)" = 5

@@ -21,7 +21,7 @@ export function summarizePilot(d) {
   const clients=new Map(), providerPRs=new Set(), edges=new Map(), actors=new Map();
   for(const g of d.groups){
     checkPR(g.client);
-    assert(["worked-example","regression"].includes(g.kind) && g.edges.length>0, "bad client class");
+    assert(["worked-example","regression","library-extension"].includes(g.kind) && g.edges.length>0, "bad client class");
     assert(g.verification?.conclusion==="success" && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/actions\/runs\/[1-9][0-9]*$/.test(g.verification.upstreamCI), "missing successful CI reference");
     const ck=key(g.client), prev=clients.get(ck);
     assert(!prev || JSON.stringify(prev)===JSON.stringify(g.client), "conflicting client observation");

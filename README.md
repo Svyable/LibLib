@@ -1,6 +1,38 @@
 # LibLib
 
+[Formal libraries](https://svyable.github.io/LibLib/libraries/) · [Search Yoneda across systems](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [40 newly tracked Lean projects](https://svyable.github.io/LibLib/libraries/?view=latest) · [Sources and scope](docs/libraries/README.md)
+
+Search across Lean, Isabelle, Rocq, Agda, Mizar, HOL Light, HOL4, Metamath and ACL2. The directory groups package IDs by repository when supported, indexes individual archive entries and links directly to versioned files. Cross-system discovery is independent of contributor credit.
+
+[Lean coverage and raw files](https://svyable.github.io/LibLib/census/) · [Outside-namespace activity](https://svyable.github.io/LibLib/profiles/?directory=1&sort=outside) · [Repository expansion](docs/census/registry.md)
+
+[Check ranking sensitivity](https://svyable.github.io/LibLib/profiles/?id=129682319#sensitivity) · [Tau Ceti queue evidence](docs/census/queue.md) · [Recent Lean source samples](https://svyable.github.io/LibLib/search/?only=sampled)
+
+The tracked sample now includes [265 repositories](docs/census/registry-growth.md). The Galaxy has 1,766 entries including 1,501 discovery-only projects. The [source explorer](docs/census/) uses a broader inventory, including the full pinned Reservoir package list, direct dependency leads, GitHub language search, and GigaLean file examples. These lists overlap. PR ranks only describe confirmed events in tracked repositories and cannot establish a worldwide position.
+
+[Scientific frontier](https://svyable.github.io/LibLib/frontier/) · [Inspect source changes](https://svyable.github.io/LibLib/frontier/?delta=edits#browse) · [Coverage and reproducibility](docs/frontier/README.md)
+
 **The library of libraries.** A public, federated index for the Lean ecosystem, including transparent library- and author-level rankings of actual merged GitHub pull requests.
+
+[Lean Search](https://svyable.github.io/LibLib/search/) · [Mathlib modules](https://svyable.github.io/LibLib/search/?tab=modules&repo=leanprover-community%2Fmathlib4&q=HahnBanach) · [Physlib declarations](https://svyable.github.io/LibLib/search/?tab=declarations&repo=leanprover-community%2Fphyslib&q=euler_lagrange_varGradient) · [MEL](https://svyable.github.io/LibLib/search/?repo=matheconlib%2Fmatheconlib) · [Tau Ceti](https://svyable.github.io/LibLib/search/?repo=TauCetiProject%2FTauCeti) · [Palomar](https://svyable.github.io/LibLib/search/?tab=palomar)
+
+Search 7,440 indexed Lean 4 projects and 14 additional tracked repositories. Open a result at its recorded source revision, compare dependency pins or save a project on this device. [Coverage and ordering](docs/search/README.md) explain the limits of each search.
+
+[Lock Atlas](https://svyable.github.io/LibLib/locks/) · [Reproduce the packing certificates](docs/locks/README.md) · [Lean snapshot](LibLibTest/LockSnapshot.lean)
+
+Among 102 selected Lake manifests, the largest group agreeing on all shared dependency pins has 22 members. Covering the sample requires exactly 34 such groups. Dropping inherited entries hides 1,470 conflicting pairs. These results concern the sampled pins only. They do not establish joint builds or change merge rankings.
+
+[Contributor profiles](https://svyable.github.io/LibLib/profiles/?directory=1) · [Svyable’s coverage audit](https://svyable.github.io/LibLib/profiles/?id=129682319&tab=repositories) · [Profile methodology](docs/profiles/README.md)
+
+[Compare repository breadth](https://svyable.github.io/LibLib/profiles/?directory=1&sort=repos) · [Recent primary activity](https://svyable.github.io/LibLib/profiles/?directory=1&sort=month) · [Credited works](https://svyable.github.io/LibLib/profiles/?directory=1&sort=work)
+
+At the 64-repository checkpoint on December 30, 2026, the tracked registry covered all 18 projects in the Lean Search module sample. [Five pinned additions](docs/registry.json) close that gap across chemlib, Langlands-lib, Proof Atlas, Erdős 460 and Erdős 650. Three were previously discovery-only and two are new to the galaxy. At that checkpoint the combined directory had 64 tracked repositories and 1,660 discovery-only listings. Counts in earlier dated snapshots describe those earlier cohorts. The same all-branch, repository-and-PR rule applies to every account. Profiles distinguish default branch, other branch and unknown destinations, and link to review, proof reuse and audit samples.
+
+[Explore the contribution index](https://svyable.github.io/LibLib/credit/) · [Method and API](docs/credit/README.md) · [Trace a post into a merged PR](https://svyable.github.io/LibLib/credit/#work/bins)
+
+The multidisciplinary pilot credits observations, replications, tools, proofs and corrections separately. The existing Lean PR leaderboard keeps its own accounting.
+
+Every LibLib board is held to one [leaderboard standard](docs/leaderboard-standard.md): pinned snapshots with a checker that fails on a perturbed number, denominators and coverage on every rate, exact verification and reuse labels, no fork/alias inflation, and claim and verification as separate fields. The standard includes an audit of every current board against those clauses. The [comparator study](docs/comparators.md) records how OpenAlex, Crossref/OpenCitations, Palomar, isitsolved and others count, what LibLib adopted or rejected from each, and the costed backlog. Erdős problem statuses are cross-referenced from a [pinned source desk](docs/erdos-status/README.md), never from a drifting live page.
 
 [Explore the galaxy](https://svyable.github.io/LibLib/) · [Public contributor tasks](https://svyable.github.io/LibLib/contribute.html) · [Contributing](CONTRIBUTING.md) · [Registry](docs/registry.json) · [LibLicense](LIBLICENSE.md) · [Snowball](https://github.com/Svyable/snowball) · [Lightcone](https://github.com/Svyable/lightcone)
 
@@ -103,3 +135,11 @@ Each lane has its own units and visible sample scope; no ranking or new API work
 ## Medical research observatory
 
 [FraudLib](checks/fraudlib.md) uses the registry to count distinct papers covered by surviving evidence revisions. An adapter checks three immediate references in compiled declarations and rejects an import-only control. No ranking credit is added.
+
+## Decision theory reuse
+
+[Feature pruning](checks/feature-pruning.md) checks a draft MEL client against four finite-distribution lemmas and an import-only control. The example includes an exact welfare bound, a safety test and a parity witness. It carries no ranking credit.
+
+## Exact declaration evidence
+
+[Multiple-exemplar decision welfare](checks/exemplar/README.md) records a submitted MathEconLib example at an immutable fork revision, with source signatures, dependency identity, standard-axiom checks, fresh kernel replay and hosted verification. This evidence stays separate from merge rankings and Palomar registrations.

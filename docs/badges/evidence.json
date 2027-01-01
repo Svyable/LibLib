@@ -7,7 +7,7 @@
   "scope": "Bounded public repository-scoped recognition evidence. GitHub author association is observed on a particular public record, not current access or permissions. Activity badges refer only to actual observed merged PRs or submitted nonblocking COMMENTED reviews, not scientific quality, role or approval. Project-issued roles are separate published or explicitly proposed recognition with source provenance. No private ACLs, no account identity inferred from repository ownership, no claims of admin status or unobserved roles.",
   "observedBetweenUTC": [
     "2026-12-29T04:57:13.505647Z",
-    "2026-12-29T04:58:30Z"
+    "2026-12-30T18:22:41Z"
   ],
   "repositoryIdentitySeed": {
     "commit": "7aaca58968e98fe310d51904ce9b19f7fa62f5f9",
@@ -231,16 +231,16 @@
   "roster": {
     "repositoryId": "1161314259",
     "source": "https://mathecon.dev/",
-    "observedAt": "2026-12-29T04:57:37.477597Z",
+    "observedAt": "2026-12-30T18:22:41Z",
     "httpStatus": 200,
-    "rawPageSha256": "bbcab3b49a3359a8235fa1051b5a4ab00593ec0521eabecd32f391acafa9967f",
-    "rosterSectionSha256": "78aa313512391a62a0524b883f231312d423525254eb2ae677bcba763a6f5bd9",
+    "rawPageSha256": "c526647fe5fba269a4525823b876c90a230ec28757b72041d3c21b72b844be19",
+    "rosterSectionSha256": "7921595db87771eded4387d069e6878d182df47e24f9441afa15068081212e35",
     "section": "Core contributors",
     "currentMain": {
-      "commit": "8532720f9c94542cc0f921f96a712f0512816049",
+      "commit": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
       "path": "website/src/index.njk",
-      "blob": "9671afe3d6e7c4d479b78343676f1c819fe514ea",
-      "observedAt": "2026-12-29T04:58:30Z"
+      "blob": "12518af650404288caf6780466e21975623b494a",
+      "observedAt": "2026-12-30T18:22:41Z"
     },
     "checkedAccounts": [
       {
@@ -252,7 +252,8 @@
       {
         "actorId": "129682319",
         "login": "Svyable",
-        "listed": false
+        "listed": true,
+        "sourceLine": "      <li>Sven Hardy Benson<span class=\"aff\">Independent researcher</span><a class=\"handle\" href=\"https://github.com/Svyable\">@Svyable</a></li>"
       }
     ]
   },
@@ -264,27 +265,26 @@
       "actorId": "1121490",
       "login": "bocowgill",
       "repositoryId": "1161314259",
-      "observedAt": "2026-12-29T04:57:37.477597Z",
+      "observedAt": "2026-12-30T18:22:41Z",
       "source": "https://mathecon.dev/",
-      "sourceCommit": "8532720f9c94542cc0f921f96a712f0512816049",
-      "sourceBlob": "9671afe3d6e7c4d479b78343676f1c819fe514ea",
+      "sourceCommit": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+      "sourceBlob": "12518af650404288caf6780466e21975623b494a",
       "sourcePath": "website/src/index.njk",
       "publicEvidenceRecordId": "6074466762"
     },
     {
-      "kind": "proposed-role",
-      "status": "proposed",
+      "kind": "published-role",
+      "status": "published",
       "role": "Core contributor",
       "actorId": "129682319",
       "login": "Svyable",
       "repositoryId": "1161314259",
-      "observedAt": "2026-12-29T04:58:30Z",
-      "source": "https://github.com/matheconlib/matheconlib/pull/1464",
-      "sourceCommit": "994ef35e2d75b50831482ec3f365c1dbc6c8bd1f",
-      "sourceBlob": "0a2eadc5ff97bb00e36529d9cfba4b486089b2c2",
+      "observedAt": "2026-12-30T18:22:41Z",
+      "source": "https://mathecon.dev/",
+      "sourceCommit": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+      "sourceBlob": "12518af650404288caf6780466e21975623b494a",
       "sourcePath": "website/src/index.njk",
-      "sourceLine": "      <li>Sven Benson<span class=\"aff\">Independent researcher</span><a class=\"handle\" href=\"https://github.com/Svyable\">@Svyable</a></li>",
-      "proposalEvidenceRecordId": "6074466762"
+      "publicEvidenceRecordId": "6089660955"
     }
   ]
 }

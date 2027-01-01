@@ -1,3 +1,13 @@
+import LibLib.LastUse
+import LibLibTest.RankSensitivity
+import LibLibTest.DeletionAudit
+import LibLib.Quorum
+import LibLib.UnlockOpportunity
+import LibLib.BinaryAudit
+import LibLibTest.ReceiptInvalidation
+import LibLibTest.LockAlternatives
+import LibLibTest.LockSnapshot
+import LibLibTest.Locks
 import LibLibTest.Batch
 import LibLibTest.Antichain
 import LibLibTest.Policy
@@ -6,6 +16,11 @@ import LibLibTest.PromotionSummary
 import LibLibTest.Irrigation
 import LibLibTest.Registry
 import LibLibTest.ConsumerLock
+import LibLib.Credit
+#print axioms LibLib.Credit.lineage_congr
+#print axioms LibLib.Credit.lineage_sublist
+#print axioms LibLib.Credit.lineage_nodup
+#print axioms LibLib.Credit.lineage_budget
 #print axioms LibLib.LibraryId
 #print axioms LibLib.ArtifactId
 #print axioms LibLib.EvidenceKind
@@ -191,3 +206,91 @@ import LibLibTest.ConsumerLock
 #print axioms LibLib.Batch.cost_eq_length
 #print axioms LibLib.Batch.Parity.sharp
 #print axioms LibLib.Batch.Parity.sharp_equal_mass
+#print axioms LibLib.LockModel.symm
+#print axioms LibLib.LockModel.shared_iff
+#print axioms LibLib.LockModel.check_iff
+#print axioms LibLib.LockModel.realize
+#print axioms LibLib.LockModel.edgePins_valid
+#print axioms LibLib.LockFrontier.solve_best
+#print axioms LibLib.LockFrontier.solve_score
+#print axioms LibLib.LockFrontier.solve_all
+#print axioms LibLib.LockPacking.uniform_iff
+#print axioms LibLib.LockPacking.packing_iff
+#print axioms LibLib.LockPacking.cover_iff
+#print axioms LibLib.LockPacking.packing_le_cover
+#print axioms LibLib.LockPacking.sharp
+#print axioms LibLibTest.Locks.maxCohort
+#print axioms LibLibTest.Locks.minEnvironments
+#print axioms LibLibTest.Locks.triangleFree
+#print axioms LibLibTest.Locks.twoFail
+#print axioms LibLibTest.Locks.threeWork
+#print axioms LibLibTest.LockSnapshot.AllPins.maximumCohort
+#print axioms LibLibTest.LockSnapshot.AllPins.minimumEnvironments
+#print axioms LibLibTest.LockSnapshot.DirectOnly.maximumCohort
+#print axioms LibLibTest.LockSnapshot.DirectOnly.minimumEnvironments
+#print axioms LibLib.LockPacking.eligible_subset
+#print axioms LibLib.LockPacking.perm_packing
+#print axioms LibLib.LockPacking.characterize
+#print axioms LibLibTest.LockSnapshot.AllPins.certificate
+#print axioms LibLibTest.LockSnapshot.AllPins.allMaxima
+
+#print axioms LibLib.Invalidation.missingKeys_mono
+#print axioms LibLib.Invalidation.missingKeys_strict
+#print axioms LibLib.Invalidation.scanBudget_drop
+#print axioms LibLib.Invalidation.unfinished_budget
+#print axioms LibLib.Invalidation.rounds_exact_of_budget
+#print axioms LibLib.Invalidation.active_iff_budget_scan
+#print axioms LibLib.Invalidation.scanBudget_le_length
+#print axioms LibLibTest.ReceiptInvalidation.duplicate_budget
+#print axioms LibLibTest.ReceiptInvalidation.vertex_inj
+#print axioms LibLibTest.ReceiptInvalidation.chain_wave
+#print axioms LibLibTest.ReceiptInvalidation.chain_sharp
+
+#print axioms LibLib.BinaryAudit.apart_iff
+#print axioms LibLib.BinaryAudit.minimum
+#print axioms LibLib.BinaryAudit.tight_distances
+
+#print axioms LibLib.Opportunity.union_iff_submod
+#print axioms LibLib.Opportunity.submodular_iff_or
+#print axioms LibLib.Opportunity.supermodular_iff_meet
+#print axioms LibLib.Opportunity.minimal_below
+#print axioms LibLib.Opportunity.submodular_iff_minimal_singletons
+#print axioms LibLib.Opportunity.supermodular_iff_principal
+#print axioms LibLib.Opportunity.bundleUnlock_iff
+#print axioms LibLib.Opportunity.bundle_mono
+#print axioms LibLib.Opportunity.bundle_prune_preserves
+#print axioms LibLib.Opportunity.and_not_submodular
+#print axioms LibLib.Opportunity.or_not_supermodular
+#print axioms LibLib.Opportunity.forced_distractor
+#print axioms LibLib.Opportunity.distractor_cannot_complete
+#print axioms LibLib.Opportunity.complementary_pair
+
+#print axioms LibLib.Ledger.reliable_required_iff
+#print axioms LibLib.Ledger.quorum_reliable
+#print axioms LibLib.Ledger.reliable_bound
+#print axioms LibLib.Ledger.reliable_iff
+
+#print axioms LibLib.Ledger.DeletionAudit.splice
+#print axioms LibLib.Ledger.DeletionAudit.certifies_iff
+#print axioms LibLib.Ledger.DeletionAudit.promotion_iff
+#print axioms LibLibTest.DeletionAudit.runner_iff
+
+#print axioms LibLib.RankSensitivity.Reachable.bound
+#print axioms LibLib.RankSensitivity.cutoff_iff
+#print axioms LibLib.RankSensitivity.reachable_iff
+#print axioms LibLibTest.RankSensitivity.place26
+
+#print axioms LibLib.LastUse.Live
+#print axioms LibLib.LastUse.necessary
+#print axioms LibLib.LastUse.step_live
+#print axioms LibLib.LastUse.trim
+#print axioms LibLib.LastUse.read_eq
+#print axioms LibLib.LastUse.update
+#print axioms LibLib.LastUse.commute
+#print axioms LibLib.LastUse.run
+#print axioms LibLib.LastUse.replay_eq
+#print axioms LibLib.LastUse.Fresh
+#print axioms LibLib.LastUse.Admissible
+#print axioms LibLib.LastUse.feasible
+#print axioms LibLib.LastUse.load
+#print axioms LibLib.LastUse.capacity_optimal

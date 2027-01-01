@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "Bounded manually source-inspected independent-declaration reuse pilot; same-repository draft clients. Not a citation index, proof authenticity checker, or impact score.",
-  "observedAt": "2026-12-29T04:51:03.590Z",
+  "observedAt": "2026-12-30T18:33:00Z",
   "groups": [
     {
       "client": {
@@ -325,12 +325,356 @@
           ]
         }
       ]
+    },
+    {
+      "client": {
+        "repository": "matheconlib/matheconlib",
+        "number": 1929,
+        "url": "https://github.com/matheconlib/matheconlib/pull/1929",
+        "head": "3032f58657327ae05bbe119af24a29f5fc602f74",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "actor": {
+          "id": "1121490",
+          "login": "bocowgill"
+        }
+      },
+      "kind": "library-extension",
+      "verification": {
+        "upstreamCI": "https://github.com/matheconlib/matheconlib/actions/runs/52449252414",
+        "conclusion": "success"
+      },
+      "description": "Bo Cowgill reuses the jointly authored Jingyuan Li–Sven Hardy Benson shortfall-slack threshold, nonnegativity and zero-budget results to characterize Lorenz bottom masses.",
+      "edges": [
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1704,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1704",
+            "head": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "mergeCommit": "8532720f9c94542cc0f921f96a712f0512816049",
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+            "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+            "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+            "line": 148,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L148"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+            "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+            "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+            "line": 148,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L148"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+            "path": "MathEconLib/Probability/FinDist/LorenzOrder.lean",
+            "blob": "1384a138d821ae4a944f440b5d01165680853c95",
+            "line": 43,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/LorenzOrder.lean#L43"
+          },
+          "clientSite": "theorem shortfallSlack_le_iff_bottomMass_le_add",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            43
+          ]
+        },
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1704,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1704",
+            "head": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "mergeCommit": "8532720f9c94542cc0f921f96a712f0512816049",
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+            "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+            "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+            "line": 176,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L176"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+            "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+            "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+            "line": 176,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L176"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+            "path": "MathEconLib/Probability/FinDist/LorenzOrder.lean",
+            "blob": "1384a138d821ae4a944f440b5d01165680853c95",
+            "line": 64,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/LorenzOrder.lean#L64"
+          },
+          "clientSite": "theorem increasingConcaveLE_iff_bottomMass_le",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            64
+          ]
+        },
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1704,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1704",
+            "head": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "mergeCommit": "8532720f9c94542cc0f921f96a712f0512816049",
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+            "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+            "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+            "line": 166,
+            "url": "https://github.com/matheconlib/matheconlib/blob/0881ef9c5a542fc634f79dea5396ba062e623f46/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L166"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+            "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+            "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+            "line": 166,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/ShortfallSlack.lean#L166"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+            "path": "MathEconLib/Probability/FinDist/LorenzOrder.lean",
+            "blob": "1384a138d821ae4a944f440b5d01165680853c95",
+            "line": 65,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3032f58657327ae05bbe119af24a29f5fc602f74/MathEconLib/Probability/FinDist/LorenzOrder.lean#L65"
+          },
+          "clientSite": "theorem increasingConcaveLE_iff_bottomMass_le",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "client": {
+        "repository": "matheconlib/matheconlib",
+        "number": 2003,
+        "url": "https://github.com/matheconlib/matheconlib/pull/2003",
+        "head": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "actor": {
+          "id": "1121490",
+          "login": "bocowgill"
+        }
+      },
+      "kind": "worked-example",
+      "verification": {
+        "upstreamCI": "https://github.com/matheconlib/matheconlib/actions/runs/52631875323",
+        "conclusion": "success"
+      },
+      "description": "Bo Cowgill extends the serial capacity application. The explicit budget equality invocation is from open provider #1487, built on the merged #1440 foundation, not a declaration from #1440 itself.",
+      "edges": [
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1487,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1487",
+            "head": "3501c71786d686dc28538a5cde6a891188fec414",
+            "state": "open",
+            "draft": true,
+            "merged": false,
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3501c71786d686dc28538a5cde6a891188fec414",
+            "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+            "blob": "fddb8d17802edf01deef34d17571892ac5483453",
+            "line": 51,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3501c71786d686dc28538a5cde6a891188fec414/MathEconLibExamples/Choice/Debottleneck.lean#L51"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+            "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+            "blob": "bd77ba93213f4fd60b0a6706d7b5055c296e25b4",
+            "line": 51,
+            "url": "https://github.com/matheconlib/matheconlib/blob/fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3/MathEconLibExamples/Choice/Debottleneck.lean#L51"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+            "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+            "blob": "bd77ba93213f4fd60b0a6706d7b5055c296e25b4",
+            "line": 109,
+            "url": "https://github.com/matheconlib/matheconlib/blob/fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3/MathEconLibExamples/Choice/Debottleneck.lean#L109"
+          },
+          "clientSite": "theorem rate_eq_bound_iff",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "client": {
+        "repository": "matheconlib/matheconlib",
+        "number": 2025,
+        "url": "https://github.com/matheconlib/matheconlib/pull/2025",
+        "head": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "actor": {
+          "id": "1121490",
+          "login": "bocowgill"
+        }
+      },
+      "kind": "worked-example",
+      "verification": {
+        "upstreamCI": "https://github.com/matheconlib/matheconlib/actions/runs/52781789808",
+        "conclusion": "success"
+      },
+      "description": "Bo Cowgill resizes the merged integer production-lot theory to fixed-size packs, using global optimality and the exact cost gap.",
+      "edges": [
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1439,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1439",
+            "head": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "mergeCommit": "c2af96a281c6a25c58bf29ff8fd49128088c50a0",
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+            "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+            "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+            "line": 65,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L65"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+            "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+            "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+            "line": 65,
+            "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLot.lean#L65"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+            "path": "MathEconLibExamples/Choice/ProductionLotPacks.lean",
+            "blob": "47142eba14dd45e9c29f62b28cd2054ed76c45a0",
+            "line": 71,
+            "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLotPacks.lean#L71"
+          },
+          "clientSite": "theorem mem_maximizers_iff",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            71
+          ]
+        },
+        {
+          "provider": {
+            "repository": "matheconlib/matheconlib",
+            "number": 1439,
+            "url": "https://github.com/matheconlib/matheconlib/pull/1439",
+            "head": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+            "state": "closed",
+            "draft": false,
+            "merged": true,
+            "mergeCommit": "c2af96a281c6a25c58bf29ff8fd49128088c50a0",
+            "actor": {
+              "id": "129682319",
+              "login": "Svyable"
+            }
+          },
+          "declaration": "MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+          "definition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+            "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+            "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+            "line": 44,
+            "url": "https://github.com/matheconlib/matheconlib/blob/3e47d474a9de8224d646d11e9260396c2a9de5ca/MathEconLibExamples/Choice/ProductionLot.lean#L44"
+          },
+          "resolvedDefinition": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+            "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+            "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+            "line": 44,
+            "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLot.lean#L44"
+          },
+          "use": {
+            "repository": "matheconlib/matheconlib",
+            "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+            "path": "MathEconLibExamples/Choice/ProductionLotPacks.lean",
+            "blob": "47142eba14dd45e9c29f62b28cd2054ed76c45a0",
+            "line": 86,
+            "url": "https://github.com/matheconlib/matheconlib/blob/a1fcdcab5cc2e53321057d8646cb8056123a1d24/MathEconLibExamples/Choice/ProductionLotPacks.lean#L86"
+          },
+          "clientSite": "private theorem cost_le_next_iff",
+          "matchMethod": "exact theorem block text comparison, explicit proof invocation",
+          "occurrences": [
+            86
+          ]
+        }
+      ]
     }
   ],
   "excluded": [
     {
-      "url": "https://github.com/matheconlib/matheconlib/pull/1704",
-      "reason": "Merged collaborative result. Transport specialization remains proposed; no observed downstream invocation established by this pilot."
+      "url": "https://github.com/matheconlib/matheconlib/pull/2026",
+      "reason": "Credit for generalizing #1352 is documented, but no observed downstream invocation of the original declaration is established by this pilot."
     },
     {
       "url": "https://github.com/matheconlib/matheconlib/pull/1748",

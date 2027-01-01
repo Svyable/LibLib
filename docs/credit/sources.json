@@ -1,0 +1,562 @@
+[
+ [
+  "Research integrity",
+  "Svyable/FraudLib"
+ ],
+ [
+  "Formal mathematics",
+  "leanprover-community/mathlib4"
+ ],
+ [
+  "Proof assistants",
+  "leanprover/lean4"
+ ],
+ [
+  "Numerical analysis",
+  "scipy/scipy"
+ ],
+ [
+  "Array computing",
+  "numpy/numpy"
+ ],
+ [
+  "Statistical computing",
+  "statsmodels/statsmodels"
+ ],
+ [
+  "Data analysis",
+  "pandas-dev/pandas"
+ ],
+ [
+  "Scientific visualization",
+  "matplotlib/matplotlib"
+ ],
+ [
+  "Astronomy",
+  "astropy/astropy"
+ ],
+ [
+  "Cosmology",
+  "LSSTDESC/CCL"
+ ],
+ [
+  "Solar physics",
+  "sunpy/sunpy"
+ ],
+ [
+  "Radio astronomy",
+  "radio-astro/casa"
+ ],
+ [
+  "Orbital mechanics",
+  "poliastro/poliastro"
+ ],
+ [
+  "Planetary science",
+  "USGS-Astrogeology/ISIS3"
+ ],
+ [
+  "Geospatial analysis",
+  "geopandas/geopandas"
+ ],
+ [
+  "Cartography",
+  "qgis/QGIS"
+ ],
+ [
+  "Remote sensing",
+  "OSGeo/gdal"
+ ],
+ [
+  "Geodesy",
+  "OSGeo/PROJ"
+ ],
+ [
+  "Seismology",
+  "obspy/obspy"
+ ],
+ [
+  "Geophysics",
+  "simpeg/simpeg"
+ ],
+ [
+  "Climate science",
+  "ESMValGroup/ESMValTool"
+ ],
+ [
+  "Meteorology",
+  "Unidata/MetPy"
+ ],
+ [
+  "Oceanography",
+  "CliMA/Oceananigans.jl"
+ ],
+ [
+  "Hydrology",
+  "MODFLOW-ORG/modflow6"
+ ],
+ [
+  "Glaciology",
+  "OGGM/oggm"
+ ],
+ [
+  "Atmospheric chemistry",
+  "geoschem/geos-chem"
+ ],
+ [
+  "Environmental monitoring",
+  "openair-project/openair"
+ ],
+ [
+  "Ecology",
+  "vegandevs/vegan"
+ ],
+ [
+  "Biodiversity informatics",
+  "gbif/gbif-api"
+ ],
+ [
+  "Agronomy",
+  "APSIMInitiative/ApsimX"
+ ],
+ [
+  "Energy systems",
+  "PyPSA/PyPSA"
+ ],
+ [
+  "Power engineering",
+  "e2nIEE/pandapower"
+ ],
+ [
+  "Photovoltaics",
+  "pvlib/pvlib-python"
+ ],
+ [
+  "Wind engineering",
+  "NREL/floris"
+ ],
+ [
+  "Building science",
+  "NREL/EnergyPlus"
+ ],
+ [
+  "Transportation planning",
+  "eclipse-sumo/sumo"
+ ],
+ [
+  "Urban informatics",
+  "gboeing/osmnx"
+ ],
+ [
+  "Operations research",
+  "google/or-tools"
+ ],
+ [
+  "Mathematical optimization",
+  "jump-dev/JuMP.jl"
+ ],
+ [
+  "Econometrics",
+  "bashtage/linearmodels"
+ ],
+ [
+  "Quantitative finance",
+  "lballabio/QuantLib"
+ ],
+ [
+  "Macroeconomics",
+  "QuantEcon/QuantEcon.py"
+ ],
+ [
+  "Bayesian inference",
+  "pymc-devs/pymc"
+ ],
+ [
+  "Causal inference",
+  "py-why/dowhy"
+ ],
+ [
+  "Time series",
+  "sktime/sktime"
+ ],
+ [
+  "Network science",
+  "networkx/networkx"
+ ],
+ [
+  "Graph algorithms",
+  "igraph/igraph"
+ ],
+ [
+  "Symbolic computation",
+  "sympy/sympy"
+ ],
+ [
+  "Algebra",
+  "sagemath/sage"
+ ],
+ [
+  "Geometry",
+  "CGAL/cgal"
+ ],
+ [
+  "Differential equations",
+  "SciML/DifferentialEquations.jl"
+ ],
+ [
+  "Parallel computing",
+  "dask/dask"
+ ],
+ [
+  "High performance computing",
+  "Kokkos/kokkos"
+ ],
+ [
+  "Computational fluid dynamics",
+  "su2code/SU2"
+ ],
+ [
+  "Finite elements",
+  "mfem/mfem"
+ ],
+ [
+  "Solid mechanics",
+  "dealii/dealii"
+ ],
+ [
+  "Continuum mechanics",
+  "KratosMultiphysics/Kratos"
+ ],
+ [
+  "Aerodynamics",
+  "mdolab/OpenAeroStruct"
+ ],
+ [
+  "Structural engineering",
+  "OpenSees/OpenSees"
+ ],
+ [
+  "Mechanical design",
+  "FreeCAD/FreeCAD"
+ ],
+ [
+  "Electronic design",
+  "KiCad/kicad-source-mirror"
+ ],
+ [
+  "Circuit simulation",
+  "ngspice/ngspice"
+ ],
+ [
+  "Robotics",
+  "ros2/rclcpp"
+ ],
+ [
+  "Robot simulation",
+  "gazebosim/gz-sim"
+ ],
+ [
+  "Control theory",
+  "python-control/python-control"
+ ],
+ [
+  "Autonomous systems",
+  "autowarefoundation/autoware_universe"
+ ],
+ [
+  "Signal processing",
+  "gnuradio/gnuradio"
+ ],
+ [
+  "Acoustics",
+  "LCAV/pyroomacoustics"
+ ],
+ [
+  "Audio analysis",
+  "librosa/librosa"
+ ],
+ [
+  "Optics",
+  "opticspy/lightpipes"
+ ],
+ [
+  "Photonics",
+  "NanoComp/meep"
+ ],
+ [
+  "Particle physics",
+  "root-project/root"
+ ],
+ [
+  "Nuclear physics",
+  "Geant4/geant4"
+ ],
+ [
+  "Plasma physics",
+  "PlasmaPy/PlasmaPy"
+ ],
+ [
+  "Quantum information",
+  "Qiskit/qiskit"
+ ],
+ [
+  "Quantum dynamics",
+  "qutip/qutip"
+ ],
+ [
+  "Condensed matter",
+  "QEF/q-e"
+ ],
+ [
+  "Materials science",
+  "materialsproject/pymatgen"
+ ],
+ [
+  "Crystallography",
+  "project-gemmi/gemmi"
+ ],
+ [
+  "Quantum chemistry",
+  "pyscf/pyscf"
+ ],
+ [
+  "Chemical engineering",
+  "Cantera/cantera"
+ ],
+ [
+  "Cheminformatics",
+  "rdkit/rdkit"
+ ],
+ [
+  "Molecular dynamics",
+  "lammps/lammps"
+ ],
+ [
+  "Computational biophysics",
+  "openmm/openmm"
+ ],
+ [
+  "Molecular visualization",
+  "schrodinger/pymol-open-source"
+ ],
+ [
+  "Bioinformatics",
+  "biopython/biopython"
+ ],
+ [
+  "Genomics",
+  "samtools/htslib"
+ ],
+ [
+  "Phylogenetics",
+  "iqtree/iqtree2"
+ ],
+ [
+  "Proteomics",
+  "OpenMS/OpenMS"
+ ],
+ [
+  "Single-cell analysis",
+  "scverse/scanpy"
+ ],
+ [
+  "Neuroscience",
+  "mne-tools/mne-python"
+ ],
+ [
+  "Neuroimaging",
+  "nipy/nibabel"
+ ],
+ [
+  "Medical imaging",
+  "Project-MONAI/MONAI"
+ ],
+ [
+  "Clinical informatics",
+  "openmrs/openmrs-core"
+ ],
+ [
+  "Epidemiology",
+  "epiforecasts/EpiNow2"
+ ],
+ [
+  "Microscopy",
+  "napari/napari"
+ ],
+ [
+  "Image analysis",
+  "scikit-image/scikit-image"
+ ],
+ [
+  "Computer vision",
+  "opencv/opencv"
+ ],
+ [
+  "Machine learning",
+  "scikit-learn/scikit-learn"
+ ],
+ [
+  "Deep learning",
+  "pytorch/pytorch"
+ ],
+ [
+  "Natural language processing",
+  "huggingface/transformers"
+ ],
+ [
+  "Computational linguistics",
+  "nltk/nltk"
+ ],
+ [
+  "Speech recognition",
+  "espnet/espnet"
+ ],
+ [
+  "Reinforcement learning",
+  "Farama-Foundation/Gymnasium"
+ ],
+ [
+  "Information retrieval",
+  "apache/lucene"
+ ],
+ [
+  "Recommender systems",
+  "recommenders-team/recommenders"
+ ],
+ [
+  "Data mining",
+  "biolab/orange3"
+ ],
+ [
+  "Scientific publishing",
+  "jupyter/notebook"
+ ],
+ [
+  "Digital libraries",
+  "DSpace/DSpace"
+ ],
+ [
+  "Bibliography management",
+  "zotero/zotero"
+ ],
+ [
+  "Digital humanities",
+  "TEIC/TEI"
+ ],
+ [
+  "Musicology",
+  "cuthbertLab/music21"
+ ],
+ [
+  "Linguistic annotation",
+  "explosion/spaCy"
+ ],
+ [
+  "Education technology",
+  "moodle/moodle"
+ ],
+ [
+  "Accessibility",
+  "nvaccess/nvda"
+ ],
+ [
+  "Typography",
+  "fontforge/fontforge"
+ ],
+ [
+  "Animation",
+  "blender/blender"
+ ],
+ [
+  "Computer graphics",
+  "godotengine/godot"
+ ],
+ [
+  "Video processing",
+  "FFmpeg/FFmpeg"
+ ],
+ [
+  "Photographic processing",
+  "darktable-org/darktable"
+ ],
+ [
+  "Database systems",
+  "postgres/postgres"
+ ],
+ [
+  "Distributed systems",
+  "apache/spark"
+ ],
+ [
+  "Stream processing",
+  "apache/flink"
+ ],
+ [
+  "Operating systems",
+  "freebsd/freebsd-src"
+ ],
+ [
+  "Programming languages",
+  "python/cpython"
+ ],
+ [
+  "Compiler design",
+  "rust-lang/rust"
+ ],
+ [
+  "Web standards",
+  "mdn/content"
+ ],
+ [
+  "Browser engines",
+  "servo/servo"
+ ],
+ [
+  "Software testing",
+  "pytest-dev/pytest"
+ ],
+ [
+  "Software engineering",
+  "git/git"
+ ],
+ [
+  "Container orchestration",
+  "kubernetes/kubernetes"
+ ],
+ [
+  "Observability",
+  "prometheus/prometheus"
+ ],
+ [
+  "Data engineering",
+  "apache/airflow"
+ ],
+ [
+  "Statistical graphics",
+  "vega/vega"
+ ],
+ [
+  "Numerical linear algebra",
+  "Reference-LAPACK/lapack"
+ ],
+ [
+  "Data storage",
+  "apache/arrow"
+ ],
+ [
+  "Embedded systems",
+  "zephyrproject-rtos/zephyr"
+ ],
+ [
+  "Networking",
+  "wireshark/wireshark"
+ ],
+ [
+  "Documentation systems",
+  "sphinx-doc/sphinx"
+ ],
+ [
+  "Geographic information systems",
+  "OSGeo/grass"
+ ]
+]
