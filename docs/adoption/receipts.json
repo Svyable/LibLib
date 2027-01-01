@@ -552,6 +552,189 @@
     }
    },
    "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.abs_unwrap_sub_le",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.Unwrap",
+     "revision": "5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c",
+     "signatureDigest": "bd77e26d0b30229d65c8ebbdb4b1d9788fc880ecaa1122532f7a8b6f0a5ca25c",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.PhasorAngle.tracksFlowWithin_unwrap",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.PhasorAngle",
+     "revision": "1c35896ba1499b21c7221faaeb7f87cc7dc6d335",
+     "signatureDigest": "326c0001e5fec7f244bebef3631a39e7c39c2c3a092a069112ba3dce972f0558",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "unwrap-error-to-flow-error",
+   "issuer": "EnergyLib phasor-angle workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module imports only Mathlib and was compiled from its pinned blob in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. That nearest-step unwrapping suffices is classical (Itoh 1982; Fanuel and Tyagi, arXiv:2009.04850).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge blob unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only abs_unwrap_sub_le was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name abs_unwrap_sub_le: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.min_le_error",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.Unwrap",
+     "revision": "5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c",
+     "signatureDigest": "fef2bec989b304a6a478ed524b93262cfb18c3cf030cea2ec406826b3ee313c7",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.PhasorAngle.min_le_flowError",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.PhasorAngle",
+     "revision": "1c35896ba1499b21c7221faaeb7f87cc7dc6d335",
+     "signatureDigest": "640f005b570b68ce5d931a794e4e749b511ed3e59a3809697ed5108521ab382e",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "unwrap-minimum-error-to-flow-minimum-error",
+   "issuer": "EnergyLib phasor-angle workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module imports only Mathlib and was compiled from its pinned blob in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. That nearest-step unwrapping suffices is classical (Itoh 1982; Fanuel and Tyagi, arXiv:2009.04850).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge blob unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only min_le_error was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name min_le_error: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.exists_bounded_error_iff",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.Unwrap",
+     "revision": "5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c",
+     "signatureDigest": "d1bcc0d217e738d20be4276429764adde246f402088a939554377ac56808b3ee",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.PhasorAngle.exists_bounded_flowError_iff",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.PhasorAngle",
+     "revision": "1c35896ba1499b21c7221faaeb7f87cc7dc6d335",
+     "signatureDigest": "a913404a4772048c4d153a2986018165d1bf6915d78d5801af157aeb40b1f56b",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "unwrap-noise-limit-to-flow-limit",
+   "issuer": "EnergyLib phasor-angle workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module imports only Mathlib and was compiled from its pinned blob in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. That nearest-step unwrapping suffices is classical (Itoh 1982; Fanuel and Tyagi, arXiv:2009.04850).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge blob unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_bounded_error_iff was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_bounded_error_iff: https://github.com/Svyable/EnergyLib/actions/runs/53186960279",
+     "result": "fail"
+    }
+   },
+   "status": "active"
   }
  ],
  "levels": [
