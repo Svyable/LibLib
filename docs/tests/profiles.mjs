@@ -124,7 +124,20 @@ try{
     assert.equal(await p.inputValue('select[aria-label="Filter pull requests by repository"]'),dest)
     assert.equal(await p.inputValue('select[aria-label="Activity period"]'),'All dates')
     await tab('Repositories')
-    await tab('Outside GigaLean')
+    await tab('Outside GigaLean profile')
+    const coverage=json('coverage-review')
+    if(coverage.status==='unavailable'){
+      await p.getByText('Repository manifest comparison unavailable for this snapshot.').waitFor()
+    }else{
+      const pending=p.waitForEvent('download')
+      await p.getByRole('link',{name:'Download coverage review (JSON)'}).click()
+      const report=await pending
+      assert.deepEqual(JSON.parse(readFileSync(await report.path(),'utf8')),coverage)
+      assert.equal(coverage.revision,directory.revision)
+      assert.equal(coverage.inventory.projects,sv.inventory.projects.length)
+      assert.equal(coverage.counts.manifestOnly+coverage.counts.neither,
+        sv.inventory.projects.filter(p=>!sv.giga.rows.some(r=>r[0].toLowerCase()===p.repo.toLowerCase())).length)
+    }
     const missing=sv.inventory.projects.find(p=>!sv.giga.rows.some(r=>r[0].toLowerCase()===p.repo.toLowerCase()))
     if(missing){
       await p.fill('input[placeholder="Filter repositories"]',missing.repo)

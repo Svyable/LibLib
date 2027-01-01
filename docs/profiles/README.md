@@ -51,6 +51,21 @@ The stable link uses a numeric GitHub account ID. The GigaLean destination uses 
 
 The first dedicated project inventory covers public, non-fork, non-archived repositories returned for GitHub ID 129682319. It counts regular Lean files at the recorded revision, excluding lakefile.lean, common dependency and build paths, symlinks and submodules. An explicit empty-repository response counts as inspected. Partial trees, unavailable responses and budget omissions stay unknown. The inventory is bounded at 180 public API requests and 90 seconds. Complete inventories are cached for the UTC day. Check the timestamp, omitted count, stale marker and errors. The difference view compares case-insensitive repository names against the profile attributions only. Absence there does not establish absence from every GigaLean index.
 
+## Review GigaLean coverage
+
+Open [Repositories](https://svyable.github.io/LibLib/profiles/?id=129682319&tab=repositories) and select **Download coverage review (JSON)**. The [report](coverage-review.json) compares every observed Lean project in the GitHub inventory with two GigaLean files at one revision. The profile comes from `api/profiles.json`. The full repository list comes from `index/manifest.json` and includes every proof assistant. The report keeps the assistant and indexed revision, which may differ from the inventory's revision.
+
+| Status | In the profile | In the manifest |
+|---|---|---|
+| `both` | Yes | Yes |
+| `profileOnly` | Yes | No |
+| `manifestOnly` | No | Yes |
+| `neither` | No | No |
+
+Names are compared case-insensitively. Review all names in a shared revision together before proposing a project for inclusion. Different revisions can also share source files. The [source scan](source-scan.md) checks exact byte overlap in a separate dated sample.
+
+Partial and stale reports describe only the inventory shown. If the manifest is unavailable or inconsistent, the build emits an unavailable status without coverage counts. Snapshot dates bound any absence claim. Downloading the report sends nothing to GigaLean and has no effect on contribution credit or rankings.
+
 ## Reproduce
 
 Run `node --test scripts/profiles.test.mjs scripts/profile-inventory.test.mjs`. The Pages job generates the world sample, then runs `node scripts/refresh-profiles.mjs docs verify` with a read-only GitHub token for public lookups. Verification uses public LibLib receipts. Production reads the newly generated site receipts instead. The browser tests exercise both viewport sizes. A push verifies the exported Svyable file against its built SHA-256 and the live match against the expected GigaLean handle.

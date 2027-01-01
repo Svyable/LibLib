@@ -5,6 +5,7 @@ import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {collectInventory} from './profile-inventory.mjs'
 import {build} from './profiles.mjs'
+import {publishReview} from './profile-coverage.mjs'
 import {publishIntegrations} from './profile-integrations.mjs'
 import {refreshSubmissions} from './profile-submissions.mjs'
 const [site,mode]=process.argv.slice(2)
@@ -54,7 +55,8 @@ try{
   const [revision]=await Promise.all([snapshot(),inventory(),refreshSubmissions(site,mode),publishIntegrations(site,request,base)])
   const path=mode==='verify'?join(tmp,'receipt.json'):undefined
   if(path)await writeFile(path,await request(base+'receipts.json'))
-  await build(site,join(tmp,'seed.json'),revision,join(tmp,'inventory.json'),path)
+  const profiles=await build(site,join(tmp,'seed.json'),revision,join(tmp,'inventory.json'),path)
+  await publishReview(site,profiles,request)
   if(mode==='verify'){
     const sv=JSON.parse(await readFile(join(site,'profiles/svyable.json'),'utf8'))
     if(sv.main<1||sv.fork<1||!sv.contributions.length)throw Error('Missing Svyable activity source')

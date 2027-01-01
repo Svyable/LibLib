@@ -1,0 +1,1385 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "id": 129682319,
+  "login": "Svyable",
+  "handle": "svyable",
+  "scope": "Observed public non-fork Lean projects. Profile attribution and manifest coverage use repository names. Shared revisions need review. File counts measure paths. No credit or submission is implied.",
+  "inventory": {
+    "at": "2027-01-01T00:09:04.367Z",
+    "scanned": 172,
+    "eligible": 172,
+    "projects": 95,
+    "complete": true
+  },
+  "revision": "b181666be6d350b71fc66423efa39a388df94cc2",
+  "profile": {
+    "at": "2026-12-30T01:24:54Z",
+    "url": "https://github.com/ricfulop/mit-cba-gigalean/blob/b181666be6d350b71fc66423efa39a388df94cc2/api/profiles.json"
+  },
+  "manifest": {
+    "at": "2026-12-30T01:22:40Z",
+    "url": "https://github.com/ricfulop/mit-cba-gigalean/blob/b181666be6d350b71fc66423efa39a388df94cc2/index/manifest.json",
+    "repositories": 7444
+  },
+  "counts": {
+    "both": 8,
+    "profileOnly": 0,
+    "manifestOnly": 0,
+    "neither": 87
+  },
+  "revisions": [
+    {
+      "revision": "0191f88a96877209966b09afb183670be26da62b",
+      "projects": [
+        {
+          "repo": "Svyable/stepanov-d2",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/stepanov-d2/tree/0191f88a96877209966b09afb183670be26da62b"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "029732ce641e2c7ec25684a4a6d6f79d0be132b4",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-675",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-675/tree/029732ce641e2c7ec25684a4a6d6f79d0be132b4"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "0dbeb99ef6e81cdd9c662338f987b1b11981d18f",
+      "projects": [
+        {
+          "repo": "Svyable/FraudLib",
+          "files": 50,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/FraudLib/tree/0dbeb99ef6e81cdd9c662338f987b1b11981d18f"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "0e03db99fae26edbc1416eb0817199b9fd20e66f",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1218-palomar",
+          "files": 20,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "0e03db99fae26edbc1416eb0817199b9fd20e66f"
+          },
+          "url": "https://github.com/Svyable/erdos-1218-palomar/tree/0e03db99fae26edbc1416eb0817199b9fd20e66f"
+        }
+      ],
+      "manifestNames": [
+        "Svyable/erdos-1218-palomar"
+      ],
+      "sharedRevision": false
+    },
+    {
+      "revision": "113474f639a1dd44a2a0c19344a5ecc12f621f60",
+      "projects": [
+        {
+          "repo": "Svyable/proof-hash",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/proof-hash/tree/113474f639a1dd44a2a0c19344a5ecc12f621f60"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "1250d79fdb27cc6d4d37b701f58ee2b10a7409b2",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-939",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-939/tree/1250d79fdb27cc6d4d37b701f58ee2b10a7409b2"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+      "projects": [
+        {
+          "repo": "Svyable/WaveLib",
+          "files": 51,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/WaveLib/tree/13031d2eba67ec6b6e348e7ae48918126acedb89"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "1781eb6771ee4bcd2333c744d4c3faeeb34fd8fe",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1115",
+          "files": 9,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "1781eb6771ee4bcd2333c744d4c3faeeb34fd8fe"
+          },
+          "url": "https://github.com/Svyable/erdos-1115/tree/1781eb6771ee4bcd2333c744d4c3faeeb34fd8fe"
+        }
+      ],
+      "manifestNames": [
+        "Svyable/erdos-1115"
+      ],
+      "sharedRevision": false
+    },
+    {
+      "revision": "17fa63d1ca8a89369d9cf529d2b37f6d34de138b",
+      "projects": [
+        {
+          "repo": "Svyable/rotkiewicz-palomar",
+          "files": 5,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/rotkiewicz-palomar/tree/17fa63d1ca8a89369d9cf529d2b37f6d34de138b"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "1defcea37fe9e32f5953035ca10e30c5be3f23c2",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-855",
+          "files": 13,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-855/tree/1defcea37fe9e32f5953035ca10e30c5be3f23c2"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "239a22abec0fe4229b9e03b55328654a025c93e2",
+      "projects": [
+        {
+          "repo": "Svyable/paired-hall",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/paired-hall/tree/239a22abec0fe4229b9e03b55328654a025c93e2"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "27edde8447d1c4bbc649a7e05228469daffd0f3e",
+      "projects": [
+        {
+          "repo": "Svyable/lightcone",
+          "files": 12,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/lightcone/tree/27edde8447d1c4bbc649a7e05228469daffd0f3e"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "2cec31914f1d73728b529ef6d10de85224a556d023763e6221625e079d2eff18",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-514",
+          "files": 155,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-514/tree/2cec31914f1d73728b529ef6d10de85224a556d023763e6221625e079d2eff18"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "32475fbb2152627c7890b57d49e9500764a5c9b9",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1047",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-1047/tree/32475fbb2152627c7890b57d49e9500764a5c9b9"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "36ea5d00b6a27abc223ffda476b7c274b199209d",
+      "projects": [
+        {
+          "repo": "Svyable/baker-theorem",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/baker-theorem/tree/36ea5d00b6a27abc223ffda476b7c274b199209d"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "3d9535d44034e43de63aae8ceb11e391a38de1ef",
+      "projects": [
+        {
+          "repo": "Svyable/proof-graph",
+          "files": 6,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/proof-graph/tree/3d9535d44034e43de63aae8ceb11e391a38de1ef"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "42ed797b308671cb6bf4d34d0615753f9608b2d7",
+      "projects": [
+        {
+          "repo": "Svyable/proofbot",
+          "files": 12,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/proofbot/tree/42ed797b308671cb6bf4d34d0615753f9608b2d7"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "44d4e8e265a9f793809dd0fffad5e5da6754db43",
+      "projects": [
+        {
+          "repo": "Svyable/explicit-formula-core",
+          "files": 38,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/explicit-formula-core/tree/44d4e8e265a9f793809dd0fffad5e5da6754db43"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "4a60f0c83e5c76530d419d563a7094259c75b24a",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-35",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-35/tree/4a60f0c83e5c76530d419d563a7094259c75b24a"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "51550d11c0ce58e094831d5fd08875c6d49370bb",
+      "projects": [
+        {
+          "repo": "Svyable/tqft-functor",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/tqft-functor/tree/51550d11c0ce58e094831d5fd08875c6d49370bb"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "549217b3ea3a62af764d4c06abf077c497629f15",
+      "projects": [
+        {
+          "repo": "Svyable/eponym",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/eponym/tree/549217b3ea3a62af764d4c06abf077c497629f15"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "5857a00d35cecfa92a172e5923ebbb22cbeb7360",
+      "projects": [
+        {
+          "repo": "Svyable/skolem-mahler-lech",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/skolem-mahler-lech/tree/5857a00d35cecfa92a172e5923ebbb22cbeb7360"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "5925e9d64a4f5b5b1a39bfa34213633300fc4c2c",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1005",
+          "files": 20,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-1005/tree/5925e9d64a4f5b5b1a39bfa34213633300fc4c2c"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "623c3afd5e26523e7d672612df6c1d0430874614",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-123",
+          "files": 5,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-123/tree/623c3afd5e26523e7d672612df6c1d0430874614"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "63065ab562e52f34c7d137361da65bb2134ef1d4",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-351",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-351/tree/63065ab562e52f34c7d137361da65bb2134ef1d4"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "64f49b539d07bb84833ecbe99a074125e6db436f",
+      "projects": [
+        {
+          "repo": "Svyable/quantum-energy",
+          "files": 4,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/quantum-energy/tree/64f49b539d07bb84833ecbe99a074125e6db436f"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "65267d00aafc95aafc36180aff540452db94171d",
+      "projects": [
+        {
+          "repo": "Svyable/erdos7",
+          "files": 13,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos7/tree/65267d00aafc95aafc36180aff540452db94171d"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "6754ffd089a2a983e12dbca068195148bd60d4b7",
+      "projects": [
+        {
+          "repo": "Svyable/pythagorean-waffle",
+          "files": 9,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/pythagorean-waffle/tree/6754ffd089a2a983e12dbca068195148bd60d4b7"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "6ff2f523e005218d6691de475d040c9f80f0c02c",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-158",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-158/tree/6ff2f523e005218d6691de475d040c9f80f0c02c"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "71a5150f82fdadf3533ad423a954856a48ccd4e2",
+      "projects": [
+        {
+          "repo": "Svyable/moment-obstruction",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/moment-obstruction/tree/71a5150f82fdadf3533ad423a954856a48ccd4e2"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "73cd12307874660edaef9a5186bcd32a8b4abad6",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-156",
+          "files": 16,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-156/tree/73cd12307874660edaef9a5186bcd32a8b4abad6"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "7420529b7b63532e08fc4b4b2ce089fa5558b5b8",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-669",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-669/tree/7420529b7b63532e08fc4b4b2ce089fa5558b5b8"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "74f88e1ddb88aff2fd1709c2805169f2131b1dca",
+      "projects": [
+        {
+          "repo": "Svyable/oracle-budget",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/oracle-budget/tree/74f88e1ddb88aff2fd1709c2805169f2131b1dca"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "77eae1d9d7d4a72976e66967538fda8b7a98f02f",
+      "projects": [
+        {
+          "repo": "Svyable/quantum-circuit-lean",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/quantum-circuit-lean/tree/77eae1d9d7d4a72976e66967538fda8b7a98f02f"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "7dec90e2d1cf1357fd863c000e8e7cd043f2301a",
+      "projects": [
+        {
+          "repo": "Svyable/neural-symmetry",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/neural-symmetry/tree/7dec90e2d1cf1357fd863c000e8e7cd043f2301a"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "7fc62508983f3710b4a150b4ac5e51ad5965a3ca",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-517",
+          "files": 95,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-517/tree/7fc62508983f3710b4a150b4ac5e51ad5965a3ca"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "835f92898be49cac46c7960b00801692954cf560",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-628-alpha3-residual",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-628-alpha3-residual/tree/835f92898be49cac46c7960b00801692954cf560"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "84a5e0cdf2d3a709c33b552bb8b460b1bca05fce",
+      "projects": [
+        {
+          "repo": "Svyable/hypercompute",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/hypercompute/tree/84a5e0cdf2d3a709c33b552bb8b460b1bca05fce"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "85d29db24136f51ff49c851c737ed5cf9d4096c7",
+      "projects": [
+        {
+          "repo": "Svyable/univalent-transport",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/univalent-transport/tree/85d29db24136f51ff49c851c737ed5cf9d4096c7"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "85f81514d89a02887611d55465f2f0b02e2b0093",
+      "projects": [
+        {
+          "repo": "Svyable/500",
+          "files": 1578,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "02cfca72677f55d634b693cee69323368350ea52"
+          },
+          "url": "https://github.com/Svyable/500/tree/85f81514d89a02887611d55465f2f0b02e2b0093"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "8bb8878808949fae8edadfacefa6ae57599e0550",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-661",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-661/tree/8bb8878808949fae8edadfacefa6ae57599e0550"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "9045ebc61dfa2c09689e8fea0364a78f1b65c276",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-270",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-270/tree/9045ebc61dfa2c09689e8fea0364a78f1b65c276"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "907cc4821c05715252fef437fabd9ee8e5b5d76a",
+      "projects": [
+        {
+          "repo": "Svyable/zaremba-fold",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/zaremba-fold/tree/907cc4821c05715252fef437fabd9ee8e5b5d76a"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "92f929a9248798251c123074d316b6c0dee5f62b",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-629",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-629/tree/92f929a9248798251c123074d316b6c0dee5f62b"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "9368f70cbc53521126ff3ccbb46d46655c28c121",
+      "projects": [
+        {
+          "repo": "Svyable/EnergyLib",
+          "files": 66,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/EnergyLib/tree/9368f70cbc53521126ff3ccbb46d46655c28c121"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "9466a9ad488c3fbd51d8cbdae1868e8dc9ca19d4",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-652",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-652/tree/9466a9ad488c3fbd51d8cbdae1868e8dc9ca19d4"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "9ab74c19248ec4ee1e94aa03bc35831f9ada8405",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-291",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-291/tree/9ab74c19248ec4ee1e94aa03bc35831f9ada8405"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "9b45862bdf5bf748fc430f7155bf12e43d7d6daf",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-214",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-214/tree/9b45862bdf5bf748fc430f7155bf12e43d7d6daf"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "9b68eed0d68c3b56817008f2275108c358695c5d",
+      "projects": [
+        {
+          "repo": "Svyable/collatz",
+          "files": 156,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/collatz/tree/9b68eed0d68c3b56817008f2275108c358695c5d"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "9b93d78056e631d4fa0536d7d0d342b693353d73",
+      "projects": [
+        {
+          "repo": "Svyable/100",
+          "files": 21,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/100/tree/9b93d78056e631d4fa0536d7d0d342b693353d73"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "a238b77d16ff38f6d9fafa9922903102274346a5",
+      "projects": [
+        {
+          "repo": "Svyable/christmas-novel-presents",
+          "files": 4,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/christmas-novel-presents/tree/a238b77d16ff38f6d9fafa9922903102274346a5"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "a5601a3b3a46d39d18664b079b2835bd5b18e796",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-60",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-60/tree/a5601a3b3a46d39d18664b079b2835bd5b18e796"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "a59d521eb3cd43d3bcb83399ee1758bb0ac3078b",
+      "projects": [
+        {
+          "repo": "Svyable/AgriLib",
+          "files": 107,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/AgriLib/tree/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "a9129f775d63a3516066f0b46f530dc33c204fc9",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-650",
+          "files": 317,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "6b6d678c4545102425a22a0e0932117bcca8937c"
+          },
+          "url": "https://github.com/Svyable/erdos-650/tree/a9129f775d63a3516066f0b46f530dc33c204fc9"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "ab5077a4567a92044766c6704005a3dd7400f44e",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-12",
+          "files": 5,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-12/tree/ab5077a4567a92044766c6704005a3dd7400f44e"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "ad00a85e4a35d1ca4ab0ea082b631bfab72e70f5",
+      "projects": [
+        {
+          "repo": "Svyable/g2m",
+          "files": 6,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/g2m/tree/ad00a85e4a35d1ca4ab0ea082b631bfab72e70f5"
+        },
+        {
+          "repo": "Svyable/geek-to-me",
+          "files": 6,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/geek-to-me/tree/ad00a85e4a35d1ca4ab0ea082b631bfab72e70f5"
+        },
+        {
+          "repo": "Svyable/geek2me",
+          "files": 6,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/geek2me/tree/ad00a85e4a35d1ca4ab0ea082b631bfab72e70f5"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": true
+    },
+    {
+      "revision": "adcc83c15afc386a071abc7e769156dce154a70f",
+      "projects": [
+        {
+          "repo": "Svyable/empty-arc",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/empty-arc/tree/adcc83c15afc386a071abc7e769156dce154a70f"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "ae85566cd865beb73c2444a95843c3297e861a50",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-770",
+          "files": 5,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-770/tree/ae85566cd865beb73c2444a95843c3297e861a50"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "b04c7c8fbac357a08c5ce2be2c8305c024975295",
+      "projects": [
+        {
+          "repo": "Svyable/postprint",
+          "files": 6,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/postprint/tree/b04c7c8fbac357a08c5ce2be2c8305c024975295"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "b2d614583c340494cb50ecae4d49dd16c39bbd1a",
+      "projects": [
+        {
+          "repo": "Svyable/alignment-constraint",
+          "files": 1,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/alignment-constraint/tree/b2d614583c340494cb50ecae4d49dd16c39bbd1a"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "b311cdbacc737d57587fa2a934ee0a41c8da8503",
+      "projects": [
+        {
+          "repo": "Svyable/mub-sextuple",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/mub-sextuple/tree/b311cdbacc737d57587fa2a934ee0a41c8da8503"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "b77a44002921c728e16e7fed1b6f32a7944f3985",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-30",
+          "files": 99,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-30/tree/b77a44002921c728e16e7fed1b6f32a7944f3985"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "b8239c46c9c78dba60356739499300e62af9ea51",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-460",
+          "files": 347,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "b8239c46c9c78dba60356739499300e62af9ea51"
+          },
+          "url": "https://github.com/Svyable/erdos-460/tree/b8239c46c9c78dba60356739499300e62af9ea51"
+        }
+      ],
+      "manifestNames": [
+        "Svyable/erdos-460"
+      ],
+      "sharedRevision": false
+    },
+    {
+      "revision": "b9bcac3327ccb6e20c301df2d954f2ed7950bcd7",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-54",
+          "files": 25,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-54/tree/b9bcac3327ccb6e20c301df2d954f2ed7950bcd7"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "b9ed2ced1fa783b6679fdf466b756eb08c97e90e",
+      "projects": [
+        {
+          "repo": "Svyable/LibLib",
+          "files": 33,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/LibLib/tree/b9ed2ced1fa783b6679fdf466b756eb08c97e90e"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "c0aba33e88cfca1bf3978a6a5b401359354b3f21",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-607",
+          "files": 5,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-607/tree/c0aba33e88cfca1bf3978a6a5b401359354b3f21"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "c0bc0c2910f178f51a5e6c63261517825c7fc458",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-936",
+          "files": 20,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-936/tree/c0bc0c2910f178f51a5e6c63261517825c7fc458"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "c210bdec820acc9fdc3efcda9df862b041fdc237",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-881-k12",
+          "files": 6,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-881-k12/tree/c210bdec820acc9fdc3efcda9df862b041fdc237"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "c3e950577969aa7db75d4f5ad353dc965ac21d15",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-114",
+          "files": 4,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-114/tree/c3e950577969aa7db75d4f5ad353dc965ac21d15"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "c5c93647130cbeda2480994e389f857fa1ce22a3",
+      "projects": [
+        {
+          "repo": "Svyable/goldbach-short-intervals",
+          "files": 4,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/goldbach-short-intervals/tree/c5c93647130cbeda2480994e389f857fa1ce22a3"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "c60f77d2520f93533d34c481d7b2612beea2d33e",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1218-gch-palomar",
+          "files": 13,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-1218-gch-palomar/tree/c60f77d2520f93533d34c481d7b2612beea2d33e"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "c71bb2d4535002387303458b1c4d1b9f6f17919a",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-462",
+          "files": 5,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-462/tree/c71bb2d4535002387303458b1c4d1b9f6f17919a"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "caccd992e6445b5d075428d2bdab80dde6e39a8e",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-820",
+          "files": 9,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-820/tree/caccd992e6445b5d075428d2bdab80dde6e39a8e"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "cdf698ddd87589434431c7f13e1dfc0fbfdbd96c",
+      "projects": [
+        {
+          "repo": "Svyable/desk",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/desk/tree/cdf698ddd87589434431c7f13e1dfc0fbfdbd96c"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d067a9a9c6697468ba44c3b56fee4316f1aa546e",
+      "projects": [
+        {
+          "repo": "Svyable/frontier-lab",
+          "files": 2,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/frontier-lab/tree/d067a9a9c6697468ba44c3b56fee4316f1aa546e"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d1a695684973f41bf647e3f608b96424a8f42104",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-27",
+          "files": 8,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-27/tree/d1a695684973f41bf647e3f608b96424a8f42104"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d1c051bde3950f5d0f1c61a3ec02976f4072bfdd",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1046",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-1046/tree/d1c051bde3950f5d0f1c61a3ec02976f4072bfdd"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d36c6c06e756385ec967f2d87965551a296bcd0d",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-46",
+          "files": 11,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-46/tree/d36c6c06e756385ec967f2d87965551a296bcd0d"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d46a4978f7ddf5a18dac7f24f613c4b84d5784dd",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1148",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-1148/tree/d46a4978f7ddf5a18dac7f24f613c4b84d5784dd"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d4d5716893280a86513283b9cab96196d61a4a0b",
+      "projects": [
+        {
+          "repo": "Svyable/TokenLib",
+          "files": 79,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/TokenLib/tree/d4d5716893280a86513283b9cab96196d61a4a0b"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d6b3f447789ce7e981a94c19a7d40680b7073c37",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-182",
+          "files": 50,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-182/tree/d6b3f447789ce7e981a94c19a7d40680b7073c37"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d70fac28094df2815fd0a3d6df5ac1c2dc411f26",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1103",
+          "files": 19,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-1103/tree/d70fac28094df2815fd0a3d6df5ac1c2dc411f26"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "d990570b4ce9307be6b32dd40e4e1442de85b527",
+      "projects": [
+        {
+          "repo": "Svyable/55",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/55/tree/d990570b4ce9307be6b32dd40e4e1442de85b527"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "db613ece67ada60f9bee76ace4eb70847f3c4b7f",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-985",
+          "files": 13,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-985/tree/db613ece67ada60f9bee76ace4eb70847f3c4b7f"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "e69243ff8388defe90168689c79ad7aade9b8186",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-55",
+          "files": 43,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-55/tree/e69243ff8388defe90168689c79ad7aade9b8186"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "e7e22f899d210d9338d8d32fa94a55e2b7d3cc09",
+      "projects": [
+        {
+          "repo": "Svyable/green-b3",
+          "files": 3,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/green-b3/tree/e7e22f899d210d9338d8d32fa94a55e2b7d3cc09"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "ea0c406c93def5f63c04553647f495e4b08fe055",
+      "projects": [
+        {
+          "repo": "Svyable/unsolved-math-lab",
+          "files": 254,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "ea0c406c93def5f63c04553647f495e4b08fe055"
+          },
+          "url": "https://github.com/Svyable/unsolved-math-lab/tree/ea0c406c93def5f63c04553647f495e4b08fe055"
+        }
+      ],
+      "manifestNames": [
+        "Svyable/unsolved-math-lab"
+      ],
+      "sharedRevision": false
+    },
+    {
+      "revision": "eb0ac235557280752400adf8864da4b43502745f",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-782",
+          "files": 7,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-782/tree/eb0ac235557280752400adf8864da4b43502745f"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "ebc78684ceb9672a3dd5d4160aeddc337ecae0cb",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-tier0-abc",
+          "files": 48,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-tier0-abc/tree/ebc78684ceb9672a3dd5d4160aeddc337ecae0cb"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "ed4c8ee3449870aba5c7f7c8f3fed391c4facbab",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-1168",
+          "files": 102,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "ed4c8ee3449870aba5c7f7c8f3fed391c4facbab"
+          },
+          "url": "https://github.com/Svyable/erdos-1168/tree/ed4c8ee3449870aba5c7f7c8f3fed391c4facbab"
+        }
+      ],
+      "manifestNames": [
+        "Svyable/erdos-1168"
+      ],
+      "sharedRevision": false
+    },
+    {
+      "revision": "edb693cbea42301ad3445e62dc550ef9fc08e0c7",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-514-ii-palomar",
+          "files": 81,
+          "status": "both",
+          "manifest": {
+            "assistant": "lean4",
+            "revision": "edb693cbea42301ad3445e62dc550ef9fc08e0c7"
+          },
+          "url": "https://github.com/Svyable/erdos-514-ii-palomar/tree/edb693cbea42301ad3445e62dc550ef9fc08e0c7"
+        }
+      ],
+      "manifestNames": [
+        "Svyable/erdos-514-ii-palomar"
+      ],
+      "sharedRevision": false
+    },
+    {
+      "revision": "faf656a136a076266eef5b5ef45aeb813196f991",
+      "projects": [
+        {
+          "repo": "Svyable/erdos-902",
+          "files": 27,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/erdos-902/tree/faf656a136a076266eef5b5ef45aeb813196f991"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    },
+    {
+      "revision": "fd6776f17c08cb3abc3153133073b4c7cf7375d4",
+      "projects": [
+        {
+          "repo": "Svyable/formal-conjectures-proofs",
+          "files": 23,
+          "status": "neither",
+          "manifest": null,
+          "url": "https://github.com/Svyable/formal-conjectures-proofs/tree/fd6776f17c08cb3abc3153133073b4c7cf7375d4"
+        }
+      ],
+      "manifestNames": [],
+      "sharedRevision": false
+    }
+  ]
+}

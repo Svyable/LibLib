@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: 0BSD
+name: Review GigaLean coverage
+on:
+  push:
+    branches: ['profiles/gigalean-coverage-review']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'Svyable/LibLib'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact revision and profile behavior
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --check docs/profiles/app.mjs
+          node --check docs/tests/profiles.mjs
+          node --check scripts/refresh-profiles.mjs
+          node --test scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
+      - name: Replay the sample against both pinned GigaLean sources
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/ricfulop/mit-cba-gigalean/b181666be6d350b71fc66423efa39a388df94cc2
+          curl -fsS --retry 3 "$base/api/profiles.json" -o /tmp/profiles.json
+          curl -fsS --retry 3 "$base/index/manifest.json" -o /tmp/manifest.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          import {coverageReview} from './scripts/profile-coverage.mjs'
+          import {footprint} from './scripts/profiles.mjs'
+          const json=path=>JSON.parse(readFileSync(path,'utf8'))
+          const review=json('checks/gigalean-coverage.json')
+          const profiles=json('/tmp/profiles.json')
+          const account=profiles.profiles.find(p=>p.handle===review.handle)
+          assert.ok(account)
+          const projects=review.revisions.flatMap(g=>g.projects.map(p=>({repo:p.repo,sha:g.revision,files:p.files})))
+          const inventory={...review.inventory,projects,login:review.login,owner:review.id,omitted:0,errors:[]}
+          const source={meta:{revision:review.revision,gigaAt:profiles.generated_at_utc},
+            account:{id:review.id,login:review.login,giga:footprint(account),inventory}}
+          assert.deepEqual(coverageReview(source,json('/tmp/manifest.json')),review)
+          console.log(review.counts, review.revisions.length, 'distinct observed revisions')
+          JS

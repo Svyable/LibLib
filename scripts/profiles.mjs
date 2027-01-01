@@ -217,5 +217,6 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
     primaryRepos:new Set(sv.merges.filter(r=>!r[3]).map(r=>r[1])).size}))
   await Promise.all([save('index',{...meta,index,directory}),save('links',links),save('svyable',sv),
     ...shards.map((s,i)=>save('data/'+i,s))])
+  return {meta,account:sv}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await build(...process.argv.slice(2))

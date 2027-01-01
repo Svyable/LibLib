@@ -342,6 +342,27 @@ function activity(a,d){
   else render()
   return root
 }
+async function showCoverage(host,a,d,outside){
+  try{
+    const r=await load('coverage-review.json')
+    if(r.schema!==1||!['complete','partial','stale'].includes(r.status)||r.id!==a.id||
+      r.handle!==a.giga.handle||r.revision!==d.revision||r.profile.at!==d.gigaAt||
+      r.inventory.at!==a.inventory.at||r.inventory.projects!==a.inventory.projects.length||
+      r.counts.manifestOnly+r.counts.neither!==outside)throw Error('Snapshot mismatch')
+    const shared=r.revisions.filter(group=>group.sharedRevision).length
+    const download=link('Download coverage review (JSON)','coverage-review.json','action')
+    download.download=a.login+'-GigaLean-coverage.json'
+    host.replaceChildren(
+      para('Of '+fmt(outside)+' projects outside this profile, '+fmt(r.counts.manifestOnly)+
+        ' appear in the GigaLean repository manifest and '+fmt(r.counts.neither)+
+        ' are absent from both snapshots. The review includes all scanned Lean projects.'),
+      box('actions',download,link('Manifest · '+date(r.manifest.at),r.manifest.url),
+        node('small','Revisions shared across names · '+fmt(shared))))
+    if(r.status!=='complete')host.prepend(para('The review uses a '+r.status+' inventory.'))
+  }catch{
+    host.replaceChildren(para('Repository manifest comparison unavailable for this snapshot.'))
+  }
+}
 function repositories(a,d){
   const g=a.giga,inv=a.inventory,root=box('panel'),items=new Map()
   const tracking=new Map((d.tracking||[]).map(([r,role,status])=>[r.toLowerCase(),role+' · '+status]))
@@ -364,6 +385,11 @@ function repositories(a,d){
     root.append(para('GitHub inventory · '+date(inv.at)+' · '+fmt(inv.scanned)+' of '+fmt(inv.eligible)+' eligible repositories scanned. Public, non-fork, non-archived repositories only.'+(inv.stale?' Last available inventory.':'')),
       box('kpis',kpi(inv.projects.length,'With Lean files'),kpi(tracked,'In merge tracking'),kpi(absent.length,'Outside GigaLean profile'),kpi(inv.projects.reduce((n,p)=>n+p.files,0),'Lean files in scan')))
     if(!inv.complete)root.append(node('p','Partial scan · '+inv.omitted+' omitted. See the inventory in the JSON export.','status'))
+    if(g){
+      const review=box('stack')
+      root.append(review)
+      showCoverage(review,a,d,absent.length)
+    }
   }
   root.append(para('Includes PR destinations, even when absent from the GigaLean profile. Select a merge count to inspect the records. A dash means no observation.'))
   if(inv)root.append(para('GitHub counts .lean files outside common build and dependency directories. GigaLean reports repository totals, including shared work.'))
@@ -372,7 +398,7 @@ function repositories(a,d){
   let mode='All'
   const filters={'All':()=>true,'PR destinations':r=>r.merges,'Untracked':r=>!r.track}
   if(g)filters.GigaLean=r=>r.f!==undefined
-  if(inv)filters['Outside GigaLean']=r=>r.files&&r.f===undefined
+  if(inv&&g)filters['Outside GigaLean profile']=r=>r.files&&r.f===undefined
   function update(){
     const visible=rows.filter(r=>r.name.toLowerCase().includes(search.value.toLowerCase().trim())&&filters[mode](r))
     paginate(host,visible,page=>table(['Repository','Merged PRs','LibLib tracking',...(inv?['GitHub scan']:[]),...(g?['Formal files','Declarations']:[])],page.map(r=>[
