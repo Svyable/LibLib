@@ -1,0 +1,154 @@
+# SPDX-License-Identifier: 0BSD
+name: Exact bounded declaration cohort replay
+on:
+  push:
+    branches: ["ci/declaration-cohort2-replay"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Immutable exact source and preserved projections
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '01d339b1ea5e42f1e39d2cf0022cfb6e32dfe546'
+          test "$(git rev-parse HEAD^^)" = 'a3f64e0cc2ff4122dcf71dc2bbfdca2f1f636b17'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/declaration-cohort2-replay.yml'
+          git checkout --detach '01d339b1ea5e42f1e39d2cf0022cfb6e32dfe546'
+          test "$(git rev-parse HEAD)" = '01d339b1ea5e42f1e39d2cf0022cfb6e32dfe546'
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git hash-object --no-filters 'docs/libraries/README.md')" = '56df3dc41816151ca93c01e197b601734579abd8'
+          test "$(git hash-object --no-filters 'docs/search/README.md')" = 'c0fc881a19c4d065682a81409b13418ebb5823c4'
+          test "$(git hash-object --no-filters 'docs/search/app.mjs')" = '9b3315ee27794c7693badce1865cc3ba7b855a24'
+          test "$(git hash-object --no-filters 'docs/search/declarations.json')" = 'd1a0b5d0f286088e13e9b464947ed387fda8b9f1'
+          test "$(git hash-object --no-filters 'docs/search/decls/arklib.bin')" = '91f3f1978d3772c204d9a6b3e88dd8465eb42ac6'
+          test "$(git hash-object --no-filters 'docs/search/decls/batteries.bin')" = 'a975e447cfee1f54f8318c59c977399d5d4c969f'
+          test "$(git hash-object --no-filters 'docs/search/decls/cam-combi.bin')" = '428afd859696c62d22b6b2e54ccbdc64ce6c5102'
+          test "$(git hash-object --no-filters 'docs/search/decls/carleson.bin')" = '96fcfef98b683b1a4d093dbc1174a785e2b70a67'
+          test "$(git hash-object --no-filters 'docs/search/decls/cedar.bin')" = 'a20a3b3d03bdbefaf2d17186e80fb83ab246a06e'
+          test "$(git hash-object --no-filters 'docs/search/decls/clean.bin')" = '533f21a4940928553f71404dc483d538a216d9a2'
+          test "$(git hash-object --no-filters 'docs/search/decls/con-leche.bin')" = 'da3f1e75cc3489b7d6b71bfe08581ba56c5caf28'
+          test "$(git hash-object --no-filters 'docs/search/decls/ethlib.bin')" = '30b31097a26dfaa85cc1aa147ca3c03a3cea2c22'
+          test "$(git hash-object --no-filters 'docs/search/decls/exotic-s4.bin')" = '4bd172ad3b19acafadba418876c421e56c9ab938'
+          test "$(git hash-object --no-filters 'docs/search/decls/flt.bin')" = 'e786c02d6f380e36fbcd3b91a66493b5f3e3ebe8'
+          test "$(git hash-object --no-filters 'docs/search/decls/formalbook.bin')" = '1f4bac5e48da93a1bc29a6fd2ac81eb9e0106b10'
+          test "$(git hash-object --no-filters 'docs/search/decls/fuzzy-gravity.bin')" = '0f1c38dae5515df62c9a2c67b9ee9c3d5683e582'
+          test "$(git hash-object --no-filters 'docs/search/decls/leanncd.bin')" = '659a1a820be6da646e3a6cc8ef5c79554050ae1e'
+          test "$(git hash-object --no-filters 'docs/search/decls/mlir.bin')" = 'cc37f937f090f5f0220a7de3902a6478cdbb1fd7'
+          test "$(git hash-object --no-filters 'docs/search/decls/pfr.bin')" = '9f413de08d9a88a38c99c583ba9f8b2cd651bd61'
+          test "$(git hash-object --no-filters 'docs/search/decls/rh.bin')" = '36fb5eace25d6291b176458028a5ac1300d7646a'
+          test "$(git hash-object --no-filters 'docs/search/decls/sparkle.bin')" = '1b3883ad7d3660987aa014ea335a17f52ccdc797'
+          test "$(git hash-object --no-filters 'docs/search/decls/torchlean.bin')" = '02d9a5597bfdba1edd75f02dc4a45be34b388321'
+          test "$(git hash-object --no-filters 'docs/search/decls/vcvio.bin')" = '72511310c27c3be11c329ea97ef67d49ee3c5dc9'
+          test "$(git hash-object --no-filters 'docs/search/decls/vulnology.bin')" = '661fc60fbda573e4185cbfaa41b594cf43ce202d'
+          test "$(git hash-object --no-filters 'docs/search/search.mjs')" = '3d567569df62d74776570c7d449c0ac6e31cc2df'
+          test "$(git hash-object --no-filters 'docs/tests/lean-search.mjs')" = '56a1f23dd5eb93d401c5be67468c1eaf017f7fc6'
+          test "$(git hash-object --no-filters 'docs/tests/libraries.mjs')" = 'fa58a378968edbe56b351678ec9773c9d2adc9c7'
+          test "$(git hash-object --no-filters 'scripts/lean-search-declarations.mjs')" = '4075c8f8b7d32e7b1fbf90d8dccf27c1ff1bb8be'
+          test "$(git hash-object --no-filters 'scripts/lean-search-stream.test.mjs')" = 'e2554267959ec6455ae0164d2ef6c80332feb511'
+          test "$(git hash-object --no-filters 'scripts/lean-search.test.mjs')" = '51ce606186ff327516f4f82d6d400c7f2719500a'
+          test "$(git hash-object --no-filters 'scripts/libraries.test.mjs')" = '894fbbc7b2cd36c37599ca1fe7fa6bdcf99fa58e'
+          test "$(git hash-object --no-filters 'docs/search/decls/fc.bin')" = 'f8d5ac0f980a2a82f5a88cadd1205839828cb102'
+          test "$(git hash-object --no-filters 'docs/search/decls/equational.bin')" = 'da6da77d144fd71b633cc53d8e4cb4133060f531'
+          test "$(git hash-object --no-filters 'docs/search/decls/tensorlean.bin')" = '38fcb1a8d6365ac3fad0b114a895b1f15ab1fbed'
+          test "$(git hash-object --no-filters 'docs/search/decls/pnt.bin')" = 'eff5cede54dd113b8bfa93eb87bd39bb94cd1f1b'
+          test "$(git hash-object --no-filters 'docs/search/decls/tau.bin')" = '917f480ea6419cf497e70fdbf9f2954a0ecd7ad5'
+          test "$(git hash-object --no-filters 'docs/search/decls/qeclean.bin')" = '40ff71a525b721f3bf08efa4c35473911c365604'
+          test "$(git hash-object --no-filters 'docs/search/decls/quantuminfo.bin')" = 'be5468140462da883fa990ccb7a05d55e426f86a'
+          test "$(git hash-object --no-filters 'docs/search/decls/mathlib.bin')" = 'a57b8fdcb844717819e65a4535af1100c2dcd5b4'
+          test "$(git hash-object --no-filters 'docs/search/decls/physlib.bin')" = '51fd4094c56cf2988b97ed542634ac1d6ec0f8ca'
+          test "$(git hash-object --no-filters 'docs/search/decls/mel.bin')" = 'cd6f767bfd852571343817a559022d88c40a3364'
+          test "$(git hash-object --no-filters 'docs/recon/gigalean-cohort-LICENSE.md')" = '40838eafbcfb7923e4c3a2a5ade2e9f6ccf5a23d'
+          test "$(git hash-object --no-filters 'docs/libraries/gigalean-coverage.json')" = '0929e64eb8e661b5cf6562e1cb1e26e652ff066c'
+      - name: Fetch official exact public metadata and independently replay all 30 projects
+        run: |
+          set -euo pipefail
+          node scripts/lean-search-declarations.mjs --fetch "$RUNNER_TEMP/giga-source"
+          node scripts/lean-search-declarations.mjs "$RUNNER_TEMP/giga-source"
+          node scripts/lean-search-declarations.mjs --extend "$RUNNER_TEMP/giga-source"
+          node scripts/lean-search-declarations.mjs --check
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo "EXACT 30 PROJECT SOURCE REPLAY PASS 01d339b1ea5e42f1e39d2cf0022cfb6e32dfe546"
+      - name: Offline coverage, matching equivalence, bounded worker and cancellation
+        run: |
+          set -euo pipefail
+          node scripts/lean-search-breadth.mjs --check
+          node scripts/lean-search-quick.mjs
+          node scripts/lean-search-build.mjs --check
+          node --check docs/search/app.mjs
+          node --test scripts/lean-search.test.mjs scripts/libraries.test.mjs scripts/lean-search-stream.test.mjs
+          node --test --test-name-pattern='actual worker' scripts/lean-search-stream.test.mjs
+          git diff --exit-code
+      - name: Desktop and mobile browser search, current coverage and exact deep page
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/declaration-cohort2-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/search/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/lean-search.mjs
+          node docs/tests/libraries.mjs
+      - name: Exact source bytes retained
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '01d339b1ea5e42f1e39d2cf0022cfb6e32dfe546'
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git hash-object --no-filters 'docs/libraries/README.md')" = '56df3dc41816151ca93c01e197b601734579abd8'
+          test "$(git hash-object --no-filters 'docs/search/README.md')" = 'c0fc881a19c4d065682a81409b13418ebb5823c4'
+          test "$(git hash-object --no-filters 'docs/search/app.mjs')" = '9b3315ee27794c7693badce1865cc3ba7b855a24'
+          test "$(git hash-object --no-filters 'docs/search/declarations.json')" = 'd1a0b5d0f286088e13e9b464947ed387fda8b9f1'
+          test "$(git hash-object --no-filters 'docs/search/decls/arklib.bin')" = '91f3f1978d3772c204d9a6b3e88dd8465eb42ac6'
+          test "$(git hash-object --no-filters 'docs/search/decls/batteries.bin')" = 'a975e447cfee1f54f8318c59c977399d5d4c969f'
+          test "$(git hash-object --no-filters 'docs/search/decls/cam-combi.bin')" = '428afd859696c62d22b6b2e54ccbdc64ce6c5102'
+          test "$(git hash-object --no-filters 'docs/search/decls/carleson.bin')" = '96fcfef98b683b1a4d093dbc1174a785e2b70a67'
+          test "$(git hash-object --no-filters 'docs/search/decls/cedar.bin')" = 'a20a3b3d03bdbefaf2d17186e80fb83ab246a06e'
+          test "$(git hash-object --no-filters 'docs/search/decls/clean.bin')" = '533f21a4940928553f71404dc483d538a216d9a2'
+          test "$(git hash-object --no-filters 'docs/search/decls/con-leche.bin')" = 'da3f1e75cc3489b7d6b71bfe08581ba56c5caf28'
+          test "$(git hash-object --no-filters 'docs/search/decls/ethlib.bin')" = '30b31097a26dfaa85cc1aa147ca3c03a3cea2c22'
+          test "$(git hash-object --no-filters 'docs/search/decls/exotic-s4.bin')" = '4bd172ad3b19acafadba418876c421e56c9ab938'
+          test "$(git hash-object --no-filters 'docs/search/decls/flt.bin')" = 'e786c02d6f380e36fbcd3b91a66493b5f3e3ebe8'
+          test "$(git hash-object --no-filters 'docs/search/decls/formalbook.bin')" = '1f4bac5e48da93a1bc29a6fd2ac81eb9e0106b10'
+          test "$(git hash-object --no-filters 'docs/search/decls/fuzzy-gravity.bin')" = '0f1c38dae5515df62c9a2c67b9ee9c3d5683e582'
+          test "$(git hash-object --no-filters 'docs/search/decls/leanncd.bin')" = '659a1a820be6da646e3a6cc8ef5c79554050ae1e'
+          test "$(git hash-object --no-filters 'docs/search/decls/mlir.bin')" = 'cc37f937f090f5f0220a7de3902a6478cdbb1fd7'
+          test "$(git hash-object --no-filters 'docs/search/decls/pfr.bin')" = '9f413de08d9a88a38c99c583ba9f8b2cd651bd61'
+          test "$(git hash-object --no-filters 'docs/search/decls/rh.bin')" = '36fb5eace25d6291b176458028a5ac1300d7646a'
+          test "$(git hash-object --no-filters 'docs/search/decls/sparkle.bin')" = '1b3883ad7d3660987aa014ea335a17f52ccdc797'
+          test "$(git hash-object --no-filters 'docs/search/decls/torchlean.bin')" = '02d9a5597bfdba1edd75f02dc4a45be34b388321'
+          test "$(git hash-object --no-filters 'docs/search/decls/vcvio.bin')" = '72511310c27c3be11c329ea97ef67d49ee3c5dc9'
+          test "$(git hash-object --no-filters 'docs/search/decls/vulnology.bin')" = '661fc60fbda573e4185cbfaa41b594cf43ce202d'
+          test "$(git hash-object --no-filters 'docs/search/search.mjs')" = '3d567569df62d74776570c7d449c0ac6e31cc2df'
+          test "$(git hash-object --no-filters 'docs/tests/lean-search.mjs')" = '56a1f23dd5eb93d401c5be67468c1eaf017f7fc6'
+          test "$(git hash-object --no-filters 'docs/tests/libraries.mjs')" = 'fa58a378968edbe56b351678ec9773c9d2adc9c7'
+          test "$(git hash-object --no-filters 'scripts/lean-search-declarations.mjs')" = '4075c8f8b7d32e7b1fbf90d8dccf27c1ff1bb8be'
+          test "$(git hash-object --no-filters 'scripts/lean-search-stream.test.mjs')" = 'e2554267959ec6455ae0164d2ef6c80332feb511'
+          test "$(git hash-object --no-filters 'scripts/lean-search.test.mjs')" = '51ce606186ff327516f4f82d6d400c7f2719500a'
+          test "$(git hash-object --no-filters 'scripts/libraries.test.mjs')" = '894fbbc7b2cd36c37599ca1fe7fa6bdcf99fa58e'
+          test "$(git hash-object --no-filters 'docs/search/decls/fc.bin')" = 'f8d5ac0f980a2a82f5a88cadd1205839828cb102'
+          test "$(git hash-object --no-filters 'docs/search/decls/equational.bin')" = 'da6da77d144fd71b633cc53d8e4cb4133060f531'
+          test "$(git hash-object --no-filters 'docs/search/decls/tensorlean.bin')" = '38fcb1a8d6365ac3fad0b114a895b1f15ab1fbed'
+          test "$(git hash-object --no-filters 'docs/search/decls/pnt.bin')" = 'eff5cede54dd113b8bfa93eb87bd39bb94cd1f1b'
+          test "$(git hash-object --no-filters 'docs/search/decls/tau.bin')" = '917f480ea6419cf497e70fdbf9f2954a0ecd7ad5'
+          test "$(git hash-object --no-filters 'docs/search/decls/qeclean.bin')" = '40ff71a525b721f3bf08efa4c35473911c365604'
+          test "$(git hash-object --no-filters 'docs/search/decls/quantuminfo.bin')" = 'be5468140462da883fa990ccb7a05d55e426f86a'
+          test "$(git hash-object --no-filters 'docs/search/decls/mathlib.bin')" = 'a57b8fdcb844717819e65a4535af1100c2dcd5b4'
+          test "$(git hash-object --no-filters 'docs/search/decls/physlib.bin')" = '51fd4094c56cf2988b97ed542634ac1d6ec0f8ca'
+          test "$(git hash-object --no-filters 'docs/search/decls/mel.bin')" = 'cd6f767bfd852571343817a559022d88c40a3364'
+          test "$(git hash-object --no-filters 'docs/recon/gigalean-cohort-LICENSE.md')" = '40838eafbcfb7923e4c3a2a5ade2e9f6ccf5a23d'
+          test "$(git hash-object --no-filters 'docs/libraries/gigalean-coverage.json')" = '0929e64eb8e661b5cf6562e1cb1e26e652ff066c'
+          echo "DECLARATION COHORT EXACT PASS 01d339b1ea5e42f1e39d2cf0022cfb6e32dfe546"
