@@ -10,4 +10,7 @@ import LibLib.Batch
 import LibLib.LockModel
 import LibLib.LockFrontier
 import LibLib.LockAlternatives
+import LibLib.LockRegret
+import LibLib.BinaryAudit
+import LibLib.UnlockOpportunity
 import LibLib.Quorum

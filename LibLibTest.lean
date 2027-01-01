@@ -12,4 +12,5 @@ import LibLibTest.Policy
 import LibLibTest.Antichain
 import LibLibTest.Batch
 import LibLibTest.Locks
+import LibLibTest.BinaryAudit
 import LibLibTest.Quorum
