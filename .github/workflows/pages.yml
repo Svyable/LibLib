@@ -18,6 +18,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule != '47 0 * * *'
     outputs:
+      social-day-missing: ${{ steps.social-day.outputs.missing }}
       science_sha: ${{ steps.science.outputs.sha }}
       finder_sha: ${{ steps.profiles.outputs.finder }}
       paths_sha: ${{ steps.profiles.outputs.paths }}
@@ -39,6 +40,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Read immutable social-observation branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v4
+        with:
+          ref: social-observations
+          path: .social-data
+          persist-credentials: false
+      - name: Detect missing UTC day for hourly fallback (offline)
+        id: social-day
+        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '17 * * * *'
+        run: |
+          set -euo pipefail
+          day="$(date -u +%F)"
+          archive=".social-data/docs/social/observations"
+          test -d "$archive"
+          if [ -f "$archive/$day.json" ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Test merge ingestion and interface
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
@@ -226,13 +247,6 @@ jobs:
         run: |
           bash scripts/frontier-verify.sh _site
           echo "sha=$(sha256sum _site/frontier/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - name: Read immutable social-observation branch
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/checkout@v4
-        with:
-          ref: social-observations
-          path: .social-data
-          persist-credentials: false
       - name: Assemble observed attention metadata (offline)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
@@ -299,8 +313,11 @@ jobs:
           exit 1
 
   persist-social:
-    # Only this narrowly scoped job can append a new day; never runs for PRs.
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '47 0 * * *'))
+    # Dedicated daily cron skips build; hourly fallback needs an explicit offline receipt.
+    # always() permits skipped/failed build; cancellation, PRs and non-main refs remain excluded.
+    # The append job checks the actual current UTC day again under its existing CAS lock.
+    needs: build
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '47 0 * * *' || (github.event.schedule == '17 * * * *' && needs.build.outputs['social-day-missing'] == 'true'))))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
