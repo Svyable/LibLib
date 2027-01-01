@@ -9,6 +9,7 @@ import {attachEvidence} from './profile-evidence.mjs'
 import {breakdown} from '../docs/profiles/breakdown.mjs'
 import {directoryRow} from '../docs/profiles/metrics.mjs'
 import {summarize} from './ingest.mjs'
+import {pickerTargets,validate} from './lean-search-breadth.mjs'
 import {addIdentityOnly} from './profile-identity.mjs'
 const login=/^[a-z0-9-]{1,39}$/i, slug=/^[a-z0-9-]+\/[a-z0-9._-]+$/i
 const uid=x=>Number.isSafeInteger(x)&&x>0
@@ -189,11 +190,21 @@ export function compile({registry,receipts,world,ledger,seed,reviewed,badges,reu
   return {meta,index,directory,links,shards}
 }
 
+// Keep catalog matches separate from identity resolution and all rank inputs.
+export function projectCatalog(snapshot,registry,discovered){
+  const {source,libraries}=validate(snapshot,pickerTargets(registry,discovered))
+  const primary=new Set(registry.libraries.filter(l=>l.role!=='fork').map(l=>lower(l.repo)))
+  return {at:source.checkedAt,revision:source.revision,
+    repos:libraries.filter(l=>l.status!=='missing'&&primary.has(lower(l.repo))).map(l=>l.repo)}
+}
+
 export async function build(site,source,revision,inventoryPath,receiptsPath){
   const parse=async p=>JSON.parse(await readFile(p,'utf8'))
   const dir=join(site,'profiles')
   await mkdir(join(dir,'data'),{recursive:true})
-  const {index,meta,links,directory,shards}=compile({registry:await parse(join(site,'registry.json')),receipts:await parse(receiptsPath||join(site,'receipts.json')),
+  const registry=await parse(join(site,'registry.json'))
+  const catalog=projectCatalog(await parse(join(site,'search/breadth.json')),registry,await parse(join(site,'locks/discovery.json')))
+  const {index,meta,links,directory,shards}=compile({registry,receipts:await parse(receiptsPath||join(site,'receipts.json')),
     ledger:await parse(join(site,'credit/v1.json')),world:await parse(join(site,'credit/world.json')),
     badgeSeed:await parse(join(site,'social/observations/2026-12-29.json')),
     graph:await parse(join(site,'contribution-graph/pilot.json')),
@@ -215,7 +226,7 @@ export async function build(site,source,revision,inventoryPath,receiptsPath){
     metrics:index.find(r=>r[0]===user),
     external:sv.merges.filter(r=>!r[3]&&!lower(r[1]).startsWith('svyable/')).length,
     primaryRepos:new Set(sv.merges.filter(r=>!r[3]).map(r=>r[1])).size}))
-  await Promise.all([save('index',{...meta,index,directory}),save('links',links),save('svyable',sv),
+  await Promise.all([save('index',{...meta,index,directory,catalog}),save('links',links),save('svyable',sv),
     ...shards.map((s,i)=>save('data/'+i,s))])
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await build(...process.argv.slice(2))

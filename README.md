@@ -1,5 +1,11 @@
 # LibLib
 
+[Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
+
+[Find contributors by work](https://svyable.github.io/LibLib/profiles/bylines.html) · [Explore Yoneda bylines](https://svyable.github.io/LibLib/profiles/bylines.html?q=Yoneda) · [MathEconLib PR authors](https://svyable.github.io/LibLib/profiles/?directory=1&project=matheconlib%2Fmatheconlib) · [Source coverage](docs/profiles/README.md)
+
+Search Lean file headers, Isabelle archive roles, Mizar bibliography entries and Palomar registrations. Each byline opens a list of works, source links, other credited names and an export. The GitHub directory has a separate project filter for merged pull requests. Search results never establish that a byline belongs to a GitHub account.
+
 [Formal libraries](https://svyable.github.io/LibLib/libraries/) · [Search Yoneda across systems](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [40 newly tracked Lean projects](https://svyable.github.io/LibLib/libraries/?view=latest) · [Sources and scope](docs/libraries/README.md)
 
 Search across Lean, Isabelle, Rocq, Agda, Mizar, HOL Light, HOL4, Metamath and ACL2. The directory groups package IDs by repository when supported, indexes individual archive entries and links directly to versioned files. Cross-system discovery is independent of contributor credit.
@@ -130,11 +136,17 @@ Contributor and library history dialogs also expose three bounded samples indepe
 
 Each lane has its own units and visible sample scope; no ranking or new API workflow is activated. The standalone history/role/metrics validators and browser controls run in the existing inexpensive gate.
 
+**Builders navigation:** the main Builders link opens the actual contributor leaderboard and author search. The separate reuse evidence page is not a general builder directory. Exact source-observed reuse is also shown on affected numeric provider/client profiles and MEL's repository view; no reuse is inferred for other profiles.
+
 [Reuse evidence](docs/reuse/index.html) tests 12 source invocations across five MathEconLib draft clients. The [replay guide](docs/reuse/README.md) explains how to repeat a single-declaration removal, check its restoration and audit both endpoints. Contributor profiles show the results for both PR accounts. The adapted anonymous example has its own label. These tests leave merge rankings unchanged.
 
 ## Medical research observatory
 
 [FraudLib](checks/fraudlib.md) uses the registry to count distinct papers covered by surviving evidence revisions. An adapter checks three immediate references in compiled declarations and rejects an import-only control. No ranking credit is added.
+
+## Decision theory reuse
+
+[Feature pruning](checks/feature-pruning.md) checks a draft MEL client against four finite-distribution lemmas and an import-only control. The example includes an exact welfare bound, a safety test and a parity witness. It carries no ranking credit.
 
 ## Exact declaration evidence
 

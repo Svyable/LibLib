@@ -103,6 +103,8 @@ async function detail(r){
   nav.append(a('Close',url()),a('GitHub ↗',gh+r.repo))
   if(featured(r.repo)||r.lang==='lean4' && r.files!=null)
     nav.append(a('Lean Search','../search/?repo='+encodeURIComponent(r.repo)))
+  const problem=/^svyable\/erdos-(\d+)(?:-|$)/i.exec(r.repo)
+  nav.append(a('Claim explorer','../claims/?q='+encodeURIComponent(problem?.[1]??r.repo)))
   if(r.sha)nav.append(a('Source '+r.sha.slice(0,10),gh+r.repo+'/tree/'+r.sha))
   if(r.lang==='lean4')nav.append(a('Declaration explorer','../declarations/?repo='+encodeURIComponent(r.repo)+(r.sha?'&commit='+encodeURIComponent(r.sha):'')))
   if(r.files!=null)nav.append(a('GigaLean record ↗',gh+up+'/blob/'+data.revision+'/directory/by-repo/'+r.repo.replace('/','__')+'.md'))

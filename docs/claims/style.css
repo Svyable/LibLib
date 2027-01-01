@@ -1,0 +1,63 @@
+main,header{width:min(1190px,93%)}
+section.intro{padding:24px 0 16px;background:none}
+h1{font-size:clamp(36px,5vw,56px)}
+.intro p{max-width:96ch}
+form{display:grid;grid-template-columns:2.1fr 1.25fr 1fr auto;align-items:end;gap:10px;margin:18px 0 14px}
+form label{min-width:0}input,select,button{min-height:44px}
+input,select{display:block;width:100%;height:46px;margin-top:5px;padding:10px 12px;font-size:16px}
+.examples{gap:6px 18px}
+.examples a,.top a,.choices a,.result,.pill{ text-decoration:none }
+.layout{display:grid;grid-template-columns:minmax(245px,29%) 1fr;gap:32px;align-items:start;margin:10px 0 36px}
+.layout *{min-width:0;overflow-wrap:anywhere}
+aside{background:#0d1d2c;border-radius:14px;overflow:hidden;border:1px solid #24384b}
+.top,.row,.choices,.metrics{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.top{padding:10px 14px;justify-content:space-between;color:#b0c3d6;font-size:14px;min-height:54px}
+#pages{display:flex;gap:6px}#pages button{font-size:15px;min-height:36px;padding:3px 12px}
+.result{display:block;border-top:1px solid #233649;color:#dee9f4;padding:12px 15px;font-size:15px;font-weight:550;line-height:1.38}
+.result span{display:block;font-size:12px;color:#a8c1d9;font-weight:400;margin-bottom:4px}
+.result[aria-current],.choices a[aria-current]{box-shadow:inset 3px 0 #85ead7;background:#103541;color:#b6fff0}
+.result:hover,.choices a:hover{background:#1b374c}
+#detail{scroll-margin-top:10px;outline:none}
+h2{font-size:clamp(23px,2.6vw,32px);line-height:1.2;letter-spacing:-.03em;margin:8px 0}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+p{margin:9px 0 15px}
+a{font-weight:520}
+.metrics{margin:16px 0;gap:10px 22px}.metrics b{color:#85ead7;font-size:24px}
+#detail .row{font-size:14px;color:#aec3d7}
+.pill{display:inline-block;border:1px solid #346056;background:#11302e;border-radius:18px;padding:3px 10px;color:#9de8d9;font-size:13px;font-weight:600}
+.negative,.notice{color:#ffcd93;background:#34281f;border-color:#7b4e2f}
+.notice{padding:12px 16px;border-radius:10px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.choices a{background:#112437;padding:10px 13px;color:#dfedf8;border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-self:stretch;font-size:15px}
+.choices span{font-size:12px;color:#a8bdd1}
+.selected{margin-top:22px;border-top:1px solid #375368;padding-top:22px;scroll-margin-top:12px}
+.statement{color:#eef7ff;font-size:18px;line-height:1.65}
+.proof{border:1px solid #294459;border-radius:14px;padding:18px;margin:14px 0;background:#0d1f30}
+.proof h4{font:600 16px/1.45 ui-monospace,monospace;margin:6px 0 12px}
+.use{padding:5px 0 5px 13px;border-left:2px solid #4b927f;margin-top:14px}
+.use p{margin:4px 0;font-size:14px}
+dl{margin:14px 0 5px}
+dt,dd{font-size:14px;padding:9px 0;border-top:1px solid #284054}
+dl{display:grid;grid-template-columns:29% 1fr}dt{color:#c7d8e8;padding-right:10px}dd{color:#94abc1;margin:0}
+dd a{display:block}
+details{border-top:1px solid #273d50;padding-top:12px;margin:15px 0}
+summary{font-weight:600;color:#b8d0e8}
+.detail-link{display:block;margin:10px 0;font-size:15px}
+#warning:not(:empty){margin:12px 0;padding:12px;border:1px solid #7b4e2f;color:#ffcd93}
+:focus-visible{outline:2px solid #85ead7;outline-offset:2px}
+@media(max-width:840px){
+ form{grid-template-columns:1.2fr 1fr auto}form label:first-child{grid-column:1/-1}
+ .layout{display:flex;flex-direction:column;gap:20px}aside,article{width:100%}
+ #results{max-height:173px;overflow-y:auto}.result{padding:9px 14px}
+}
+@media(max-width:520px){
+ header{padding:16px 0}section.intro{padding-top:8px}
+ form{grid-template-columns:1fr auto}form label:nth-child(2){grid-column:1/-1}
+ .choices{grid-template-columns:1fr}.choices a{padding:9px 12px}
+ .proof{padding:12px}dl{display:block}dt{padding-bottom:2px}dd{border:0;padding-top:1px}
+}
+
+.edge{display:grid;grid-template-columns:1fr 55px 1fr;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #284054;font-size:14px}
+.edge a:nth-child(2){font-size:13px;color:#bdd1e6}
+.edge code{font-size:13px}
+@media(max-width:520px){.edge{grid-template-columns:1fr;gap:2px}.edge a:nth-child(2){padding-left:12px}.edge>:last-child{padding-left:24px}}

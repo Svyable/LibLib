@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b121c">
+<meta name="description" content="Find a formalization by author, contributor, title, topic or module. Inspect the original byline and follow other work listed under that name.">
+<title>Formalization bylines · LibLib</title>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bylines.css"><script type="module" src="explore-bylines.mjs"></script>
+</head><body>
+<header><div class="wrap">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="32">LibLib</a>
+<nav aria-label="Explore"><a href="bylines.html" aria-current="page">Bylines</a><a href="./?directory=1">GitHub accounts</a><a href="../libraries/">Libraries</a><a href="../search/">Lean Search</a></nav>
+</div></header>
+<main class="wrap">
+<section id="intro">
+<div><a class="eyebrow" id="crumb" href="bylines.html">Contributor index</a>
+<h1 id="title">Formalization bylines</h1>
+<p id="lead">Find who is credited on a formalization. Follow a name to other work in the same source.</p></div>
+<div id="actions" class="actions"></div>
+</section>
+<p id="warning" class="status" role="status"></p>
+<section id="browse" hidden aria-label="Search bylines">
+<div id="tools">
+<input type="search" id="q" autocomplete="off" spellcheck="false" maxlength="220" aria-label="Search names, titles, topics or modules" placeholder="Search names, titles, topics or modules">
+<select id="source" aria-label="Source"><option value="">All sources</option></select>
+<select id="role" aria-label="Role"><option value="">All roles</option><option value="Author">Authors</option><option value="Contributor">AFP contributors</option></select>
+<select id="together" aria-label="Listed with" hidden><option value="">Listed with anyone</option></select>
+<button id="reset" type="button">Clear</button>
+</div>
+<div id="suggestions" class="examples"></div>
+</section>
+<section id="context" aria-label="Source information"></section>
+<section id="results" aria-label="Search results">
+<div class="line result-tools">
+<div class="tabs" id="view" hidden><button id="names">Bylines</button><button id="works">Works</button></div>
+<div class="pager"><span role="status" id="count">Reading source records…</span>
+<div class="chips" id="pages" hidden><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</div></div>
+<div id="list"></div>
+</section>
+<section id="coverage" aria-labelledby="coverage-title" hidden>
+<h2 id="coverage-title">Coverage by source</h2>
+<p>Each row counts records with at least one displayed byline. One work can appear in several sources. A name can refer to a person, group or tool.</p>
+<div id="scope"></div>
+</section>
+<noscript>Enable JavaScript for search or open the <a href="https://github.com/Svyable/LibLib/tree/main/docs/profiles">source files</a>.</noscript>
+</main>
+<footer class="wrap"><span>LibLib &nbsp; / &nbsp; Contributor index</span>
+<a href="https://github.com/Svyable/LibLib/tree/main/docs/profiles">Sources &amp; method</a>
+<a href="https://github.com/Svyable/LibLib/issues">Report a missing or incorrect byline</a>
+</footer></body></html>
