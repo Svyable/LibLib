@@ -54,13 +54,13 @@ private theorem overlap {xs ys : List Bool} {a b : Nat}
 private theorem bounds {xs ys zs : List Bool}
     (h : xs.length = ys.length) (k : zs.length = xs.length) :
     dist xs ys ≤ dist xs zs + dist ys zs ∧
-    dist xs ys + dist xs zs + dist ys zs ≤ 2 * xs.length := by
+    ∃ k : Nat, dist xs ys + dist xs zs + dist ys zs = 2 * k ∧ k ≤ xs.length := by
   induction xs generalizing ys zs with
   | nil =>
     simp at h k
     subst ys
     subst zs
-    simp [dist]
+    exact ⟨by decide, 0, rfl, Nat.le_refl _⟩
   | cons x xs ih =>
     cases ys with
     | nil => simp at h
@@ -69,12 +69,15 @@ private theorem bounds {xs ys zs : List Bool}
       | nil => simp at k
       | cons z zs =>
         simp only [List.length_cons, Nat.succ.injEq] at h k
-        have tail := ih h k
+        obtain ⟨tail, m, hm, lm⟩ := ih h k
         have bits : gap x y ≤ gap x z + gap y z ∧
-            gap x y + gap x z + gap y z ≤ 2 := by
+            (gap x y + gap x z + gap y z = 0 ∨ gap x y + gap x z + gap y z = 2) := by
           cases x <;> cases y <;> cases z <;> decide
         simp only [dist, List.length_cons]
-        omega
+        refine ⟨by omega, ?_⟩
+        rcases bits.2 with hzero | htwo
+        · exact ⟨m, by omega, by omega⟩
+        · exact ⟨m + 1, by omega, by omega⟩
 
 theorem apart_iff {xs ys : List Bool} {a b : Nat} (h : xs.length = ys.length) :
     Apart xs ys a b ↔ a + b < dist xs ys := by
@@ -111,7 +114,7 @@ theorem minimum (a b c n : Nat) : Feasible a b c n ↔ a + b + c + 2 ≤ n := by
     have p := (apart_iff (hx.trans hy.symm)).mp xy
     have q := (apart_iff (hx.trans hz.symm)).mp xz
     have r := (apart_iff (hy.trans hz.symm)).mp yz
-    have := (bounds (hx.trans hy.symm) (hz.trans hx.symm)).2
+    obtain ⟨m, hm, lm⟩ := (bounds (hx.trans hy.symm) (hz.trans hx.symm)).2
     omega
   · intro hn
     let t := n - (a + b + 2)
@@ -122,9 +125,22 @@ theorem minimum (a b c n : Nat) : Feasible a b c n ↔ a + b + c + 2 ≤ n := by
     refine ⟨word a b t true false false, word a b t false true false,
       word a b t false false true, len _ _ _, len _ _ _, len _ _ _, ?_, ?_, ?_⟩
     all_goals
-      apply (apart_iff ((len _ _ _).trans (len _ _ _).symm)).mpr
+      refine (apart_iff (by simp only [len])).mpr ?_
       unfold word
       rw [block, block, block]
       simp [gap, dist] <;> omega
+
+/-- At the optimum the three distances have exactly one unit of total
+slack beyond their required minima. No optimum can waste a constant bit. -/
+theorem tight_distances {x y z : List Bool} {a b c : Nat}
+    (hx : x.length = a + b + c + 2) (hy : y.length = x.length)
+    (hz : z.length = x.length) (xy : Apart x y a b)
+    (xz : Apart x z a c) (yz : Apart y z b c) :
+    dist x y + dist x z + dist y z = 2 * x.length := by
+  have p := (apart_iff hy.symm).mp xy
+  have q := (apart_iff hz.symm).mp xz
+  have r := (apart_iff (hy.trans hz.symm)).mp yz
+  obtain ⟨k, hk, lk⟩ := (bounds hy.symm hz).2
+  omega
 
 end LibLib.BinaryAudit
