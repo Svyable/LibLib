@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "source": {
+    "revision": "323276294a02a219e7bc3dc4200e927e83a45968",
+    "surgeBlob": "fbd9aa284c20480da17dbb1ccb6cecf07cb5719d",
+    "scope": "Ten dated surge observations plus independently checked MEL removal pilot; not a global population."
+  },
+  "mizar": {
+    "repository": "mizar/openai-math",
+    "githubId": "1496431352",
+    "origin": "openai/math",
+    "originHead": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+    "branches": [
+      {
+        "branch": "abc_erh",
+        "head": "47054c005a51ba4668ace5e88c49b9f42a7d0cfe",
+        "mergeBase": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "ahead": 45,
+        "behind": 8,
+        "status": "diverged",
+        "returnedFiles": 300,
+        "declCoverage": "capped-or-unknown",
+        "receipt": "https://api.github.com/repos/openai/math/compare/a2bbc6fd79ca59f967fa6599169d1e688ca75185...47054c005a51ba4668ace5e88c49b9f42a7d0cfe"
+      },
+      {
+        "branch": "erh",
+        "head": "e0d4c73a7fb52fcaae09f868d8edd4d5656fb460",
+        "mergeBase": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "ahead": 48,
+        "behind": 8,
+        "status": "diverged",
+        "returnedFiles": 300,
+        "declCoverage": "capped-or-unknown",
+        "receipt": "https://api.github.com/repos/openai/math/compare/a2bbc6fd79ca59f967fa6599169d1e688ca75185...e0d4c73a7fb52fcaae09f868d8edd4d5656fb460"
+      },
+      {
+        "branch": "erh-4.35.0",
+        "head": "ce24d5897e54738a9aa92a9185a2d2cfc4b554b8",
+        "mergeBase": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "ahead": 60,
+        "behind": 8,
+        "status": "diverged",
+        "returnedFiles": 300,
+        "declCoverage": "capped-or-unknown",
+        "receipt": "https://api.github.com/repos/openai/math/compare/a2bbc6fd79ca59f967fa6599169d1e688ca75185...ce24d5897e54738a9aa92a9185a2d2cfc4b554b8"
+      },
+      {
+        "branch": "main",
+        "head": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "mergeBase": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "ahead": 0,
+        "behind": 8,
+        "status": "behind",
+        "returnedFiles": 0,
+        "declCoverage": "no-fork-only-history",
+        "receipt": "https://api.github.com/repos/openai/math/compare/a2bbc6fd79ca59f967fa6599169d1e688ca75185...0a7d702ba75db81ba09de7600adeefcd637588c1"
+      }
+    ]
+  },
+  "fresh": {
+    "candidates": [],
+    "reviewedReceipts": [],
+    "note": "No complete comparable 2026 declaration inventory, origin adjudication, public integration and exact-head proof receipts joined in this pilot. No fresh ranks claimed."
+  },
+  "impact": {
+    "eventDates": [
+      {
+        "client": 1920,
+        "head": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+        "run": 52448605699,
+        "event": "pull_request",
+        "actualHead": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+        "createdAt": "2026-12-29T04:25:45Z",
+        "conclusion": "success",
+        "repository": "matheconlib/matheconlib",
+        "url": "https://github.com/matheconlib/matheconlib/actions/runs/52448605699"
+      },
+      {
+        "client": 1451,
+        "head": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+        "run": 52053210754,
+        "event": "pull_request",
+        "actualHead": "0c06db0e955d1095efeab3f459b0b6f8dda11403",
+        "createdAt": "2026-12-27T03:53:00Z",
+        "conclusion": "success",
+        "repository": "matheconlib/matheconlib",
+        "url": "https://github.com/matheconlib/matheconlib/actions/runs/52053210754"
+      },
+      {
+        "client": 1929,
+        "head": "3032f58657327ae05bbe119af24a29f5fc602f74",
+        "run": 52449252414,
+        "event": "pull_request",
+        "actualHead": "3032f58657327ae05bbe119af24a29f5fc602f74",
+        "createdAt": "2026-12-29T04:30:49Z",
+        "conclusion": "success",
+        "repository": "matheconlib/matheconlib",
+        "url": "https://github.com/matheconlib/matheconlib/actions/runs/52449252414"
+      },
+      {
+        "client": 2003,
+        "head": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+        "run": 52631875323,
+        "event": "pull_request",
+        "actualHead": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+        "createdAt": "2026-12-29T22:55:46Z",
+        "conclusion": "success",
+        "repository": "matheconlib/matheconlib",
+        "url": "https://github.com/matheconlib/matheconlib/actions/runs/52631875323"
+      },
+      {
+        "client": 2025,
+        "head": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "run": 52781789808,
+        "event": "pull_request",
+        "actualHead": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "createdAt": "2026-12-30T15:33:12Z",
+        "conclusion": "success",
+        "repository": "matheconlib/matheconlib",
+        "url": "https://github.com/matheconlib/matheconlib/actions/runs/52781789808"
+      }
+    ],
+    "attributions": [
+      {
+        "provider": 1487,
+        "revision": "3501c71786d686dc28538a5cde6a891188fec414",
+        "declarations": [
+          "MathEconLib.Examples.Choice.SerialExpansion.rate_spec"
+        ],
+        "sourceBlob": "fddb8d17802edf01deef34d17571892ac5483453",
+        "addedCommit": "68108796c121d75801d79ced37d940dba9481e83",
+        "addedBlob": "fddb8d17802edf01deef34d17571892ac5483453",
+        "actor": {
+          "id": "129682319",
+          "login": "Svyable"
+        },
+        "attribution": "Exact declaration added in sole credited author's added file; entire file blob unchanged to provider revision."
+      },
+      {
+        "provider": 1439,
+        "revision": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+        "declarations": [
+          "MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+          "MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff"
+        ],
+        "sourceBlob": "e8626059046aace6463623ffbd43db1035b102d4",
+        "addedCommit": "ec2648d0400783d7492478332462212cc79ebe1e",
+        "addedBlob": "e23005f346ce25a00e8d06c6938b4661578495a2",
+        "actor": {
+          "id": "129682319",
+          "login": "Svyable"
+        },
+        "attribution": "Exact declarations added in sole credited author's added file; both theorem blocks are byte-identical at later provider revision."
+      }
+    ],
+    "excludedAttribution": [
+      {
+        "providers": [
+          1359,
+          1370
+        ],
+        "reason": "Original file credits Arthur Freitas Ramos, David Barros Hulak, Ruy Jose Guerra Barretto de Queiroz; PR author alone is insufficient."
+      },
+      {
+        "providers": [
+          1704
+        ],
+        "reason": "Joint header Jingyuan Li and Sven Hardy Benson; no exclusive declaration allocation."
+      },
+      {
+        "providers": [
+          1130,
+          1315
+        ],
+        "reason": "Three adapted reproduction receipts, not original-module hard impact."
+      }
+    ],
+    "beautyReview": null
+  },
+  "observedAt": "2027-01-01T23:43:11Z"
+}
