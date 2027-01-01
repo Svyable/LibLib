@@ -8,7 +8,7 @@ const d=JSON.parse(await readFile(new URL("../docs/contribution-graph/pilot.json
 const map=graphMap(d),by=id=>d.edges.find(e=>e.id===id),clone=()=>structuredClone(d);
 test("exact offline regeneration from pinned reuse plus audited observations",async()=>{
  const built=await generate({check:true});assert.deepEqual(built,d);
- assert.equal(d.nodes.length,42);assert.equal(d.edges.length,69);
+ assert.equal(d.nodes.length,67);assert.equal(d.edges.length,103);
 });
 test("owner inventory and five fork comparisons never assert personal math attribution",()=>{
  const fork=d.edges.filter(e=>e.kind==="fork-lineage");
@@ -27,13 +27,24 @@ test("event actor independent of PR author and merger/close not two merges",()=>
  assert.equal(i.actor,"gh:1121490");assert.equal(map.get(i.work).author,"gh:129682319");
  assert.equal(edgeAttribution(by("pr-opened:pr:matheconlib/matheconlib#2018")??by("opened:pr:matheconlib/matheconlib#2018"),map).actor,"gh:98733450");
 });
-test("six exact invocation triples, separate adoption/review and open status",()=>{
+test("twelve exact invocation triples, separate adoption/review and open status",()=>{
  const uses=d.edges.filter(e=>e.kind==="native-use");
- assert.equal(uses.length,6);assert.equal(uses.filter(e=>e.status.includes("draft")).length,6);
+ assert.equal(uses.length,12);assert.equal(uses.filter(e=>e.status.includes("draft")).length,12);
  assert.equal(d.edges.filter(e=>e.kind==="review-adoption").length,1);
  assert.equal(d.edges.filter(e=>e.kind==="substantive-comment").length,1);
  let bad=clone();const e=bad.edges.find(x=>x.kind==="native-use");bad.edges.push({...e,id:"different-alias"});assert.throws(()=>validateGraph(bad),/Duplicate native-use triple/);
  bad=clone();bad.edges.find(x=>x.kind==="native-use").declaration=uses[1].declaration;assert.throws(()=>validateGraph(bad),/Native reuse/);
+});
+test("braid records keep proposed transfer, interface mirror and same-author invocation distinct from reuse",()=>{
+ const transfers=d.edges.filter(e=>e.kind==="proposed-transfer");
+ assert.equal(transfers.length,2);assert.equal(d.edges.filter(e=>e.kind==="interface-mirror").length,1);
+ assert.equal(d.edges.filter(e=>e.kind==="source-invocation").length,3);
+ const t=by("transfer:367:1929");assert.equal(t.provider,"pr:svyable/matheconlib#367");assert.equal(t.client,"pr:matheconlib/matheconlib#1929");
+ assert.equal(d.edges.filter(e=>e.kind==="native-use"&&e.nodes.some(id=>id.includes("367")||id.includes("375"))).length,0);
+ const gln=map.get("candidate:gln-convexon-bounded");
+ assert.equal(gln.status,"candidate-unverified");assert.equal(gln.ci,null);assert.equal(gln.mergeCommit,null);
+ assert.equal(by("transfer:gln-convexon:1978").client,"issue:matheconlib/matheconlib#1978");
+ const bad=clone();bad.edges.find(e=>e.id==="transfer:367:1929").kind="native-use";assert.throws(()=>validateGraph(bad),/Invalid decl reference/);
 });
 test("branch source candidate counts once despite sibling commits; focused receipt is separate from upstream",()=>{
  const z=map.get("candidate:bartle-graves"),s=map.get("candidate:strong-jensen");

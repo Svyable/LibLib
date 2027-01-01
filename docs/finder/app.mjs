@@ -104,6 +104,7 @@ async function detail(r){
   if(featured(r.repo)||r.lang==='lean4' && r.files!=null)
     nav.append(a('Lean Search','../search/?repo='+encodeURIComponent(r.repo)))
   if(r.sha)nav.append(a('Source '+r.sha.slice(0,10),gh+r.repo+'/tree/'+r.sha))
+  if(r.lang==='lean4')nav.append(a('Declaration explorer','../declarations/?repo='+encodeURIComponent(r.repo)+(r.sha?'&commit='+encodeURIComponent(r.sha):'')))
   if(r.files!=null)nav.append(a('GigaLean record ↗',gh+up+'/blob/'+data.revision+'/directory/by-repo/'+r.repo.replace('/','__')+'.md'))
   if(r.pr)nav.append(a('Latest indexed PR · '+r.last,gh+r.repo+'/pull/'+r.pr))
   if(/^Svyable\//i.test(r.repo))nav.append(a('Svyable profile','../profiles/?id=129682319'))

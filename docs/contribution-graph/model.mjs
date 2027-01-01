@@ -13,6 +13,9 @@ export const kinds=Object.freeze({
  "cited-discussion":"Cited discussion",
  "definition-source":"Pinned declaration",
  "native-use":"Observed native proof use",
+ "source-invocation":"Actual source invocation · same-author",
+ "interface-mirror":"Same-statement interface · no source invocation",
+ "proposed-transfer":"Proposed transfer · not adopted",
  "upstream-merge":"Upstream merge receipt",
  "ownership":"Repository ownership · no credit",
  "fork-lineage":"Fork baseline/delta · no credit",
@@ -23,7 +26,7 @@ export const lanes=Object.freeze({
  "authored-pr":"activity","pr-opened":"activity","pr-closed":"activity","pr-merged":"activity",
  "issue-opened":"activity","issue-closed":"activity","review":"collaboration","substantive-comment":"collaboration",
  "review-adoption":"collaboration","cited-discussion":"collaboration","definition-source":"mathematics",
- "native-use":"mathematics","upstream-merge":"activity","ownership":"lineage","fork-lineage":"lineage","branch-delta":"lineage","commit-actor":"activity"
+ "native-use":"mathematics","source-invocation":"mathematics","interface-mirror":"mathematics","proposed-transfer":"mathematics","upstream-merge":"activity","ownership":"lineage","fork-lineage":"lineage","branch-delta":"lineage","commit-actor":"activity"
 });
 const must=(b,m)=>{if(!b)throw Error(m)};
 const text=x=>typeof x==="string"&&x.length>0;
@@ -115,6 +118,11 @@ export function validateGraph(data){
   if(["review-adoption","cited-discussion"].includes(e.kind)){
    const p=lookup(e.provider,"work"),c=lookup(e.client,"work");
    must(works.length===2&&repos.length===1&&!decls.length&&p.id!==c.id&&e.nodes.includes(p.id)&&e.nodes.includes(c.id)&&e.sources.length>=2,"Collaboration relation must bind two works");
+  }
+  if(["source-invocation","interface-mirror","proposed-transfer"].includes(e.kind)){
+   const p=lookup(e.provider,"work"),c=lookup(e.client,"work");
+   must(works.length===2&&repos.length>=1&&repos.length<=2&&!decls.length&&p.id!==c.id&&e.nodes.includes(p.id)&&e.nodes.includes(c.id)&&e.sources.length>=2,"Transfer relation must bind two distinct works with exact evidence");
+   must(p.repo!==c.repo||e.nodes.filter(id=>nodes.get(id).type==="repo").length===1,"Transfer relation repository endpoints mismatch");
   }
  }
  return data;

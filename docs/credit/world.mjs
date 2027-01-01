@@ -54,7 +54,7 @@ function render(d,ledger){
   const fraud=d.pulls.filter(p=>p.url.includes('/Svyable/FraudLib/'))
   $('featured').textContent=fraud.length+' sampled FraudLib PRs'
   const evidenceDate=(d.evidenceAt||d.at).slice(0,10)
-  $('coverage').textContent='Citations and reviews checked '+evidenceDate+' UTC. '+'Up to 300 contributor rows per project. Known bot patterns excluded. Additional automation or multiple accounts may remain. '+matches+' X posts matched publisher metadata. All X links are unscored. Missing data is unknown.'
+  $('coverage').textContent='Citations and reviews checked '+evidenceDate+' UTC. '+'Up to 100 contributor rows per added Lean project and 300 per original sample project. Known bot patterns excluded. Additional automation or multiple accounts may remain. '+matches+' X posts matched publisher metadata. All X links are unscored. Missing data is unknown.'
   for(const error of d.errors)$('missing').append(node('p',error))
   for(const g of d.groups.filter(g=>g.error||!g.rows.length))$('missing').append(node('p',g.repo+' · '+(g.error||'No eligible rows')))
   const accounts=[...people.values()].sort((a,b)=>b.work.length-a.work.length||a.name.localeCompare(b.name))

@@ -5,6 +5,8 @@ import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {collectInventory} from './profile-inventory.mjs'
 import {build} from './profiles.mjs'
+import {publishIntegrations} from './profile-integrations.mjs'
+import {refreshSubmissions} from './profile-submissions.mjs'
 const [site,mode]=process.argv.slice(2)
 const tmp=await mkdtemp(join(tmpdir(),'liblib-'))
 const pinned='f93da79ad0e0a372f30e41940da80744e41315c9'
@@ -49,7 +51,7 @@ async function inventory(){
   await writeFile(join(tmp,'inventory.json'),JSON.stringify(result))
 }
 try{
-  const [revision]=await Promise.all([snapshot(),inventory()])
+  const [revision]=await Promise.all([snapshot(),inventory(),refreshSubmissions(site,mode),publishIntegrations(site,request,base)])
   const path=mode==='verify'?join(tmp,'receipt.json'):undefined
   if(path)await writeFile(path,await request(base+'receipts.json'))
   await build(site,join(tmp,'seed.json'),revision,join(tmp,'inventory.json'),path)

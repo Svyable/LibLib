@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: 0BSD
+import {buildCensus} from './census.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import {gunzipSync} from 'node:zlib'
@@ -45,6 +46,7 @@ async function generate(root){
     return res
   }
   const source=await (await fetchPin('api/repos.json')).json()
+  await buildCensus(root,source)
   const map=catalog(source)
   const catalogSize=map.size
   const supplementary=[]

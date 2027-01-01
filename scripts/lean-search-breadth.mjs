@@ -9,8 +9,16 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const data = relative => JSON.parse(readFileSync(new URL('../docs/' + relative, import.meta.url)));
-const targets = () => ['registry.json', 'locks/discovery.json']
-  .flatMap(path => data(path).libraries.map(row => row.repo));
+// A lock sample can graduate to tracking. It keeps a single inventory card.
+export function pickerTargets(registry, discovered) {
+  const names = new Map();
+  for (const {repo} of [...registry.libraries, ...discovered.libraries]) {
+    const key = repo.toLowerCase();
+    if (!names.has(key)) names.set(key, repo);
+  }
+  return [...names.values()];
+}
+const targets = () => pickerTargets(data('registry.json'), data('locks/discovery.json'));
 
 const PIN = 'f93da79ad0e0a372f30e41940da80744e41315c9';
 const UPSTREAM = 'ricfulop/mit-cba-gigalean';

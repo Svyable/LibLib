@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lean Search · LibLib</title>
-<meta name="description" content="Search Lean projects, module paths, named declarations and sampled Palomar registrations. Open the source at its recorded commit.">
+<meta name="description" content="Search Lean projects, module paths, named declarations and public Palomar registrations. Open the source at its recorded commit.">
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
@@ -13,10 +13,10 @@
 <a href="#q" class="skip">Skip to search</a>
 <header><nav><a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt="">LibLib</a>
 <span class="section">Lean Search</span>
-<a class="push" href="../finder/">Files &amp; contributors</a><a href="../locks/">Lock Atlas</a><a href="../profiles/">Profiles</a><a href="../#leaderboards">Lean PRs</a><a href="#method">Method</a></nav></header>
+<a class="push" href="../libraries/">Libraries</a><a href="../finder/">Files &amp; contributors</a><a href="../frontier/">Science</a><a href="../locks/">Lock Atlas</a><a href="../profiles/">Profiles</a><a href="../#leaderboards">Lean PRs</a><a href="#method">Method</a></nav></header>
 <main>
 <div class="intro">
-<div><p class="kicker">Source directory</p><h1>Search Lean</h1></div>
+<div><p class="kicker">Source directory</p><h1>Search Lean</h1><a class="pill" href="../declarations/providers.html">Evidence sources</a></div>
 <div class="jump" aria-label="Library shortcuts" id="jump"></div>
 </div>
 <nav id="tabs" aria-label="Search in">
@@ -33,7 +33,7 @@
 </div>
 <div id="examples" class="examples"></div>
 <div class="filters">
-<label id="onlyField">Collection<select id="only"><option value="">All projects</option><option value="tracked">LibLib tracked</option><option value="palomar">Discovered via Palomar</option><option value="saved">Saved on this device</option></select></label>
+<label id="onlyField">Collection<select id="only"><option value="">All projects</option><option value="tracked">LibLib tracked</option><option value="sampled">Registry source samples</option><option value="palomar">Discovered via Palomar</option><option value="saved">Saved on this device</option></select></label>
 <label id="topicField">Topic<select id="topic"><option value="">All topics</option></select></label>
 <label id="sortField">Order<select id="sort"><option value="balanced">Balanced</option><option value="files">Most Lean files</option><option value="reuse">Most manifest users</option><option value="az">Owner / name</option></select></label>
 <label id="scopeField" hidden>Project<select id="scope"></select></label>
@@ -55,5 +55,5 @@
 </section>
 <noscript>Search needs JavaScript. <a href="./projects.json">Read the repository data</a>.</noscript>
 </main>
-<footer><span>Index data from <a href="https://gigalean.org/">MIT CBA GigaLean ↗</a> · <a href="../recon/gigalean-cohort-LICENSE.md">MIT license</a></span><a href="../registrations/">Palomar sample</a><a href="../">Back to LibLib</a></footer>
+<footer><span>Index data from <a href="https://gigalean.org/">MIT CBA GigaLean ↗</a> · <a href="../recon/gigalean-cohort-LICENSE.md">MIT license</a></span><a href="../registrations/">Palomar provenance sample</a><a href="../">Back to LibLib</a></footer>
 </body></html>
