@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1428">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Contribution hypergraph · LibLib</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../galaxy.css"><link rel="stylesheet" href="graph.css"><script type="module" src="view.mjs"></script>
+</head>
+<body><a class="skip" href="#explorer">Skip to graph explorer</a>
+<header class="nav"><a class="brand" href="../"><img src="../mark.svg" alt="">LibLib <span>2027</span></a><nav aria-label="Other evidence views"><a href="../">Galaxy</a><a href="../profiles/?directory=1">Profiles</a><a href="../credit/">Contribution credit</a><a href="../reuse/">Proof reuse</a></nav></header>
+<main>
+<section class="hero graph-hero"><div class="eyebrow"><span class="pulse"></span> Evidence graph · three-account pilot</div><h1>Who built<br><em>what, with whom?</em></h1><p>Trace people, authored work, exact Lean declarations, reviews and libraries through source-bound relationships. Ownership is not authorship; a fork's inherited files earn no mathematical credit.</p><p class="scope-note">Bounded evidenced sample, not a complete activity or original-math scoreboard. An absent edge is unknown beyond this sample. No composite points.</p></section>
+<section aria-labelledby="profiletitle"><h2 id="profiletitle">Three test profiles</h2><div id="profiles" class="profile-grid"></div><p id="stamp" class="status"></p></section>
+<section id="explorer" aria-labelledby="graphtitle">
+<div class="sectionhead"><div><div class="eyebrow">Interactive relationships</div><h2 id="graphtitle">Contribution constellation</h2></div><p>Select a person, relationship or node. Hyperedge hubs connect every evidenced endpoint; each opens a source receipt.</p></div>
+<div class="toolbar graph-tools">
+<label>Subject<select id="subject"></select></label>
+<label>Evidence lane<select id="lane"><option value="">All lanes</option><option value="mathematics">Native math source / use</option><option value="collaboration">Review / collaboration</option><option value="activity">PR and issue activity</option><option value="lineage">Ownership / fork metadata</option></select></label>
+<label>Relationship<select id="relation"></select></label><button id="reset" type="button">Reset</button>
+</div>
+<p id="visible" role="status" aria-live="polite">Loading evidence…</p>
+<div class="graph-key" aria-label="Relationship colors"><span class="math">Native math</span><span class="collab">Collaboration</span><span class="activity">Activity</span><span class="lineage">Ownership / fork</span></div>
+<p id="focusState" class="status">No node selected.</p><button id="clearFocus" type="button" hidden>Clear node focus</button>
+<div class="graph-scroll" tabindex="0" aria-label="Scrollable contribution constellation">
+<svg id="graph" role="group" aria-label="Interactive contribution hypergraph" viewBox="0 0 1260 400"></svg>
+</div>
+<p class="status">Tap a node to focus its incident hyperedges. Tap a colored hub to inspect the source. On a narrow screen, scroll the graph horizontally or use the fully accessible receipt list below.</p>
+<section id="drawer" class="drawer" aria-labelledby="drawerTitle"><h3 id="drawerTitle">Evidence receipt</h3><div id="drawerBody"><p>Select a relation hub or a receipt below.</p></div><button id="closeDrawer" hidden type="button">Close receipt</button></section>
+<h3>Visible relationship receipts</h3><p class="status">Counts describe this filtered graph, not the selected person's complete activity or personal score. A merger, closer, reviewer and author are distinct roles.</p>
+<div id="receipts" class="receipt-list"></div>
+</section>
+<section class="method-panel"><h2>Method</h2><div class="method"><article><h3>Separate source units</h3><p>PR authorship, opened/closed/merged events and reviews each retain their original receipt. A closure after merge is not a second merge. A review adoption is not a native proof invocation.</p></article><article><h3>Fork lineage</h3><p>Compare pinned upstream and fork default-branch heads. Zero ahead and zero Lean delta demonstrate no new default-branch Lean work in that comparison. Positive delta is not a personal credit certificate.</p></article><article><h3>Exact mathematical reuse</h3><p>Distinct provider PR × pinned declaration × client PR triples are counted once. Draft clients remain draft at the source observation, and the snapshot is not a comprehensive dependency index.</p></article></div>
+<p><a href="pilot.json">Download exact graph snapshot</a> · <a href="https://github.com/Svyable/LibLib">Project source</a></p></section>
+</main><footer><img src="../mark.svg" alt="">LibLib · Evidence before reputation <a href="../">Return to LibLib</a></footer></body></html>

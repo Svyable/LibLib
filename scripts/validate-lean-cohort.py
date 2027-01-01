@@ -15,11 +15,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from registry_baseline import historical_registry
 
 HEX40 = re.compile(r"[0-9a-f]{40}")
 SLUG = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 BASELINE_LISTS = (
-    "docs/registry.json", "docs/recon/reservoir-cohort-500.json",
+    "docs/recon/reservoir-cohort-500.json",
     "docs/recon/agda-cohort.json", "docs/recon/rocq-cohort.json",
 )
 IDS = {"proof-library", "domain-formalization", "verification-software",
@@ -30,8 +31,8 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def baseline(root):
-    rows = [x for name in BASELINE_LISTS for x in read(root / name)["libraries"]]
+def baseline(root, registry):
+    rows = registry + [x for name in BASELINE_LISTS for x in read(root / name)["libraries"]]
     obs = read(root / "docs/recon/identity-observations.json")["observations"]
     versions = read(root / "docs/versions/versions.json")["repositories"]
     slugs = {x["repo"].lower() for x in rows}
@@ -127,8 +128,11 @@ def main():
                         help="also require exact historical baseline blob hashes")
     args = parser.parse_args()
     data = read(args.root / "docs/recon/lean-source-cohort.json")
+    registry = historical_registry(args.root, data["baseline"]["sourceBlobs"]["docs/registry.json"])
     if args.pinned_baseline:
         for path, expected in data["baseline"]["sourceBlobs"].items():
+            if path == "docs/registry.json":
+                continue  # Already checked against the exact historical blob.
             assert git_blob((args.root / path).read_bytes()) == expected, path
     manifest = None
     if args.giga_manifest:
@@ -139,7 +143,7 @@ def main():
         manifest = {x["repo"].lower(): x for x in lean}
         assert len(records) == data["selection"]["gigaleanAllRows"]
         assert len(lean) == len(manifest) == data["selection"]["gigaleanLean4Slugs"]
-    base = baseline(args.root)
+    base = baseline(args.root, registry)
     if manifest is not None and len(base[1]) == data["baseline"]["slugAndAliasUnion"]:
         known = set(manifest) & base[1]
         unmatched = [r for k, r in manifest.items() if k not in base[1]]

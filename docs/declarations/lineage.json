@@ -1,0 +1,580 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-30T22:50:21.278Z",
+  "scope": "Selected source-inspected pilot only. Mechanism grouping is editorial; no canonical owner, global matching, formal equivalence, or new leaderboard credit. Source text is not independently replayed by this feature.",
+  "nodes": [
+    {
+      "id": "energy-cut",
+      "name": "EnergyLib.Grid.cut_identity",
+      "topic": "Regional flow cancellation",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/EnergyLib",
+      "revision": "f48af87d42954e8ae323f9f88b26deb99b2ac19f",
+      "path": "EnergyLib/Grid/Islands.lean",
+      "blob": "350a60ca50e5f28f2d2984e31fb5f603818378ab",
+      "line": 26,
+      "end": 28,
+      "header": "theorem cut_identity (d : ι → ℝ) (C f : ι → ι → ℝ) (b : ℝ) (S : Finset ι) :\n    (∑ i ∈ S, (residual d f i - b)) = gap d C b S +\n      ∑ i ∈ S, ∑ j ∈ univ \\ S, (f i j - f j i + C j i) := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 31,
+        "head": "f48af87d42954e8ae323f9f88b26deb99b2ac19f",
+        "state": "merged",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "energy-route",
+      "name": "EnergyLib.Grid.route_iff",
+      "topic": "Feasibility of regional routing",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "Svyable/EnergyLib",
+      "revision": "f48af87d42954e8ae323f9f88b26deb99b2ac19f",
+      "path": "EnergyLib/Grid/Frontier.lean",
+      "blob": "b7b56e897118f8b601cfd54d50c6bbb9b696e82b",
+      "line": 74,
+      "end": 76,
+      "header": "theorem route_iff (d : ι → ℝ) (C : ι → ι → ℝ) (hC : 0 ≤ C) :\n    (∃ f, Box C f ∧ ∀ i, residual d f i ≤ 0) ↔\n      ∀ S : Finset ι, (∑ i ∈ S, d i) ≤ incoming C S := by",
+      "license": "0BSD",
+      "pr": {
+        "number": 31,
+        "head": "f48af87d42954e8ae323f9f88b26deb99b2ac19f",
+        "state": "merged",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "aid-route",
+      "name": "MathEconLib.Examples.AidEntry.route_iff",
+      "topic": "Capped disaster-aid routing",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "0f4a838a9da93e5a2dfab1bacb3d541e54a88442",
+      "path": "MathEconLibExamples/Choice/AidEntry.lean",
+      "blob": "ccabebc2a645c666a07982b05e8808a5c2885f17",
+      "line": 80,
+      "end": 82,
+      "header": "theorem route_iff (hL : ∀ i j, 0 ≤ L i j) :\n    (∃ f ∈ Set.Icc 0 L, ∀ i, residual d f i ≤ 0) ↔\n      ∀ S : Finset I, ∑ i ∈ S, d i ≤ incoming L S := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 1666,
+        "head": "0f4a838a9da93e5a2dfab1bacb3d541e54a88442",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "grid-secure",
+      "name": "MathEconLibExamples.GridCuts.Grid.secure_iff",
+      "topic": "Portfolio security across states",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "be6aed147eeeaeef264c4805275f0115e3586110",
+      "path": "MathEconLibExamples/Energy/GridCuts.lean",
+      "blob": "4028f0ecd2af324bb20abb7e1819093668a58755",
+      "line": 85,
+      "end": 86,
+      "header": "theorem secure_iff (x : J → ℝ) :\n    G.Secure x ↔ (∀ a, 0 ≤ x a) ∧ ∀ r, G.deficit r ≤ G.relief.mulVec x r := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 1745,
+        "head": "be6aed147eeeaeef264c4805275f0115e3586110",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "portfolio-cov",
+      "name": "MathEconLibExamples.PortfolioAllocation.cov_comm",
+      "topic": "Covariance symmetry",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "05122f98179ea1c11895fce3db5c7c02da273508",
+      "path": "MathEconLibExamples/AssetPricing/PortfolioAllocation.lean",
+      "blob": "fad00fe146437add26e84c54e15282397e9c950c",
+      "line": 47,
+      "end": 47,
+      "header": "theorem cov_comm (x y : Ω → ℝ) : cov π x y = cov π y x := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 1297,
+        "head": "05122f98179ea1c11895fce3db5c7c02da273508",
+        "state": "merged",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "risk-helper",
+      "name": "MathEconLibExamples.LeontiefRisk.cov_row_left",
+      "topic": "Covariance of a row exposure",
+      "visibility": "private",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "d497e76aa7e9c7168985c035af4863496f583934",
+      "path": "MathEconLibExamples/Macroeconomics/LeontiefRisk.lean",
+      "blob": "6161c7025d54e6d273a4244e7a85d29ee6674e05",
+      "line": 73,
+      "end": 75,
+      "header": "private theorem cov_row_left (L : Matrix J I ℝ) (x : I → Ω → ℝ)\n    (j : J) (y : Ω → ℝ) :\n    cov π (rowExposure L x j) y = ∑ i, L j i * cov π (x i) y := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 2051,
+        "head": "d497e76aa7e9c7168985c035af4863496f583934",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "risk-transform",
+      "name": "MathEconLibExamples.LeontiefRisk.covariance_transform",
+      "topic": "Linear requirements propagate risk",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "d497e76aa7e9c7168985c035af4863496f583934",
+      "path": "MathEconLibExamples/Macroeconomics/LeontiefRisk.lean",
+      "blob": "6161c7025d54e6d273a4244e7a85d29ee6674e05",
+      "line": 84,
+      "end": 86,
+      "header": "theorem covariance_transform (L : Matrix J I ℝ) (x : I → Ω → ℝ) :\n    (fun j k ↦ cov π (rowExposure L x j) (rowExposure L x k) : Matrix J J ℝ) =\n      L * covTable π x * Lᵀ := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 2051,
+        "head": "d497e76aa7e9c7168985c035af4863496f583934",
+        "state": "draft",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "lot-gap",
+      "name": "MathEconLib.Examples.Choice.ProductionLot.cost_gap",
+      "topic": "Exact lot-cost gap",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+      "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+      "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+      "line": 44,
+      "end": 46,
+      "header": "theorem cost_gap (a b : ℝ) (hq : 0 < q) (hr : 0 < r) :\n    (cost a b r - cost a b q) * (q * (r : ℝ)) =\n      ((r : ℝ) - q) * (b * q * r - a) := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 1439,
+        "head": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+        "state": "merged",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "lot-opt",
+      "name": "MathEconLib.Examples.Choice.ProductionLot.mem_maximizers_iff",
+      "topic": "Global adjacent-lot test",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+      "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+      "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+      "line": 65,
+      "end": 69,
+      "header": "theorem mem_maximizers_iff (hl : 0 < lo) (hb : 0 ≤ b) :\n    q ∈ maximizers (Preference.ofUtility fun n ↦ -cost a b n) (Set.Icc lo hi) ↔\n      q ∈ Set.Icc lo hi ∧\n      (lo < q → b * q * ((q : ℝ) - 1) ≤ a) ∧\n      (q < hi → a ≤ b * q * ((q : ℝ) + 1)) := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 1439,
+        "head": "3e47d474a9de8224d646d11e9260396c2a9de5ca",
+        "state": "merged",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        }
+      }
+    },
+    {
+      "id": "pack-opt",
+      "name": "MathEconLib.Examples.Choice.ProductionLotPacks.mem_maximizers_iff",
+      "topic": "Integer packs",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+      "path": "MathEconLibExamples/Choice/ProductionLotPacks.lean",
+      "blob": "47142eba14dd45e9c29f62b28cd2054ed76c45a0",
+      "line": 64,
+      "end": 69,
+      "header": "theorem mem_maximizers_iff (hp : 0 < p) (hminimum : 0 < minimum) (hb : 0 ≤ b) :\n    k ∈ maximizers (Preference.ofUtility fun n ↦ -cost a b (p * n))\n      (feasibleCounts p minimum capacity) ↔\n      k ∈ feasibleCounts p minimum capacity ∧\n      ((minimum + p - 1) / p < k → b * p * k * ((k : ℝ) - 1) ≤ a / p) ∧\n      (k < capacity / p → a / p ≤ b * p * k * ((k : ℝ) + 1)) := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 2025,
+        "head": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "state": "draft",
+        "actor": {
+          "id": 1121490,
+          "login": "bocowgill"
+        }
+      }
+    },
+    {
+      "id": "pack-gap",
+      "name": "MathEconLib.Examples.Choice.ProductionLotPacks.cost_le_next_iff",
+      "topic": "Next-pack saving",
+      "visibility": "private",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+      "path": "MathEconLibExamples/Choice/ProductionLotPacks.lean",
+      "blob": "47142eba14dd45e9c29f62b28cd2054ed76c45a0",
+      "line": 83,
+      "end": 84,
+      "header": "private theorem cost_le_next_iff (hk : 0 < k) :\n    cost a b (p * k) ≤ cost a b (p * (k + 1)) ↔ a / p ≤ b * p * k * ((k : ℝ) + 1) := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 2025,
+        "head": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "state": "draft",
+        "actor": {
+          "id": 1121490,
+          "login": "bocowgill"
+        }
+      }
+    },
+    {
+      "id": "lot-loss",
+      "name": "MathEconLib.Examples.Choice.ProductionLot.neg_cost_succ_sub",
+      "topic": "Neighbor saving identity",
+      "visibility": "private",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "bb5b3699a9051e04be57a7e9a329f8df33bd79eb",
+      "path": "MathEconLibExamples/Choice/ProductionLotCertificate.lean",
+      "blob": "ea4075244a2de628d79b72a890951a925672ffbf",
+      "line": 30,
+      "end": 31,
+      "header": "private theorem neg_cost_succ_sub {n : ℕ} (hn : 0 < n) :\n    -cost a b (n + 1) - -cost a b n = a / ((n : ℝ) * ((n : ℝ) + 1)) - b := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 2026,
+        "head": "bb5b3699a9051e04be57a7e9a329f8df33bd79eb",
+        "state": "draft",
+        "actor": {
+          "id": 1121490,
+          "login": "bocowgill"
+        }
+      }
+    },
+    {
+      "id": "lot-argmax",
+      "name": "MathEconLibExamples.ComparativeStatics.ProductionLot.argmax_twenty",
+      "topic": "Exact argmax regression",
+      "visibility": "private",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "858ddf0997ee4dde0fa463fe920cbc2cef2a6386",
+      "path": "MathEconLibExamples/ComparativeStatics/ProductionLot.lean",
+      "blob": "25b7ac738c673cf56454d8a4da6706f229e81883",
+      "line": 81,
+      "end": 83,
+      "header": "private theorem argmax_twenty :\n    maximizers (Preference.ofUtility (fun r ↦ utility 1 r 20)) boundedMenu =\n      {⟨4, by decide⟩, ⟨5, by decide⟩} := by",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 2043,
+        "head": "858ddf0997ee4dde0fa463fe920cbc2cef2a6386",
+        "state": "draft",
+        "actor": {
+          "id": 133686826,
+          "login": "Arthur742Ramos"
+        }
+      }
+    },
+    {
+      "id": "lot-monotone",
+      "name": "MathEconLibExamples.ComparativeStatics.ProductionLot.monotone_optimalLot",
+      "topic": "Monotone selection over arbitrary menus",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "matheconlib/matheconlib",
+      "revision": "858ddf0997ee4dde0fa463fe920cbc2cef2a6386",
+      "path": "MathEconLibExamples/ComparativeStatics/ProductionLot.lean",
+      "blob": "25b7ac738c673cf56454d8a4da6706f229e81883",
+      "line": 63,
+      "end": 65,
+      "header": "theorem monotone_optimalLot (b : ℝ) (S : Set Lot) (s : ℝ → Lot)\n    (hs : ∀ a, s a ∈ maximizers (Preference.ofUtility (fun q ↦ utility b q a)) S) :\n    Monotone s :=",
+      "license": "Apache-2.0",
+      "pr": {
+        "number": 2043,
+        "head": "858ddf0997ee4dde0fa463fe920cbc2cef2a6386",
+        "state": "draft",
+        "actor": {
+          "id": 133686826,
+          "login": "Arthur742Ramos"
+        }
+      }
+    },
+    {
+      "id": "gln-expand",
+      "name": "Real.eq_mul_of_superadditive",
+      "topic": "Fixed expansion above one",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "constantterm/gln",
+      "revision": "9924a353b78b2920c20fdf585ae0e302d6206451",
+      "path": "ForMathlib/Analysis/RealVariable/Superadditive.lean",
+      "blob": "3c2dcdd4fae8614e56c4ab18b0ba46bda4abcc8a",
+      "line": 14,
+      "end": 16,
+      "header": "theorem eq_mul_of_superadditive {g : ℝ≥0 → ℝ} {r : ℝ≥0} (nonneg : ∀ v, 0 ≤ g v)\n    (le : ∀ s t, g s + g t ≤ g (s + t)) (one_lt : 1 < r) (ge : ∀ v, g (r * v) ≤ r * g v)\n    (v : ℝ≥0) : g v = v * g 1 := by",
+      "license": "Apache-2.0",
+      "pr": null
+    },
+    {
+      "id": "abc-expand",
+      "name": "Real.eq_mul_of_superadditive",
+      "topic": "Frequently large expansions",
+      "visibility": "public",
+      "kind": "theorem",
+      "repo": "lsernau/abc-lean",
+      "revision": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+      "path": "src/Lib/Analysis/TensorPowerTrick.lean",
+      "blob": "fc33ac935ff81ebb5fbb3ba3956659a03fd5f2c1",
+      "line": 114,
+      "end": 116,
+      "header": "theorem Real.eq_mul_of_superadditive {g : ℝ≥0 → ℝ} (nonneg : ∀ v, 0 ≤ g v)\n    (le : ∀ s t, g s + g t ≤ g (s + t))\n    (scaling : ∃ᶠ r in atTop, ∀ v, g (r * v) ≤ r * g v) (v : ℝ≥0) : g v = v * g 1 := by",
+      "license": "Apache-2.0",
+      "pr": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "energy-route",
+      "to": "aid-route",
+      "kind": "candidate-correspondence",
+      "description": "Both finite directed routing iff all entering-cut capacity inequalities; residual and box definitions differ. No cross-library formal bridge supplied."
+    },
+    {
+      "from": "aid-route",
+      "to": "grid-secure",
+      "kind": "source-use",
+      "description": "Grid secure_iff invokes the imported route_iff under nonnegative state-dependent capacity.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "be6aed147eeeaeef264c4805275f0115e3586110",
+        "path": "MathEconLibExamples/Energy/GridCuts.lean",
+        "blob": "4028f0ecd2af324bb20abb7e1819093668a58755",
+        "line": 93,
+        "text": "simp only [route_iff _ _ (hn _), cut_accounting, Prod.forall]"
+      },
+      "resolved": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "be6aed147eeeaeef264c4805275f0115e3586110",
+        "path": "MathEconLibExamples/Choice/AidEntry.lean",
+        "blob": "ccabebc2a645c666a07982b05e8808a5c2885f17",
+        "line": 80
+      }
+    },
+    {
+      "from": "portfolio-cov",
+      "to": "risk-helper",
+      "kind": "source-use",
+      "description": "Private row covariance helper explicitly rewrites existing covariance symmetry.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "d497e76aa7e9c7168985c035af4863496f583934",
+        "path": "MathEconLibExamples/Macroeconomics/LeontiefRisk.lean",
+        "blob": "6161c7025d54e6d273a4244e7a85d29ee6674e05",
+        "line": 76,
+        "text": "rw [cov_comm π (rowExposure L x j) y]"
+      },
+      "resolved": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "d497e76aa7e9c7168985c035af4863496f583934",
+        "path": "MathEconLibExamples/AssetPricing/PortfolioAllocation.lean",
+        "blob": "fad00fe146437add26e84c54e15282397e9c950c",
+        "line": 47
+      }
+    },
+    {
+      "from": "risk-helper",
+      "to": "risk-transform",
+      "kind": "source-use",
+      "description": "Public matrix congruence theorem invokes the private row helper.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "d497e76aa7e9c7168985c035af4863496f583934",
+        "path": "MathEconLibExamples/Macroeconomics/LeontiefRisk.lean",
+        "blob": "6161c7025d54e6d273a4244e7a85d29ee6674e05",
+        "line": 88,
+        "text": "rw [cov_row_left]"
+      },
+      "resolved": null
+    },
+    {
+      "from": "lot-opt",
+      "to": "pack-opt",
+      "kind": "source-use",
+      "description": "Fixed pack-size rescaling invokes the original optimality test.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "path": "MathEconLibExamples/Choice/ProductionLotPacks.lean",
+        "blob": "47142eba14dd45e9c29f62b28cd2054ed76c45a0",
+        "line": 71,
+        "text": "(ProductionLot.mem_maximizers_iff (a := a / p) (q := k) (hi := capacity / p)"
+      },
+      "resolved": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+        "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+        "line": 65
+      }
+    },
+    {
+      "from": "lot-gap",
+      "to": "pack-gap",
+      "kind": "source-use",
+      "description": "Neighbor pack-cost comparison invokes the original cost-gap identity.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "path": "MathEconLibExamples/Choice/ProductionLotPacks.lean",
+        "blob": "47142eba14dd45e9c29f62b28cd2054ed76c45a0",
+        "line": 86,
+        "text": "have hgap := ProductionLot.cost_gap (r := k + 1) (a / p) (b * p) hk (Nat.succ_pos k)"
+      },
+      "resolved": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "a1fcdcab5cc2e53321057d8646cb8056123a1d24",
+        "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+        "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+        "line": 44
+      }
+    },
+    {
+      "from": "lot-gap",
+      "to": "lot-loss",
+      "kind": "source-use",
+      "description": "Private neighbor saving identity invokes cost_gap; the public certificate later uses a new general interval-loss theorem.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "bb5b3699a9051e04be57a7e9a329f8df33bd79eb",
+        "path": "MathEconLibExamples/Choice/ProductionLotCertificate.lean",
+        "blob": "ea4075244a2de628d79b72a890951a925672ffbf",
+        "line": 35,
+        "text": "have hgap := cost_gap (q := n) (r := n + 1) a b hn (Nat.succ_pos n)"
+      },
+      "resolved": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "bb5b3699a9051e04be57a7e9a329f8df33bd79eb",
+        "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+        "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+        "line": 44
+      }
+    },
+    {
+      "from": "lot-opt",
+      "to": "lot-argmax",
+      "kind": "source-use",
+      "description": "Private exact argmax regression invokes the original adjacent-lot test; the new general monotone-selection result has a separate proof.",
+      "witness": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "858ddf0997ee4dde0fa463fe920cbc2cef2a6386",
+        "path": "MathEconLibExamples/ComparativeStatics/ProductionLot.lean",
+        "blob": "25b7ac738c673cf56454d8a4da6706f229e81883",
+        "line": 85,
+        "text": "rw [mem_bounded_maximizers_iff, mem_maximizers_iff (by decide) (by norm_num)]"
+      },
+      "resolved": {
+        "repo": "matheconlib/matheconlib",
+        "revision": "858ddf0997ee4dde0fa463fe920cbc2cef2a6386",
+        "path": "MathEconLibExamples/Choice/ProductionLot.lean",
+        "blob": "e8626059046aace6463623ffbd43db1035b102d4",
+        "line": 65
+      }
+    },
+    {
+      "from": "gln-expand",
+      "to": "abc-expand",
+      "kind": "same-name-different-statement",
+      "description": "Same qualified identifier and linearity conclusion; fixed r>1 versus frequently-atTop expansions. No proof of equivalence or lineage direction asserted."
+    }
+  ],
+  "families": [
+    {
+      "id": "directed-cuts",
+      "title": "Directed cuts and flow",
+      "mechanism": "Net-demand feasibility from regional cut inequalities",
+      "context": "Classical finite transshipment / cut principle. Lossless routing, free disposal; not physical AC power-flow validation.",
+      "nodes": [
+        "energy-cut",
+        "energy-route",
+        "aid-route",
+        "grid-secure"
+      ]
+    },
+    {
+      "id": "covariance",
+      "title": "Linear covariance propagation",
+      "mechanism": "Symmetric bilinear covariance under linear exposure maps",
+      "context": "Classical covariance algebra; no novelty claim or independent adoption implied by same-account examples.",
+      "nodes": [
+        "portfolio-cov",
+        "risk-helper",
+        "risk-transform"
+      ]
+    },
+    {
+      "id": "production-lots",
+      "title": "Discrete production-lot optimization",
+      "mechanism": "Adjacent comparisons and exact integer-lot costs",
+      "context": "Steady-demand production lot model, with pack, bounded-loss, and comparative-statics clients. General monotone selection is not inferred from the cost-gap identity.",
+      "nodes": [
+        "lot-gap",
+        "lot-opt",
+        "pack-opt",
+        "pack-gap",
+        "lot-loss",
+        "lot-argmax",
+        "lot-monotone"
+      ]
+    },
+    {
+      "id": "superadditivity",
+      "title": "Superadditivity and linearity",
+      "mechanism": "Nonnegative superadditive functions and upper scaling conditions",
+      "context": "Independent immutable source observations, not proof of originality, portability or equivalence.",
+      "nodes": [
+        "gln-expand",
+        "abc-expand"
+      ]
+    }
+  ]
+}

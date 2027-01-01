@@ -4,14 +4,24 @@ import {createHash} from "node:crypto";
 import {revision,seedRevision,select,validate,sourceBase,githubNumericId,remainingSeed,selectRemaining} from "./reservoir-import.mjs";
 const load = p => JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
 const cohort=load("../docs/recon/reservoir-cohort-500.json");
-const seed=load("../docs/registry.json").libraries;
+// Replay each selection against the registry it excluded. Promoted projects
+// now overlap the live registry, and must stay in their original discovery feed.
+const registry=load("../docs/registry.json");
+const seed=registry.libraries.slice(0,cohort.extension.baseline.trackedCount);
+const bytes=Buffer.from(JSON.stringify({...registry,libraries:seed},null,2)+"\n");
+const digest=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+assert.equal(digest,cohort.extension.baseline.registryBlob);
+assert.equal(digest,"bb2094b1173504746c6294b0ae7e91199e166078");
+const pilot=seed.slice(0,cohort.seedRegistry.count);
+assert.equal(createHash("sha256").update(JSON.stringify(pilot)).digest("hex"),
+  "f566865dd7a90fa63e12ad11394235f15212f727fcddd7ab4b6a9c3c23fbe57a");
 assert.equal(cohort.registrySource.revision,revision);
 assert.equal(cohort.seedRegistry.revision,seedRevision);
 assert.equal(cohort.selection.examined-cohort.selection.excluded,500);
 assert.equal(cohort.selection.metadataBlobs,1028);
 assert.equal(cohort.selection.fetchErrors,0);
 const prior={libraries:cohort.libraries.slice(0,500)};
-assert.deepEqual(validate(prior,seed),{candidates:500,repoSlugs:500,sourceIds:500});
+assert.deepEqual(validate(prior,pilot),{candidates:500,repoSlugs:500,sourceIds:500});
 assert.equal(new Set(prior.libraries.map(x=>x.repo.split("/")[0].toLowerCase())).size,333);
 assert.equal(prior.libraries.filter(x=>!x.registrySource.toLowerCase().endsWith("/"+x.repo.toLowerCase()+"/metadata.json")).length,218);
 const make=(name,repo,id)=>({name,fullName:"pkg/"+name,license:"MIT",

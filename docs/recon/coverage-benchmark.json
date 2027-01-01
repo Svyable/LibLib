@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "scope": "Dated coverage benchmark, source-reported records, not global completeness, independent proof counts, licensing audit, or rank.",
+  "observedAt": "2026-12-31T15:32:22.948Z",
+  "sourcePins": {
+    "liblibMain": "e71f1c75b7b51284a45f5c73d3eae4c05d35d921",
+    "liveDirectorySnapshot": "2026-12-31T15:32:22.948Z",
+    "heldDirectory": "47b5fb8a947629d07ce321c43c139a4f7d5614f5",
+    "gigaLean": "1c7920a762d71ddc1cd0bdd33f770a1372ed95ea",
+    "reservoir": "4095422a5b3472b205b97807fe6e24d0f27ed292",
+    "reservoirLatest": "f4dab9ee42b390ae0ab67cf5aaf87b3432e110cf",
+    "lean3": "549f3b941f4652d005fc0145477199574902f62f"
+  },
+  "inputs": {
+    "giga": {
+      "url": "https://raw.githubusercontent.com/ricfulop/mit-cba-gigalean/1c7920a762d71ddc1cd0bdd33f770a1372ed95ea/api/repos.json",
+      "sha256": "8a754bcd7f2396056f3ebdf4c6b80b005d910fce5a581adfc49d5848095d518e",
+      "at": "2026-12-30T01:22:40Z"
+    },
+    "census": {
+      "url": "https://svyable.github.io/LibLib/census/index.json",
+      "sha256": "41173596a27ad73b38e15b2689364100530667cbc72d87255f2e4a57ac9820ae"
+    },
+    "projects": {
+      "url": "https://svyable.github.io/LibLib/search/projects.json",
+      "sha256": "794d50a17afbd7844902b4b1605ea1a4a1c0a4a5d43349804751ec6ef295a2e5"
+    },
+    "gigaProfiles": {
+      "url": "https://raw.githubusercontent.com/ricfulop/mit-cba-gigalean/1c7920a762d71ddc1cd0bdd33f770a1372ed95ea/api/profiles.json",
+      "sha256": "3eae6a5ac20c7168a33cabcd8596b14a143f7e19d53ac7ff5fc53e5df9bb50b3",
+      "at": "2026-12-30T01:24:54Z"
+    },
+    "profiles": {
+      "url": "https://svyable.github.io/LibLib/profiles/index.json",
+      "sha256": "890e9fbe69ac049aadd25ee3e7112883068906447edf66e8867062f8bc43a51e"
+    },
+    "reservoir": {
+      "url": "https://raw.githubusercontent.com/Svyable/LibLib/e71f1c75b7b51284a45f5c73d3eae4c05d35d921/docs/census/reservoir.json",
+      "sha256": "9beed6cf13fb1ba5154b0403a168bdce512b2835d06c09f8ecaa762259fad710",
+      "at": "2026-12-29T19:44:12Z"
+    },
+    "lean3": {
+      "url": "https://raw.githubusercontent.com/leanprover-contrib/leanprover-contrib/549f3b941f4652d005fc0145477199574902f62f/projects/projects.yml",
+      "gitBlob": "62a900013561ad98da113f51c6b9fab71a0f8a01"
+    },
+    "declarations": {
+      "url": "https://raw.githubusercontent.com/Svyable/LibLib/e71f1c75b7b51284a45f5c73d3eae4c05d35d921/docs/search/declarations.json",
+      "sha256": "246b6236d9203abc1851c571be931718937299d63d279157d956e52f61ac7362"
+    },
+    "palomarPilot": {
+      "url": "https://raw.githubusercontent.com/Svyable/LibLib/e71f1c75b7b51284a45f5c73d3eae4c05d35d921/docs/registrations/registrations.json",
+      "gitBlob": "14bd820a90fddf2264a912379ae1aa8aaf27ff50"
+    },
+    "palomarPage": {
+      "url": "https://data.palomar-registry.org/api/v1/results",
+      "sha256": "73955f6fbe0709c787adf58aa1bd7ba21c4df185cba4a33fbf358a5934ea6fbf"
+    },
+    "declarationManifest": {
+      "url": "https://raw.githubusercontent.com/ricfulop/mit-cba-gigalean/1c7920a762d71ddc1cd0bdd33f770a1372ed95ea/index/decls_manifest.json",
+      "gitBlob": "831e5b2a261f3e4b2d22c4ac0108597ee0a53fd2"
+    }
+  },
+  "results": {
+    "directory": {
+      "live": 7502,
+      "rawCensus": 10120,
+      "heldProjection": 10139,
+      "liveBeyondGiga": 62,
+      "heldBeyondGiga": 2699,
+      "tracked": 265,
+      "complete": 262,
+      "partial": 2,
+      "unavailable": 1,
+      "statusHeld": "not deployed: exact PR #82 fails unrelated GitHub API 403 before browser"
+    },
+    "gigaLean": {
+      "reportedAllAssistants": 7444,
+      "lean4": 7440,
+      "otherAssistants": 4,
+      "liveDirectory": 7440,
+      "heldProjection": 7440,
+      "tracked": 251,
+      "gitlab": 19,
+      "rawCensusMissing": 19
+    },
+    "reservoir": {
+      "packages": 1030,
+      "liveDirectory": 1030,
+      "heldProjection": 1030,
+      "tracked": 171,
+      "overlapGiga": 1008,
+      "outsideGiga": 22,
+      "aliases": 600,
+      "unknownLicense": 6,
+      "dependencies": 281,
+      "dependenciesLive": 58,
+      "dependenciesHeld": 281,
+      "dependenciesTracked": 8,
+      "latestTree": {
+        "sameMetadataPaths": 1030,
+        "added": 0,
+        "removed": 0,
+        "changedBlobs": 119,
+        "status": "Path set only; new metadata source IDs/renames not reconciled."
+      }
+    },
+    "lean3": {
+      "listed": 20,
+      "live": 15,
+      "held": 19,
+      "missingLive": [
+        "adamtopaz/lean-acl-pairs",
+        "b-mehta/unit-fractions",
+        "gebner/super2",
+        "leanprover/super",
+        "madvorak/grammars"
+      ],
+      "missingHeld": [
+        "gebner/super2"
+      ],
+      "missingDescriptor": {
+        "repository": "gebner/super2",
+        "githubId": 225600688,
+        "public": true,
+        "archived": false,
+        "branch": "master",
+        "head": "9bc5256c31750021ab97d6b59b7387773e54b384",
+        "packageBlob": "efc1dd3d17638c59c0a37fee80f155edab526e73",
+        "leanVersion": "leanprover-community/lean:3.34.0",
+        "license": "unknown",
+        "role": "historical theorem-prover tactic; discovery only"
+      }
+    },
+    "profiles": {
+      "providerHandles": 3257,
+      "liblibProviderHandles": 3257,
+      "intersection": 3257,
+      "numericGitHubAccounts": 27633,
+      "linkedProviderRecords": 1052,
+      "primaryMergeAuthors": 3236
+    },
+    "declarations": {
+      "manifestCheckedAt": "2026-12-08T15:45:40Z",
+      "manifestBlob": "831e5b2a261f3e4b2d22c4ac0108597ee0a53fd2",
+      "manifestRepos": 31,
+      "manifestParsedRows": 4367585,
+      "localRepoHeads": 3,
+      "localLocationRows": 270848,
+      "localTheoremLemmaLocations": 209679,
+      "localProjects": [
+        {
+          "id": "mathlib",
+          "locations": 238351,
+          "theoremLemmaLocations": 185397,
+          "distinctNames": 230050,
+          "distinctTheoremLemmaNames": 179974
+        },
+        {
+          "id": "physlib",
+          "locations": 28118,
+          "theoremLemmaLocations": 21203,
+          "distinctNames": 27503,
+          "distinctTheoremLemmaNames": 20794
+        },
+        {
+          "id": "mel",
+          "locations": 4379,
+          "theoremLemmaLocations": 3079,
+          "distinctNames": 4377,
+          "distinctTheoremLemmaNames": 3079
+        }
+      ],
+      "scope": "Exact deduplicated parsed locations at pinned heads, not compiled declaration completeness, proof count, or theorem identity across repos.",
+      "missingManifestRepos": [
+        "alexkontorovich/primenumbertheoremand",
+        "cedar-policy/cedar-spec",
+        "chainreactors/vulnology",
+        "ethereum/ethlib",
+        "fpvandoorn/carleson",
+        "google-deepmind/formal-conjectures",
+        "imperialcollegelondon/flt",
+        "kim-em/exotic-s4",
+        "lean-dojo/torchlean",
+        "leanprover-community/batteries",
+        "leanprover-community/riemann-hypothesis",
+        "leanprover/con-leche",
+        "lexifina/lean-us-law",
+        "mit-zardini-lab/leanncd",
+        "mo271/formalbook",
+        "opencompl/lean-mlir",
+        "qeclean/qeclean",
+        "ricfulop/fuzzy-null-cone-gravity",
+        "taucetiproject/taucetiroadmap",
+        "tensorlean/tensorlean",
+        "teorth/equational_theories",
+        "teorth/pfr",
+        "timeroot/lean-quantuminfo",
+        "verified-zkevm/arklib",
+        "verified-zkevm/clean",
+        "verified-zkevm/vcvio",
+        "verilean/sparkle",
+        "yaeldillies/cam-combi"
+      ],
+      "missingManifestRows": 4096737
+    },
+    "palomar": {
+      "revision": 4680,
+      "release": "2c6f2044352446f36a536f6e76d9d359c28e316905a039c869a38c50232e46a2",
+      "providerCurrentIDs": 4677,
+      "providerSourceRepos": 3496,
+      "liveHistoricalPilotIDs": 34,
+      "fullCollectionPages": 188,
+      "fullCatalogDigest": "bc2a3c6c97ce373d9b661eb9b43f75523a2c8a728017ef51213dd6fc3518489d",
+      "completeCollected": true,
+      "deployed": false,
+      "liveCatalogHTTP": 404,
+      "mainRun": 52991884096,
+      "job": 164076245401,
+      "reason": "Pages configure action installation API rate limit; full catalog collection succeeded. Current live full cross-repo overlap not asserted."
+    }
+  },
+  "provenance": {
+    "giga": "MIT metadata source; original repo licenses retain their own terms.",
+    "reservoir": "Index-reported licenses only; opaque provider node IDs never decoded into numeric IDs, 600 aliases not independent projects.",
+    "lean3": "Public legacy registry; no explicit license observed, facts only, not prose or code copied.",
+    "palomar": "Public CC0 current-result records; no account inference or kernel proof claim.",
+    "github": "Discovery names casefolded per explicit host namespace; GitLab preserved separately, numerical IDs only where independently supplied. Different repositories may be forks/copies."
+  }
+}
