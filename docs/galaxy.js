@@ -229,6 +229,11 @@ function details(id){
    inspect.href="./search/?tab=modules&repo="+encodeURIComponent(l.repo);
    ext.append(" · ",inspect);
  }
+ if(l.repo==="constantterm/gln"){
+   const bridges=el("a","Explore GLₙ bridges and statement reviews ↗");
+   bridges.href="./bridges/";
+   ext.append(" · ",bridges);
+ }
  ds.push(ext);
  if(l.role==="fork")ds.push(el("p","Fork lineage · own-repository merges do not count as upstream acceptance."),link("Parent repository ↗",l.parentRepo));const coverage=data.coverage.get(id);if(l.catalogStatus==="discovered"){ds.push(el("p","Discovery listing only. Merge history and dependencies have not been audited."),el("p","Index-reported license (not audited): "+(l.license||"unknown")+" · kind: "+(l.projectKind||"unknown")));}else{ds.push(el("p","Crawl coverage: "+(coverageOf(l,data.coverage))+(coverage?.error?" · "+coverage.error:"")));if(coverage?.lastCompleteAt)ds.push(el("p","Last complete: "+coverage.lastCompleteAt));}
  if(arr(l.discoverySources).length){
