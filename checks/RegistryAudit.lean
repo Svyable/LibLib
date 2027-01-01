@@ -1,3 +1,4 @@
+import LibLibTest.RankSensitivity
 import LibLibTest.DeletionAudit
 import LibLib.Quorum
 import LibLib.UnlockOpportunity
@@ -272,3 +273,8 @@ import LibLib.Credit
 #print axioms LibLib.Ledger.DeletionAudit.certifies_iff
 #print axioms LibLib.Ledger.DeletionAudit.promotion_iff
 #print axioms LibLibTest.DeletionAudit.runner_iff
+
+#print axioms LibLib.RankSensitivity.Reachable.bound
+#print axioms LibLib.RankSensitivity.cutoff_iff
+#print axioms LibLib.RankSensitivity.reachable_iff
+#print axioms LibLibTest.RankSensitivity.place26

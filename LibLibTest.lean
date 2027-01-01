@@ -15,3 +15,4 @@ import LibLibTest.Locks
 import LibLibTest.BinaryAudit
 import LibLibTest.Quorum
 import LibLibTest.DeletionAudit
+import LibLibTest.RankSensitivity
