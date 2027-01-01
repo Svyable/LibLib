@@ -5,16 +5,17 @@ import {summarizeAdoption} from "./model.mjs";
 const pilot = JSON.parse(readFileSync(new URL("../reuse/pilot.json", import.meta.url)));
 const ext = JSON.parse(readFileSync(new URL("./receipts.json", import.meta.url)));
 const s = summarizeAdoption(pilot, ext);
-// The recorded state after the first four removal experiments, computed
-// from the real files: eleven L4 receipts (the #1487 rate_spec × #2003
+// The recorded state after the first five removal experiments, computed
+// from the real files: thirteen L4 receipts (the #1487 rate_spec × #2003
 // chain, the #1704 → #1929 shortfall-slack edges, the MathFinLib →
-// WaveLib convex-decay edges and the WaveLib → EnergyLib
-// phase-unwrapping edges), no L5 adoption recorded (open reading,
+// WaveLib convex-decay edges, the WaveLib → EnergyLib
+// phase-unwrapping edges and the EnergyLib → AgriLib
+// price-certificate edges), no L5 adoption recorded (open reading,
 // noted in PR #94).
-assert.deepEqual(s.edgesAtLevel, {L1: 12, L2: 12, L3: 3, L4: 11, L5: 0});
+assert.deepEqual(s.edgesAtLevel, {L1: 12, L2: 12, L3: 3, L4: 13, L5: 0});
 assert.deepEqual(s.clientsAtLevel, {L1: 5, L2: 5, L3: 1});
 assert.equal(s.providerPRs, 7);
-assert.equal(s.receiptsIssued, 11);
+assert.equal(s.receiptsIssued, 13);
 assert.equal(s.receiptsRetracted, 0);
 assert.equal(s.adoptions, 0);
 assert.deepEqual(s.l4Receipts.map((r) => r.id), [
@@ -28,7 +29,9 @@ assert.deepEqual(s.l4Receipts.map((r) => r.id), [
   "equal-potential-weights-to-three-taps",
   "unwrap-error-to-flow-error",
   "unwrap-minimum-error-to-flow-minimum-error",
-  "unwrap-noise-limit-to-flow-limit"]);
+  "unwrap-noise-limit-to-flow-limit",
+  "price-bound-to-shadow-bound",
+  "price-certificate-to-whole-field-plan"]);
 assert.equal(s.l4Receipts.filter((r) => r.edge.callee.declaration.endsWith("rate_spec")).length, 2);
 assert.equal(s.l4Receipts.filter((r) => r.donorCredit?.includes("Jingyuan Li and Sven Benson")).length, 3);
 assert.equal(s.decorations.length, 12);
@@ -38,20 +41,20 @@ assert.deepEqual(s.decorations.filter((d) => d.level === "L3").map((d) => d.decl
   "MathEconLib.ComparativeStatics.exists_monotone_maximizer_eq_iff"]);
 assert.equal(s.decorations.filter((d) => d.level === "L2").length, 9);
 // Standard §4: every profile metric is computed only from active L4
-// receipts — now the eleven receipts of the first four experiments; the
+// receipts — now the thirteen receipts of the first five experiments; the
 // pilot's L1-L3 observations are context, never metric values. The
 // chain reads 2 because §4.4 counts edges (rate_spec →
-// rate_eq_bound_iff → the applications); six receipts are same-author
-// SELF receipts, among them all five cross-library ones, so they add no
+// rate_eq_bound_iff → the applications); eight receipts are same-author
+// SELF receipts, among them all seven cross-library ones, so they add no
 // independent adopter.
-assert.equal(s.profile.verifiedDownstreamDeclarations, 10);
+assert.equal(s.profile.verifiedDownstreamDeclarations, 12);
 assert.equal(s.profile.distinctIndependentAdopters, 1);
-assert.equal(s.profile.selfReceipts, 6);
-assert.equal(s.profile.distinctDownstreamLibraries, 3);
+assert.equal(s.profile.selfReceipts, 8);
+assert.equal(s.profile.distinctDownstreamLibraries, 4);
 assert.equal(s.profile.forkReceipts, 0);
 assert.equal(s.profile.longestVerifiedChain, 2);
-assert.equal(s.profile.crossDisciplinaryTransfers, 5);
-assert.equal(s.profile.crossLibraryTransfers, 5);
+assert.equal(s.profile.crossDisciplinaryTransfers, 7);
+assert.equal(s.profile.crossLibraryTransfers, 7);
 assert.equal(s.profile.reuseSurvivingUpstreamRevisions, 0);
 assert.equal(s.profile.survivalChecksRun, 0);
 assert.deepEqual(s.profile.pilotContext.downstreamDeclarations, {L1: 12, L2: 12, L3: 3});
@@ -96,4 +99,4 @@ for (const [name, f] of [
   ["adoption without an L4 receipt", (c) => { c.levelFiveAdoptions.push({id: "a1", receiptId: "nope", adopter: {id: "42", login: "x"}, downstream: {repository: "a/b", pin: "a".repeat(40), declaration: "X.y"}}); }],
   ["levels out of order", (c) => { c.levels.reverse(); }]
 ]) assert.throws(() => summarizeAdoption(pilot, edit(f)), undefined, name);
-console.log("Adoption model: state L1 12 / L2 12 / L3 3 / L4 11 / L5 0 computed from the real pilot and the first four experiments' receipts; §4 metrics read from the eleven real receipts and stay live on a synthetic L4 chain; dedup and 12 mutation controls passed.");
+console.log("Adoption model: state L1 12 / L2 12 / L3 3 / L4 13 / L5 0 computed from the real pilot and the first five experiments' receipts; §4 metrics read from the thirteen real receipts and stay live on a synthetic L4 chain; dedup and 12 mutation controls passed.");
