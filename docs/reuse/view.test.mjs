@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {readPinnedRemoval,removalAnchor} from "./removal.mjs";
+import {buildEvidence,filterEvidence} from "../profiles/credit-evidence-model.mjs";
 import {renderPilot} from "./view.mjs";
 const d=JSON.parse(readFileSync(new URL("./pilot.json",import.meta.url)));
 const html=renderPilot(d);
@@ -10,3 +12,41 @@ const x=structuredClone(d);x.groups[0].description='<script>bad</script>';assert
 const broken=structuredClone(d);broken.groups[0].edges[0].use.revision="a".repeat(40);assert.throws(()=>renderPilot(broken));
 const page=readFileSync(new URL("./index.html",import.meta.url),"utf8");assert.ok(page.includes('name="viewport"'));assert.ok(page.includes('aria-live="polite"'));assert.ok(page.includes("No counts are shown"));assert.ok(page.includes('fetch("./pilot.json"'));assert.ok(page.includes("<h1>Reuse evidence</h1>"));assert.ok(page.includes('href="../#builders"'));assert.ok(html.includes("../?author=id%3A129682319&amp;role=primary&amp;period=all#leaderboards"));
 console.log("Reuse view: exact counts, all 36 source links, escaped text, duplicate rendering and stale refusal passed.");
+
+const sourceBytes=readFileSync(new URL("./pilot.json",import.meta.url));
+const bytes=readFileSync(new URL("./removal.json",import.meta.url));
+const report=await readPinnedRemoval(sourceBytes,bytes);
+const verifiedHtml=renderPilot(d,report);
+assert.equal(report.verified,12);
+assert.equal(report.original,9);
+assert.deepEqual(report.reach,{proofs:6,accounts:1,repositories:1,chain:1});
+assert.match(verifiedHtml,/Distinct client proofs<\/dt><dd>6<\/dd>/);
+assert.match(verifiedHtml,/Client PR accounts<\/dt><dd>1<\/dd>/);
+assert.match(verifiedHtml,/Receiving repositories<\/dt><dd>1<\/dd>/);
+assert.match(verifiedHtml,/Longest verified chain<\/dt><dd>1 edge<\/dd>/);
+assert.equal(report.adapted,3);
+assert.match(verifiedHtml,/<strong>9 of 12<\/strong> candidate uses verified in original modules/);
+assert.equal(verifiedHtml.match(/class="check verified"/g).length,12);
+assert.ok(verifiedHtml.includes('href="#client-2003"'));
+assert.ok(!html.includes('candidate uses verified'));
+assert.equal(verifiedHtml.match(/Kernel-verified in the adapted example/g).length,3);
+assert.equal(verifiedHtml.match(/Kernel-verified dependency/g).length,9);
+assert.ok(verifiedHtml.includes('3 verified separately in a named example'));
+assert.match(html,/Donor-removal receipts unavailable/);
+for(const g of d.groups)for(const e of g.edges)assert.ok(verifiedHtml.includes('id="'+removalAnchor(g.client,e)+'"'));
+const edited=JSON.parse(bytes);
+edited.rows[0].missing='Other.declaration';
+await assert.rejects(readPinnedRemoval(sourceBytes,Buffer.from(JSON.stringify(edited))),/checksum/);
+await assert.rejects(readPinnedRemoval(Buffer.from(JSON.stringify(dup)),bytes),/checksum/);
+for(const [id,login,lane] of [[129682319,'Svyable','reuseOut'],[1121490,'bocowgill','reuseIn']]){
+  const a={id,login};
+  const source=buildEvidence(a,{reuse:d});
+  const tested=buildEvidence(a,{reuse:d,removal:report});
+  assert.deepEqual(source.counts,tested.counts);
+  assert.match(tested.scope[lane],/9 of 12 kernel-verified in original modules .* 3 in an adapted example/);
+  assert.doesNotMatch(source.scope[lane],/kernel-verified/);
+  const links=filterEvidence(tested,{lane}).flatMap(r=>r.links).filter(l=>l.label==='Donor-removal test');
+  assert.equal(new Set(links.map(l=>l.url)).size,12);
+  for(const l of links)assert.ok(verifiedHtml.includes('id="'+l.url.split('#')[1]+'"'));
+}
+console.log('Pinned removal and profile views: direct outcomes, distinct client proofs, link targets and checksum refusal passed.');

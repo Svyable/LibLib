@@ -1,6 +1,35 @@
 # Reuse receipt pilot inventory
 
 Companion to the [reuse receipt standard](reuse-receipt-standard.md).
+
+[Open the replay results](reuse/README.md) · [Inspect the kernel records](reuse/removal.json)
+
+## Results from the pinned client revisions
+
+The [run](https://github.com/Svyable/LibLib/actions/runs/53090013362) tested
+one donor at a time. All nine original-module checks span **six caller
+declarations**, four draft PRs by one receiving PR account, and one
+library. Svyable supplied the provider PRs and bocowgill opened the
+client PRs. Some source files carry joint authorship.
+
+| Selection | Verified original uses | Separate reproduction |
+|---|---:|---:|
+| Row 1, #1487 into #2003 | 1 of 1 | 0 |
+| Row 2, #1704 into #1929 | 3 of 3 | 0 |
+| Row 3, #1920 and #2025 | 5 of 5 | 0 |
+| Row 3, anonymous example in #1451 | 0 of 3 | 3 of 3 |
+
+The original proof in #1451 has no persistent declaration to resubmit.
+Its named reproduction under narrower imports cannot qualify that
+original. The confirmed chains in this sample have depth one. No
+cross-library transfer or survival across revisions is inferred.
+
+The original table below records the candidate selection **before** the
+experiment. Treat the linked report and the update above that table as
+the current record for the tested pins.
+
+## Original selection
+
 Graded 2026-12-31 from the records cited in each row: the
 source-observed reuse pilot ([`reuse/pilot.json`](reuse/pilot.json),
 observed 2026-12-30), the register formalization
@@ -31,7 +60,7 @@ at grading: zero.** Levels below are per the standard's ladder; L4 is
 | 6 | The Bloch linewidth relation (CHEM-026) and the equilibrium / deviation-decay relations (CHEM-022), as statements in their donor sources (FormalChem / chemlib) | CHEM-026 leaf `PowerBroadeningIdentification.lean` (Svyable/FormalChem #2 @ `5a569a06`); CHEM-022 leaf `ReversibleFirstOrderInverse.lean` (staged packet; FormalChem fork branch @ `faf50fb6`) | Below L1: the relations enter as named hypotheses (`hrel₁`/`hrel₂`; `heq`/`hdev`), not as invoked declarations | Not applicable | **NOT-A-RECEIPT** (hypothesis carriage) |
 | 7 | Sharp partial-identification interval results — Sven Benson, MathEconLib fork #379 @ `d874297b`, on the #2035 LinearCompletion carrier | The weak-instrument identification-radius **specification** (prose, 2026-12-31) | Below L1: prose consumption; no compiled recipient exists | Not applicable | **NOT-A-RECEIPT** today (prose consumption) |
 
-## Row notes
+## Notes at initial selection
 
 **Row 1 — the worked example.** The standard's §7 works this edge in
 full. Two precisions the pilot record itself insists on: `rate_spec`
@@ -95,7 +124,7 @@ progress at grading time (unbuilt and unpinned); once it is built,
 pinned, and actually invokes #379's declarations, the pair enters at
 L1 and becomes TEST-RUNNABLE.
 
-## Queue order
+## Queue order at the time of grading
 
 1. Row 1 (the designated first experiment; separate lane).
 2. Row 2 (three edges; the first L5 candidate thereafter).

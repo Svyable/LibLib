@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: 0BSD
 import {buildEvidence,filterEvidence,lanes} from './credit-evidence-model.mjs';
 import {subject} from '../impact/model.mjs';
+import {loadReuse} from '../reuse/removal.mjs';
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
 const link=(label,href)=>{const a=el('a',label);try{const u=new URL(href,location.href);if(u.origin===location.origin||u.protocol==='https:'&&!u.username&&!u.password)a.href=u.href}catch{}return a};
 const read=async p=>{try{const r=await fetch(new URL(p,import.meta.url),{cache:'no-cache'});return r.ok?await r.json():null}catch{return null}};
 let load;
-function snapshots(){return load??=Promise.all(['../credit/v1.json','./reviews.json','../impact/adoptions.json','../reuse/pilot.json','../recon/activity-metrics-pilot.json','./integrations.json'].map(read)).then(([credit,reviews,adoptions,reuse,activity,integrations])=>({credit,reviews,adoptions,reuse,activity,integrations}))}
+function snapshots(){
+ return load??=Promise.all([
+  read('../credit/v1.json'),read('./reviews.json'),read('../impact/adoptions.json'),
+  loadReuse().catch(()=>({})),read('../recon/activity-metrics-pilot.json'),read('./integrations.json')
+ ]).then(([credit,reviews,adoptions,pilot,activity,integrations])=>({credit,reviews,adoptions,...pilot,activity,integrations}));
+}
 function styles(){if(document.getElementById('credit-observatory-style'))return;const l=el('link');l.id='credit-observatory-style';l.rel='stylesheet';l.href=new URL('./credit-observatory.css',import.meta.url).href;document.head.append(l)}
 const fmt=n=>n.toLocaleString('en-US');
 const dirColor={allocated:'mint',submitted:'sun',approval:'sun',comment:'sun',received:'violet',adopted:'blue',implemented:'blue',reuseOut:'mint',reuseIn:'violet',audits:'mint',integrations:'blue',roles:'violet'};
@@ -56,7 +62,7 @@ export function mountCreditExplorer(a){
   const selected=person.value;person.replaceChildren(new Option('All observed accounts',''));
   for(const p of [...model.counterparts].sort((x,y)=>x.login.localeCompare(y.login)))person.append(new Option('@'+p.login+' · '+p.id,p.id));if([...person.options].some(o=>o.value===selected))person.value=selected;
   method.replaceChildren(...Object.entries(lanes).map(([k,name])=>{const p=el('p');p.append(el('b',name+': '),model.scope[k]||'No enrolled source coverage for this account');return p}));
-  method.append(el('p','Curated credits are the existing ledger allocation only; audit names can be definitions, tests or donor checks. The proof-use source pins show observed invocation, not an independent re-compilation. Adoption cases and other source snapshots are dated/manual or bounded; no conversion-rate denominator or global rank is inferred.'));
+  method.append(el('p','Curated credits are the existing ledger allocation only; audit names can be definitions, tests or donor checks. Declaration counts cover source invocations. Only matching donor-removal records establish a dependency of the checked proof. Adoption cases and other source snapshots are dated/manual or bounded; no conversion-rate denominator or global rank is inferred.'));
   update(false);
  }
  for(const c of [lane,direction,person])c.addEventListener('change',()=>update());

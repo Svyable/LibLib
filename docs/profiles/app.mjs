@@ -3,6 +3,7 @@ import {concentration} from './breakdown.mjs'
 import {measures,formal,standings,directoryRow,outsideNamespace} from './metrics.mjs'
 import {getResearch,research} from './research.mjs'
 import {evidencePanel} from './evidence.mjs'
+import {loadReuse,profileRemovals} from '../reuse/removal.mjs'
 import {gigaURL} from './links.mjs'
 import {mountActivityTimeline,graphSubjects} from '../contribution-events/timeline.mjs'
 const $=id=>document.getElementById(id)
@@ -175,6 +176,19 @@ function profileHighlights(a,data){
   add(a.contributions.length,'credited work','credited works','credits')
   if(!data?.reviews)add(reviews,'sampled review','sampled reviews','credits')
   add(a.evidence?.reuse.reduce((n,r)=>n+r.distinctUses,0),'sampled proof use','sampled proof uses','credits')
+  if(a.evidence?.reuse.length)loadReuse().then(({reuse,removal})=>{
+    for(const direction of ['reuseOut','reuseIn']){
+      const tests=profileRemovals(removal,a.id,direction)
+      if(!tests)continue
+      const providing=direction==='reuseOut'
+      const matches=a.evidence.reuse.filter(r=>r[providing?'provider':'consumer'].id===String(a.id))
+      if(matches.reduce((n,r)=>n+r.distinctUses,0)!==tests.total||
+        !matches.every(r=>r.observedAt===reuse.observedAt&&r.clients.every(c=>
+          reuse.groups.some(g=>g.client.head===c.head&&g.client.number===c.number&&g.client.repository===c.repository))))continue
+      const label=providing?'supplied':'used'
+      links.append(link('MEL uses '+label+' · '+tests.original+' of '+tests.total+' verified in original modules · '+tests.adapted+' in an adapted example · '+tests.day,'../reuse/#removals'))
+    }
+  }).catch(()=>{}) // Retain the source-only highlight if replay evidence cannot be validated.
   if(!data?.['source-scan'])add(a.inventory?.projects.length,'Lean project in scan','Lean projects in scan','repositories')
   if(!links.children.length)add(a.world.length,'sampled project','sampled projects','world')
   if(!links.children.length&&a.giga)add(a.giga.rows.length,'GigaLean repository','GigaLean repositories','repositories')

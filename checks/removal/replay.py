@@ -111,7 +111,7 @@ def closure(work, roots):
     return modules, external
 
 
-def execute(work, group, prepared=False):
+def execute(work, group):
     client, edges = group['client'], group['edges']
     n = client['number']
     print(f'Client #{n} at {client["head"]}', flush=True)
@@ -123,9 +123,8 @@ def execute(work, group, prepared=False):
     modules, external = closure(work, roots)
     out = work / '.lake/build/lib/lean'
     packages = work / '.lake/packages'
-    if not prepared:
-        run(work, 'lake', 'exe', 'cache', 'get', *sorted(external), timeout=1200,
-            env=dict(os.environ, MATHLIB_NO_CACHE_ON_UPDATE='1'))
+    run(work, 'lake', 'exe', 'cache', 'get', *sorted(external), timeout=1200,
+        env=dict(os.environ, MATHLIB_NO_CACHE_ON_UPDATE='1'))
     manifest = json.loads((work/'lake-manifest.json').read_text())
     for dep in manifest['packages']:
         d = packages/dep['name']
@@ -133,12 +132,11 @@ def execute(work, group, prepared=False):
     paths = [out] + [p/'.lake/build/lib/lean' for p in sorted(packages.iterdir()) if p.is_dir()]
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)))
 
-    def compile_one(name, force=False):
+    def compile_one(name):
         src = name.replace('.', '/') + '.lean'
         obj = out / (name.replace('.', '/') + '.olean')
-        if force or not prepared or not obj.exists():
-            obj.parent.mkdir(parents=True, exist_ok=True)
-            run(work, 'lean', *FLAGS, '-o', obj, src, env=env)
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        run(work, 'lean', *FLAGS, '-o', obj, src, env=env)
     for name in modules:
         compile_one(name)
     probe_source = (work / use['path']).read_text()
@@ -146,7 +144,7 @@ def execute(work, group, prepared=False):
         mod = ADAPTER
         probe_source = adapt(probe_source)
         (work / (mod + '.lean')).write_text(probe_source)
-        compile_one(mod, force=True)
+        compile_one(mod)
     targets = list(dict.fromkeys([mod] + [module(e['resolvedDefinition']) for e in edges]))
     # One process per target keeps the largest Mathlib imports from overlapping.
     for target in targets:
@@ -179,7 +177,7 @@ def report(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--client', type=int, choices=NAMES, help='reproduce one client')
-    parser.add_argument('--out', type=Path, help='save a separate run instead of comparing')
+    parser.add_argument('--out', type=Path, help='save a separate report before comparison')
     args = parser.parse_args()
     need('611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9' in run(HERE, 'lean', '--version', capture=True),
          'wrong Lean build')
@@ -209,8 +207,8 @@ def main():
             rows.extend(execute(work, group))
     observed = report(rows)
     if args.out:
+        need(args.out.resolve() != (DATA/'removal.json').resolve(), 'refuse to replace expected snapshot')
         args.out.write_text(json.dumps(observed, indent=2) + '\n')
-        return
     expected = json.loads((DATA/'removal.json').read_text())
     if args.client:
         expected['rows'] = [r for r in expected['rows'] if r['client'] == args.client]
@@ -221,4 +219,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

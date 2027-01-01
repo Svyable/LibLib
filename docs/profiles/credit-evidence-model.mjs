@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 import {validate as validateCredit} from '../credit/ledger.mjs';
 import {summarizePilot} from '../reuse/model.mjs';
+import {removalAnchor,removalKey,profileRemovals} from '../reuse/removal.mjs';
 import {validate as validateAdoptions,subject} from '../impact/model.mjs';
 export const lanes={
  allocated:'Curated work records',submitted:'Other review submissions',approval:'Approval events',comment:'Thread / inline comments',received:'Reviews received',adopted:'Suggestions adopted by others',implemented:'Suggestions implemented',reuseOut:'Declaration uses by others',reuseIn:'Declaration uses from others',audits:'Proof audit receipts',integrations:'Maintainer integration receipts',roles:'Project role records'
@@ -108,8 +109,21 @@ export function buildEvidence(a,raw={}){
   const supplied=same(a.id,x.provider.actor.id),consumed=same(a.id,g.client.actor.id);
   if(!supplied&&!consumed)continue;
   const lane=supplied?'reuseOut':'reuseIn',id=JSON.stringify([prKey(x.provider.repository,x.provider.number),x.declaration,prKey(g.client.repository,g.client.number)]);
-  add({...base(lane,'reuse:'+id,x.declaration,supplied?given:received,status(g.client)+' client #'+g.client.number+' · '+x.clientSite,re.observedAt,supplied?other(g.client.actor):other(x.provider.actor),[L('Definition',x.definition.url),L('Resolved definition',x.resolvedDefinition.url),L('Proof invocation',x.use.url),L('Consumer PR',g.client.url),L('Native CI',g.verification.upstreamCI)],g.client.repository),client:prKey(g.client.repository,g.client.number),merged:g.client.merged});
-  scope[lane]='Source-inspected independent declaration uses · '+re.observedAt.slice(0,10)+' UTC';
+  const result=raw.removal?.rows.get(removalKey(g.client,x));
+  const links=[L('Definition',x.definition.url),L('Resolved definition',x.resolvedDefinition.url),
+   L('Proof invocation',x.use.url),L('Consumer PR',g.client.url),L('Native CI',g.verification.upstreamCI)];
+  let detail=status(g.client)+' client #'+g.client.number+' · '+x.clientSite;
+  if(result){
+   const tested=result.adapted?'Kernel-verified in an adapted example':'Kernel-verified dependency';
+   detail+=' · '+(result.verified?tested:'Dependency unconfirmed');
+   links.push(L('Donor-removal test','../reuse/#'+removalAnchor(g.client,x)));
+  }
+  add({...base(lane,'reuse:'+id,x.declaration,supplied?given:received,detail,re.observedAt,
+   supplied?other(g.client.actor):other(x.provider.actor),links,g.client.repository),
+   client:prKey(g.client.repository,g.client.number),merged:g.client.merged});
+  const checked=profileRemovals(raw.removal,a.id,lane);
+  scope[lane]=checked?checked.original+' of '+checked.total+' kernel-verified in original modules · '+checked.adapted+' in an adapted example · '+checked.day+' UTC'
+   :'Source-inspected declaration uses · '+re.observedAt.slice(0,10)+' UTC';
  }
  for(const p of e?.audits||[]){
   if(!p.prURL||!p.receiptUrl||!Number.isSafeInteger(p.namedAuditCount))continue;
