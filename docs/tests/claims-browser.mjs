@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: 0BSD
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 const base='http://127.0.0.1:4173/'
 // Reuse actual generated profile fixtures from the normal verification step.
+// Pull requests outside that step's scope build no profiles: they start on the claim itself.
+const hasProfiles=existsSync('docs/profiles/index.json')
 // Exercise the complete-catalog join using exact historical source pins in a synthetic
 // valid catalog shape; actual provider traversal has its separate test.
 const rows=JSON.parse(readFileSync('docs/registrations/registrations.json','utf8')).entries
@@ -22,8 +24,10 @@ try{
     const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width+' '+page.url())
     const open=path=>page.goto(base+path)
     const count=async(sel,n)=>{await page.waitForFunction(([sel,n])=>document.querySelectorAll(sel).length===n,[sel,n])}
-    await open('profiles/?id=129682319&tab=claims')
-    await page.locator('#content a[href*="claim=threshold"]').click()
+    if(hasProfiles){
+      await open('profiles/?id=129682319&tab=claims')
+      await page.locator('#content a[href*="claim=threshold"]').click()
+    }else await open('claims/?problem=erdos-514&claim=threshold')
     await count('.selected .proof',2)
     assert.equal(await page.locator('.choices a').count(),8)
     assert.equal(await page.locator('.selected dt').count(),10)
