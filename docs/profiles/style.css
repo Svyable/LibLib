@@ -201,3 +201,6 @@ footer span{margin-right:auto}
 .rank-check .line{justify-content:flex-start;margin-top:9px}
 .rank-check strong{color:var(--sun);font-size:18px}
 @media(max-width:680px){.rank-check{margin:0 8px 12px;padding:10px}.rank-check .line{flex-direction:column;align-items:start;gap:4px}}
+
+#project-status{overflow-wrap:anywhere;color:#c1d7ec;margin:0 0 8px;font-size:14px}
+.searchbar select[aria-label="Filter contributors by primary repository"]{width:min(100%,330px)}

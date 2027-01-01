@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {chromium} from 'playwright'
+import {testBylines} from './profile-bylines.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const json=path=>JSON.parse(readFileSync('docs/profiles/'+path+'.json','utf8'))
@@ -43,6 +44,7 @@ for(const {repo,author,number,events} of json('reviews').pulls){
 assert.equal(sampledAuthors.size,29)
 const base='http://127.0.0.1:4173/',browser=await chromium.launch()
 try{
+  await testBylines(browser,base)
   for(const width of [390,1280]){
     const p=await browser.newPage({viewport:{width,height:900}})
     const errors=[]

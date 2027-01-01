@@ -1,5 +1,9 @@
 # LibLib
 
+[Find contributors by work](https://svyable.github.io/LibLib/profiles/bylines.html) · [Explore Yoneda bylines](https://svyable.github.io/LibLib/profiles/bylines.html?q=Yoneda) · [MathEconLib PR authors](https://svyable.github.io/LibLib/profiles/?directory=1&project=matheconlib%2Fmatheconlib) · [Source coverage](docs/profiles/README.md)
+
+Search Lean file headers, Isabelle archive roles, Mizar bibliography entries and Palomar registrations. Each byline opens a list of works, source links, other credited names and an export. The GitHub directory has a separate project filter for merged pull requests. Search results never establish that a byline belongs to a GitHub account.
+
 [Formal libraries](https://svyable.github.io/LibLib/libraries/) · [Search Yoneda across systems](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [40 newly tracked Lean projects](https://svyable.github.io/LibLib/libraries/?view=latest) · [Sources and scope](docs/libraries/README.md)
 
 Search across Lean, Isabelle, Rocq, Agda, Mizar, HOL Light, HOL4, Metamath and ACL2. The directory groups package IDs by repository when supported, indexes individual archive entries and links directly to versioned files. Cross-system discovery is independent of contributor credit.
