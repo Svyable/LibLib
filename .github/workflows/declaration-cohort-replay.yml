@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: 0BSD
+name: Exact declaration cohort projection replay
+on:
+  push:
+    branches: ["ci/declaration-cohort-replay"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Immutable exact source and preserved projections
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 'b5116dfc44b72854f2748ef77b3b028cbec0ff75'
+          test "$(git rev-parse HEAD^^)" = '5be16f3705575e2d265f53420f63115f55e74f66'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/declaration-cohort-replay.yml'
+          git checkout --detach 'b5116dfc44b72854f2748ef77b3b028cbec0ff75'
+          test "$(git rev-parse HEAD)" = 'b5116dfc44b72854f2748ef77b3b028cbec0ff75'
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git hash-object --no-filters 'docs/libraries/README.md')" = 'ce809542a4356857792b338970ba32bf6ee5c9e0'
+          test "$(git hash-object --no-filters 'docs/search/README.md')" = 'e4e76ef6f60aef421babb2f9b3659f34362b00eb'
+          test "$(git hash-object --no-filters 'docs/search/app.mjs')" = '9126bd944cc50683fd92764a75ea9f8c21871d6b'
+          test "$(git hash-object --no-filters 'docs/search/declarations.json')" = 'da19a32b73fdcf0e10b591dcd671a83f43330f58'
+          test "$(git hash-object --no-filters 'docs/tests/lean-search.mjs')" = '93cd537eb05f18f12fc217a7f0fc29353366a048'
+          test "$(git hash-object --no-filters 'docs/tests/libraries.mjs')" = 'c432b399081fae5d5bd957ee35d2ff7d5db67239'
+          test "$(git hash-object --no-filters 'scripts/lean-search-declarations.mjs')" = 'b974c07fa06c9c5bb3c251ac799b8020d92de5bf'
+          test "$(git hash-object --no-filters 'scripts/lean-search.test.mjs')" = '55e9b5d34ab314ba3360fcf540de3d521b54792d'
+          test "$(git hash-object --no-filters 'scripts/libraries.test.mjs')" = '5e2d488739767d1a7b950242d5872ca8d137cc42'
+          test "$(git hash-object --no-filters 'docs/search/decls/fc.bin')" = 'f8d5ac0f980a2a82f5a88cadd1205839828cb102'
+          test "$(git hash-object --no-filters 'docs/search/decls/equational.bin')" = 'da6da77d144fd71b633cc53d8e4cb4133060f531'
+          test "$(git hash-object --no-filters 'docs/search/decls/tensorlean.bin')" = '38fcb1a8d6365ac3fad0b114a895b1f15ab1fbed'
+          test "$(git hash-object --no-filters 'docs/search/decls/pnt.bin')" = 'eff5cede54dd113b8bfa93eb87bd39bb94cd1f1b'
+          test "$(git hash-object --no-filters 'docs/search/decls/tau.bin')" = '917f480ea6419cf497e70fdbf9f2954a0ecd7ad5'
+          test "$(git hash-object --no-filters 'docs/search/decls/qeclean.bin')" = '40ff71a525b721f3bf08efa4c35473911c365604'
+          test "$(git hash-object --no-filters 'docs/search/decls/quantuminfo.bin')" = 'be5468140462da883fa990ccb7a05d55e426f86a'
+          test "$(git hash-object --no-filters 'docs/search/decls/mathlib.bin')" = 'a57b8fdcb844717819e65a4535af1100c2dcd5b4'
+          test "$(git hash-object --no-filters 'docs/search/decls/physlib.bin')" = '51fd4094c56cf2988b97ed542634ac1d6ec0f8ca'
+          test "$(git hash-object --no-filters 'docs/search/decls/mel.bin')" = 'cd6f767bfd852571343817a559022d88c40a3364'
+          test "$(git hash-object --no-filters 'docs/recon/gigalean-cohort-LICENSE.md')" = '40838eafbcfb7923e4c3a2a5ade2e9f6ccf5a23d'
+          test "$(git hash-object --no-filters 'docs/libraries/gigalean-coverage.json')" = '0929e64eb8e661b5cf6562e1cb1e26e652ff066c'
+      - name: Fetch official pinned metadata and replay every local projection
+        run: |
+          set -euo pipefail
+          node scripts/lean-search-declarations.mjs --fetch "$RUNNER_TEMP/giga-source"
+          node scripts/lean-search-declarations.mjs "$RUNNER_TEMP/giga-source"
+          node scripts/lean-search-declarations.mjs --extend "$RUNNER_TEMP/giga-source"
+          node scripts/lean-search-declarations.mjs --check
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo "EXACT DECLARATION SOURCE REPLAY PASS b5116dfc44b72854f2748ef77b3b028cbec0ff75"
+      - name: Offline search and library coverage regression suite
+        run: |
+          set -euo pipefail
+          node scripts/lean-search-breadth.mjs --check
+          node scripts/lean-search-quick.mjs
+          node scripts/lean-search-build.mjs --check
+          node --check docs/search/app.mjs
+          node --test scripts/lean-search.test.mjs scripts/libraries.test.mjs
+          git diff --exit-code
+      - name: Desktop and mobile browser search, scope and deep-page regressions
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/declaration-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/search/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/lean-search.mjs
+          node docs/tests/libraries.mjs
+      - name: Exact native source bytes retained
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'b5116dfc44b72854f2748ef77b3b028cbec0ff75'
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git hash-object --no-filters 'docs/libraries/README.md')" = 'ce809542a4356857792b338970ba32bf6ee5c9e0'
+          test "$(git hash-object --no-filters 'docs/search/README.md')" = 'e4e76ef6f60aef421babb2f9b3659f34362b00eb'
+          test "$(git hash-object --no-filters 'docs/search/app.mjs')" = '9126bd944cc50683fd92764a75ea9f8c21871d6b'
+          test "$(git hash-object --no-filters 'docs/search/declarations.json')" = 'da19a32b73fdcf0e10b591dcd671a83f43330f58'
+          test "$(git hash-object --no-filters 'docs/tests/lean-search.mjs')" = '93cd537eb05f18f12fc217a7f0fc29353366a048'
+          test "$(git hash-object --no-filters 'docs/tests/libraries.mjs')" = 'c432b399081fae5d5bd957ee35d2ff7d5db67239'
+          test "$(git hash-object --no-filters 'scripts/lean-search-declarations.mjs')" = 'b974c07fa06c9c5bb3c251ac799b8020d92de5bf'
+          test "$(git hash-object --no-filters 'scripts/lean-search.test.mjs')" = '55e9b5d34ab314ba3360fcf540de3d521b54792d'
+          test "$(git hash-object --no-filters 'scripts/libraries.test.mjs')" = '5e2d488739767d1a7b950242d5872ca8d137cc42'
+          test "$(git hash-object --no-filters 'docs/search/decls/fc.bin')" = 'f8d5ac0f980a2a82f5a88cadd1205839828cb102'
+          test "$(git hash-object --no-filters 'docs/search/decls/equational.bin')" = 'da6da77d144fd71b633cc53d8e4cb4133060f531'
+          test "$(git hash-object --no-filters 'docs/search/decls/tensorlean.bin')" = '38fcb1a8d6365ac3fad0b114a895b1f15ab1fbed'
+          test "$(git hash-object --no-filters 'docs/search/decls/pnt.bin')" = 'eff5cede54dd113b8bfa93eb87bd39bb94cd1f1b'
+          test "$(git hash-object --no-filters 'docs/search/decls/tau.bin')" = '917f480ea6419cf497e70fdbf9f2954a0ecd7ad5'
+          test "$(git hash-object --no-filters 'docs/search/decls/qeclean.bin')" = '40ff71a525b721f3bf08efa4c35473911c365604'
+          test "$(git hash-object --no-filters 'docs/search/decls/quantuminfo.bin')" = 'be5468140462da883fa990ccb7a05d55e426f86a'
+          test "$(git hash-object --no-filters 'docs/search/decls/mathlib.bin')" = 'a57b8fdcb844717819e65a4535af1100c2dcd5b4'
+          test "$(git hash-object --no-filters 'docs/search/decls/physlib.bin')" = '51fd4094c56cf2988b97ed542634ac1d6ec0f8ca'
+          test "$(git hash-object --no-filters 'docs/search/decls/mel.bin')" = 'cd6f767bfd852571343817a559022d88c40a3364'
+          test "$(git hash-object --no-filters 'docs/recon/gigalean-cohort-LICENSE.md')" = '40838eafbcfb7923e4c3a2a5ade2e9f6ccf5a23d'
+          test "$(git hash-object --no-filters 'docs/libraries/gigalean-coverage.json')" = '0929e64eb8e661b5cf6562e1cb1e26e652ff066c'
+          echo "DECLARATION COHORT EXACT PASS b5116dfc44b72854f2748ef77b3b028cbec0ff75"
