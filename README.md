@@ -136,6 +136,10 @@ Each lane has its own units and visible sample scope; no ranking or new API work
 
 [FraudLib](checks/fraudlib.md) uses the registry to count distinct papers covered by surviving evidence revisions. An adapter checks three immediate references in compiled declarations and rejects an import-only control. No ranking credit is added.
 
+## Decision theory reuse
+
+[Feature pruning](checks/feature-pruning.md) checks a draft MEL client against four finite-distribution lemmas and an import-only control. The example includes an exact welfare bound, a safety test and a parity witness. It carries no ranking credit.
+
 ## Exact declaration evidence
 
 [Multiple-exemplar decision welfare](checks/exemplar/README.md) records a submitted MathEconLib example at an immutable fork revision, with source signatures, dependency identity, standard-axiom checks, fresh kernel replay and hosted verification. This evidence stays separate from merge rankings and Palomar registrations.

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "scope": "GitHub file metadata at exact provider revision only; only part01 bytes independently fetched by the offline prototype.",
+  "manifest": "index/decls_manifest.json",
+  "providerRevision": "f93da79ad0e0a372f30e41940da80744e41315c9",
+  "manifestBlob": "831e5b2a261f3e4b2d22c4ac0108597ee0a53fd2",
+  "project": {
+    "repo": "lexifina/lean-us-law",
+    "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+    "providerRows": 3677434,
+    "providerBytes": 40552161
+  },
+  "sourceShards": [
+    {
+      "path": "index/decls/lexifina__lean-us-law__part01.jsonl.gz",
+      "blob": "20edcfb601e912fd28460fc332142d3b427a02b8",
+      "bytes": 1062305
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part02.jsonl.gz",
+      "blob": "d165c0a1e2e661b2af3f5af7abe9a544dcf2e224",
+      "bytes": 910607
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part03.jsonl.gz",
+      "blob": "3d20e4db231477a06dbeca1240f818d0ac418d58",
+      "bytes": 1184774
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part04.jsonl.gz",
+      "blob": "6225dad64336d27a8257a63200f44016fa1867bf",
+      "bytes": 754412
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part05.jsonl.gz",
+      "blob": "301bfbd5b12dbe3e3c831873fe095a1339325de6",
+      "bytes": 757884
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part06.jsonl.gz",
+      "blob": "35eddf8345781ea1a419e7a824b713ac7a5abc16",
+      "bytes": 757046
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part07.jsonl.gz",
+      "blob": "e20f84b0c0d6f4d5fd615d117b7165197d171003",
+      "bytes": 945729
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part08.jsonl.gz",
+      "blob": "d46333f934dd508a469918e4af3e6a7a9d4167dc",
+      "bytes": 980514
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part09.jsonl.gz",
+      "blob": "f3e2eb410b9d47e2fee7fe11bbf13dde8968f251",
+      "bytes": 1048181
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part10.jsonl.gz",
+      "blob": "87ba49df9d83364ec4623a86720466e7306cbd9e",
+      "bytes": 870466
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part11.jsonl.gz",
+      "blob": "d75d76abd05ec05543ca9101368c80bc9191dc8b",
+      "bytes": 1085352
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part12.jsonl.gz",
+      "blob": "507a79c8b8deb313ac6b7006ed37d04bb2c48cef",
+      "bytes": 929326
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part13.jsonl.gz",
+      "blob": "1189baad9f4080dcce4bae6710d7c09c9e110fa8",
+      "bytes": 769837
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part14.jsonl.gz",
+      "blob": "550960ded10ec76db72fb82a08fe4c510103bbef",
+      "bytes": 831328
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part15.jsonl.gz",
+      "blob": "ecaaf811be90114b0828712e3505863cfb5a2d07",
+      "bytes": 928011
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part16.jsonl.gz",
+      "blob": "25b077bce4a9597430f6e434458910a25149a1fe",
+      "bytes": 963886
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part17.jsonl.gz",
+      "blob": "f2f65569bf3b6a96dc5f832f2af844eb06aa4d57",
+      "bytes": 808675
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part18.jsonl.gz",
+      "blob": "7ab2d091fb698ff3760589e348c86744570db62c",
+      "bytes": 865581
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part19.jsonl.gz",
+      "blob": "c71f8e1fc39c90fdfcee4a2fb13a446cd59c507f",
+      "bytes": 819742
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part20.jsonl.gz",
+      "blob": "0f73fc260235b47a7f2926d7e57437d4694fc684",
+      "bytes": 815884
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part21.jsonl.gz",
+      "blob": "e18cc03e73acb15368fe439356e1e5bfe2fb5fe1",
+      "bytes": 814878
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part22.jsonl.gz",
+      "blob": "bc9a2adb8f3f236e7ee5d6432fc3b817c72ef71b",
+      "bytes": 787119
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part23.jsonl.gz",
+      "blob": "2e6a01ce08414532e86dbe51782ac554e9d73590",
+      "bytes": 918146
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part24.jsonl.gz",
+      "blob": "5ce1d3155fe994b76263dc5751c3feb55ed0294a",
+      "bytes": 795817
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part25.jsonl.gz",
+      "blob": "d249ea83a0cd18b3b08d4b5cc7e09b83a641c195",
+      "bytes": 895047
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part26.jsonl.gz",
+      "blob": "a65c69fc2a2d029f09633edcc604577d77d9bfbf",
+      "bytes": 836250
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part27.jsonl.gz",
+      "blob": "e3cc0348aecfcfb7596542e8ee65a5cbe89faea8",
+      "bytes": 787055
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part28.jsonl.gz",
+      "blob": "4ba656bf6b86b59b7fb12e38b137d02705525f4a",
+      "bytes": 771085
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part29.jsonl.gz",
+      "blob": "20b526ffd7d7de6031569f30fa18c60330c6806e",
+      "bytes": 759356
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part30.jsonl.gz",
+      "blob": "4262cc11d2ff7769a06ccd8996b4205569affdd1",
+      "bytes": 830791
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part31.jsonl.gz",
+      "blob": "e6281caf42961d473d66d3f01383f216bcb58b2e",
+      "bytes": 810874
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part32.jsonl.gz",
+      "blob": "497ddcc0e901cb61b2f73684e988cb88dd26fe5a",
+      "bytes": 936606
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part33.jsonl.gz",
+      "blob": "cebf2e1acc58e764cee086ab93c583df74116563",
+      "bytes": 850768
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part34.jsonl.gz",
+      "blob": "1add99d0434ec1b3543eb2bd55743fd4e7c83263",
+      "bytes": 912862
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part35.jsonl.gz",
+      "blob": "adcacd57f61781c19cb288432bf738e5a3961806",
+      "bytes": 767823
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part36.jsonl.gz",
+      "blob": "865c11ada69077b9034b83e89cfe8a2cfd478896",
+      "bytes": 797724
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part37.jsonl.gz",
+      "blob": "f9c1e866989e2789f38d06bfda617f122ae196b7",
+      "bytes": 1114080
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part38.jsonl.gz",
+      "blob": "8390e9e8e5e46323816a1d29a4262a22b5fd83b8",
+      "bytes": 824110
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part39.jsonl.gz",
+      "blob": "722f62364df4ec68738de0baaace61d5563067f4",
+      "bytes": 921452
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part40.jsonl.gz",
+      "blob": "ab0ba4dc92e23a5117141456e8f69fff30b1dac0",
+      "bytes": 2197835
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part41.jsonl.gz",
+      "blob": "31755459bd853b48121f95004b76374488e35fcf",
+      "bytes": 1364462
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part42.jsonl.gz",
+      "blob": "4ac59bc53d9b84d60060b22cef1d4c8f81e58ef1",
+      "bytes": 829652
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part43.jsonl.gz",
+      "blob": "233182bee25f3138c3cb86aba2abf434eeab37fb",
+      "bytes": 825487
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part44.jsonl.gz",
+      "blob": "fb9d484ebf6827e89d9fc754e0f47416e0a85b7e",
+      "bytes": 874315
+    },
+    {
+      "path": "index/decls/lexifina__lean-us-law__part45.jsonl.gz",
+      "blob": "978f357cdff8b351e6c14ab7467e1c4047eddc53",
+      "bytes": 239027
+    }
+  ]
+}
