@@ -7,8 +7,10 @@ import {summarize, exactRecordURL} from '../registrations/model.mjs';
 import {validateCatalog, searchCatalog} from '../registrations/catalog.mjs';
 import {validDeclarationProjects,flattenProjects} from './partitions.mjs';
 import {combineDeclarationBundles} from './native.mjs';
+import {isGln,bridgeNote,bridgeHints} from './bridge-links.mjs';
 
 const $=id=>document.getElementById(id);
+const suggestBridges=bridgeHints($('bridgeHint'));
 const node=(tag,txt,cls)=>{
   const el=document.createElement(tag);
   if(txt!=null)el.textContent=txt;
@@ -114,6 +116,7 @@ function route() {
   $('examples').replaceChildren(node('span','Try'),...examples[tab].map(([label,q,repo])=>link(label,URLfor({tab,q,repo}))));
   document.title=(lookup.get(selected)?.name||$('tabs').querySelector('[aria-current]').textContent)+' · Lean Search · LibLib';
   if (itemMode && repo && !$('scope').value) {
+    suggestBridges('');
     status('This project has no local '+tab+' index.');
     message('Choose another project or use the full index link below.');
     $('scopeNote').replaceChildren(link('Browse GigaLean ↗','https://gigalean.org/'));
@@ -173,6 +176,11 @@ function showDetail(p) {
   const numbers=node('div',null,'numbers');
   numbers.append(metric(p.files,'indexed Lean files'),metric(p.files==null?null:p.area.length,'topic labels'),metric(p.usage,'manifest users'));
   box.append(numbers);
+  if(isGln(p.repo)){
+    const note=node('p');
+    note.append(...bridgeNote(link));
+    box.append(note);
+  }
   const actions=node('div',null,'actions');
   if(modules.some(i=>i.repo===p.repo))actions.append(link('Browse modules',URLfor({tab:'modules',repo:p.repo})));
   if(decls.some(i=>i.repo===p.repo))actions.append(link('Find declarations',URLfor({tab:'declarations',repo:p.repo})));
@@ -238,6 +246,7 @@ function projectRow(p) {
   if(p.tracked?.role==='fork')body.append(node('span','Fork','tag'));
   body.append(node('p',p.repo,'sub'));
   if(p.area.length)body.append(node('p',p.area.slice(0,2).map(t=>t.replaceAll('-',' ')).join(' · '),'sub'));
+  if(isGln(p.repo))body.append(link('MIT’s GLₙ bridges →','../bridges/'));
   const num=node('div',fmt(p.files),'count');
   num.append(node('small',p.truncated?'files · partial':'Lean files'));
   row.append(body,num,saveButton(p));
@@ -283,6 +292,9 @@ function output(count,rows) {
 }
 function render() {
   const id=++serial, q=$('q').value.trim();
+  const unscoped=tab==='projects'?!selected&&!$('only').value&&!$('topic').value:
+    tab!=='palomar'&&!$('scope').value&&!$('kind').value;
+  suggestBridges(unscoped?q:'');
   worker?.postMessage({id,cancel:true});
   const note=$('scopeNote');
   const slice=rows=>rows.slice(page*size,(page+1)*size);
@@ -402,7 +414,7 @@ async function init(){
   registrations=results?[...summarize(results.entries).ids.values()]:[];
   for(const t of [...new Set(projects.flatMap(p=>p.area))].sort())$('topic').add(new Option(t.replaceAll('-',' '),t));
   for(const [repo,name] of major.slice(0,4))$('jump').append(link(name,URLfor({repo})));
-  $('jump').append(link('Palomar',URLfor({tab:'palomar'})),link('Claims','../claims/'));
+  $('jump').append(link('Palomar',URLfor({tab:'palomar'})),link('Claims','../claims/'),link('GLₙ bridges','../bridges/'));
   $('form').onsubmit=e=>{e.preventDefault();change()};
   for (const field of inputs.slice(1))$(field).onchange=change;
   $('q').oninput=()=>{clearTimeout(delay);serial++;worker?.postMessage({id:serial,cancel:true});delay=setTimeout(change,130)};
