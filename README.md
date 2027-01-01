@@ -1,5 +1,7 @@
 # LibLib
 
+[Release radar](https://svyable.github.io/LibLib/radar/) · [Source observation method](docs/radar/README.md)
+
 <img src="docs/mark.svg" alt="LibLib: two simple L-shaped book spines, one leaning against the other" width="72" height="72">
 
 [Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
