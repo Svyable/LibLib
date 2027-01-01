@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {loadGraph,read,validateCorpus,scopes,axes,facts,negative,locationOf,searchable,fold} from './model.mjs'
+import {bridgeHints} from '../search/bridge-links.mjs'
 import {exactRecordURL} from '../registrations/model.mjs'
 
 const $=id=>document.getElementById(id)
@@ -192,7 +193,9 @@ function filters(){
   for(const k of controls)if($(k).value&&$(k).value!=='all')o[k==='query'?'q':k]=$(k).value
   return o
 }
+const suggestBridges=bridgeHints($('bridgeHint'))
 function display(id,claim){
+  suggestBridges($('collection').value==='all'&&!$('scope').value?$('query').value:'')
   selected=filtered.find(x=>x.id===id)??filtered[0]
   claimID=claim
   page=Math.max(0,Math.floor(filtered.indexOf(selected)/size))

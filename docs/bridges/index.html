@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLₙ bridges · LibLib</title>
+<meta name="description" content="Explore 52 Mathlib statements derived from GLₙ by Andrew V. Sutherland and collaborators. Follow the exact statement, derivation, review status and challenge logs.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../finder/style.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><a href="../"><img src="../mark.svg" width="32" alt="">LibLib</a>
+<nav><a href="../search/?repo=constantterm%2Fgln">GLₙ project</a><a href="../claims/">Claim explorer</a><a href="./gln.json">Evidence JSON</a></nav>
+</header>
+<main>
+<section class="intro">
+  <div><div class="label">Semantic bridges · 1 Jan 2027</div>
+  <h1>GLₙ bridges</h1>
+  <p><a href="https://math.mit.edu/~drew/gln/bridges/index.html">Andrew V. Sutherland and collaborators</a> wrote 52 statements using Mathlib alone and derived them from the GLₙ library. Explore the statement, its proof and the checks that cover it.</p>
+  <p id="reviewNote">Statement review asks whether the Lean text matches the mathematical description.</p></div>
+  <div class="report">
+    <div class="label">MIT · Checks by challenge set</div>
+    <div id="matrix"></div>
+    <p id="verdict"></p>
+    <a href="#method">How to read these checks ↓</a>
+  </div>
+</section>
+<noscript>Enable JavaScript to filter the index, or open the MIT report above.</noscript>
+<p id="error" role="alert" hidden></p>
+<section id="explore" hidden>
+  <form role="search" id="filters">
+    <label>Find a statement<input id="q" type="search" maxlength="250" placeholder="Try Faltings, τ or a Lean name" autocomplete="off"></label>
+    <label>Topic<select id="topic"><option value="">All topics</option></select></label>
+    <label>Challenge set<select id="challenge"><option value="">All three sets</option></select></label>
+    <label>Statement review<select id="review"><option value="">All statements</option><option value="reviewed">Review reported</option><option value="unreviewed">Unreviewed</option></select></label>
+    <button type="reset">Reset</button>
+  </form>
+  <div class="line" id="context"><strong id="total" role="status"></strong><span id="family"></span></div>
+  <div class="workspace">
+    <nav id="list" aria-label="Matching bridge statements"></nav>
+    <article id="detail" tabindex="-1" aria-label="Selected bridge"></article>
+  </div>
+</section>
+<section id="method">
+  <div class="label">Provenance</div><h2>What the checks cover</h2>
+  <p>The GLₙ authors supplied the underlying proofs. Sutherland’s team wrote the shorter statements and their derivations. MIT reports checks on three challenge sets. Each set shares one collection of eight outcomes across its statements. Challenge export prepares the input. The other checks compare or replay proof data, including GLₙ dependencies.</p>
+  <p>The two larger runs used a memory allocator setting for Comparator. Both con-ron modes reached their expression capacity on each of those exports. The table uses the published Lean 4.37.0-rc2 con-ron and con-leche results. Older runs and a second p-curvature Comparator run are outside the eight.</p>
+  <p>Statement review addresses the meaning of the formal proposition. The checks cannot establish that the prose matches, or settle the wider mathematical status of a conjecture. Read the linked Lean text for hypotheses and scope.</p>
+  <p id="build"></p>
+  <p>LibLib matched the published sources, names, manifests and logs. We did not rerun the proof kernels. The index assigns no leaderboard credit.</p>
+  <nav><a href="https://math.mit.edu/~drew/gln/bridges/index.html#checks">MIT check matrix ↗</a>
+  <a href="https://math.mit.edu/~drew/gln/bridges/exports/SHA256SUMS">Export hashes ↗</a>
+  <a href="https://github.com/Svyable/LibLib/tree/main/docs/bridges">Reproduce the index ↗</a></nav>
+</section>
+</main>
+</body></html>

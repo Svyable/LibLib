@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: 0BSD
 import {build, coverageSummary, declarationCoverage, legacyCoverage, fileUrl, search, sources, systems} from './model.mjs?v=coverage-legacy-20261231'
 import {fold} from '../search/order.mjs'
+import {isGln,bridgeNote,bridgeHints} from '../search/bridge-links.mjs'
 const $=id=>document.getElementById(id)
+const suggestBridges=bridgeHints($('bridgeHint'))
 const fmt=n=>n.toLocaleString('en-US')
 const plural=(n,s,many=s+'s')=>fmt(n)+' '+(n===1?s:many)
 function el(tag,text,cls) {
@@ -69,6 +71,11 @@ function card({row:r,found}) {
     (r.declaration.local===null?' · manifest metadata only':' · '+fmt(r.declaration.local)+' rows in local projection'))
   if (r.at) notes.push('Tree dated '+r.at)
   if (notes.length) block.append(el('p',notes.join(' · '),'notes'))
+  if (r.system==='Lean'&&isGln(r.repo)) {
+    const note=el('p',null,'subject')
+    note.append(...bridgeNote(link))
+    block.append(note)
+  }
   if (r.packages.length) {
     const d=el('details',null,'packages')
     d.append(el('summary',plural(r.packages.length,'package')))
@@ -190,6 +197,7 @@ function start(data) {
     $('summary').append(el('b',s),el('span',parts.join(' · ')))
   }
   function refresh() {
+    suggestBridges((!system||system==='Lean')&&view.value==='all'?q.value:'')
     const {results,counts}=search(rows,{q:q.value,system,view:view.value})
     const total=Object.values(counts).reduce((a,b)=>a+b,0)
     for (const [s,chip] of chips) {

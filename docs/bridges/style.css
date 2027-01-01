@@ -1,0 +1,83 @@
+:root{--lit:#86ead6;--rule:#283f53;--amber:#ffd289}
+header,main{width:min(1180px,93%)}
+header{padding:20px 0}
+section.intro{display:grid;grid-template-columns:1fr minmax(402px,.92fr);gap:5%;align-items:center;background:none}
+h1{font-size:clamp(42px,5.6vw,68px);margin:10px 0}
+p{margin:10px 0}
+#reviewNote,.report,#method,.note{font-size:14px}
+.report{background:linear-gradient(110deg,#112a39,#102037);border:1px solid #2b4a5e;border-radius:16px;padding:18px 22px}
+.report a{text-decoration:none}
+#matrix{margin:10px 0}
+.set{display:grid;grid-template-columns:1fr auto 44px;align-items:center;gap:12px;border-bottom:1px solid #304657;padding:9px 0}
+.set>a{font-weight:650;color:#f2f8ff}
+.set>a:hover,.entry:hover{text-decoration:underline}
+.set b{font-variant-numeric:tabular-nums;text-align:right}
+.set small{margin-left:7px;color:#adbed3;letter-spacing:0}
+.cells{display:flex;gap:3px}
+.cell{display:grid;place-content:center;width:21px;height:25px;background:#17433f;border-radius:5px;font-weight:700}
+.cell:hover{outline:1px solid}
+.limited{color:var(--amber);background:#443526}
+.warn,#reviewNote a{color:var(--amber)}
+#explore{padding:20px 0 32px}
+#filters{display:grid;grid-template-columns:1.6fr 1.25fr 1fr 1fr auto;gap:12px;align-items:end;margin:0}
+#filters>*{min-width:0}
+input,select,button{width:100%;height:45px;font-size:16px;margin:4px 0 0;padding:9px 11px;display:block}
+#context{margin:17px 0 12px;font-size:14px;overflow-wrap:anywhere}
+#family{min-width:0}
+.workspace{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:24px;align-items:start}
+#list{display:block;overflow:auto;max-height:min(79vh,820px);scrollbar-color:#3e6272 #112033}
+.entry{display:block;text-decoration:none;font-weight:550;font-size:15px;line-height:1.36;color:#e4eefb;padding:15px 16px;border-top:1px solid var(--rule);border-left:3px solid transparent}
+.entry span{display:block;font:500 12px/1.4 system-ui,sans-serif;margin-bottom:6px;color:#a6c3dc}
+.entry[aria-current]{background:#10303a;border-left-color:var(--lit)}
+.entry[aria-current] span{color:var(--lit)}
+.entry em{display:block;font-size:13px;color:var(--amber);margin-top:5px}
+#detail{padding:22px 26px;background:#101f30;border:1px solid var(--rule);border-radius:14px;scroll-margin-top:14px}
+#detail:empty{display:none}
+#detail,#list,#method,code{overflow-wrap:anywhere;min-width:0}
+#detail h2{line-height:1.18;font-size:clamp(22px,2vw,29px)}
+#detail h3{font-size:17px;letter-spacing:-.01em;margin:0 0 8px}
+#detail .line{justify-content:space-between;gap:6px;font-size:14px}
+#detail nav{gap:6px 16px}
+#detail p{font-size:14px}
+#detail code{font-size:14px;display:block;margin:7px 0}
+.step{border-top:1px solid var(--rule);padding:16px 0}
+.step:last-child{padding-bottom:0}
+.step strong{color:var(--lit);font-size:14px}
+.step strong.warn{color:var(--amber)}
+.step .result{display:flex;gap:10px 22px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.result a{font-size:14px}
+#detail details{margin:12px 0 0;font-size:14px}
+.log{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:10px 0;text-decoration:none}
+.log span{font-size:13px;text-align:right}
+.log:hover{text-decoration:underline}
+#method p{max-width:92ch}
+:focus-visible{outline:2px solid #a8ceff;outline-offset:-2px}
+@media(max-width:950px){
+  section.intro{grid-template-columns:1fr;gap:12px;padding:20px 0}
+  #filters{grid-template-columns:1.2fr 1fr 1fr auto}
+  #filters label:first-child{grid-column:1/-1}
+  .cell{width:30px;height:32px}
+  .workspace{gap:12px}
+  #detail{padding:18px}
+}
+@media(max-width:700px){
+  #filters{grid-template-columns:1fr 1fr;gap:8px}
+  #filters label:first-child{grid-column:1/-1}
+  .report{padding:14px}
+  .workspace{display:flex;flex-direction:column}
+  #list,#detail{width:100%}
+  #list{max-height:230px}
+  .entry{padding:12px}
+  header{gap:8px}
+  #detail{padding:15px}
+  .set{grid-template-columns:1fr auto 36px;gap:6px}
+  .set small{display:block;margin-left:0}
+  .cell{width:clamp(16px,5vw,26px);height:30px}
+  .cells{gap:2px}
+}
+@media(max-width:365px){
+  .set{grid-template-columns:1fr auto}
+  .cells{grid-row:2;grid-column:1/-1}
+  .cell{flex:1}
+  .set small{display:inline;margin-left:8px}
+}
