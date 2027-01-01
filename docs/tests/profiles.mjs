@@ -53,6 +53,16 @@ try{
     await p.goto(base+'profiles/?id=129682319')
     await p.waitForSelector('#plot')
     assert.equal(await p.innerText('h1'),'Svyable')
+    const external=p.locator('#external-projects')
+    await external.locator('summary').click()
+    const mel='matheconlib/matheconlib'
+    const row=external.locator('tbody tr').filter({hasText:mel})
+    assert.equal(await row.locator('td').nth(1).innerText(),main.filter(r=>r[1]===mel).length.toLocaleString('en-US')+' →')
+    assert.equal(await row.locator('td').nth(2).locator('a').getAttribute('href'),
+      'https://github.com/ricfulop/mit-cba-gigalean/blob/'+directory.catalog.revision+'/directory/by-repo/matheconlib__matheconlib.md')
+    assert.equal(await row.locator('td').nth(3).innerText(),sv.giga.rows.some(r=>r[0].toLowerCase()===mel)?'Yes':'No')
+    await fits()
+    await external.locator('summary').click()
     const sensitivity=p.locator('#sensitivity')
     await sensitivity.locator('summary').click()
     const exclude=sensitivity.locator('select')
