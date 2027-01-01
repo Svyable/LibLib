@@ -4,7 +4,7 @@ set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$HERE"
 lake build LibLib LibLibTest
-for file in LibLib/LastUse.lean checks/batch/Index.lean LibLib/Batch.lean LibLibTest/Batch.lean checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
+for file in LibLib/LastUse.lean LibLib/RankSensitivity.lean LibLibTest/RankSensitivity.lean LibLib/DeletionAudit.lean LibLibTest/DeletionAudit.lean LibLib/Quorum.lean LibLibTest/Quorum.lean LibLib/UnlockOpportunity.lean LibLib/BinaryAudit.lean LibLibTest/BinaryAudit.lean LibLib/ReceiptInvalidation.lean LibLibTest/ReceiptInvalidation.lean LibLib/LockAlternatives.lean LibLibTest/LockAlternatives.lean LibLibTest/LockSnapshot.lean LibLib/LockPacking.lean LibLib/LockModel.lean LibLib/LockFrontier.lean LibLibTest/Locks.lean checks/batch/Index.lean LibLib/Batch.lean LibLibTest/Batch.lean checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
   lake env lean -DwarningAsError=true "$file"
 done
 out="$(mktemp)"
@@ -42,6 +42,30 @@ lake env leanchecker --verbose LibLibTest.Antichain
 
 lake env leanchecker --verbose LibLib.Batch
 lake env leanchecker --verbose LibLibTest.Batch
-lake env leanchecker --verbose LibLib.LastUse
+lake env leanchecker --verbose LibLib.LockPacking
+lake env leanchecker --verbose LibLib.LockModel
+lake env leanchecker --verbose LibLib.LockFrontier
+lake env leanchecker --verbose LibLibTest.Locks
+lake env leanchecker --verbose LibLibTest.LockSnapshot
+lake env leanchecker --verbose LibLib.LockAlternatives
+lake env leanchecker --verbose LibLibTest.LockAlternatives
+
+lake env leanchecker --verbose LibLib.ReceiptInvalidation
+lake env leanchecker --verbose LibLibTest.ReceiptInvalidation
+
+lake env leanchecker --verbose LibLib.BinaryAudit
+lake env leanchecker --verbose LibLibTest.BinaryAudit
+
+lake env leanchecker --fresh LibLib.UnlockOpportunity
+
+lake env leanchecker --fresh LibLib.Quorum
+lake env leanchecker --fresh LibLibTest.Quorum
+
+lake env leanchecker --fresh LibLib.DeletionAudit
+lake env leanchecker --fresh LibLibTest.DeletionAudit
+
+lake env leanchecker --verbose LibLib.RankSensitivity
+lake env leanchecker --verbose LibLibTest.RankSensitivity
+
+lake env leanchecker --fresh LibLib.LastUse
 bash checks/live/smoke.sh
-if [[ ${GITHUB_HEAD_REF:-} == research/last-use ]]; then bash checks/live/benchmark.sh --fetch; fi

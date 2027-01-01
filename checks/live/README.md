@@ -1,6 +1,6 @@
 # Fixed-order last-use replay
 
-Run `bash checks/verify.sh` with Lean 4.36.0 to check the model, audit axioms, replay the proof and exercise both readers. Run `bash checks/live/benchmark.sh --fetch` on Linux with Git, curl and Python 3.11+ for the larger benchmark. The research branch runs it in hosted CI. With a populated absolute LEAN_PATH for the pinned Mathlib, omit --fetch. The fetch mode uses Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Run `bash checks/verify.sh` with Lean 4.36.0 to check the model, audit axioms, replay the proof and exercise both readers. Run `bash checks/live/benchmark.sh --fetch` on Linux with Git, curl and Python 3.11+ for the larger benchmark. The original research branch ran it in hosted CI; it is an opt-in reproduction, not part of ordinary verification. With a populated absolute LEAN_PATH for the pinned Mathlib, omit --fetch. The fetch mode uses Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
 ## What survives a cut?
 

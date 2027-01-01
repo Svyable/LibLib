@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "scope": "Two selected public Git tag/path samples; exact archive metadata/Git blob comparisons, not proof or authorship verification. No source content stored. Mathlib snapshot-to-tag relation unproven; Lean4 tag exact. No automatic refresh or full corpus claim.",
+  "records": [
+    {
+      "pin": {
+        "repo": "leanprover-community/mathlib4",
+        "revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+        "path": "Mathlib/Data/Nat/Basic.lean",
+        "blob": "dbe6098ffef9acb772117690fb7a6975f1190187"
+      },
+      "origin": "https://github.com/leanprover-community/mathlib4",
+      "observedAt": "2026-12-31T17:18:19.188Z",
+      "expected": {
+        "revision": "swh:1:rev:c44e0c8ee63ca166450922a373c7409c5d26b00b",
+        "content": "swh:1:cnt:dbe6098ffef9acb772117690fb7a6975f1190187"
+      },
+      "originStatus": "snapshot-observed",
+      "visit": {
+        "number": 251,
+        "date": "2026-12-28T04:40:47.358000+00:00",
+        "snapshot": "swh:1:snp:1788c0eef8c20306e71d5bb4cde7024752454a2c"
+      },
+      "revision": "swh:1:rev:c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "directory": "swh:1:dir:fdf252e589fb338709bf537ba48ce79a78cbe5e9",
+      "content": "swh:1:cnt:dbe6098ffef9acb772117690fb7a6975f1190187",
+      "fileStatus": "exact-match",
+      "ref": "refs/tags/v4.19.0",
+      "snapshotLink": "unproven",
+      "release": null
+    },
+    {
+      "pin": {
+        "repo": "leanprover/lean4",
+        "revision": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+        "path": "src/Init/Data/Nat/Basic.lean",
+        "blob": "fe519d6077d7aba9089af05a9b0eda43005e1f1f"
+      },
+      "origin": "https://github.com/leanprover/lean4",
+      "observedAt": "2026-12-31T17:18:19.188Z",
+      "expected": {
+        "revision": "swh:1:rev:6caaee842e9495688c1567e78c0e68dbb96942aa",
+        "content": "swh:1:cnt:fe519d6077d7aba9089af05a9b0eda43005e1f1f"
+      },
+      "originStatus": "snapshot-observed",
+      "visit": {
+        "number": 280,
+        "date": "2026-12-10T03:11:43.020000+00:00",
+        "snapshot": "swh:1:snp:5724ac2ca44d3437e9b665a0a10473b657d4055b"
+      },
+      "revision": "swh:1:rev:6caaee842e9495688c1567e78c0e68dbb96942aa",
+      "directory": "swh:1:dir:14b4c594859f28e29ea4cbe751e0f49b45004912",
+      "content": "swh:1:cnt:fe519d6077d7aba9089af05a9b0eda43005e1f1f",
+      "fileStatus": "exact-match",
+      "ref": "refs/tags/v4.19.0",
+      "snapshotLink": "exact-ref",
+      "release": null
+    }
+  ]
+}
