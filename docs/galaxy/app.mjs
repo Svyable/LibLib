@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {galaxy,mergeLabel,filterRows} from './model.mjs';
+import {createGalaxyMap} from './stars.mjs';
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US');
 const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
@@ -35,6 +36,7 @@ function render(d,a){
   for(const [value,label] of modes){const option=el('option',label);option.value=value;select.append(option);}
   if(modes.some(([v])=>v===p.get('mode')))select.value=p.get('mode');
   const controls=box(filter,select);controls.className='controls';
+  const map=createGalaxyMap(d,a,select.value==='forks'?'fork':'primary');
   const result=el('div'),pager=el('div');pager.className='pager';
   let page=0;
   function draw(){
@@ -43,6 +45,7 @@ function render(d,a){
     if(filter.value)params.set('q',filter.value);
     if(select.value!=='all')params.set('mode',select.value);
     history.replaceState({},'', '?'+params);
+    map.update(rows,{filtered:!!filter.value.trim(),mode:select.value});
     result.replaceChildren();
     for(const r of rows.slice(first,first+width)){
       const card=el('article','','card');card.dataset.repo=r.repo.toLowerCase();
@@ -66,7 +69,8 @@ function render(d,a){
     pager.replaceChildren(previous,el('span',rows.length?fmt(first+1)+'–'+fmt(Math.min(first+width,rows.length))+' of '+fmt(rows.length):'0 libraries'),next);
   }
   filter.oninput=select.onchange=()=>{page=0;draw()};
-  host.replaceChildren(title,intro,summary,actions,note,coverage,controls,pager,result);draw();
+  const tableTitle=el('h3','Library evidence ledger','ledger-title');
+  host.replaceChildren(title,intro,summary,controls,map.section,actions,note,coverage,tableTitle,pager,result);draw();
 }
 if(Number.isSafeInteger(id)&&id>0){
   $('id').value=String(id);host.replaceChildren(el('p','Loading accepted contribution records…'));
