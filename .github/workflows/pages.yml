@@ -72,7 +72,7 @@ jobs:
           node --check scripts/frontier-cert.mjs
           node --check docs/finder/app.mjs
           node --check docs/finder/paths.mjs
-          node --test scripts/finder.test.mjs
+          node --test scripts/finder.test.mjs docs/census/surge/model.test.mjs
           node --check docs/credit/world.mjs
           node --check docs/credit/app.mjs
           python3 checks/pruning_cases.py

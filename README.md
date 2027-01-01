@@ -1,5 +1,7 @@
 # LibLib
 
+<img src="docs/mark.svg" alt="LibLib open proof book, with a theorem turnstile and verified check" width="72" height="72">
+
 [Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
 
 [Find contributors by work](https://svyable.github.io/LibLib/profiles/bylines.html) · [Explore Yoneda bylines](https://svyable.github.io/LibLib/profiles/bylines.html?q=Yoneda) · [MathEconLib PR authors](https://svyable.github.io/LibLib/profiles/?directory=1&project=matheconlib%2Fmatheconlib) · [Source coverage](docs/profiles/README.md)
