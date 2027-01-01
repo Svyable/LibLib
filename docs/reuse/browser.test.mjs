@@ -11,21 +11,33 @@ try{
   await p.locator('#lifecycle-select').waitFor({state:'visible'});
   assert.equal(await p.locator('#lifecycle-select option').count(),12);
   assert.deepEqual(await p.locator('.life-counts strong').allTextContents(),['12','5','1','—']);
+  const fits=async stage=>{
+   const layout=await p.evaluate(()=>{
+    const viewport=innerWidth,scroll=document.documentElement.scrollWidth;
+    const offenders=scroll>viewport+1?[...document.querySelectorAll('body *')].map(el=>{
+     const r=el.getBoundingClientRect();return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),scroll:el.scrollWidth,client:el.clientWidth};
+    }).filter(x=>x.right>viewport+1||x.left < -1||x.scroll>x.client+1).slice(0,20):[];
+    return {viewport,scroll,offenders};
+   });
+   assert(layout.scroll<=layout.viewport+1,'reuse layout overflow '+width+' '+stage+' '+JSON.stringify(layout));
+  };
   const obs=p.locator('#lifecycle-observation');
   assert.match(await obs.innerText(),/rate_spec/);
   assert.equal(await obs.locator('.life-observed').count(),3);assert.equal(await obs.locator('.life-unrecorded').count(),2);
   assert.match(await obs.innerText(),/Unchanged-consumer controlled baseline was not separately recorded/);
   assert.equal(await obs.locator('a[href*="fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3"]').count(),2);
   assert.equal(await obs.locator('a[href*="3501c71786d686dc28538a5cde6a891188fec414"]').count(),1);
+  await fits('default');
   await p.locator('#lifecycle-select').selectOption({label:'#1704 → #1929 · shortfallSlack_le_iff'});
   assert.match(await obs.innerText(),/Provider merged at observation/);assert.match(await obs.innerText(),/Open draft at observation/);assert.equal(await obs.locator('.life-unrecorded').count(),2);
+  await fits('merged-donor');
   await p.locator('#lifecycle-select').selectOption({label:'#1359 → #1920 · exists_least_monotone_maximizer_extension'});
   assert.match(await obs.innerText(),/Source pin differs/);
   assert.match(await p.locator('.benchmark-panel').innerText(),/64.7%/);assert.match(await p.locator('.benchmark-panel').innerText(),/Advantage not established/);
   assert.equal(await p.locator('.benchmark-bars .benchmark-row').count(),4);
   assert.equal(await p.locator('.sourcelinks a').count(),36);assert.equal(await p.locator('.benchmark-links a').count(),5);
   assert.equal(await p.locator('.client').count(),5);assert.match(await p.locator('.metrics').innerText(),/0\s+Merged clients/);
-  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'reuse layout overflow '+width);
+  await fits('historical-pin');
   assert.deepEqual(errors,[]);await p.close();
  }
  const broken=await browser.newPage();

@@ -20,3 +20,21 @@
 @media(max-width:860px){.life-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.benchmark-context{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.life-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.life-flow{grid-template-columns:1fr}.life-step{font-size:.86rem}.benchmark-context{grid-template-columns:1fr}.benchmark-row>div:first-child{font-size:.85rem}}
 .benchmark-links{display:flex;flex-wrap:wrap;gap:.65rem;font-size:.9rem}
+/* Prevent intrinsic widths of long declaration names, selected options and links
+   from enlarging the page. Keep overflow visible; wrap text and shrink tracks. */
+main,header,#evidence{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}
+main,header{max-width:1040px}
+#evidence section,.metrics>div,.relation>div,.client,.clienthead>*,.edges li,.controls li,
+.life-counts>div,.benchmark-context>div,.benchmark-row,.life-selection,.life-step{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.relation{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.edges,.controls,.benchmark-bars{grid-template-columns:minmax(0,1fr)}
+.sourcelinks,.benchmark-links{min-width:0;max-width:100%}
+.sourcelinks a,.benchmark-links a,.life-step a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#lifecycle-select{display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.benchmark-row>div:first-child>span{min-width:0;overflow-wrap:anywhere}
+.benchmark-row>div:first-child>strong{flex-shrink:0}
+@media(max-width:620px){
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .relation,.life-flow,.benchmark-context{grid-template-columns:minmax(0,1fr)}
+}
