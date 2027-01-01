@@ -1,3 +1,4 @@
+import LibLibTest.ReceiptInvalidation
 import LibLibTest.LockAlternatives
 import LibLibTest.LockSnapshot
 import LibLibTest.Locks
@@ -226,3 +227,10 @@ import LibLib.Credit
 #print axioms LibLib.LockPacking.characterize
 #print axioms LibLibTest.LockSnapshot.AllPins.certificate
 #print axioms LibLibTest.LockSnapshot.AllPins.allMaxima
+
+#print axioms LibLib.Invalidation.missingKeys_mono
+#print axioms LibLib.Invalidation.missingKeys_strict
+#print axioms LibLib.Invalidation.scanBudget_drop
+#print axioms LibLib.Invalidation.unfinished_budget
+#print axioms LibLib.Invalidation.rounds_exact_of_budget
+#print axioms LibLib.Invalidation.active_iff_budget_scan
