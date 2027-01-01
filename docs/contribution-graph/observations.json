@@ -691,6 +691,50 @@
       "ci": "https://github.com/Svyable/matheconlib/actions/runs/52847514022",
       "mergeCommit": null,
       "objectKind": "pr"
+    },
+    {
+      "id": "repo:formalchem/formalchem",
+      "type": "repo",
+      "label": "FormalChem/FormalChem",
+      "slug": "FormalChem/FormalChem",
+      "role": "primary",
+      "url": "https://github.com/FormalChem/FormalChem"
+    },
+    {
+      "id": "repo:svyable/formalchem",
+      "type": "repo",
+      "label": "Svyable/FormalChem",
+      "slug": "Svyable/FormalChem",
+      "role": "fork",
+      "url": "https://github.com/Svyable/FormalChem"
+    },
+    {
+      "id": "pr:svyable/formalchem#2",
+      "type": "work",
+      "label": "FormalChem #2 · CHEM-026: two-drive Bloch linewidth identification (certified, held draft)",
+      "number": 2,
+      "repo": "repo:svyable/formalchem",
+      "author": "gh:129682319",
+      "url": "https://github.com/Svyable/FormalChem/pull/2",
+      "head": "5a569a066390356c869b93567030b3103f8f9483",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
+    },
+    {
+      "id": "pr:formalchem/formalchem#198",
+      "type": "work",
+      "label": "FormalChem #198 · Two-film identifiability: exact signed bounded-error compatibility (upstream draft)",
+      "number": 198,
+      "repo": "repo:formalchem/formalchem",
+      "author": "gh:129682319",
+      "url": "https://github.com/FormalChem/FormalChem/pull/198",
+      "head": "c3bb587de266b86c4084c3b11e641d3342563c3b",
+      "status": "draft-at-observation",
+      "ci": null,
+      "mergeCommit": null,
+      "objectKind": "pr"
     }
   ],
   "edges": [
@@ -2312,6 +2356,42 @@
         }
       ],
       "status": "open-at-observation"
+    },
+    {
+      "id": "authored:pr:svyable/formalchem#2",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:svyable/formalchem#2",
+        "repo:svyable/formalchem"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/Svyable/FormalChem/pull/2"
+        }
+      ],
+      "status": "draft-at-observation"
+    },
+    {
+      "id": "authored:pr:formalchem/formalchem#198",
+      "kind": "authored-pr",
+      "nodes": [
+        "gh:129682319",
+        "pr:formalchem/formalchem#198",
+        "repo:formalchem/formalchem"
+      ],
+      "label": "PR author account",
+      "detail": "GitHub PR authorship, not sole mathematical authorship or proof quality.",
+      "sources": [
+        {
+          "label": "Pull request",
+          "url": "https://github.com/FormalChem/FormalChem/pull/198"
+        }
+      ],
+      "status": "draft-at-observation"
     }
   ]
 }
