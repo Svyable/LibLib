@@ -1,3 +1,4 @@
+import LibLib.LastUse
 import LibLibTest.RankSensitivity
 import LibLibTest.DeletionAudit
 import LibLib.Quorum
@@ -278,3 +279,18 @@ import LibLib.Credit
 #print axioms LibLib.RankSensitivity.cutoff_iff
 #print axioms LibLib.RankSensitivity.reachable_iff
 #print axioms LibLibTest.RankSensitivity.place26
+
+#print axioms LibLib.LastUse.Live
+#print axioms LibLib.LastUse.necessary
+#print axioms LibLib.LastUse.step_live
+#print axioms LibLib.LastUse.trim
+#print axioms LibLib.LastUse.read_eq
+#print axioms LibLib.LastUse.update
+#print axioms LibLib.LastUse.commute
+#print axioms LibLib.LastUse.run
+#print axioms LibLib.LastUse.replay_eq
+#print axioms LibLib.LastUse.Fresh
+#print axioms LibLib.LastUse.Admissible
+#print axioms LibLib.LastUse.feasible
+#print axioms LibLib.LastUse.load
+#print axioms LibLib.LastUse.capacity_optimal
