@@ -21,10 +21,10 @@ not by being noticed.
 
 State at the 2027-01-01 update, computed from the files below:
 **L1 = 12 distinct declaration edges, L2 = 12, L3 = 3 edges inside
-the one independently replayed client, L4 = 11 receipts, L5 = 0
+the one independently replayed client, L4 = 13 receipts, L5 = 0
 recorded.** L3 is recorded at client granularity in the pilot, not
 per-edge. The L4 tier was empty at launch because the controlled
-donor-removal experiment had never been run; four experiments have
+donor-removal experiment had never been run; five experiments have
 now run. Experiment #1 (2027-01-01) issued three
 receipts on the #1487 `rate_spec` × #2003 chain — `rate_spec` →
 `rate_eq_bound_iff`, `rate_spec` → `plan_iff`, and
@@ -51,6 +51,12 @@ wrapped phase decides when line flow can be followed from the voltage
 angles reported at its two ends. These are SELF receipts too. They run
 in EnergyLib's `phasor-angle.yml`, which also withdraws an unrelated
 donor theorem and requires the unchanged bridge to pass.
+Experiment #5 (2027-01-01) issued two, from EnergyLib into AgriLib:
+`share_le_priceBound` → `margin_le_shadowBound` and
+`exists_certificate` → `exists_whole_plan`. Prices that bound what is
+lost by funding whole projects under several budgets bound what a farm
+loses by planting only whole fields. These are SELF receipts, run in
+AgriLib's `whole-fields.yml` with the same unrelated-withdrawal control.
 L5 is recorded as zero under an open reading of the
 standard: several receipts are cross-author (Bo Cowgill's #2003
 incorporating Sven's `rate_spec`; his #1929 incorporating the #1704
@@ -136,28 +142,31 @@ The page's profile panel implements the standard's §4 exactly: **each
 metric is computed only from active (unretracted) L4 receipts**, with
 its basis stated, and never summed into a composite score. Since the
 first experiments, the six slots read: verified downstream
-declarations **10** (the distinct caller keys on the eleven receipts —
+declarations **12** (the distinct caller keys on the thirteen receipts —
 for the donor `rate_spec` itself, its two verified downstream
 declarations are `rate_eq_bound_iff` and `plan_iff`; the #1704
 shortfall-slack declarations of Jingyuan Li and Sven Benson add the
 two Lorenz-order characterization theorems of #1929, and
 `rate_eq_bound_iff` adds the budget-eight applications, and the
 convex-decay donors add two WaveLib theorems, and the phase-unwrapping
-donors add three EnergyLib theorems); distinct
-independent adopters **1** (bocowgill; six receipts are SELF
+donors add three EnergyLib theorems, and the price-certificate donors
+add two AgriLib theorems); distinct
+independent adopters **1** (bocowgill; eight receipts are SELF
 receipts — Bo's own applications consuming Bo's characterization, and
-the two MathFinLib → WaveLib and three WaveLib → EnergyLib edges
+the two MathFinLib → WaveLib, three WaveLib → EnergyLib and two
+EnergyLib → AgriLib edges
 inside Sven's account — reported separately and never counted as an adoption); distinct
-downstream libraries **3** (fork recipients excluded; six receipts
-are intra-library, in matheconlib, two reach WaveLib and three reach
-EnergyLib); longest verified
+downstream libraries **4** (fork recipients excluded; six receipts
+are intra-library, in matheconlib, two reach WaveLib, three reach
+EnergyLib and two reach AgriLib); longest verified
 dependency chain **2** (§4.4 counts edges: `rate_spec` →
 `rate_eq_bound_iff` → the applications; the chain spans three
 declarations, and the standard §7 candidate chain's third edge — the
 #1440 → #1487 foundation link — has not been removal-tested);
-cross-disciplinary transfers **5** (the five cross-library L4 receipts,
-but only two transfers between fields: mathematical finance → signal
-processing and signal processing → energy systems);
+cross-disciplinary transfers **7** (the seven cross-library L4 receipts,
+but only three transfers between fields: mathematical finance → signal
+processing, signal processing → energy systems and energy systems →
+agriculture);
 reuse surviving upstream revisions **0** (0 survival checks run).
 The pilot's L1–L3 observations — 12 declarations referenced, 12
 checked, 3 inside the replayed client; 1 independent adopter
@@ -190,5 +199,5 @@ AI assistance disclosed; all pins were verified against the repository
 at observation time (2026-12-31). The first six L4 receipts were
 landed 2027-01-01 from the two removal experiments' records; their
 pins and digests were re-verified against the pinned sources at
-landing time. The five cross-library receipts were added 2027-01-01
+landing time. The seven cross-library receipts were added 2027-01-01
 from public CI runs, with Claude's assistance.
