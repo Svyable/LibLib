@@ -1,0 +1,16 @@
+{
+  "registryCounts": {
+    "verified": 7,
+    "written": 1,
+    "proposed": 42,
+    "total": 50
+  },
+  "ownerUpdatedCounts": {
+    "verified": 7,
+    "written": 1,
+    "certifiedLandedHeld": 1,
+    "proposed": 41,
+    "total": 50
+  },
+  "note": "Two count sets, never collapsed. registryCounts are recomputed from the pinned lightcone registry (fd9f67b1). ownerUpdatedCounts differ only by CHEM-026 (registry: proposed; owner: certified and landed as held draft Svyable/FormalChem#2). The design-matrix packet and the two-film molecule are not registry rows and are not counted in either set."
+}
