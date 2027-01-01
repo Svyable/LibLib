@@ -117,7 +117,8 @@ theorem screen (bounds : ∀ i, lo i ≤ hi i) {xs r p : List Nat} {b : Nat}
   have revBox : InBox lo hi (fun i => lo i + hi i - w i) := by
     intro i
     obtain ⟨l, u⟩ := box i
-    constructor <;> omega
+    change lo i ≤ lo i + hi i - w i ∧ lo i + hi i - w i ≤ hi i
+    omega
   have opt := solve_best c w xs
   have attained := opt.2.2 r hr ok
   have a := h w box _ opt.1 opt.2.1
@@ -136,7 +137,8 @@ theorem mid_covers {xs p : List Nat} {b : Nat} (hp : p.Sublist xs)
   have revBox : InBox lo hi (fun i => lo i + hi i - w i) := by
     intro i
     obtain ⟨l, u⟩ := box i
-    constructor <;> omega
+    change lo i ≤ lo i + hi i - w i ∧ lo i + hi i - w i ≤ hi i
+    omega
   have a := h w box q sub safe
   have d := h _ revBox _ opt.1 opt.2.1
   rw [reflected lo hi w box p, reflected lo hi w box _] at better
