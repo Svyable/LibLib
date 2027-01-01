@@ -44,7 +44,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
-          node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
+          node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs scripts/galaxy.test.mjs
           node --check docs/profiles/app.mjs
           node --check docs/frontier/app.mjs
           node --check scripts/frontier-cert.mjs
@@ -115,6 +115,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
           node docs/tests/libraries.mjs
+          node docs/tests/galaxy.mjs
           if [ -f "$RUNNER_TEMP/palomar-catalog.json" ]; then PALOMAR_TEST_CATALOG="$RUNNER_TEMP/palomar-catalog.json" node docs/tests/palomar-catalog.mjs; fi
           node docs/tests/credit.mjs
           if [ -f docs/frontier/index.json ]; then node docs/tests/frontier.mjs; fi
