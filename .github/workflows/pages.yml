@@ -53,6 +53,7 @@ jobs:
           node --test scripts/finder.test.mjs
           node --check docs/credit/world.mjs
           node --check docs/credit/app.mjs
+          python3 checks/pruning_cases.py
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
           node --test scripts/palomar-catalog.test.mjs
