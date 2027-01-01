@@ -17,6 +17,12 @@ export async function testBylines(browser,base){
     await p.click('#next')
     assert.equal(new URL(p.url()).searchParams.get('page'),'2')
     await p.fill('#q','Eberl Algebraic_Numbers')
+    for(const selector of ['#accounts','nav a[href*="directory="]']){
+      const destination=new URL(await p.locator(selector).getAttribute('href'),p.url())
+      assert.equal(destination.pathname,'/profiles/')
+      assert.equal(destination.searchParams.get('directory'),'1')
+      if(selector==='#accounts')assert.equal(destination.searchParams.get('q'),'Eberl Algebraic_Numbers')
+    }
     await p.selectOption('#role','Contributor')
     assert.equal(await p.locator('.card').count(),1)
     assert.equal(await p.locator('.card h2').textContent(),'Manuel Eberl')

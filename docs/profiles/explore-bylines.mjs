@@ -25,7 +25,7 @@ function link(text,href,cls){
 }
 const route=parts=>'bylines.html?'+new URLSearchParams(parts)
 const byline=(source,by)=>route({source,by})
-const project=project=>'?'+new URLSearchParams({directory:1,project})
+const project=project=>'./?'+new URLSearchParams({directory:1,project})
 const label=(index,extra)=>node('div',index.name+(extra?' · '+extra:''),'label')
 const here=new URLSearchParams(location.search)
 const selected=here.get('source')||'',by=here.get('by'),work=here.get('work')
@@ -184,7 +184,7 @@ async function start(){
     }
     $('suggestions').append('Try')
     for(const q of ['Yoneda','Hölzl','Tarski','Erdős'])$('suggestions').append(link(q,route({q})))
-    const accounts=link('Search GitHub accounts →','?directory=1')
+    const accounts=link('Search GitHub accounts →','./?directory=1')
     accounts.id='accounts'
     $('suggestions').append(accounts)
   }
@@ -203,7 +203,7 @@ async function start(){
     if(!detail&&view==='works')params.set('view',view)
     const missing=source&&!indexes.has(source)
     if(!detail){
-      $('accounts').href='?'+new URLSearchParams({directory:1,q})
+      $('accounts').href='./?'+new URLSearchParams({directory:1,q})
       for(const key of ['names','works'])$(key).setAttribute('aria-pressed',String(key===view))
       sourceContext(indexes.get(source))
       if(missing)$('context').replaceChildren()
