@@ -1,0 +1,34 @@
+name: Deletion audit replay
+on:
+  push:
+    branches: ['audit/deletion-24302f782']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 24302f7829162b3dbac5744e66596b87de780e68
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 24302f7829162b3dbac5744e66596b87de780e68
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake build LibLibTest.DeletionAudit
+          cat > "$RUNNER_TEMP/Check.lean" <<'EOF'
+          import LibLibTest.DeletionAudit
+          #print axioms LibLib.Ledger.DeletionAudit.splice
+          #print axioms LibLib.Ledger.DeletionAudit.certifies_iff
+          #print axioms LibLib.Ledger.DeletionAudit.promotion_iff
+          #print axioms LibLibTest.DeletionAudit.runner_iff
+          EOF
+          lake env lean "$RUNNER_TEMP/Check.lean" | tee "$RUNNER_TEMP/axioms"
+          ! grep -Eq 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms" || exit 1
+          lake env leanchecker --fresh --verbose LibLibTest.DeletionAudit
+          lake env leanchecker --fresh --verbose LibLib.DeletionAudit
