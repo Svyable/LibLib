@@ -1,0 +1,1 @@
+{"cmd": ["con-ron", "--verified", "--jobs=1", "prefix.ndjson"], "exit": 0, "wall": 27.72168159499961, "cpu": 2.694624, "rssKiB": 31104, "out": "con-ron: accepted 278 declarations (--verified)\n"}

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: 0BSD
+import './libraries.mjs'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'

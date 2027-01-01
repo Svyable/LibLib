@@ -1,9 +1,16 @@
 // SPDX-License-Identifier: 0BSD
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 const base='http://127.0.0.1:4173/'
-const index={at:'2026-12-30T00:00:00Z',primary:100,complete:1,sources:1,index:[[129682319,'Svyable',1,0,0,0]],directory:[]}
-const account={id:129682319,login:'Svyable',main:1,fork:0,world:[],credit:0,merges:[['2026-12-29','Svyable/AgriLib',1,false]],contributions:[]}
+// Reuse actual generated profile fixtures from the normal verification step.
+// Exercise the complete-catalog join using exact historical source pins in a synthetic
+// valid catalog shape; actual provider traversal has its separate test.
+const rows=JSON.parse(readFileSync('docs/registrations/registrations.json','utf8')).entries
+const ids=new Set(['PALOMAR-2026-12-08-000043','PALOMAR-2026-12-11-000027','PALOMAR-2026-12-08-000076'])
+const entries=rows.filter(r=>ids.has(r.id)).map(r=>({...r,trust:'unknown',abbreviated:true,sourceOmitted:false,theoremNames:[],arxiv:[],msc:[]}))
+assert.equal(entries.length,3)
+const catalog={schemaVersion:1,coverage:'complete',status:'current',revision:1,release:'a'.repeat(64),reportedTotals:{results:entries.length,projects:entries.length},pages:1,fetchedAt:'2026-12-30T00:00:00Z',lastAttempt:'2026-12-30T00:00:00Z',entries}
 const browser=await chromium.launch()
 try{
   for(const width of [320,390,1280]){
@@ -15,8 +22,6 @@ try{
     const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width+' '+page.url())
     const open=path=>page.goto(base+path)
     const count=async(sel,n)=>{await page.waitForFunction(([sel,n])=>document.querySelectorAll(sel).length===n,[sel,n])}
-    await page.route('**/profiles/index.json',r=>r.fulfill({json:index}))
-    await page.route('**/profiles/svyable.json',r=>r.fulfill({json:account}))
     await open('profiles/?id=129682319&tab=claims')
     await page.locator('#content a[href*="claim=threshold"]').click()
     await count('.selected .proof',2)
@@ -31,6 +36,19 @@ try{
     await open('registrations/')
     await page.fill('#search','514')
     await count('#projects a[href*="claims/?problem=erdos-514"]',3)
+    await page.route('**/registrations/catalog.json',r=>r.fulfill({status:503,body:'offline'}))
+    await open('search/?tab=palomar&q=Erdos+514')
+    await count('#rows a[href*="claims/?problem=erdos-514"]',3)
+    await page.unroute('**/registrations/catalog.json')
+    await page.route('**/registrations/catalog.json',r=>r.fulfill({json:{...catalog,entries:entries.map((x,i)=>i===0?{...x,source:null,sourceOmitted:true}:x)}}))
+    await open('search/?tab=palomar&q=Erdos+514')
+    await count('#rows a[href*="claims/?problem=erdos-514"]',2)
+    await page.unroute('**/registrations/catalog.json')
+    await page.route('**/registrations/catalog.json',r=>r.fulfill({json:catalog}))
+    await open('search/?tab=palomar&q=Erdos+514')
+    await count('#rows a[href*="claims/?problem=erdos-514"]',3)
+    await open('search/?tab=palomar&q='+encodeURIComponent(entries[0].id))
+    await count('#rows a[href*="claims/?problem=erdos-514"]',1)
     await open('search/?tab=palomar&q=Erdos+514')
     await count('#rows a[href*="claims/?problem=erdos-514"]',3)
     await page.locator('#rows a[href*="claims/?problem=erdos-514"]').first().click()

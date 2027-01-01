@@ -1,0 +1,49 @@
+{
+  "combinedStatus": {
+    "decidable": 7,
+    "decidable (Lean)": 1,
+    "disproved": 25,
+    "disproved (Lean)": 120,
+    "falsifiable": 26,
+    "falsifiable (Lean)": 3,
+    "independent": 4,
+    "not disprovable": 8,
+    "not disprovable (Lean)": 1,
+    "not provable": 4,
+    "not provable (Lean)": 1,
+    "open": 476,
+    "open (Lean)": 92,
+    "proved": 69,
+    "proved (Lean)": 271,
+    "solved": 31,
+    "solved (Lean)": 73,
+    "verifiable": 9
+  },
+  "combinedStatusMentioningLean": 562,
+  "distinctProblemNumbers": 1221,
+  "formalStatus": {
+    "Lean": 562,
+    "unformalized": 659
+  },
+  "informalStatus": {
+    "decidable": 8,
+    "disproved": 145,
+    "falsifiable": 29,
+    "independent": 4,
+    "not disprovable": 9,
+    "not provable": 5,
+    "open": 568,
+    "proved": 340,
+    "solved": 104,
+    "verifiable": 9
+  },
+  "problemsYamlSha256": "b51d86745cb55d7dd9fa22f088d6c66d66a4973e3be19b7da9efca23bc25fcd5",
+  "schemaVersion": 1,
+  "source": "problems.yaml (see sources.json for the pin)",
+  "statementFormalized": {
+    "no": 107,
+    "yes": 1114
+  },
+  "totalProblems": 1221,
+  "withPrize": 114
+}

@@ -15,12 +15,12 @@ test("bounded exact public source identities and checked seed",()=>{
  assert.equal(new Set(data.records.map(r=>r.repositoryId)).size,3);
  assert.equal(new Set(data.records.map(r=>r.actorId)).size,4);
 });
-test("MEL collaborator, exact merged-PR contributor, comment review and proposed core remain separate",()=>{
+test("MEL collaborator, exact merged-PR contributor, comment review and project-listed core remain separate",()=>{
  const s=get("1161314259","129682319");
  assert.deepEqual(s.association.map(x=>x.value),["COLLABORATOR"]);assert.equal(s.association[0].sources.length,3);
  assert.deepEqual(s.activity.map(x=>[x.value,x.observedCount]),[["merged-pull-request",2],["comment-review",1]]);
  assert.match(s.activity[1].sources[0],/pullrequestreview-6530265461$/);
- assert.equal(s.recognition[0].value,"proposed");assert.match(s.recognition[0].label,/proposed \(draft\)/);
+ assert.equal(s.recognition[0].value,"published");assert.equal(s.recognition[0].label,"Project-listed Core contributor");
  assert.equal(s.permissionStatus,"unknown/not requested");
 });
 test("published core explicit roster independent from observed collaborator association",()=>{
@@ -39,8 +39,12 @@ test("no evidence is not declined; no cross-repo or name-only role",()=>{
  s=clone();s.records[0].authorAssociation="ADMIN";assert.throws(()=>validateSnapshot(s,seed),/identity/);
 });
 test("draft proposal, fake publication, duplicate source, fake merge and blocking review rejected or not badged",()=>{
- let s=clone();s.recognition.find(x=>x.kind==="proposed-role").status="published";assert.throws(()=>validateSnapshot(s,seed),/Draft role proposal/);
- s=clone();s.roster.checkedAccounts.find(x=>x.actorId==="1121490").listed=false;assert.throws(()=>validateSnapshot(s,seed),/Published role/);
+ let s=clone();const i=s.recognition.findIndex(x=>x.actorId==="129682319");
+ s.roster.checkedAccounts.find(x=>x.actorId==="129682319").listed=false;
+ s.recognition[i]={"kind":"proposed-role","status":"proposed","role":"Core contributor","actorId":"129682319","login":"Svyable","repositoryId":"1161314259","observedAt":"2026-12-29T04:58:30Z","source":"https://github.com/matheconlib/matheconlib/pull/1464","sourceCommit":"994ef35e2d75b50831482ec3f365c1dbc6c8bd1f","sourceBlob":"0a2eadc5ff97bb00e36529d9cfba4b486089b2c2","sourcePath":"website/src/index.njk","sourceLine":"      <li>Sven Benson<span class=\"aff\">Independent researcher</span><a class=\"handle\" href=\"https://github.com/Svyable\">@Svyable</a></li>","proposalEvidenceRecordId":"6074466762"};
+ assert.equal(get("1161314259","129682319",s).recognition[0].value,"proposed");
+ s.recognition[i].status="published";assert.throws(()=>validateSnapshot(s,seed),/Draft role proposal/);
+ s=clone();s.roster.checkedAccounts.find(x=>x.actorId==="129682319").listed=false;assert.throws(()=>validateSnapshot(s,seed),/Published role/);
  s=clone();s.records.push(s.records[0]);assert.throws(()=>validateSnapshot(s,seed),/Duplicate/);
  s=clone();s.records.find(x=>x.number===47847).merged=true;assert.throws(()=>validateSnapshot(s,seed),/pull request state/);
  s=clone();s.records.find(x=>x.kind==="review").recordState="CHANGES_REQUESTED";assert(!get("1161314259","129682319",s).activity.some(x=>x.value==="comment-review"));

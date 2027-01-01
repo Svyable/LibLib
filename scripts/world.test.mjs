@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {account,approval,citations,totals} from './world.mjs'
+import {account,approval,citations,totals,contributorSources,reusablePrefix} from './world.mjs'
 const user={id:7,type:'User',login:'author',contributions:5}
 test('account type and ID, not handle or a project row, define coverage',()=>{
   for(const bad of [{type:'Bot'},{login:'build-bot'},{id:null},{contributions:0}])assert.equal(account({...user,...bad}),undefined)
@@ -18,4 +18,14 @@ test('the last decisive review must precede merge and bind the same revision',()
 })
 test('cited status IDs survive renames without joining people',()=>{
   assert.deepEqual(citations('https://twitter.com/a/status/123 https://x.com/b/status/123?x=1 https://x.com.example.org/c/status/1'),['https://x.com/b/status/123'])
+})
+
+test('tracked primary projects supplement the daily frame without duplicating the existing sources',()=>{
+  const base=[['Research','a/p']]
+  const sources=contributorSources(base,[{repo:'A/P'},{repo:'b/p',role:'fork'},{repo:'c/p'}])
+  assert.deepEqual(sources,[...base,['Lean projects','c/p']])
+  assert.equal(base.length,1)
+  assert(reusablePrefix([{repo:'a/p',field:'Research'}],sources))
+  assert(!reusablePrefix([{repo:'c/p',field:'Lean projects'}],sources))
+  assert(!reusablePrefix([{repo:'a/p',field:'wrong'}],sources))
 })

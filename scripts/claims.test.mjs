@@ -22,6 +22,7 @@ test('514 joins exact versions without conflating targets, claims, records or ra
   for(const r of all.flatMap(p=>p.records)){
     const problem=forRegistration(all,r)
     assert.equal(problem.artifacts.filter(t=>t.origin?.record===r).length,r.theoremCount)
+    assert.equal(forRegistration(all,{...r,source:null}),undefined)
     assert.equal(forRegistration(all,{...r,version:r.version+1}),undefined)
     assert.equal(forRegistration(all,{...r,source:{...r.source,commit:'0'.repeat(40)}}),undefined)
   }

@@ -30,7 +30,7 @@ for(const width of [320,390,1280]){
  assert.match(await p.locator("#drawerBody").innerText(),/Ahead \/ behind\s+0 \/ 3978/);
  await p.click("#closeDrawer");
  await p.focus("#reset");await p.keyboard.press("Enter");
- assert.match(await p.locator("#visible").innerText(),/^69 relationship receipts/);
+ assert.match(await p.locator("#visible").innerText(),/^103 relationship receipts/);
  assert.equal(await p.evaluate(()=>document.activeElement.id),"reset");
  await p.selectOption("#relation","review-adoption");
  const node=p.locator("#graph .graph-node").first();await node.focus();await p.keyboard.press("Enter");

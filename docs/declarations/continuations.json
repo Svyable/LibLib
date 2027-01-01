@@ -1,0 +1,2702 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-31T16:46:27Z",
+  "scope": "Selected source-inspected MEL and Physlib fork-to-upstream continuation pilot. Matches are exact selected substantive files or documented changes; umbrella, dependency and base differences are excluded from file-match claims. Raw PR activity remains separate. Same-author continuation is not independent mathematical reuse; approval is not merge, historical CI is not a new replay. Estate end samples have a separate observation window.",
+  "countingPolicy": "non-scoring-provenance",
+  "records": [
+    {
+      "id": "mel-341-2029",
+      "title": "feat(Probability): identify shortfall slack with the attained utility gap",
+      "relation": "identical-selected-files",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 341,
+        "headRepo": "Svyable/matheconlib",
+        "head": "7530f215401446cee0cad5da38f9e7a6472b5597",
+        "baseBranch": "research/shortfall-slack",
+        "baseHead": "85bc85caa15d1afc7fadcefaca726a6470020834",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 52224973033,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 2029,
+        "headRepo": "Svyable/matheconlib",
+        "head": "30f0a98f1226524d5092812128923c2cdc52ca90",
+        "baseBranch": "main",
+        "baseHead": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeable": true,
+        "ci": {
+          "runId": 52793872099,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": [
+          {
+            "actor": "jingyuanli-hk",
+            "state": "APPROVED",
+            "submittedAt": "2026-12-30T21:58:08Z",
+            "scope": "Approves extension at 30f0a98; discloses earlier work and does not independently review parent."
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Probability/FinDist/ShortfallUtility.lean",
+          "fromBlob": "c3024d95c1574750df939c12623c263129534f02",
+          "toBlob": "c3024d95c1574750df939c12623c263129534f02"
+        },
+        {
+          "path": "MathEconLibTest/Probability/ShortfallUtility.lean",
+          "fromBlob": "964a1dd18c2ecc2c0826035ca95264bbea6de34a",
+          "toBlob": "964a1dd18c2ecc2c0826035ca95264bbea6de34a"
+        }
+      ],
+      "scopeNote": "Production and regression bytes match. Upstream approved extension by Jingyuan Li (declares earlier co-authorship); not independent reuse. Own main lacks ShortfallSlack.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-194-1066",
+      "title": "feat(GameTheory): transport uniform payoff certificates from averages to discounting",
+      "relation": "same-head",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 194,
+        "headRepo": "Svyable/matheconlib",
+        "head": "0f76e4a24c3ec81bf1daa735c78903666139e1ea",
+        "baseBranch": "codex/ug3-draft-base",
+        "baseHead": "dbbc6149b73eac814ca31211e83e484be3f34452",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 52342731609,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1066,
+        "headRepo": "Svyable/matheconlib",
+        "head": "0f76e4a24c3ec81bf1daa735c78903666139e1ea",
+        "baseBranch": "codex/ug3-draft-base",
+        "baseHead": "dbbc6149b73eac814ca31211e83e484be3f34452",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeable": true,
+        "ci": {
+          "runId": 52342733368,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "action_required"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/GameTheory/Stochastic/Abel.lean",
+          "fromBlob": "206adaabfe97a665e11320d4e2ad92b1f81e8fb5",
+          "toBlob": "206adaabfe97a665e11320d4e2ad92b1f81e8fb5"
+        },
+        {
+          "path": "MathEconLib/GameTheory/Stochastic/PayoffBounds.lean",
+          "fromBlob": "80981d3e306333f70e1544a25ab036f502ef1d2c",
+          "toBlob": "80981d3e306333f70e1544a25ab036f502ef1d2c"
+        },
+        {
+          "path": "MathEconLib/GameTheory/Stochastic/UniformTransfer.lean",
+          "fromBlob": "fc31976accb7942fce0b6727e5d201085b0f5e8d",
+          "toBlob": "fc31976accb7942fce0b6727e5d201085b0f5e8d"
+        },
+        {
+          "path": "MathEconLibTest/GameTheory/Stochastic/Abel.lean",
+          "fromBlob": "963932e03fd3ae2595e24e336b6e9e28fcae0fa8",
+          "toBlob": "963932e03fd3ae2595e24e336b6e9e28fcae0fa8"
+        },
+        {
+          "path": "MathEconLibTest/GameTheory/Stochastic/PayoffBounds.lean",
+          "fromBlob": "4e432675a6e1f6ebd9841e60f240f04c000f9164",
+          "toBlob": "4e432675a6e1f6ebd9841e60f240f04c000f9164"
+        },
+        {
+          "path": "MathEconLibTest/GameTheory/Stochastic/UniformTransfer.lean",
+          "fromBlob": "d6ab1e13c184405e68f78072ae9638d53f540cbd",
+          "toBlob": "d6ab1e13c184405e68f78072ae9638d53f540cbd"
+        }
+      ],
+      "scopeNote": "Same source branch, head and base for both PRs. Upstream CI action required, fork CI success. Stochastic Payoffs parent absent on own main.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-362-2032",
+      "title": "feat(Probability): exact worst variance of stationary Markov rewards",
+      "relation": "modified-successor",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 362,
+        "headRepo": "Svyable/matheconlib",
+        "head": "2a588738bbe2ccdac428a8dd6bc1d46216a80cf0",
+        "baseBranch": "claude/base-upstream-c4b8d567",
+        "baseHead": "c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 52583851453,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 2032,
+        "headRepo": "Svyable/matheconlib",
+        "head": "a1d1b38351d25a438abd481411b31a1a2c0b6c49",
+        "baseBranch": "main",
+        "baseHead": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 52794323613,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Probability/FinDist/ContractionPartialSums.lean",
+          "fromBlob": "c1b81661a84d64d7d2d6fc5ac18e64793fd7415a",
+          "toBlob": "c1b81661a84d64d7d2d6fc5ac18e64793fd7415a"
+        },
+        {
+          "path": "MathEconLib/Probability/FinDist/WorstRewardVariance.lean",
+          "fromBlob": "d2a93a68a2b1f401929d1ce66e45c689bccd4c82",
+          "toBlob": "6b77267b7152733b63e6cb1501a6f6b7197514f2"
+        },
+        {
+          "path": "MathEconLibTest/Probability/FinDistWorstRewardVariance.lean",
+          "fromBlob": "200730ec1083832f95cc4af9093780f7592cbf68",
+          "toBlob": "38c4935e962974f4400ef74677069403835d5d1d"
+        }
+      ],
+      "scopeNote": "Upstream successor scopes helpers under WorstRewardVariance to avoid competing shared variance/mass API (#1594); exact ContractionPartialSums. Production/test changes are not byte-identical; no independent equivalence claim.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-320-1690",
+      "title": "feat(Examples): derive mean–variance state prices and financed clearing",
+      "relation": "identical-production-expanded-tests",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 320,
+        "headRepo": "Svyable/matheconlib",
+        "head": "aa6ef4c3f25b2d67a85b7e0b88d17849670a1099",
+        "baseBranch": "research/capm-state-prices-base",
+        "baseHead": "f5252adc2d7e7bd450b80e402368ce1915cc1719",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 52191829816,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1690,
+        "headRepo": "Svyable/matheconlib",
+        "head": "2fd485b638d4b263b5ada546d031cb1b9cc19b23",
+        "baseBranch": "main",
+        "baseHead": "79435619d1ab3383d2ae74f86cfad4b019225113",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeable": true,
+        "ci": {
+          "runId": 52210241815,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLibExamples/AssetPricing/EndogenousStatePrices.lean",
+          "fromBlob": "27b259c24fddb0472417352ae352998b02a15389",
+          "toBlob": "27b259c24fddb0472417352ae352998b02a15389"
+        },
+        {
+          "path": "MathEconLibTest/AssetPricing/EndogenousStatePrices.lean",
+          "fromBlob": null,
+          "toBlob": "eaff52bce01aa1d8839ad20bfb85bce152b51440"
+        }
+      ],
+      "scopeNote": "Production identical; upstream adds a regression file, absent from prototype head. CovariancePricing parent absent own main.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-266-1248",
+      "title": "feat(Decision): When can an oil production split satisfy both parties?",
+      "relation": "identical-selected-files",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 266,
+        "headRepo": "Svyable/matheconlib",
+        "head": "64f4f8453acbfb2e04a406bcffbbdd2e7d13e931",
+        "baseBranch": "main",
+        "baseHead": "37b008f83bc74df33533d00c65cea3b70a679d23",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": false,
+        "ci": {
+          "runId": 51964312247,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1248,
+        "headRepo": "Svyable/matheconlib",
+        "head": "674c73dadff74ea55566c1b7c07ffcba47fe0eaf",
+        "baseBranch": "main",
+        "baseHead": "f910e0281ccfb707c4289122e52743cf38aec1a3",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51965245717,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Decision/OilProductionSharing.lean",
+          "fromBlob": "f9b5a41293c974747603e99b2249206b0d9022f4",
+          "toBlob": "f9b5a41293c974747603e99b2249206b0d9022f4"
+        }
+      ],
+      "scopeNote": "Identical substantive source; different branch/base. Historical prototype conflicts with own main; upstream draft mergeable at observation.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-265-1249",
+      "title": "feat(Decision): How much crop loss can a weather index actually cover?",
+      "relation": "identical-selected-files",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 265,
+        "headRepo": "Svyable/matheconlib",
+        "head": "5f316043fd94a9d2d5eee8d0bc52e31991937be9",
+        "baseBranch": "main",
+        "baseHead": "37b008f83bc74df33533d00c65cea3b70a679d23",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": false,
+        "ci": {
+          "runId": 51970592904,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1249,
+        "headRepo": "Svyable/matheconlib",
+        "head": "b2c18e0bc7b7195cf00cd6896697cf4dcf06d46e",
+        "baseBranch": "main",
+        "baseHead": "f910e0281ccfb707c4289122e52743cf38aec1a3",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51970612358,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Decision/CropBasisRisk.lean",
+          "fromBlob": "d6a9fddba596569991958f7d4171f41b386b5e4c",
+          "toBlob": "d6a9fddba596569991958f7d4171f41b386b5e4c"
+        }
+      ],
+      "scopeNote": "Identical substantive source; different branch/base. Historical prototype conflicts with own main; upstream draft mergeable at observation.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-264-1247",
+      "title": "feat(Competition): A pumping fee for a shared aquifer with inactive wells",
+      "relation": "identical-selected-files",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 264,
+        "headRepo": "Svyable/matheconlib",
+        "head": "fca4a207c6e90462108b43fd7677c60ca900e37e",
+        "baseBranch": "main",
+        "baseHead": "37b008f83bc74df33533d00c65cea3b70a679d23",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51964078323,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1247,
+        "headRepo": "Svyable/matheconlib",
+        "head": "9a9fcde1253e9cfb784e64bd1a289528f55b3671",
+        "baseBranch": "main",
+        "baseHead": "f910e0281ccfb707c4289122e52743cf38aec1a3",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51965240961,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Competition/GroundwaterPumping.lean",
+          "fromBlob": "283c58688d8cfaf85a09a149b33f5a1b58efb004",
+          "toBlob": "283c58688d8cfaf85a09a149b33f5a1b58efb004"
+        }
+      ],
+      "scopeNote": "Identical substantive source; different branch/base; direct Pigou import unchanged on own main. Historical prototype conflicts with own main; upstream draft mergeable at observation.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-248-1232",
+      "title": "feat(Decision): exact acreage interval for an irrigation rebound",
+      "relation": "identical-selected-files",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 248,
+        "headRepo": "Svyable/matheconlib",
+        "head": "3ab2b693343a9d499381e9a44e64c9dbc5ca1188",
+        "baseBranch": "main",
+        "baseHead": "866da805b18a9f271f3ab899e2118512caaa9b5b",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": false,
+        "ci": {
+          "runId": 51866945098,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1232,
+        "headRepo": "Svyable/matheconlib",
+        "head": "aacdcf43164b6c7bc90f2b631f5fa827c8a43993",
+        "baseBranch": "main",
+        "baseHead": "f910e0281ccfb707c4289122e52743cf38aec1a3",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51963834363,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Decision/IrrigationRebound.lean",
+          "fromBlob": "298ef23a5f7299d96c1b4424303c83b5fdf44d60",
+          "toBlob": "298ef23a5f7299d96c1b4424303c83b5fdf44d60"
+        }
+      ],
+      "scopeNote": "Identical substantive source; different branch/base. Historical prototype conflicts with own main; upstream draft mergeable at observation.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-247-1233",
+      "title": "feat(Decision): sharp blanket oil-well bond under selective abandonment",
+      "relation": "identical-selected-files",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 247,
+        "headRepo": "Svyable/matheconlib",
+        "head": "ff7afca1d05ea44bb4b9f5e3d92bfbf2a9fe43f8",
+        "baseBranch": "main",
+        "baseHead": "866da805b18a9f271f3ab899e2118512caaa9b5b",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": false,
+        "ci": {
+          "runId": 51866942924,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1233,
+        "headRepo": "Svyable/matheconlib",
+        "head": "4cf06b195c2b9dc063e5a1cfea527db3f88a10da",
+        "baseBranch": "main",
+        "baseHead": "f910e0281ccfb707c4289122e52743cf38aec1a3",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51963836933,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Decision/OilWellBond.lean",
+          "fromBlob": "b0a35115376c9daec48d4cec046b7fa41f8c124d",
+          "toBlob": "b0a35115376c9daec48d4cec046b7fa41f8c124d"
+        }
+      ],
+      "scopeNote": "Identical substantive source; different branch/base. Historical prototype conflicts with own main; upstream draft mergeable at observation.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-174-1070",
+      "title": "feat(Probability): compare stationary payoffs via one-step gains",
+      "relation": "same-head",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 174,
+        "headRepo": "Svyable/matheconlib",
+        "head": "5f7b08c3c8792e1cbca2de7a6a56c8aabb674584",
+        "baseBranch": "review/upstream-4b1f896",
+        "baseHead": "4b1f896e76a3cd70a888b7c4ba73de10a5aa9d8d",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 52209901581,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 1070,
+        "headRepo": "Svyable/matheconlib",
+        "head": "5f7b08c3c8792e1cbca2de7a6a56c8aabb674584",
+        "baseBranch": "main",
+        "baseHead": "79435619d1ab3383d2ae74f86cfad4b019225113",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 52209901211,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "MathEconLib/Probability/FinDist/StationaryPayoff.lean",
+          "fromBlob": "b45a54403efe07c2d9cecb5da2da6651107d5a37",
+          "toBlob": "b45a54403efe07c2d9cecb5da2da6651107d5a37"
+        },
+        {
+          "path": "MathEconLibTest/Probability/FinDistStationaryPayoff.lean",
+          "fromBlob": "3e905ca3bddf4bb373de8620738fd400047d51ec",
+          "toBlob": "3e905ca3bddf4bb373de8620738fd400047d51ec"
+        }
+      ],
+      "scopeNote": "Exactly the same branch and head but not base. Old fork lists 72 paths vs upstream four; comparison covers intended StationaryPayoff source and regression only. The wide fork delta must not be interpreted as independent work.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "mel-140-964",
+      "title": "feat(ContractTheory): characterize when a wage schedule ties the fixed wage",
+      "relation": "modified-successor",
+      "from": {
+        "repo": "Svyable/matheconlib",
+        "number": 140,
+        "headRepo": "Svyable/matheconlib",
+        "head": "d4821da16693454894f23d2c7ebc44d7229e01bb",
+        "baseBranch": "feat/fixed-wage-544",
+        "baseHead": "ed420247be3c86a7f700481333adf8c041a27b69",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 50810953698,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "matheconlib/matheconlib",
+        "number": 964,
+        "headRepo": "Svyable/matheconlib",
+        "head": "6867771d56eec40b9e66f2083a9bb6f365f83f31",
+        "baseBranch": "codex/874-c3-audit-base",
+        "baseHead": "7113f58c3fb4364a23d4bcc2d869d4f57dfcbd1b",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51247636207,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": [
+          {
+            "actor": "bocowgill",
+            "state": "COMMENTED",
+            "submittedAt": "2026-12-23T03:09:25Z",
+            "scope": "Requests public-import pin and replay after #940 merges."
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "MathEconLib/ContractTheory/FixedWage.lean",
+          "fromBlob": "9240bd773a4f37be039807b658a4af7b0aa5d164",
+          "toBlob": "0e75b19d1788e14006edfab3ccf669326980ecb8"
+        },
+        {
+          "path": "MathEconLibTest/ContractTheory/FixedWage.lean",
+          "fromBlob": "7a08f3673c219a7539fae0b93dc887d7fc8dfb79",
+          "toBlob": "7190c8ed16d84a6fb7d5ee70663d534d516295f0"
+        }
+      ],
+      "scopeNote": "Upstream successor inlines the earlier fixedWage_feasible construction and includes a public-import pin requested by Bo Cowgill. Review requires #940 first, then refresh delta onto main. Modified files are not byte-identical.",
+      "observedAt": "2026-12-31T16:46:27Z"
+    },
+    {
+      "id": "physlib-3-2514",
+      "title": "feat(ClassicalMechanics): energy of a harmonic oscillator with time-dependent stiffness",
+      "observedAt": "2026-12-31T17:05:28Z",
+      "relation": "same-head",
+      "from": {
+        "repo": "Svyable/physlib",
+        "number": 3,
+        "headRepo": "Svyable/physlib",
+        "head": "e52c23d4d65c089ff8893f499bd8b37c135ef481",
+        "baseBranch": "master",
+        "baseHead": "d577e9393539346decbdec8d38553ed9aa9fdd24",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51851728203,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "reviews": []
+      },
+      "to": {
+        "repo": "leanprover-community/physlib",
+        "number": 2514,
+        "headRepo": "Svyable/physlib",
+        "head": "e52c23d4d65c089ff8893f499bd8b37c135ef481",
+        "baseBranch": "master",
+        "baseHead": "d577e9393539346decbdec8d38553ed9aa9fdd24",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "ci": {
+          "runId": 51857278159,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "action_required"
+        },
+        "reviews": []
+      },
+      "files": [
+        {
+          "path": "Physlib/ClassicalMechanics/HarmonicOscillator/VaryingStiffness.lean",
+          "fromBlob": "fd2fc0348f24119051fad8f73a6775df006bfd9b",
+          "toBlob": "fd2fc0348f24119051fad8f73a6775df006bfd9b"
+        }
+      ],
+      "scopeNote": "Same fork branch, exact head and base, same source. Fork style CI succeeded. Upstream exact run action_required returned zero jobs. A source-specific external job independently replays the module without --fresh; this is not a second proof or an upstream acceptance. See estate proof receipt physlib-3."
+    }
+  ],
+  "lastObservedAt": "2026-12-31T17:05:28Z",
+  "estate": {
+    "schema": 1,
+    "observationWindow": {
+      "from": "2026-12-31T16:46:27Z",
+      "to": "2026-12-31T17:05:28Z"
+    },
+    "scope": "Bounded creation-order end-samples of public open pull requests, not a full estate census. Two own repositories: 12 oldest and 12 newest per repository; oldest search capped at 100 results. One returned open upstream Physlib PR authored by Svyable. Neither source match nor green CI is a proof receipt. Unknown/no returned checks are not failures. The samples overlap the continuation endpoints; never add totals across views.",
+    "samples": [
+      {
+        "repo": "Svyable/desk",
+        "defaultBranch": "main",
+        "query": "is:pr is:open",
+        "oldestSearchReturned": 100,
+        "newestSearchReturned": 12,
+        "searchLimit": 100,
+        "oldestSelected": [
+          1350,
+          1352,
+          1356,
+          1376,
+          1380,
+          1386,
+          1389,
+          1390,
+          1392,
+          1393,
+          1414,
+          1457
+        ],
+        "newestSelected": [
+          2400,
+          2395,
+          2370,
+          2363,
+          2357,
+          2338,
+          2336,
+          2306,
+          2298,
+          2282,
+          2271,
+          2267
+        ],
+        "total": "unknown",
+        "coverage": "end sample only, oldest query saturated at 100"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "defaultBranch": "master",
+        "query": "is:pr is:open",
+        "oldestSearchReturned": 100,
+        "newestSearchReturned": 12,
+        "searchLimit": 100,
+        "oldestSelected": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          14,
+          17,
+          18,
+          19,
+          20
+        ],
+        "newestSelected": [
+          375,
+          374,
+          373,
+          372,
+          371,
+          370,
+          369,
+          368,
+          367,
+          366,
+          365,
+          364
+        ],
+        "total": "unknown",
+        "coverage": "end sample only, oldest query saturated at 100"
+      },
+      {
+        "repo": "leanprover-community/physlib",
+        "defaultBranch": "master",
+        "query": "is:pr is:open author:Svyable",
+        "oldestSearchReturned": 1,
+        "newestSearchReturned": null,
+        "searchLimit": 100,
+        "oldestSelected": [
+          2514
+        ],
+        "newestSelected": [],
+        "total": "unknown",
+        "coverage": "author-filtered search returned 1, no population-completeness assertion"
+      }
+    ],
+    "records": [
+      {
+        "repo": "Svyable/desk",
+        "number": 1350,
+        "cohort": "oldest",
+        "title": "Sharpen Adaptation Debt Ch 8 with Netflix's recovery boundary",
+        "headRepo": "Svyable/desk",
+        "head": "7ce260c2390ff4d484db1279113b45655523600d",
+        "baseBranch": "main",
+        "baseHead": "67737b61db13fddb783707246e924770a026e393",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-07T18:02:47Z",
+        "updatedAt": "2026-09-08T22:35:21Z",
+        "changedFiles": 2,
+        "observedFileCount": 2,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/adaptation-debt-ch08-recovery-boundary"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1352,
+        "cohort": "oldest",
+        "title": "A Nation in Their Wake: ledgers, catalog sync, publication prep (#1190)",
+        "headRepo": "Svyable/desk",
+        "head": "2ded689535fcad80e4c312db1ccfbbc81dba0e05",
+        "baseBranch": "main",
+        "baseHead": "dd29e9f6c06511fb0872a71321c969e3e5c3a97b",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-07T18:53:40Z",
+        "updatedAt": "2026-09-07T19:06:39Z",
+        "changedFiles": 41,
+        "observedFileCount": 41,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "book/a-nation-in-their-wake"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1356,
+        "cohort": "oldest",
+        "title": "Rebuild Aggregate, Consolidate, Innovate’s opening aggregation arc",
+        "headRepo": "Svyable/desk",
+        "head": "ed75382b65ac62bfbe73eb951eb23bae4556275e",
+        "baseBranch": "main",
+        "baseHead": "a0010ca879be287f84c30d2476431eed601a9741",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-07T19:45:33Z",
+        "updatedAt": "2026-09-07T19:45:33Z",
+        "changedFiles": 6,
+        "observedFileCount": 6,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "editorial/aci-opening-aggregation-pass"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1376,
+        "cohort": "oldest",
+        "title": "anti-slop: agentile",
+        "headRepo": "Svyable/desk",
+        "head": "82199c477653027e2eccb1597f49ca1af0eee37a",
+        "baseBranch": "main",
+        "baseHead": "8a2173bed5cf0ab808fa56f2db53f2d7f8892fb9",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-07T21:08:46Z",
+        "updatedAt": "2026-09-07T21:08:46Z",
+        "changedFiles": 15,
+        "observedFileCount": 15,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "anti-slop/agentile"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1380,
+        "cohort": "oldest",
+        "title": "anti-slop: adjacency stamp-ending pass 2",
+        "headRepo": "Svyable/desk",
+        "head": "023e684d2e06988e435b6f000144e4ee9b8e2bd5",
+        "baseBranch": "main",
+        "baseHead": "996ce459c107bf395bb782a5aa9d88ca3867a5dd",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-07T21:42:43Z",
+        "updatedAt": "2026-09-07T21:42:43Z",
+        "changedFiles": 8,
+        "observedFileCount": 8,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "anti-slop/adjacency-stamp-pass2"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1386,
+        "cohort": "oldest",
+        "title": "Refine The Hundred-Year Handoff’s full current draft",
+        "headRepo": "Svyable/desk",
+        "head": "18ec5f16cca84de0704e65621153b65072587ab7",
+        "baseBranch": "main",
+        "baseHead": "d0a15c2caafa8f0b95e30d7dcbbe990e6e8f0927",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-07T23:32:19Z",
+        "updatedAt": "2026-09-07T23:32:19Z",
+        "changedFiles": 8,
+        "observedFileCount": 8,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "editorial/hundred-year-handoff-full-scrub"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1389,
+        "cohort": "oldest",
+        "title": "anti-slop: algorithmic-influence",
+        "headRepo": "Svyable/desk",
+        "head": "95a0b6e9f601835a81372ab0b633bae4ab08c40f",
+        "baseBranch": "main",
+        "baseHead": "a5274333169a876bdba234d6cc55f17b82b5f5da",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-08T00:15:25Z",
+        "updatedAt": "2026-09-08T00:15:25Z",
+        "changedFiles": 18,
+        "observedFileCount": 18,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "cursor/anti-slop-algorithmic-influence-1a5f"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1390,
+        "cohort": "oldest",
+        "title": "Add new book: The Preferred Partition",
+        "headRepo": "Svyable/desk",
+        "head": "5def7746729e9fe4c00dba7536ffa33814405564",
+        "baseBranch": "main",
+        "baseHead": "a5274333169a876bdba234d6cc55f17b82b5f5da",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-08T00:16:20Z",
+        "updatedAt": "2026-09-08T01:15:23Z",
+        "changedFiles": 30,
+        "observedFileCount": 30,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "cursor/preferred-partition-book-521f"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1392,
+        "cohort": "oldest",
+        "title": "refine(allocating-intelligence): anti-slop and enhancement pass",
+        "headRepo": "Svyable/desk",
+        "head": "13a36f683361f6728e560c84a2ea5cc74050a7a4",
+        "baseBranch": "main",
+        "baseHead": "6df961d46c8dfd2fe441ac5a5ed139b99fd40800",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-08T00:58:10Z",
+        "updatedAt": "2026-09-08T00:58:10Z",
+        "changedFiles": 8,
+        "observedFileCount": 8,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "cursor/anti-slop-allocating-intelligence-19cd"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1393,
+        "cohort": "oldest",
+        "title": "Add new book: The Gradient Universe",
+        "headRepo": "Svyable/desk",
+        "head": "8634340d51872d41671d9c64601291eb42283d10",
+        "baseBranch": "main",
+        "baseHead": "6df961d46c8dfd2fe441ac5a5ed139b99fd40800",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-08T01:03:20Z",
+        "updatedAt": "2026-09-09T21:49:05Z",
+        "changedFiles": 52,
+        "observedFileCount": 52,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "cursor/book-the-gradient-universe-efa7"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1414,
+        "cohort": "oldest",
+        "title": "Rebuild Abdicating Intelligence Ch 1 around meaningful verification",
+        "headRepo": "Svyable/desk",
+        "head": "566b48bc3098d63199439618ab6f560cc1476a17",
+        "baseBranch": "main",
+        "baseHead": "ccc2931674e46548787f4dc08c97144dff9e1a23",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-08T06:00:15Z",
+        "updatedAt": "2026-09-08T06:00:15Z",
+        "changedFiles": 1,
+        "observedFileCount": 1,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "editorial/abdicating-intelligence-ch01-verification"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 1457,
+        "cohort": "oldest",
+        "title": "Draft The Last Witnesses",
+        "headRepo": "Svyable/desk",
+        "head": "ddd658cf9c94a3ff91372248ad5084024008f0da",
+        "baseBranch": "main",
+        "baseHead": "86585ec3eeb60af6a53ade3f4d965549954101dc",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-08T23:18:09Z",
+        "updatedAt": "2026-09-08T23:18:09Z",
+        "changedFiles": 25,
+        "observedFileCount": 25,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/the-last-witnesses"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2400,
+        "cohort": "newest",
+        "title": "Draft: Red Sox Diplomacy research continuation",
+        "headRepo": "Svyable/desk",
+        "head": "ffef584028e7622e84cc5f60326fc15e248f60a3",
+        "baseBranch": "main",
+        "baseHead": "b680e777106560895fb4f8973c6005c0a1282306",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-26T14:46:48Z",
+        "updatedAt": "2026-09-26T14:47:09Z",
+        "changedFiles": 29,
+        "observedFileCount": 29,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "book/red-sox-diplomacy-20260912-sol"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2395,
+        "cohort": "newest",
+        "title": "Draft The Frontier Effect: Problems, Proofs, and the Motion of Mathematical Attention",
+        "headRepo": "Svyable/desk",
+        "head": "8a92d0ceedb7b3457b0543dc516f7f4331eb6b1f",
+        "baseBranch": "main",
+        "baseHead": "a6e053ab0d8fe59292a9ac9ac5b6fdec2cfcc140",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-25T00:47:08Z",
+        "updatedAt": "2026-09-25T01:44:45Z",
+        "changedFiles": 15,
+        "observedFileCount": 15,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "book/the-frontier-effect-20260924"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2370,
+        "cohort": "newest",
+        "title": "Continue Red Sox Diplomacy: NATO source correction and evidence",
+        "headRepo": "Svyable/desk",
+        "head": "27da3d10c9944e9acbc47e087db2b24b609f57ec",
+        "baseBranch": "main",
+        "baseHead": "7a7a799d9743cdb38363f4b5b167a50668312347",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-23T19:04:11Z",
+        "updatedAt": "2026-09-25T02:08:21Z",
+        "changedFiles": 58,
+        "observedFileCount": 58,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "book/red-sox-diplomacy-20260923-nato-source-pass"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2363,
+        "cohort": "newest",
+        "title": "BYTES VS BOSONS: when information runs into physics",
+        "headRepo": "Svyable/desk",
+        "head": "7878ac9b182579b427cad1d34ca9f74abc0af83b",
+        "baseBranch": "main",
+        "baseHead": "4caebf23adb82e433d6c1d3ffa884539fd237639",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-23T13:15:38Z",
+        "updatedAt": "2026-09-28T23:50:27Z",
+        "changedFiles": 12,
+        "observedFileCount": 12,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/bytes-vs-bosons-20260923"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2357,
+        "cohort": "newest",
+        "title": "AFTER RENUNCIATION: what survives when a secret capability ends",
+        "headRepo": "Svyable/desk",
+        "head": "e5721fc8cb70e16002cdd97b37bbe036f89d3305",
+        "baseBranch": "main",
+        "baseHead": "ac5e9ddfce540f5d5b533a19a02ed222ef132ba0",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-22T01:32:36Z",
+        "updatedAt": "2026-09-22T02:17:44Z",
+        "changedFiles": 4,
+        "observedFileCount": 4,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/after-renunciation-toxin-secrecy-20260921"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2338,
+        "cohort": "newest",
+        "title": "GLOBAL EAR: the secret sensors that discovered the planet",
+        "headRepo": "Svyable/desk",
+        "head": "72c2bf673c71ad9da0cf492b422c6b1fcedd9c77",
+        "baseBranch": "main",
+        "baseHead": "ac5e9ddfce540f5d5b533a19a02ed222ef132ba0",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-21T14:29:11Z",
+        "updatedAt": "2026-09-22T09:22:58Z",
+        "changedFiles": 5,
+        "observedFileCount": 5,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/global-ear-dual-use-sensors-20260921"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2336,
+        "cohort": "newest",
+        "title": "Start After Pretraining: from imitation to experience",
+        "headRepo": "Svyable/desk",
+        "head": "d7210dec348678d84fe41dc10286e5d89b3d8e78",
+        "baseBranch": "main",
+        "baseHead": "ac5e9ddfce540f5d5b533a19a02ed222ef132ba0",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": false,
+        "mergeableReported": false,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-21T13:59:30Z",
+        "updatedAt": "2026-09-22T07:20:34Z",
+        "changedFiles": 15,
+        "observedFileCount": 15,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "book/after-pretraining"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2306,
+        "cohort": "newest",
+        "title": "THE LOUDEST THING: use Earth as the control for technosignatures",
+        "headRepo": "Svyable/desk",
+        "head": "53535f80ee6e0ea1e62dbba0f7c6d2c69d9ad5a4",
+        "baseBranch": "main",
+        "baseHead": "55ea4789dac97f05675fa08d6e2159c9bff266a1",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-21T01:27:17Z",
+        "updatedAt": "2026-09-22T19:22:29Z",
+        "changedFiles": 5,
+        "observedFileCount": 5,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/earth-detecting-earth"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2298,
+        "cohort": "newest",
+        "title": "THE GATEWAY PROBLEM: separate the experience from the cosmology",
+        "headRepo": "Svyable/desk",
+        "head": "b9c340f2651074fffca0c37ba61650bafbd10804",
+        "baseBranch": "main",
+        "baseHead": "55ea4789dac97f05675fa08d6e2159c9bff266a1",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-20T21:30:49Z",
+        "updatedAt": "2026-09-22T21:19:07Z",
+        "changedFiles": 5,
+        "observedFileCount": 5,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/the-gateway-problem"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2282,
+        "cohort": "newest",
+        "title": "THE ARTIFACT TEST: when are we allowed to say technology?",
+        "headRepo": "Svyable/desk",
+        "head": "445d85183c854dd456c5877f328f2a23497f6f27",
+        "baseBranch": "main",
+        "baseHead": "d73462f7fcf27bcef434e04138637ca26e354be7",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-20T13:30:20Z",
+        "updatedAt": "2026-09-23T02:18:35Z",
+        "changedFiles": 4,
+        "observedFileCount": 4,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/the-artifact-test"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2271,
+        "cohort": "newest",
+        "title": "THE SMALLEST FORCE: when a statistical residual becomes a force",
+        "headRepo": "Svyable/desk",
+        "head": "ab112eda873046925f6af04a8346b574dcdb4af0",
+        "baseBranch": "main",
+        "baseHead": "d73462f7fcf27bcef434e04138637ca26e354be7",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-20T07:30:44Z",
+        "updatedAt": "2026-09-23T06:20:15Z",
+        "changedFiles": 4,
+        "observedFileCount": 4,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/the-smallest-force"
+      },
+      {
+        "repo": "Svyable/desk",
+        "number": 2267,
+        "cohort": "newest",
+        "title": "THE OCEAN IS WIRED: the sensory channel we do not have",
+        "headRepo": "Svyable/desk",
+        "head": "8972429822a130082ec08a6b0230ae30a6210132",
+        "baseBranch": "main",
+        "baseHead": "d73462f7fcf27bcef434e04138637ca26e354be7",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-09-20T05:31:04Z",
+        "updatedAt": "2026-09-23T08:21:48Z",
+        "changedFiles": 4,
+        "observedFileCount": 4,
+        "leanPaths": [],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "author/the-ocean-is-wired"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 3,
+        "cohort": "oldest",
+        "title": "feat(ClassicalMechanics): energy of a harmonic oscillator with time-dependent stiffness",
+        "headRepo": "Svyable/physlib",
+        "head": "e52c23d4d65c089ff8893f499bd8b37c135ef481",
+        "baseBranch": "master",
+        "baseHead": "d577e9393539346decbdec8d38553ed9aa9fdd24",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-25T21:37:59Z",
+        "updatedAt": "2026-12-25T21:50:43Z",
+        "changedFiles": 2,
+        "observedFileCount": 2,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/ClassicalMechanics/HarmonicOscillator/VaryingStiffness.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51851728203,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "feat/varying-stiffness-energy"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 5,
+        "cohort": "oldest",
+        "title": "Kuramoto triangle: exact equilibrium and cohesive phase thresholds",
+        "headRepo": "Svyable/physlib",
+        "head": "12e107e59270c00988b99c2035413905c61a04c6",
+        "baseBranch": "research/kuramoto-network-basic",
+        "baseHead": "2809d2de8cbcf4b88b38a0d9dd3084d0d0c15ce7",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-25T21:51:27Z",
+        "updatedAt": "2026-12-25T21:51:27Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/ClassicalMechanics/Kuramoto/Triangle.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51853263259,
+              "name": "Kuramoto focused replay",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51852482518,
+              "name": "Kuramoto focused replay",
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "statusContexts": []
+        },
+        "headBranch": "research/kuramoto-triangle-client"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 6,
+        "cohort": "oldest",
+        "title": "Effective anticommutator matrix: sharp row-sum and spectral bias certificates",
+        "headRepo": "Svyable/physlib",
+        "head": "c93d13b26ac1fbc693c89c46a72e8e9df5e7f506",
+        "baseBranch": "research/anticommuting-state-bias",
+        "baseHead": "90528752a718fc50a3ae0ca9734cf921b889c351",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-25T22:03:33Z",
+        "updatedAt": "2026-12-25T22:14:43Z",
+        "changedFiles": 4,
+        "observedFileCount": 4,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/ProbabilisticTheory/CStarAlgebra/EffectiveAnticommutator.lean",
+          "Physlib/QuantumMechanics/HilbertSpaces/DensityOperatorBias.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51855382083,
+              "name": "Effective anticommutator focused replay",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51855376503,
+              "name": "Effective anticommutator focused replay",
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "statusContexts": []
+        },
+        "headBranch": "research/effective-anticommutator-tariff"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 7,
+        "cohort": "oldest",
+        "title": "Kuramoto triangle: exact four-quadrant transverse linear contraction beyond locking",
+        "headRepo": "Svyable/physlib",
+        "head": "942ec0b1e566f3315b1c6dd4137233be48481abb",
+        "baseBranch": "research/kuramoto-triangle-client",
+        "baseHead": "12e107e59270c00988b99c2035413905c61a04c6",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-25T22:16:42Z",
+        "updatedAt": "2026-12-25T22:24:06Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/ClassicalMechanics/Kuramoto/TriangleSlip.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51856188012,
+              "name": "Kuramoto triangle slip replay",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51855841590,
+              "name": "Kuramoto triangle slip replay",
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "statusContexts": []
+        },
+        "headBranch": "research/kuramoto-triangle-slip"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 8,
+        "cohort": "oldest",
+        "title": "Kuramoto triangle: actual local nonlinear angular-return contraction with an explicit tube",
+        "headRepo": "Svyable/physlib",
+        "head": "dadfd75cac724ded81d2f819ed733834afaab20f",
+        "baseBranch": "research/kuramoto-triangle-slip",
+        "baseHead": "942ec0b1e566f3315b1c6dd4137233be48481abb",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-25T22:31:22Z",
+        "updatedAt": "2026-12-25T22:31:22Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/ClassicalMechanics/Kuramoto/TriangleReturn.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51857853982,
+              "name": "Kuramoto triangle return replay",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51857577906,
+              "name": "Kuramoto triangle return replay",
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "statusContexts": []
+        },
+        "headBranch": "research/kuramoto-triangle-return"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 9,
+        "cohort": "oldest",
+        "title": "Kuramoto triangle: nonlinear connected-edge-removal identity and invariant equal-edge return neighborhood",
+        "headRepo": "Svyable/physlib",
+        "head": "20a4aa12d7a3b7affe1a70a2ce036c1067ed4603",
+        "baseBranch": "research/kuramoto-triangle-return",
+        "baseHead": "dadfd75cac724ded81d2f819ed733834afaab20f",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-25T22:37:58Z",
+        "updatedAt": "2026-12-25T22:37:58Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/ClassicalMechanics/Kuramoto/TriangleReturnControls.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51858609296,
+              "name": "Kuramoto nonlinear return controls",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51858323433,
+              "name": "Kuramoto nonlinear return controls",
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "statusContexts": []
+        },
+        "headBranch": "research/kuramoto-return-controls"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 11,
+        "cohort": "oldest",
+        "title": "feat(PhyslibAlpha): characterize the first magnetic mirror point and loss cone boundary",
+        "headRepo": "Svyable/physlib",
+        "head": "f823b13d0ba109c43ed00e0332959847348864a8",
+        "baseBranch": "master",
+        "baseHead": "d577e9393539346decbdec8d38553ed9aa9fdd24",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-26T02:45:07Z",
+        "updatedAt": "2026-12-26T02:46:05Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/ClassicalMechanics/ChargedParticle/MagneticMirror.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51885939605,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/magnetic-mirror"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 14,
+        "cohort": "oldest",
+        "title": "feat(PhyslibAlpha): prove flux freezing and the nonideal material flux rate",
+        "headRepo": "Svyable/physlib",
+        "head": "6b01037caccea73a5240087fb29beae9e2d815a0",
+        "baseBranch": "master",
+        "baseHead": "d577e9393539346decbdec8d38553ed9aa9fdd24",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-26T02:55:33Z",
+        "updatedAt": "2026-12-26T03:16:59Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/FluidDynamics/MagneticFlux.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51889238104,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/material-magnetic-flux"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 17,
+        "cohort": "oldest",
+        "title": "feat(PhyslibAlpha): characterize parallel firehose growth from bi-Maxwellian moments",
+        "headRepo": "Svyable/physlib",
+        "head": "1ff1ebd75ef109030c2deea3d419385257f292bc",
+        "baseBranch": "master",
+        "baseHead": "d577e9393539346decbdec8d38553ed9aa9fdd24",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-26T02:56:45Z",
+        "updatedAt": "2026-12-26T03:01:57Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/KineticTheory/Maxwellian/Firehose.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51887604483,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/firehose-threshold"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 18,
+        "cohort": "oldest",
+        "title": "feat(ClassicalMechanics): characterize plane wave reconstruction from a moving detector",
+        "headRepo": "Svyable/physlib",
+        "head": "e8dd9c767075904afb93e623c626ffc253dedd6c",
+        "baseBranch": "master",
+        "baseHead": "51d5b4affd4aca439491ee55382ed0dfdabfd49e",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-26T02:57:45Z",
+        "updatedAt": "2026-12-26T03:01:09Z",
+        "changedFiles": 2,
+        "observedFileCount": 2,
+        "leanPaths": [
+          "Physlib/ClassicalMechanics/WaveEquation/Basic.lean",
+          "Physlib/Electromagnetism/Vacuum/IsPlaneWave.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51887519046,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/plane-wave-detector"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 19,
+        "cohort": "oldest",
+        "title": "feat(PhyslibAlpha): prove guiding centre magnetic moment conservation and drift bound",
+        "headRepo": "Svyable/physlib",
+        "head": "987025f12195294410cb252b3c190871d1ea136f",
+        "baseBranch": "master",
+        "baseHead": "51d5b4affd4aca439491ee55382ed0dfdabfd49e",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-26T02:57:58Z",
+        "updatedAt": "2026-12-26T02:57:58Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/ClassicalMechanics/ChargedParticle/AdiabaticInvariant.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51887168262,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/guiding-centre-invariant"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 20,
+        "cohort": "oldest",
+        "title": "feat(Optics): sharp stereo depth bounds and the unique minimax estimate",
+        "headRepo": "Svyable/physlib",
+        "head": "04bd2fbb183c7c8ed6ea6705708e8a287772caea",
+        "baseBranch": "master",
+        "baseHead": "51d5b4affd4aca439491ee55382ed0dfdabfd49e",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-26T02:58:55Z",
+        "updatedAt": "2026-12-26T03:08:40Z",
+        "changedFiles": 2,
+        "observedFileCount": 2,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/Optics/StereoDepth.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "Svyable/physlib",
+              "id": 51888330039,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/stereo-depth"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 375,
+        "cohort": "newest",
+        "title": "Prove the maximal heat capacity of n levels under an energy cap",
+        "headRepo": "Svyable/physlib",
+        "head": "f26d2342fa04d26d4ba5e72ddb8fdd71e884ac80",
+        "baseBranch": "master",
+        "baseHead": "c998a537b81322e35af78a2465f0e9de2b4d6252",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-29T18:16:32Z",
+        "updatedAt": "2026-12-29T18:20:56Z",
+        "changedFiles": 9,
+        "observedFileCount": 9,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/StatisticalMechanics/CanonicalEnsemble/BoundedSpectrum/Basic.lean",
+          "Physlib/StatisticalMechanics/CanonicalEnsemble/BoundedSpectrum/CapThreshold.lean",
+          "Physlib/StatisticalMechanics/CanonicalEnsemble/BoundedSpectrum/Exchange.lean",
+          "Physlib/StatisticalMechanics/CanonicalEnsemble/BoundedSpectrum/HeatCapacity.lean",
+          "Physlib/StatisticalMechanics/CanonicalEnsemble/BoundedSpectrum/Optimizer.lean",
+          "Physlib/StatisticalMechanics/CanonicalEnsemble/BoundedSpectrum/Staircase.lean",
+          "Physlib/StatisticalMechanics/CanonicalEnsemble/BoundedSpectrum/ThirdLevel.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "claude/energy-cap-heat-capacity"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 374,
+        "cohort": "newest",
+        "title": "Prove the sharp cubic-root prefactor with four positive boundary losses",
+        "headRepo": "Svyable/physlib",
+        "head": "864b808358724d21702b85def72fd79fad025b01",
+        "baseBranch": "research/two-end-feedback",
+        "baseHead": "325d874937c09ab3fb0abfd63a9a8c3d5ae029b5",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T19:00:05Z",
+        "updatedAt": "2026-12-27T19:00:05Z",
+        "changedFiles": 5,
+        "observedFileCount": 5,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/DoubleShift.lean",
+          "PhyslibAlpha/Plasma/FourLoss.lean",
+          "PhyslibAlpha/Plasma/TwoEndFlow.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/four-loss"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 373,
+        "cohort": "newest",
+        "title": "Generalize scalar voltage feedback and bound two-sided clipping",
+        "headRepo": "Svyable/physlib",
+        "head": "325d874937c09ab3fb0abfd63a9a8c3d5ae029b5",
+        "baseBranch": "research/double-shift",
+        "baseHead": "98f9893353e618823cbd21ad0f33aa623a117e51",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T18:55:56Z",
+        "updatedAt": "2026-12-27T18:55:56Z",
+        "changedFiles": 4,
+        "observedFileCount": 4,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/ShiftEquation.lean",
+          "PhyslibAlpha/Plasma/TwoEndFeedback.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/two-end-feedback"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 372,
+        "cohort": "newest",
+        "title": "Prove the sharp loss prefactor with two strictly moving, asymmetrically absorbing sheets",
+        "headRepo": "Svyable/physlib",
+        "head": "98f9893353e618823cbd21ad0f33aa623a117e51",
+        "baseBranch": "research/shift-limit",
+        "baseHead": "04ad50aa5fe1c6b2b14a1dc33c208cbf5c79b577",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T17:27:18Z",
+        "updatedAt": "2026-12-27T17:27:18Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/DoubleShift.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/double-shift"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 371,
+        "cohort": "newest",
+        "title": "Construct asymmetric common-voltage flows and prove the sharp loss supremum",
+        "headRepo": "Svyable/physlib",
+        "head": "04ad50aa5fe1c6b2b14a1dc33c208cbf5c79b577",
+        "baseBranch": "research/moving-loss",
+        "baseHead": "b9dde54ca3c335a2711154a001ffabee57dedd42",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T17:19:44Z",
+        "updatedAt": "2026-12-27T17:19:44Z",
+        "changedFiles": 5,
+        "observedFileCount": 5,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/MirrorSheet.lean",
+          "PhyslibAlpha/Plasma/MovingSharpness.lean",
+          "PhyslibAlpha/Plasma/ShiftEquation.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/shift-limit"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 370,
+        "cohort": "newest",
+        "title": "Prove strict cubic-root loss bounds for moving centers at common voltage",
+        "headRepo": "Svyable/physlib",
+        "head": "b9dde54ca3c335a2711154a001ffabee57dedd42",
+        "baseBranch": "research/loss-extremizer",
+        "baseHead": "6ee71bf039fbd20898a08bda83884b824d647711",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T17:14:42Z",
+        "updatedAt": "2026-12-27T17:14:42Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/MovingLoss.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/moving-loss"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 369,
+        "cohort": "newest",
+        "title": "Attain the sharp centered loss constant with symmetric absorbing flows",
+        "headRepo": "Svyable/physlib",
+        "head": "6ee71bf039fbd20898a08bda83884b824d647711",
+        "baseBranch": "research/loss-constant",
+        "baseHead": "7e29cdb8c98a07a28de50335c6da0467e7d05569",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T17:02:56Z",
+        "updatedAt": "2026-12-27T17:02:56Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/LossExtremizer.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/loss-extremizer"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 368,
+        "cohort": "newest",
+        "title": "Determine the fixed loss ratio supremum and bound centered cubic sheets",
+        "headRepo": "Svyable/physlib",
+        "head": "7e29cdb8c98a07a28de50335c6da0467e7d05569",
+        "baseBranch": "research/loss-sharpness",
+        "baseHead": "dd4830b3e13bad86c8e6bb8f3b0e6b41ac101374",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T16:59:30Z",
+        "updatedAt": "2026-12-27T16:59:30Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/LossConstant.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/loss-constant"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 367,
+        "cohort": "newest",
+        "title": "Prove optimal cubic-root loss with two initially full absorbing flows",
+        "headRepo": "Svyable/physlib",
+        "head": "dd4830b3e13bad86c8e6bb8f3b0e6b41ac101374",
+        "baseBranch": "research/cubic-escape",
+        "baseHead": "2704fc32e55d281d8b0e30869873c866de996dda",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T16:50:45Z",
+        "updatedAt": "2026-12-27T16:50:45Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/LossSharpness.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/loss-sharpness"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 366,
+        "cohort": "newest",
+        "title": "Construct symmetric zero-voltage absorbing sheets with exact cubic loss",
+        "headRepo": "Svyable/physlib",
+        "head": "2704fc32e55d281d8b0e30869873c866de996dda",
+        "baseBranch": "research/reference-loss",
+        "baseHead": "c20d1a76c4257101a41f713c19c7fbe1465aecec",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T16:47:43Z",
+        "updatedAt": "2026-12-27T16:47:43Z",
+        "changedFiles": 4,
+        "observedFileCount": 4,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/CubicEscape.lean",
+          "PhyslibAlpha/Plasma/MirrorSheet.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/cubic-escape"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 365,
+        "cohort": "newest",
+        "title": "Plasma: prove exponent one optimal for a through flow with matched boundary speeds",
+        "headRepo": "Svyable/physlib",
+        "head": "a6e2473feeaf6b93064bc5e9e82342a524765452",
+        "baseBranch": "research/open-zero",
+        "baseHead": "53e52a25eb849132b82e2ee81d314d903fe3190a",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T16:36:28Z",
+        "updatedAt": "2026-12-27T16:36:28Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/OpenExponent.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/open-exponent"
+      },
+      {
+        "repo": "Svyable/physlib",
+        "number": 364,
+        "cohort": "newest",
+        "title": "Plasma: prove linear zero stability and persistence with injection and escape",
+        "headRepo": "Svyable/physlib",
+        "head": "53e52a25eb849132b82e2ee81d314d903fe3190a",
+        "baseBranch": "research/open-transport",
+        "baseHead": "53967c3adde333cae789f14518a53ed844988023",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-27T16:36:24Z",
+        "updatedAt": "2026-12-27T16:36:24Z",
+        "changedFiles": 3,
+        "observedFileCount": 3,
+        "leanPaths": [
+          "PhyslibAlpha.lean",
+          "PhyslibAlpha/Plasma/OpenZero.lean"
+        ],
+        "checks": {
+          "pullRequest": [],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "research/open-zero"
+      },
+      {
+        "repo": "leanprover-community/physlib",
+        "number": 2514,
+        "cohort": "oldest",
+        "title": "feat(ClassicalMechanics): energy of an oscillator with time-dependent stiffness",
+        "headRepo": "Svyable/physlib",
+        "head": "e52c23d4d65c089ff8893f499bd8b37c135ef481",
+        "baseBranch": "master",
+        "baseHead": "d577e9393539346decbdec8d38553ed9aa9fdd24",
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "state": "open",
+        "draft": true,
+        "mergeableReported": true,
+        "conflictDiagnosis": "not-established",
+        "createdAt": "2026-12-25T22:26:11Z",
+        "updatedAt": "2026-12-25T22:27:29Z",
+        "changedFiles": 2,
+        "observedFileCount": 2,
+        "leanPaths": [
+          "Physlib.lean",
+          "Physlib/ClassicalMechanics/HarmonicOscillator/VaryingStiffness.lean"
+        ],
+        "checks": {
+          "pullRequest": [
+            {
+              "repo": "leanprover-community/physlib",
+              "id": 51857278159,
+              "name": "Style linters",
+              "event": "pull_request",
+              "status": "completed",
+              "conclusion": "action_required"
+            }
+          ],
+          "push": [],
+          "statusContexts": []
+        },
+        "headBranch": "feat/varying-stiffness-energy"
+      }
+    ],
+    "proofReceipts": [
+      {
+        "id": "physlib-3",
+        "sourceRepo": "Svyable/physlib",
+        "head": "e52c23d4d65c089ff8893f499bd8b37c135ef481",
+        "files": [
+          {
+            "path": "Physlib/ClassicalMechanics/HarmonicOscillator/VaryingStiffness.lean",
+            "blob": "fd2fc0348f24119051fad8f73a6775df006bfd9b"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "toolchainBlob": "9f7b54986aeff6d07e0df2565475398be8438771",
+        "manifestBlob": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
+        "runRepo": "Svyable/500",
+        "runId": 51852689879,
+        "jobId": 160309000640,
+        "observedConclusion": "success",
+        "verification": "kernel-verified",
+        "replayScope": "target-module",
+        "fresh": false,
+        "warningFatal": true,
+        "standardOnly": true,
+        "namedAuditCount": 3,
+        "scope": "Log explicitly invokes leanchecker without --fresh; upstream PR description says fresh, which is not established by this receipt. Exact source and independent external exponential-softening client warning-fatal."
+      },
+      {
+        "id": "physlib-5",
+        "sourceRepo": "Svyable/physlib",
+        "head": "12e107e59270c00988b99c2035413905c61a04c6",
+        "files": [
+          {
+            "path": "Physlib/ClassicalMechanics/Kuramoto/Basic.lean",
+            "blob": "c7ad60f92ca010752951fa1e8e1e18056d10db20"
+          },
+          {
+            "path": "Physlib/ClassicalMechanics/Kuramoto/Triangle.lean",
+            "blob": "2d81b74f0622d3eef2b7feef26ffd417a07777f6"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "toolchainBlob": "9f7b54986aeff6d07e0df2565475398be8438771",
+        "manifestBlob": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
+        "runRepo": "Svyable/physlib",
+        "runId": 51852482518,
+        "jobId": 160308344540,
+        "observedConclusion": "success",
+        "verification": "kernel-verified",
+        "replayScope": "target-module",
+        "fresh": false,
+        "warningFatal": true,
+        "standardOnly": true,
+        "namedAuditCount": 7,
+        "scope": "Target-module replays Basic and Triangle; no --fresh in command despite PR description wording. Audits include donor declarations."
+      },
+      {
+        "id": "physlib-7",
+        "sourceRepo": "Svyable/physlib",
+        "head": "942ec0b1e566f3315b1c6dd4137233be48481abb",
+        "files": [
+          {
+            "path": "Physlib/ClassicalMechanics/Kuramoto/TriangleSlip.lean",
+            "blob": "a5f70769e972974abef0fa98c3b3425b57a973f2"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "toolchainBlob": "9f7b54986aeff6d07e0df2565475398be8438771",
+        "manifestBlob": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
+        "runRepo": "Svyable/physlib",
+        "runId": 51855841590,
+        "jobId": 160319157139,
+        "observedConclusion": "success",
+        "verification": "kernel-verified",
+        "replayScope": "target-module",
+        "fresh": false,
+        "warningFatal": true,
+        "standardOnly": true,
+        "namedAuditCount": 15,
+        "scope": "Linear first variation only; target-module replay."
+      },
+      {
+        "id": "physlib-8",
+        "sourceRepo": "Svyable/physlib",
+        "head": "dadfd75cac724ded81d2f819ed733834afaab20f",
+        "files": [
+          {
+            "path": "Physlib/ClassicalMechanics/Kuramoto/TriangleReturn.lean",
+            "blob": "4fc2d7d33fc4df07977eb4062015c74ab5d12799"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "toolchainBlob": "9f7b54986aeff6d07e0df2565475398be8438771",
+        "manifestBlob": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
+        "runRepo": "Svyable/physlib",
+        "runId": 51857577906,
+        "jobId": 160324781928,
+        "observedConclusion": "success",
+        "verification": "kernel-verified",
+        "replayScope": "target-module",
+        "fresh": false,
+        "warningFatal": true,
+        "standardOnly": true,
+        "namedAuditCount": 16,
+        "scope": "Local nonlinear angular-return proof, not global attraction; target-module replay."
+      },
+      {
+        "id": "physlib-9",
+        "sourceRepo": "Svyable/physlib",
+        "head": "20a4aa12d7a3b7affe1a70a2ce036c1067ed4603",
+        "files": [
+          {
+            "path": "Physlib/ClassicalMechanics/Kuramoto/TriangleReturnControls.lean",
+            "blob": "ebdb449e6ec60d91e75c07b98b70f373f529d184"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "toolchainBlob": "9f7b54986aeff6d07e0df2565475398be8438771",
+        "manifestBlob": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
+        "runRepo": "Svyable/physlib",
+        "runId": 51858323433,
+        "jobId": 160327123302,
+        "observedConclusion": "success",
+        "verification": "kernel-verified",
+        "replayScope": "target-module",
+        "fresh": false,
+        "warningFatal": true,
+        "standardOnly": true,
+        "namedAuditCount": 6,
+        "scope": "Local endpoint controls; target-module replay, audits include donor declarations."
+      }
+    ],
+    "reuseReference": {
+      "registryRepo": "Svyable/LibLib",
+      "registryRevision": "e71f1c75b7b51284a45f5c73d3eae4c05d35d921",
+      "registryPath": "docs/reuse/pilot.json",
+      "registryBlob": "cc0120b8b720b3fe44cceb1139f524b44333526b",
+      "clientRepo": "matheconlib/matheconlib",
+      "clientPR": 1920,
+      "clientHead": "0b6ff7073e498e75365acfdea4dd6e78e67e65fd",
+      "clientActor": 1121490,
+      "providerActor": 129682319,
+      "providerPRs": [
+        1359,
+        1370
+      ],
+      "invocations": 3,
+      "relation": "source invocation",
+      "freshReplay": {
+        "repo": "Svyable/matheconlib",
+        "runId": 52448996618,
+        "jobId": 162250222044,
+        "conclusion": "success"
+      },
+      "scope": "Reference to existing source-observed pilot, not a second reuse registry. Rechecked all three source/client blobs and invocation lines, and actual client fresh replay logs. Distinct observed PR author accounts, no human-independence or merge claim; do not add to coverage or proof counts."
+    }
+  }
+}

@@ -117,6 +117,7 @@ export function forProfile(problems,id){
   })
 }
 export function forRegistration(problems,r){
+  if(!r?.source)return undefined // Complete Palomar listing summaries can omit source identity.
   return problems.find(p=>p.records.some(x=>x.id===r.id && x.version===r.version &&
     x.source.repository===r.source.repository && x.source.commit===r.source.commit))
 }
