@@ -71,3 +71,14 @@ lake env leanchecker --fresh LibLib.LastUse
 bash checks/live/smoke.sh
 
 bash checks/cones/check.sh
+
+(
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  cp checks/overlap/{Coverage.lean,check.py,audit.py} "$tmp/"
+  cd "$tmp"
+  export LEAN_PATH=.
+  lean -DwarningAsError=true -o Coverage.olean Coverage.lean | tee "$out"
+  python3 check.py "$out"
+  leanchecker --fresh Coverage
+)
