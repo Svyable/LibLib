@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 import {chromium} from 'playwright'
+import {testBylines} from './profile-bylines.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const json=path=>JSON.parse(readFileSync('docs/profiles/'+path+'.json','utf8'))
@@ -43,6 +44,7 @@ for(const {repo,author,number,events} of json('reviews').pulls){
 assert.equal(sampledAuthors.size,29)
 const base='http://127.0.0.1:4173/',browser=await chromium.launch()
 try{
+  await testBylines(browser,base)
   for(const width of [390,1280]){
     const p=await browser.newPage({viewport:{width,height:900}})
     const errors=[]
@@ -53,6 +55,16 @@ try{
     await p.goto(base+'profiles/?id=129682319')
     await p.waitForSelector('#plot')
     assert.equal(await p.innerText('h1'),'Svyable')
+    const external=p.locator('#external-projects')
+    await external.locator('summary').click()
+    const mel='matheconlib/matheconlib'
+    const row=external.locator('tbody tr').filter({hasText:mel})
+    assert.equal(await row.locator('td').nth(1).innerText(),main.filter(r=>r[1]===mel).length.toLocaleString('en-US')+' →')
+    assert.equal(await row.locator('td').nth(2).locator('a').getAttribute('href'),
+      'https://github.com/ricfulop/mit-cba-gigalean/blob/'+directory.catalog.revision+'/directory/by-repo/matheconlib__matheconlib.md')
+    assert.equal(await row.locator('td').nth(3).innerText(),sv.giga.rows.some(r=>r[0].toLowerCase()===mel)?'Yes':'No')
+    await fits()
+    await external.locator('summary').click()
     const sensitivity=p.locator('#sensitivity')
     await sensitivity.locator('summary').click()
     const exclude=sensitivity.locator('select')
@@ -136,7 +148,9 @@ try{
     await p.waitForSelector('#profile-evidence a[href$="/pull/2018"]')
     await fits()
     await tab('Compare')
-    await p.waitForSelector('table')
+    const ranks=p.locator('#content table').first()
+    await ranks.waitFor({state:'visible'})
+    assert.equal(await ranks.locator('tbody tr').first().locator('td').nth(1).innerText(),sv.main.toLocaleString('en-US'))
     await fits()
     await p.locator('.sheet a[href*="sort=repos"]').click()
     await p.waitForSelector('tr.focused')

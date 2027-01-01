@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: 0BSD
 import {profileClaims} from '../claims/links.mjs'
 import {concentration} from './breakdown.mjs'
-import {measures,formal,standings,directoryRow,outsideNamespace} from './metrics.mjs'
+import {measures,formal,standings,directoryRow,outsideNamespace,externalProjects} from './metrics.mjs'
 import {getResearch,research} from './research.mjs'
 import {evidencePanel} from './evidence.mjs'
+import {primaryProjects} from './projects.mjs'
+import {buildIdentityIndex} from './identity.mjs'
 import {gigaURL} from './links.mjs'
 import {mountActivityTimeline,graphSubjects} from '../contribution-events/timeline.mjs'
 const $=id=>document.getElementById(id)
@@ -99,30 +101,50 @@ const displayCount=(key,v)=>v?fmt(key==='credit'?v/1000:v):'—'
 const jump=(id,key)=>'?directory=1&sort='+key+'&focus='+id
 const rankText=(ranking,v)=>ranking.place(v)?'#'+fmt(ranking.place(v))+' of '+fmt(ranking.size):'—'
 
-function directory(d){
+function directory(d,aliases=new Map()){
   document.title='Explore contributors · LibLib'
   const search=node('input')
   search.type='search'
   search.id='filter'
-  search.placeholder='Search by GitHub name or ID, or GigaLean handle'
+  search.placeholder='GitHub name or ID, public alias or GigaLean handle'
   search.setAttribute('aria-label',search.placeholder)
   search.value=params.get('q')||''
   const accounts=new Map(d.index.map(a=>[a[0],a]))
   const linked=new Map(d.directory.filter(r=>r[6]).map(r=>[r[6],r]))
   let view=params.get('view')==='giga'?'GigaLean':params.get('view')==='linked'?'Linked':'LibLib'
   const host=box(''),tools=box('searchbar'),intro=para('')
+  const bylines=link('Search formalization bylines →','bylines.html','action primary')
+  const projects=primaryProjects(d)
+  const picker=node('select'),status=para('')
+  status.id='project-status'
+  status.setAttribute('role','status')
+  picker.setAttribute('aria-label','Filter contributors by primary repository')
+  picker.add(new Option('All primary repositories',''))
+  for(const {repo} of [...projects.values()].sort((a,b)=>a.repo.localeCompare(b.repo)))
+    picker.add(new Option(repo,repo))
+  const requested=params.get('project')
+  if(requested){
+    const project=projects.get(requested.toLowerCase())
+    if(!project)picker.add(new Option('Unknown primary repository',requested))
+    picker.value=project?.repo||requested
+  }
+  picker.onchange=()=>{focus=0;update()}
   intro.className='directory-note'
   let sort=params.get('sort'),focus=Number(params.get('focus'))
   function update(){
     const q=search.value.toLowerCase().trim().replace(/^@/,'')
+    bylines.href='bylines.html'+(q?'?'+new URLSearchParams({q:search.value}):'')
     const giga=view==='GigaLean'
+    const scoped=!giga&&!!picker.value
+    const project=scoped&&projects.get(picker.value.toLowerCase())
     const pool=giga?d.directory:d.index
     const name=giga?0:1
     const info=giga?formal:measures
     const [col,,detail]=info[sort]??[null,'Name','Alphabetical listing.']
     const filtered=pool.filter(r=>{
+      if(scoped&&!project?.counts?.has(r[0]))return false
       if(view==='Linked'&&!linked.has(r[0]))return false
-      const fields=giga?[r[0],r[6],accounts.get(r[6])?.[1]]:[r[0],r[1],linked.get(r[0])?.[0]]
+      const fields=giga?[r[0],r[6],accounts.get(r[6])?.[1]]:[r[0],r[1],linked.get(r[0])?.[0],...(aliases.get(r[0])||[])]
       return !q||fields.some(v=>v&&String(v).toLowerCase().includes(q))
     })
     filtered.sort((a,b)=>(col?(b[col]||0)-(a[col]||0):0)||a[name].localeCompare(b[name])||(giga?0:a[0]-b[0]))
@@ -131,6 +153,19 @@ function directory(d){
     intro.textContent=giga?'GigaLean · '+date(d.gigaAt)+' · Repository totals include forks and shared work.':
       detail+' '+(rank?fmt(rank.size)+' accounts with records · '+when+'. Ranks stay fixed when filtering. ':'')+'A dash means no observation.'
     const query=new URLSearchParams({directory:1,sort})
+    status.hidden=!scoped
+    if(scoped){
+      query.set('project',picker.value)
+      status.textContent='This repository is outside the tracked primary list. Choose a listed project.'
+      if(project){
+        const {repo,counts,status:coverage}=project
+        const summary=!counts?'Project breakdown unavailable.':counts.size?
+          fmt(filtered.length)+' of '+fmt(counts.size)+' observed accounts shown. Project PRs link to receipts. All other columns use the full directory.':
+          'No eligible accounts observed.'
+        status.textContent=repo+' · '+date(d.at)+' UTC · History '+coverage+'. '+summary+
+          (coverage==='complete'?'':' Coverage is incomplete. Missing records are unknown.')
+      }
+    }
     if(view!=='LibLib')query.set('view',giga?'giga':'linked')
     if(q)query.set('q',search.value)
     if(focus)query.set('focus',focus)
@@ -140,10 +175,17 @@ function directory(d){
     paginate(host,filtered,rows=>{
       if(giga)return table(['GigaLean','LibLib','Formal files','Declarations','Repos','Papers'],rows.map(([h,kind,f,c,r,p,id])=>[
         ([...graphSubjects.values()].includes(h.toLowerCase())?line(link('@'+h+' ↗',gigaURL(h)),link('Bounded graph','../contribution-graph/?login='+encodeURIComponent(h))):link('@'+h+' ↗',gigaURL(h))),id?link(accounts.get(id)[1],'?id='+id):'—',fmt(f),fmt(c),fmt(r),fmt(p)]),[2,3,4,5])
-      const result=table(['Rank','Contributor',...columns.map(k=>measures[k][1]),'GigaLean'],rows.map(r=>[
+      function receipts([id,login]){
+        const count=project.counts.get(id)
+        const a=link(fmt(count),'?id='+id+'&tab=activity&repo='+encodeURIComponent(project.repo)+'#receipts')
+        a.setAttribute('aria-label',fmt(count)+' merged PRs by '+login+' in '+project.repo)
+        return a
+      }
+      const result=table(['Rank','Contributor',...(scoped?['Project PRs']:[]),...columns.map(k=>measures[k][1]),'GigaLean'],rows.map(r=>[
         rank?.place(r[col])?'#'+fmt(rank.place(r[col])):'—',link(r[1],'?id='+r[0]),
+        ...(scoped?[receipts(r)]:[]),
         ...columns.map(k=>displayCount(k,r[measures[k][0]])),linked.has(r[0])?link('@'+linked.get(r[0])[0]+' ↗',gigaURL(linked.get(r[0])[0])):'—'
-      ]),[0,...columns.map((_,i)=>i+2)])
+      ]),[0,...Array.from({length:columns.length+Number(scoped)},(_,i)=>i+2)])
       rows.forEach((r,i)=>{if(r[0]===focus)result.querySelector('tbody').rows[i].className='focused'})
       return result
     },25,Math.max(0,index))
@@ -156,14 +198,14 @@ function directory(d){
     const labels=opts.map(k=>info[k]?.[1]??(view==='GigaLean'?'Handle':'Name'))
     const chooser=select(labels,x=>{sort=opts[labels.indexOf(x)];focus=0;update()})
     chooser.value=labels[opts.indexOf(sort)]
-    tools.replaceChildren(search,chooser)
+    tools.replaceChildren(search,...(view==='GigaLean'?[]:[picker]),chooser)
     update()
   }
   search.oninput=()=>{focus=0;update()}
-  main.replaceChildren(box('hero',box('',node('span','LibLib / Public directory','eyebrow'),node('h1','Contributors')),link('View Svyable →','?id='+hero,'action primary')),
+  main.replaceChildren(box('hero',box('',node('span','LibLib / Public directory','eyebrow'),node('h1','Contributors')),bylines),
     box('sheet',box('metrics',metric('GitHub accounts',d.accounts,'Across LibLib'),metric('Linked profiles',d.matched,'GigaLean matches'),metric('GigaLean profiles',d.directory.length,'Researchers and groups'),metric('Primary PR authors',d.primary,'Observed in tracked libraries'))),
-    box('focus',link('Inspect coverage and raw Lean files →','../census/'),node('span','Only tracked merges contribute to PR ranks.')),
-    control(['LibLib','Linked','GigaLean'],view,v=>{focus=0;sort=null;reset(v)},'tabs'),tools,intro,host)
+    box('focus',link('View Svyable →','?id='+hero),link('Inspect coverage and raw Lean files →','../census/'),node('span','Only tracked merges contribute to PR ranks.')),
+    control(['LibLib','Linked','GigaLean'],view,v=>{focus=0;sort=null;reset(v)},'tabs'),tools,status,intro,host)
   reset(view)
 }
 function profileHighlights(a,data){
@@ -244,6 +286,25 @@ function summary(a,d,row){
     head.classList.add('formal')
     stats.append(head,tiles,detail)
   }else stats.append(para('No unambiguous GigaLean match in this snapshot.'))
+  const external=row[10]&&externalProjects(a,d.catalog)
+  if(external?.total){
+    const panel=node('details','','rank-check')
+    panel.id='external-projects'
+    const {total,matched,rows}=external
+    panel.append(node('summary','Outside namespace · '+fmt(matched)+' of '+fmt(total)+' primary PRs in projects listed by GigaLean'),
+      para('LibLib merges through '+date(d.at)+' UTC. Catalog cards match repository names on '+date(d.catalog.at)+'. A card does not establish that its pinned revision includes a PR.'),
+      table(['Project','Primary PRs','GigaLean catalog',...(g?['On profile']:[])],
+        rows.map(({repo,count,card,listed})=>[repo,
+          link(fmt(count)+' →','?id='+a.id+'&tab=activity&repo='+encodeURIComponent(repo)+'#receipts'),
+          card?link('Record ↗',card):'—',...(g?[listed?'Yes':'No']:[])]),[1]),
+      node('small','A dash means no matching catalog card in this sample.'+
+        (g?' Profile entries use the separate '+date(d.gigaAt)+' attribution snapshot.':'')+' These PRs already count toward primary activity.'))
+    stats.append(panel)
+    if(location.hash==='#external-projects'){
+      panel.open=true
+      requestAnimationFrame(()=>panel.scrollIntoView())
+    }
+  }
   return stats
 }
 function rankTable(a,d,row){
@@ -451,7 +512,7 @@ function compare(a,d){
   root.append(box('stack',link('Explore the GigaLean directory →','?directory=1&view=giga')))
   return root
 }
-function display(a,d,row,data){
+function display(a,d,row,data,aliases){
   const work=data&&research(a,data,{node,box,para,line,link,kpi,control,paginate,fmt,date})
   document.title=a.login+' · LibLib profile'
   const id=a.id,info=box('',node('span','Contributor / GitHub '+id,'eyebrow'),node('h1',a.login),
@@ -459,6 +520,9 @@ function display(a,d,row,data){
   if(a.evidence?.roles.some(x=>x.value==='published'&&x.source==='https://mathecon.dev/'))
     info.querySelector('h1').after(link('MathEconLib core contributor ↗','https://mathecon.dev/#people','project-role'))
   const actions=box('actions'),explore=box('explore',link('Find projects','../finder/?q='+encodeURIComponent(a.login+'/')))
+  for(const name of aliases.get(id)||[a.login]){
+    explore.append(link('Search bylines for '+name,'bylines.html?'+new URLSearchParams({q:name})))
+  }
   if(id===hero)explore.append(link('Explore a documented declaration','../declarations/?repo=matheconlib%2Fmatheconlib&q=%22poisson_variance_eq%22'))
   if(graphSubjects.has(id))explore.append(link('Contribution graph','../contribution-graph/?id='+id))
   if(a.giga)actions.append(link('GigaLean ↗',gigaURL(a.giga.handle),'action primary'))
@@ -506,7 +570,15 @@ function display(a,d,row,data){
 }
 async function start(){
   const d=await load('index.json')
-  if(params.has('directory')){directory(d);return}
+  const aliases=new Map()
+  try{
+    const names=await load('name-aliases.json')
+    const ids=buildIdentityIndex(d,names)
+    for(const [id,entry] of ids.byId)if(entry.aliases.length)aliases.set(id,entry.aliases.map(x=>x.name))
+  }catch{
+    // Missing or conflicting public aliases must never suppress the account directory.
+  }
+  if(params.has('directory')){directory(d,aliases);return}
   const id=params.has('id')?Number(params.get('id')):hero
   const row=d.index.find(x=>x[0]===id)
   if(!row){
@@ -517,11 +589,11 @@ async function start(){
   if(!a||a.id!==id||a.login!==row[1])throw Error('Snapshot mismatch')
   const calculated=directoryRow(a,d.at)
   if(d.version===3&&(calculated.some((n,i)=>n!==row[i])||a.place!==standings(d.index,2).place(a.main)))throw Error('Inconsistent account metrics')
-  display(a,d,calculated,await getResearch(a,load))
+  display(a,d,calculated,await getResearch(a,load),aliases)
   if(location.hash==='#content'&&$('profile-tabs'))$('profile-tabs').scrollIntoView()
   else if(['#receipts','#content'].includes(location.hash))$(location.hash.slice(1))?.scrollIntoView()
 }
 start().catch(e=>{
-  main.replaceChildren(box('hero',node('h2','Profile data unavailable'),link('Return to the contribution ledger','../credit/')))
+  main.replaceChildren(box('hero',node('h2','Account data unavailable'),link('Browse formalization bylines →','bylines.html'),link('Return to the contribution ledger','../credit/')))
   console.error(e)
 })

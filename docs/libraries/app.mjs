@@ -87,6 +87,12 @@ function card({row:r,found}) {
   }
   const links=el('div',null,'links')
   for (const [label,url] of r.links) links.append(link(label,url))
+  if(r.system==='Isabelle'||r.system==='Mizar'){
+    const source=r.system==='Isabelle'?'afp':'mizar'
+    links.append(link('Check bylines','../profiles/bylines.html?'+new URLSearchParams({source,work:r.id})))
+  }
+  if(r.system==='Lean'&&r.tracked==='primary')
+    links.append(link('PR authors','../profiles/?'+new URLSearchParams({directory:1,project:r.repo})))
   if (!r.links.length) links.append(link('Package metadata',r.packages[0][1]))
   block.append(links)
   return block
