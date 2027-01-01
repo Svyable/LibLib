@@ -46,11 +46,11 @@ theorem splice {p q : List δ → Prop} {trial : ι → List δ}
   classical
   refine cert q hq a b ha hb (fun i => if a i then q (trial i) else p (trial i)) ?_ ?_
   · intro i hi
-    rw [if_neg hi]
+    rw [ite_eq_right hi]
   · intro i hi
     by_cases h : a i
-    · rw [if_pos h]
-    · rw [if_neg h]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h]
       exact agree i h hi
 
 /-- Sharp test design criterion. Necessity deletes a lower cone of failures
