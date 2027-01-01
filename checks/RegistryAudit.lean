@@ -1,3 +1,4 @@
+import LibLib.BinaryAudit
 import LibLibTest.ReceiptInvalidation
 import LibLibTest.LockAlternatives
 import LibLibTest.LockSnapshot
@@ -239,3 +240,7 @@ import LibLib.Credit
 #print axioms LibLibTest.ReceiptInvalidation.vertex_inj
 #print axioms LibLibTest.ReceiptInvalidation.chain_wave
 #print axioms LibLibTest.ReceiptInvalidation.chain_sharp
+
+#print axioms LibLib.BinaryAudit.apart_iff
+#print axioms LibLib.BinaryAudit.minimum
+#print axioms LibLib.BinaryAudit.tight_distances
