@@ -46,7 +46,8 @@ theorem quorum_reliable (hd : panel.Nodup) (h : e + p + n < panel.length) :
       · exact hm
       · have ht := honest d hd'.1 hd'.2.1 hm
         exact False.elim (Bool.noConfusion (ht.symm.trans hd'.2.2))
-    have bound := Nat.le_trans ((hd.filter _).length_le_of_subset sub) hb
+    have unique : (affirmative panel lost answer).Nodup := hd.filter _
+    have bound := Nat.le_trans (unique.length_le_of_subset sub) hb
     exact decide_eq_false (Nat.not_lt.mpr bound)
   | true =>
     change bad.length ≤ p at hb
@@ -71,13 +72,13 @@ theorem reliable_bound {readout : List δ → (δ → Bool) → Bool}
   let lost := panel.take e
   let pos := (panel.drop e).take p
   let neg := (panel.drop e).drop p
-  have he : lost.length ≤ e := by simp [lost]
-  have hp : pos.length ≤ p := by simp [pos]
+  have he : lost.length ≤ e := by simp only [lost, List.length_take]; omega
+  have hp : pos.length ≤ p := by simp only [pos, List.length_take]; omega
   have hn : neg.length ≤ n := by
     simp only [neg, List.length_drop]
     omega
   have split : lost ++ (pos ++ neg) = panel := by
-    simp [lost, pos, neg]
+    simp only [lost, pos, neg, List.take_append_drop]
   let answer := fun d => decide (d ∉ pos)
   have yes := hr lost pos answer true he hp (by
     intro d _ _ h
