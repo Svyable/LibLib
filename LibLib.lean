@@ -1,5 +1,6 @@
 import LibLib.Credit
 import LibLib.Registry
+import LibLib.ReceiptInvalidation
 import LibLib.ConsumerLock
 import LibLib.PromotionSummary
 import LibLib.FailureDomains
