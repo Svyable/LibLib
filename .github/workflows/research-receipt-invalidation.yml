@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: 0BSD
+name: Held exact receipt invalidation
+on:
+  push:
+    branches: ["ci/receipt-invalidation-union-motive"]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 281b772e5f0e333131d2fb5f4e13f99ed870d052
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact source and pure Std dependency pins
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '281b772e5f0e333131d2fb5f4e13f99ed870d052'
+          test "$(git hash-object --no-filters 'LibLib/ReceiptInvalidation.lean')" = '06889dcf6925e1e941bc1784a8abaa5bfcf88837'
+          test "$(git hash-object --no-filters 'LibLibTest/ReceiptInvalidation.lean')" = 'e66e27f8eb10e95de50a6f759acd3222624a237d'
+          test "$(git hash-object --no-filters 'LibLib/Registry.lean')" = 'b7ccfe397e2c78f117bdbafc76fe6f052b8ba0c7'
+          test "$(git hash-object --no-filters 'LibLibTest/Irrigation.lean')" = 'b2b821f78695606d927c69da60bb6136bfbf7f89'
+          test "$(git hash-object --no-filters 'lakefile.toml')" = 'af6676d8d8e75879cca3c0014eb4832592d57d44'
+          test "$(git hash-object --no-filters 'lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test ! -f lake-manifest.json
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo 'Exact held semantic tree and six source/config pins; no tracked manifest'
+      - name: Install pinned Lean via LibLib native elan setup
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
+      - name: Native focused build and strict direct production/test checks
+        run: |
+          set -euo pipefail
+          rm -rf .lake/build
+          lake build LibLibTest.ReceiptInvalidation 2>&1 | tee /tmp/invalidation-native.log
+          if grep -E 'warning: .*ReceiptInvalidation\.lean:' /tmp/invalidation-native.log; then exit 1; fi
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('lake-manifest.json')
+          if p.exists():
+              assert json.loads(p.read_text())['packages'] == []
+          PY
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true LibLib/ReceiptInvalidation.lean
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true LibLibTest/ReceiptInvalidation.lean
+      - name: Exact named standard-only axiom audits
+        run: |
+          set -euo pipefail
+          cat >/tmp/ReceiptInvalidationAudit.lean <<'EOF'
+          import LibLibTest.ReceiptInvalidation
+          #print axioms LibLib.Invalidation.Reached
+          #print axioms LibLib.Invalidation.Closed
+          #print axioms LibLib.Invalidation.reached_closed
+          #print axioms LibLib.Invalidation.reached_least
+          #print axioms LibLib.Invalidation.reached_mono
+          #print axioms LibLib.Invalidation.reached_idem
+          #print axioms LibLib.Invalidation.reached_union
+          #print axioms LibLib.Invalidation.reached_sequential
+          #print axioms LibLib.Invalidation.not_reached_of_outside
+          #print axioms LibLib.Invalidation.advance
+          #print axioms LibLib.Invalidation.mem_advance
+          #print axioms LibLib.Invalidation.rounds
+          #print axioms LibLib.Invalidation.seed_mem_rounds
+          #print axioms LibLib.Invalidation.rounds_sound
+          #print axioms LibLib.Invalidation.rounds_exact_of_stable
+          #print axioms LibLib.Invalidation.Active
+          #print axioms LibLib.Invalidation.active_iff_historical_and_not_stale
+          #print axioms LibLib.Invalidation.historical_but_inactive
+          #print axioms LibLib.Invalidation.active_iff_stable_scan
+          #print axioms LibLib.Invalidation.Reached.seed
+          #print axioms LibLib.Invalidation.Reached.step
+          #print axioms LibLibTest.ReceiptInvalidation.key
+          #print axioms LibLibTest.ReceiptInvalidation.base
+          #print axioms LibLibTest.ReceiptInvalidation.left
+          #print axioms LibLibTest.ReceiptInvalidation.right
+          #print axioms LibLibTest.ReceiptInvalidation.top
+          #print axioms LibLibTest.ReceiptInvalidation.disconnected
+          #print axioms LibLibTest.ReceiptInvalidation.newer
+          #print axioms LibLibTest.ReceiptInvalidation.graph
+          #print axioms LibLibTest.ReceiptInvalidation.first_round_incomplete
+          #print axioms LibLibTest.ReceiptInvalidation.cycle_diamond
+          #print axioms LibLibTest.ReceiptInvalidation.cycle_stable
+          #print axioms LibLibTest.ReceiptInvalidation.exact_diamond
+          #print axioms LibLibTest.ReceiptInvalidation.reverse_direction
+          #print axioms LibLibTest.ReceiptInvalidation.observed
+          #print axioms LibLibTest.ReceiptInvalidation.historic
+          #print axioms LibLibTest.ReceiptInvalidation.anotherRevision
+          #print axioms LibLibTest.ReceiptInvalidation.irrigation_revalidation
+          #print axioms LibLibTest.ReceiptInvalidation.irrigation_exact_revision
+          EOF
+          lake env lean -DwarningAsError=true /tmp/ReceiptInvalidationAudit.lean | tee /tmp/invalidation-audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/invalidation-audit.log').read_text()
+          names = re.findall(r'^#print axioms (.+)$', Path('/tmp/ReceiptInvalidationAudit.lean').read_text(), re.M)
+          assert len(names) == len(set(names)) == 39
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              matches = re.findall(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.S)
+              if matches:
+                  assert len(matches) == 1, (name, matches)
+                  actual = {a.strip() for a in matches[0].split(',') if a.strip()}
+                  assert actual <= allowed, (name, actual)
+              else:
+                  assert text.count(f"'{name}' does not depend on any axioms") == 1, name
+          print('39 exact named declarations standard-only')
+          PY
+      - name: Independent fresh kernel replays
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh --verbose LibLib.ReceiptInvalidation
+          lake env leanchecker --fresh --verbose LibLibTest.ReceiptInvalidation
+          test "$(git rev-parse HEAD)" = '281b772e5f0e333131d2fb5f4e13f99ed870d052'
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo 'RECEIPT INVALIDATION EXACT HELD PASS 281b772e5f0e333131d2fb5f4e13f99ed870d052'
