@@ -19,13 +19,29 @@ not by being noticed.
 - **L5 Independently adopted** — an L4-verified dependency is
   incorporated by an independent downstream contributor.
 
-Launch state, computed from the files below: **L1 = 12 distinct
-declaration edges, L2 = 12, L3 = 3 edges inside the one independently
-replayed client, L4 = 0, L5 = 0.** L3 is recorded at client
-granularity in the pilot, not per-edge. The L4 tier is empty because
-the controlled donor-removal experiment has never been run; L5 is
-empty because there is no L4-verified dependency to adopt. The empty
-tiers are the story of the board, not a gap in the data.
+State at the 2027-01-01 update, computed from the files below:
+**L1 = 12 distinct declaration edges, L2 = 12, L3 = 3 edges inside
+the one independently replayed client, L4 = 6 receipts, L5 = 0
+recorded.** L3 is recorded at client granularity in the pilot, not
+per-edge. The L4 tier was empty at launch because the controlled
+donor-removal experiment had never been run; two owner-directed
+experiments have now run. Experiment #1 (2027-01-01) issued three
+receipts on the #1487 `rate_spec` × #2003 chain — `rate_spec` →
+`rate_eq_bound_iff`, `rate_spec` → `plan_iff`, and
+`rate_eq_bound_iff` → the budget-eight applications — so every link
+of that chain is dependency-verified. Experiment #2 (2026-12-31)
+issued three on the #1704 → #1929 pair, one per donor declaration
+(`shortfallSlack_le_iff`, `shortfallSlack_eq_zero_iff`,
+`shortfallSlack_nonneg` — the merged #1704 of Jingyuan Li and Sven
+Benson) into Bo Cowgill's two Lorenz-order characterization
+theorems, each donor isolated separately so the attribution is
+per-declaration. L5 is recorded as zero under an open reading of the
+standard: several receipts are cross-author (Bo Cowgill's #2003
+incorporating Sven's `rate_spec`; his #1929 incorporating the #1704
+declarations), and whether that incorporation itself satisfies L5,
+or L5 requires a further downstream work beyond the verified caller,
+is noted in PR #94 rather than counted here; the #1929 experiment
+record is explicit that L5 is not implied by its receipts.
 
 ## Foundation — nothing here is a parallel schema
 
@@ -65,6 +81,23 @@ candidate queue and the exclusions. Exactly how it differs:
   `donorDomain`/`recipientDomain` with a named `domainSource` (§4.5).
   A timeout in the without-donor recheck is inconclusive and cannot be
   recorded as a receipt.
+- The digests in the recorded `ArtifactId`s follow the repository's
+  exemplar convention (`checks/exemplar/`): the dependency digest is
+  the SHA-256 of the concatenation of `lean-toolchain` and
+  `lake-manifest.json` at the artifact's revision, and the signature
+  digest is the SHA-256 of the declaration's source text from the word
+  `theorem` up to but excluding the ` := by` proof delimiter. The
+  experiment record left both digests as adapter obligations; they
+  were computed for the six receipts at landing time and the
+  `rate_spec` signature digest is identical at the provider pin and
+  the client head, as the pilot's exact-block match requires.
+- One receipt's caller is an anonymous `example` block, which has no
+  declaration name for an `ArtifactId` to key on. Following the
+  experiment record's (module, source-span) convention, its
+  `declaration` field carries the mechanical span key
+  `example.L166` — not a declaration name — and its signature digest
+  is the SHA-256 of the whole block's source bytes. The receipt's
+  `note` states this in full.
 - An L5 record names the L4 receipt it adopts, the independent adopter
   (explicit GitHub numeric account ID) and the pinned downstream
   artifact.
@@ -82,19 +115,31 @@ candidate queue and the exclusions. Exactly how it differs:
 
 The page's profile panel implements the standard's §4 exactly: **each
 metric is computed only from active (unretracted) L4 receipts**, with
-its basis stated, and never summed into a composite score. At launch
-there are no L4 receipts, so all six slots read **zero**: verified
-downstream declarations 0; distinct independent adopters 0 (SELF
-receipts reported separately); distinct downstream libraries 0 (fork
-recipients excluded); longest verified dependency chain 0;
-cross-disciplinary transfers 0; reuse surviving upstream revisions 0
-(0 survival checks run). The pilot's L1–L3 observations — 12
-declarations referenced, 12 checked, 3 inside the replayed client; 1
-independent adopter (bocowgill); 1 downstream library; pilot edges
-chaining to depth 1; the longest candidate chain (the rate_spec chain
-#1440 → #1487 → #2003 → two applications) at depth 3, untested — are
-rendered as labelled context in the slots' sublabels and in the level
-chart, and are never counted as §4 values.
+its basis stated, and never summed into a composite score. Since the
+first experiments, the six slots read: verified downstream
+declarations **5** (the distinct caller keys on the six receipts —
+for the donor `rate_spec` itself, its two verified downstream
+declarations are `rate_eq_bound_iff` and `plan_iff`; the #1704
+shortfall-slack declarations of Jingyuan Li and Sven Benson add the
+two Lorenz-order characterization theorems of #1929, and
+`rate_eq_bound_iff` adds the budget-eight applications); distinct
+independent adopters **1** (bocowgill; one receipt is a SELF
+receipt — Bo's own applications consuming Bo's characterization —
+reported separately and never counted as an adoption); distinct
+downstream libraries **1** (fork recipients excluded; all six
+receipts are intra-library, in matheconlib); longest verified
+dependency chain **2** (§4.4 counts edges: `rate_spec` →
+`rate_eq_bound_iff` → the applications; the chain spans three
+declarations, and the standard §7 candidate chain's third edge — the
+#1440 → #1487 foundation link — has not been removal-tested);
+cross-disciplinary transfers **0** (0 cross-library L4 receipts);
+reuse surviving upstream revisions **0** (0 survival checks run).
+The pilot's L1–L3 observations — 12 declarations referenced, 12
+checked, 3 inside the replayed client; 1 independent adopter
+(bocowgill); 1 downstream library; pilot edges chaining to depth 1;
+the longest remaining candidate chain at depth 1 — are rendered as
+labelled context in the slots' sublabels and in the level chart, and
+are never counted as §4 values.
 
 ## Boundaries
 
@@ -102,9 +147,8 @@ chart, and are never counted as §4 values.
   the source-observed pilot; it reads the pilot and renders its own
   extension file.
 - The full reuse-receipt standard is published separately as
-  `docs/reuse-receipt-standard.md` — open as PR #93 at this board's
-  observation time, not yet landed. This page's level definitions and
-  §4 metric semantics follow it.
+  `docs/reuse-receipt-standard.md` (PR #93, merged 2026-12-31). This
+  page's level definitions and §4 metric semantics follow it.
 - A citation, module import, similar name, documented credit or green
   CI badge is not a receipt. The pilot's own excluded controls (#2026,
   #1748) and the CHEM named-hypothesis pattern are recorded in
@@ -118,4 +162,7 @@ node docs/adoption/view.test.mjs
 ```
 
 AI assistance disclosed; all pins were verified against the repository
-at observation time (2026-12-31).
+at observation time (2026-12-31). The first six L4 receipts were
+landed 2027-01-01 from the two removal experiments' records; their
+pins and digests were re-verified against the pinned sources at
+landing time.

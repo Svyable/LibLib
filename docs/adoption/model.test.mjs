@@ -5,13 +5,25 @@ import {summarizeAdoption} from "./model.mjs";
 const pilot = JSON.parse(readFileSync(new URL("../reuse/pilot.json", import.meta.url)));
 const ext = JSON.parse(readFileSync(new URL("./receipts.json", import.meta.url)));
 const s = summarizeAdoption(pilot, ext);
-// The honest launch state, computed from the real files.
-assert.deepEqual(s.edgesAtLevel, {L1: 12, L2: 12, L3: 3, L4: 0, L5: 0});
+// The recorded state after the first two removal experiments, computed
+// from the real files: six L4 receipts (the #1487 rate_spec × #2003
+// chain and the #1704 → #1929 shortfall-slack edges), no L5 adoption
+// recorded (open reading, noted in PR #94).
+assert.deepEqual(s.edgesAtLevel, {L1: 12, L2: 12, L3: 3, L4: 6, L5: 0});
 assert.deepEqual(s.clientsAtLevel, {L1: 5, L2: 5, L3: 1});
 assert.equal(s.providerPRs, 7);
-assert.equal(s.receiptsIssued, 0);
+assert.equal(s.receiptsIssued, 6);
 assert.equal(s.receiptsRetracted, 0);
 assert.equal(s.adoptions, 0);
+assert.deepEqual(s.l4Receipts.map((r) => r.id), [
+  "rate-spec-to-rate-eq-bound-iff",
+  "rate-spec-to-plan-iff",
+  "rate-eq-bound-iff-to-budget-eight-applications",
+  "shortfallslack-le-iff-to-bottom-mass-le-add",
+  "shortfallslack-eq-zero-iff-to-increasing-concave-le",
+  "shortfallslack-nonneg-to-increasing-concave-le"]);
+assert.equal(s.l4Receipts.filter((r) => r.edge.callee.declaration.endsWith("rate_spec")).length, 2);
+assert.equal(s.l4Receipts.filter((r) => r.donorCredit?.includes("Jingyuan Li and Sven Benson")).length, 3);
 assert.equal(s.decorations.length, 12);
 assert.deepEqual(s.decorations.filter((d) => d.level === "L3").map((d) => d.declaration).sort(), [
   "MathEconLib.ComparativeStatics.exists_greatest_monotone_maximizer_extension",
@@ -19,14 +31,17 @@ assert.deepEqual(s.decorations.filter((d) => d.level === "L3").map((d) => d.decl
   "MathEconLib.ComparativeStatics.exists_monotone_maximizer_eq_iff"]);
 assert.equal(s.decorations.filter((d) => d.level === "L2").length, 9);
 // Standard §4: every profile metric is computed only from active L4
-// receipts, so at launch all six read zero; the pilot's L1-L3 observations
-// are context, never metric values.
-assert.equal(s.profile.verifiedDownstreamDeclarations, 0);
-assert.equal(s.profile.distinctIndependentAdopters, 0);
-assert.equal(s.profile.selfReceipts, 0);
-assert.equal(s.profile.distinctDownstreamLibraries, 0);
+// receipts — now the six receipts of the first two experiments; the
+// pilot's L1-L3 observations are context, never metric values. The
+// chain reads 2 because §4.4 counts edges (rate_spec →
+// rate_eq_bound_iff → the applications); one receipt is a same-author
+// SELF receipt.
+assert.equal(s.profile.verifiedDownstreamDeclarations, 5);
+assert.equal(s.profile.distinctIndependentAdopters, 1);
+assert.equal(s.profile.selfReceipts, 1);
+assert.equal(s.profile.distinctDownstreamLibraries, 1);
 assert.equal(s.profile.forkReceipts, 0);
-assert.equal(s.profile.longestVerifiedChain, 0);
+assert.equal(s.profile.longestVerifiedChain, 2);
 assert.equal(s.profile.crossDisciplinaryTransfers, 0);
 assert.equal(s.profile.crossLibraryTransfers, 0);
 assert.equal(s.profile.reuseSurvivingUpstreamRevisions, 0);
@@ -35,11 +50,11 @@ assert.deepEqual(s.profile.pilotContext.downstreamDeclarations, {L1: 12, L2: 12,
 assert.deepEqual(s.profile.pilotContext.independentAdopters, {count: 1, logins: ["bocowgill"]});
 assert.equal(s.profile.pilotContext.downstreamLibraries, 1);
 assert.equal(s.profile.pilotContext.pilotChain, 1);
-assert.equal(s.profile.pilotContext.candidateChain, 3);
+assert.equal(s.profile.pilotContext.candidateChain, 1);
 assert.equal(s.profile.pilotContext.crossRepositoryEdges, 0);
 assert.ok(s.decorations.filter((d) => d.level === "L3").every((d) => d.viaClientReplay));
-assert.equal(s.candidates.length, 4);
-assert.equal(s.candidates[0].id, "mel-1487-rate-spec-chain");
+assert.equal(s.candidates.length, 2);
+assert.equal(s.candidates[0].id, "mel-390-minimax-into-svyable-braids");
 assert.equal(s.exclusions.length, 2);
 // A synthetic L4 layer: two chained receipts prove the machinery works and
 // that counts move only when the experiment's three builds are recorded.
@@ -73,4 +88,4 @@ for (const [name, f] of [
   ["adoption without an L4 receipt", (c) => { c.levelFiveAdoptions.push({id: "a1", receiptId: "nope", adopter: {id: "42", login: "x"}, downstream: {repository: "a/b", pin: "a".repeat(40), declaration: "X.y"}}); }],
   ["levels out of order", (c) => { c.levels.reverse(); }]
 ]) assert.throws(() => summarizeAdoption(pilot, edit(f)), undefined, name);
-console.log("Adoption model: launch state L1 12 / L2 12 / L3 3 / L4 0 / L5 0 computed from the real pilot; §4 metrics all zero at launch and live on a synthetic L4 chain; dedup and 12 mutation controls passed.");
+console.log("Adoption model: state L1 12 / L2 12 / L3 3 / L4 6 / L5 0 computed from the real pilot and the first two experiments' receipts; §4 metrics read from the six real receipts and stay live on a synthetic L4 chain; dedup and 12 mutation controls passed.");

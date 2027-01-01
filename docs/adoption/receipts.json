@@ -1,58 +1,6 @@
 {
  "candidates": [
   {
-   "basis": "Svyable's MathEconLib #1487 supplies rate_spec; Bo Cowgill's #2003 explicitly uses its budget equality in a new characterization theorem (the pilot pins the consuming site as theorem rate_eq_bound_iff, extending the serial capacity application), which powers two concrete applications \u2014 a depth-3 chain whose first link is the merged foundation #1440, on which #1487 itself is built. The invocation was verified in the source by Sven, and the pilot independently records the #1487 \u2192 #2003 link: the exact theorem block matches the client, whose pinned head has successful CI, so that middle link alone stands at L2. The chain as a whole is L1: the #1440 \u2192 #1487 link and the two application links are owner-recorded invocations, not pilot observations.",
-   "chainDepth": 3,
-   "currentLevel": "L1",
-   "donor": {
-    "declarations": [
-     "MathEconLib.Examples.Choice.SerialExpansion.rate_spec"
-    ],
-    "pin": "3501c71786d686dc28538a5cde6a891188fec414",
-    "pullRequest": 1487,
-    "repository": "matheconlib/matheconlib"
-   },
-   "id": "mel-1487-rate-spec-chain",
-   "missing": "The controlled donor-removal experiment on the #1487 \u2192 #2003 link has not been performed; a separate lane is running it. Until the unchanged #2003 fails without rate_spec and passes with it restored, the chain earns no receipt, and its depth is a candidate depth, not a verified one.",
-   "recipient": {
-    "declarations": [],
-    "pin": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
-    "pullRequest": 2003,
-    "repository": "matheconlib/matheconlib"
-   },
-   "scope": "cross-author",
-   "targetLevel": "L4",
-   "testState": "running",
-   "title": "The rate_spec chain: #1440 \u2192 #1487 \u2192 #2003 \u2192 two applications"
-  },
-  {
-   "basis": "The pilot records Bo Cowgill's open draft #1929 invoking all three donor declarations from the merged, jointly authored Jingyuan Li\u2013Sven Hardy Benson #1704, with provider and resolved source blobs identical and successful CI at the client head: L1 and L2 are evidenced.",
-   "chainDepth": 1,
-   "currentLevel": "L2",
-   "donor": {
-    "declarations": [
-     "MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
-     "MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
-     "MathEconLib.Probability.FinDist.shortfallSlack_nonneg"
-    ],
-    "pin": "0881ef9c5a542fc634f79dea5396ba062e623f46",
-    "pullRequest": 1704,
-    "repository": "matheconlib/matheconlib"
-   },
-   "id": "mel-1704-into-1929",
-   "missing": "The removal experiment has never been run on this pair: nobody has rechecked #1929 at its pin with the three donor declarations removed. The recipient-side consuming declarations are also not yet pinned in this record.",
-   "recipient": {
-    "declarations": [],
-    "pin": "3032f58657327ae05bbe119af24a29f5fc602f74",
-    "pullRequest": 1929,
-    "repository": "matheconlib/matheconlib"
-   },
-   "scope": "cross-author",
-   "targetLevel": "L4",
-   "testState": "pending",
-   "title": "Three FinDist shortfall declarations: #1704 \u2192 #1929"
-  },
-  {
    "basis": "Arthur Freitas Ramos's minimax formalization, ported upstream in matheconlib/matheconlib #390, is the base Sven's fork-side braid work composes on (estate record, December 2026).",
    "chainDepth": 1,
    "currentLevel": "unlevelled",
@@ -124,14 +72,366 @@
    "path": "../../LibLib/Registry.lean"
   },
   "standard": {
-   "note": "The full standard is published as PR #93 (docs/reuse-receipt-standard.md), open at this file's observation time and not yet landed. This page's level definitions and \u00a74 metric semantics follow it; until it lands, no L4 receipt may be recorded here that they do not cover.",
+   "note": "The full standard, published as PR #93 (docs/reuse-receipt-standard.md) and merged 2026-12-31. This page's level definitions and \u00a74 metric semantics follow it. The first L4 receipts under it \u2014 issued by the controlled donor-removal experiment of 2027-01-01 on the #1487 rate_spec \u00d7 #2003 chain \u2014 are recorded in this file.",
    "path": "../reuse-receipt-standard.md",
-   "status": "pending",
+   "status": "landed",
    "title": "LibLib reuse receipt standard"
   }
  },
  "levelFiveAdoptions": [],
- "levelFourReceipts": [],
+ "levelFourReceipts": [
+  {
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "edge": {
+    "callee": {
+     "declaration": "MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLibExamples.Choice.Debottleneck",
+     "revision": "3501c71786d686dc28538a5cde6a891188fec414",
+     "signatureDigest": "7976f7e9c932f5c2829ba84f6b9007d3f9b09f866631e1b4dd07a2e8d75cdca4",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "MathEconLib.Examples.Choice.SerialExpansion.rate_eq_bound_iff",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLibExamples.Choice.Debottleneck",
+     "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+     "signatureDigest": "2d4eb98b5b5f877d73428cc5ce27d11929b74f096142a0acdfceda4f67809662",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "rate-spec-to-rate-eq-bound-iff",
+   "issuer": "Muse removal-experiment lane, owner-directed by Sven (go-ahead 2026-12-31 22:35 CST)",
+   "note": "LibLib's first L4 reuse receipt: the standard \u00a77 worked example, run as designated. The callee is keyed to the provider pin 3501c717 (#1487 head); its statement text is identical at the client head fc7e4a73 (the signature digest computed at both pins is the same). The consumed component is rate_spec's .2.1 projection, the budget equality. Recorded at L4 only: whether this cross-author, same-repository incorporation also counts as L5 independent adoption is an open reading of the standard, noted in PR #94 \u2014 no L5 adoption is recorded for this receipt.",
+   "recipientAccount": {
+    "id": "1121490",
+    "login": "bocowgill"
+   },
+   "recipientForkOfDonor": false,
+   "reference": "LibLib removal experiment #1, executed 2027-01-01: experiment record (record.json, EXECUTION section) and build logs in ~/workspace/liblib-removal-experiment-20261231/ \u2014 logs/baseline.log, logs/removal-a-rename-rate_spec.log, logs/removal-b-delete-rate_spec.log, logs/restore.log",
+   "removal": {
+    "restored": {
+     "evidence": "Pristine file restored and its sha256 re-verified equal to the authored file; rebuild exit 0 \u2014 logs/restore.log",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Baseline build at fc7e4a73 exactly as authored: lake build MathEconLibExamples.Choice.Debottleneck, exit 0 (2085 jobs) \u2014 logs/baseline.log",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "rate_spec isolated in scratch copies only, caller text untouched, under two methods: rename \u2192 Unknown identifier `rate_spec` at Debottleneck.lean:109:35 (inside rate_eq_bound_iff); deletion (the standard \u00a72 removal method) \u2192 the same error at shifted 57:35, identical column. The built-in control examples (file lines 157 and 187, which never invoke rate_spec) passed in the same runs, so the failure is attributable, not environmental \u2014 logs/removal-a-rename-rate_spec.log, logs/removal-b-delete-rate_spec.log",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "edge": {
+    "callee": {
+     "declaration": "MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLibExamples.Choice.Debottleneck",
+     "revision": "3501c71786d686dc28538a5cde6a891188fec414",
+     "signatureDigest": "7976f7e9c932f5c2829ba84f6b9007d3f9b09f866631e1b4dd07a2e8d75cdca4",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "MathEconLib.Examples.Choice.SerialExpansion.plan_iff",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLibExamples.Choice.Debottleneck",
+     "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+     "signatureDigest": "59a2d51dfcecf75538a9b1632ab4a160b79905277fcc3f1cc516fda25380268c",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "rate-spec-to-plan-iff",
+   "issuer": "Muse removal-experiment lane, owner-directed by Sven (go-ahead 2026-12-31 22:35 CST)",
+   "note": "Second receipt from the same experiment, for the parallel direct edge rate_spec \u2192 plan_iff in the same module (found by the experiment lane; it was not in the pilot). It is not a link of the depth chain. Deduplication is by exact edge (standard \u00a72 step 6): the two rate_spec receipts are distinct edges and count separately. Recorded at L4 only, under the same open L5 reading as the rate_eq_bound_iff receipt.",
+   "recipientAccount": {
+    "id": "1121490",
+    "login": "bocowgill"
+   },
+   "recipientForkOfDonor": false,
+   "reference": "LibLib removal experiment #1, executed 2027-01-01: experiment record (record.json, EXECUTION section) and build logs in ~/workspace/liblib-removal-experiment-20261231/ \u2014 logs/baseline.log, logs/removal-a-rename-rate_spec.log, logs/removal-b-delete-rate_spec.log, logs/restore.log",
+   "removal": {
+    "restored": {
+     "evidence": "Pristine file restored and its sha256 re-verified equal to the authored file; rebuild exit 0 \u2014 logs/restore.log",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Baseline build at fc7e4a73 exactly as authored: lake build MathEconLibExamples.Choice.Debottleneck, exit 0 (2085 jobs) \u2014 logs/baseline.log",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same removal runs as the rate_eq_bound_iff receipt, attributed separately: rename \u2192 Unknown identifier `rate_spec` at Debottleneck.lean:141:49 (inside plan_iff); deletion \u2192 the same error at shifted 89:49, identical column. Control examples passed in the same runs \u2014 logs/removal-a-rename-rate_spec.log, logs/removal-b-delete-rate_spec.log",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "donorAccount": {
+    "id": "1121490",
+    "login": "bocowgill"
+   },
+   "edge": {
+    "callee": {
+     "declaration": "MathEconLib.Examples.Choice.SerialExpansion.rate_eq_bound_iff",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLibExamples.Choice.Debottleneck",
+     "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+     "signatureDigest": "2d4eb98b5b5f877d73428cc5ce27d11929b74f096142a0acdfceda4f67809662",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "MathEconLibExamples.Choice.Debottleneck.example.L166",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLibExamples.Choice.Debottleneck",
+     "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+     "signatureDigest": "7ef3ad411205ac3e74d73b41b7fd6b6e8dc2be8e6cfbc63dde0d595b11bf6fcf",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "rate-eq-bound-iff-to-budget-eight-applications",
+   "issuer": "Muse removal-experiment lane, owner-directed by Sven (go-ahead 2026-12-31 22:35 CST)",
+   "note": "Depth edge 2 of the chain. The callers are two applications inside one anonymous example block (MathEconLibExamples/Choice/Debottleneck.lean at fc7e4a73), which has no declaration name for Registry.lean's ArtifactId to key on; following the experiment record's convention the caller is keyed by (module, source-span): the declaration field carries the mechanical span key example.L166 \u2014 not a declaration name \u2014 and the signature digest is the SHA-256 of the whole block's source bytes (the exemplar digest convention applied to the block, an anonymous example having no theorem signature). The experiment record cites the block as lines 166\u2013183; the complete block in the pristine file runs through line 184, and the digest covers lines 166\u2013184. Caller and callee are both Bo Cowgill's own work in #2003: a SELF receipt under standard \u00a74.2, recorded for the chain and never counted as independent adoption.",
+   "recipientAccount": {
+    "id": "1121490",
+    "login": "bocowgill"
+   },
+   "recipientForkOfDonor": false,
+   "reference": "LibLib removal experiment #1, executed 2027-01-01: experiment record (record.json, EXECUTION section) and build logs in ~/workspace/liblib-removal-experiment-20261231/ \u2014 logs/baseline.log, logs/depth-c-rename-rate_eq_bound_iff.log, logs/depth-d-delete-rate_eq_bound_iff.log, logs/final-restore.log",
+   "removal": {
+    "restored": {
+     "evidence": "Pristine file restored and its sha256 re-verified equal to the authored file; rebuild exit 0 \u2014 logs/final-restore.log",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Baseline build at fc7e4a73 exactly as authored: lake build MathEconLibExamples.Choice.Debottleneck, exit 0 (2085 jobs) \u2014 logs/baseline.log",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "rate_eq_bound_iff isolated with rate_spec intact, caller text untouched: rename \u2192 Unknown identifier `rate_eq_bound_iff` at Debottleneck.lean:179:11 (the {0, 1} application) and 182:11 (the univ application), plus two cascade no-goals errors inside the same example block mechanically caused by the failed applies; deletion \u2192 the same signature at shifted 143:11/146:11. rate_spec, plan_iff and both control examples passed in the same runs \u2014 logs/depth-c-rename-rate_eq_bound_iff.log, logs/depth-d-delete-rate_eq_bound_iff.log",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorCredit": "MathEconLib #1704 (merged), authored by Jingyuan Li and Sven Benson \u2014 co-donors. The donorAccount field carries the pilot's provider account (Svyable) for the standard \u00a74.2 adopter count; the credit for the donor work is joint.",
+   "edge": {
+    "callee": {
+     "declaration": "MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLib.Probability.FinDist.ShortfallSlack",
+     "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+     "signatureDigest": "0bdebb68604616e6723fefb902c14aa0cf8bb7eeb0935a23659db6e0cd7add89",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "MathEconLib.Probability.FinDist.shortfallSlack_le_iff_bottomMass_le_add",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLib.Probability.FinDist.LorenzOrder",
+     "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+     "signatureDigest": "3fd34ef48e7c8836f27beb07acdb7caf870c6ceed3c9cd9e55cf1d0cbf647ff2",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "shortfallslack-le-iff-to-bottom-mass-le-add",
+   "issuer": "svyable-l4-removal-experiment-20261231",
+   "note": "Same-repository edge (matheconlib/matheconlib): the Registry's HasCrossRepositoryReuseBundle does not apply, and L5 is not implied by this receipt \u2014 the experiment record is explicit on both points. The callee is keyed to the recipient pin 3032f586, at which the donor file is byte-identical to the #1704 provider blob 1b61eff2 (provider head 0881ef9c, per the pilot). Per-declaration attribution: this declaration alone was isolated; the other two shortfall-slack declarations carry their own receipts.",
+   "recipientAccount": {
+    "id": "1121490",
+    "login": "bocowgill"
+   },
+   "recipientForkOfDonor": false,
+   "reference": "LibLib removal experiment #2 (#1704 \u2192 #1929), authorized by Sven on 2026-12-31 22:34 CST ('Go ahead \u2014 build in the #1929 pilot clone and run that removal test too'); record: ~/workspace/liblib-reuse-receipts-20261231/pilot-1929/receipts-1929.json and the EXECUTION section of ~/workspace/liblib-reuse-receipts-20261231/REPORT.md. Invocation site: LorenzOrder.lean:43 (`rw [shortfallSlack_le_iff]`).",
+   "removal": {
+    "restored": {
+     "evidence": "Donor file restored with git checkout \u2014 final sha256 1f4effdf\u2026 equals the pristine hash and the checkout is clean for tracked files; rebuild exit 0 (3587 jobs) (experiment record, runs.restore; run log l4-1929-restore)",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Baseline at the recipient pin 3032f586: lake build MathEconLib.Probability.FinDist.LorenzOrder, exit 0 \u2014 'Build completed successfully (3587 jobs)', the donor module ShortfallSlack built in the same run (experiment record, runs.baseline_with; run log l4-1929-baseline)",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Only shortfallSlack_le_iff was neutralized \u2014 renamed to shortfallSlack_le_iff_removedL4 in a scratch copy of ShortfallSlack.lean, that file's internal references updated mechanically; no statement or proof content altered, the donor module itself still compiled, and LorenzOrder.lean was never edited (sha256 a2b5a09d\u2026 before and after). Exit 1: Unknown identifier `shortfallSlack_le_iff` at LorenzOrder.lean:43:6 \u2014 the exact invocation site \u2014 plus an unsolved-goals cascade at 42:74 (experiment record; run log l4-1929-remove-le_iff)",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorCredit": "MathEconLib #1704 (merged), authored by Jingyuan Li and Sven Benson \u2014 co-donors. The donorAccount field carries the pilot's provider account (Svyable) for the standard \u00a74.2 adopter count; the credit for the donor work is joint.",
+   "edge": {
+    "callee": {
+     "declaration": "MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLib.Probability.FinDist.ShortfallSlack",
+     "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+     "signatureDigest": "1e5e5dcb2c504502d9fbe52f855e87b62333c898292b4aff765e1ec571cc8a41",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "MathEconLib.Probability.FinDist.increasingConcaveLE_iff_bottomMass_le",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLib.Probability.FinDist.LorenzOrder",
+     "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+     "signatureDigest": "0239a0b200ac9b16392f6d2d7c97b01db07ebd41ad962f874106b2dc829793d1",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "shortfallslack-eq-zero-iff-to-increasing-concave-le",
+   "issuer": "svyable-l4-removal-experiment-20261231",
+   "note": "Same-repository edge (matheconlib/matheconlib): the Registry's HasCrossRepositoryReuseBundle does not apply, and L5 is not implied by this receipt \u2014 the experiment record is explicit on both points. The callee is keyed to the recipient pin 3032f586, at which the donor file is byte-identical to the #1704 provider blob 1b61eff2 (provider head 0881ef9c, per the pilot). Per-declaration attribution: this declaration alone was isolated; the other two shortfall-slack declarations carry their own receipts.",
+   "recipientAccount": {
+    "id": "1121490",
+    "login": "bocowgill"
+   },
+   "recipientForkOfDonor": false,
+   "reference": "LibLib removal experiment #2 (#1704 \u2192 #1929), authorized by Sven on 2026-12-31 22:34 CST ('Go ahead \u2014 build in the #1929 pilot clone and run that removal test too'); record: ~/workspace/liblib-reuse-receipts-20261231/pilot-1929/receipts-1929.json and the EXECUTION section of ~/workspace/liblib-reuse-receipts-20261231/REPORT.md. Invocation site: LorenzOrder.lean:64 (`rw [\u2190 shortfallSlack_eq_zero_iff, ...]`).",
+   "removal": {
+    "restored": {
+     "evidence": "Donor file restored with git checkout \u2014 final sha256 1f4effdf\u2026 equals the pristine hash and the checkout is clean for tracked files; rebuild exit 0 (3587 jobs) (experiment record, runs.restore; run log l4-1929-restore)",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Baseline at the recipient pin 3032f586: lake build MathEconLib.Probability.FinDist.LorenzOrder, exit 0 \u2014 'Build completed successfully (3587 jobs)', the donor module ShortfallSlack built in the same run (experiment record, runs.baseline_with; run log l4-1929-baseline)",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Only shortfallSlack_eq_zero_iff was neutralized \u2014 renamed to shortfallSlack_eq_zero_iff_removedL4 in a scratch copy of ShortfallSlack.lean, that file's internal references updated mechanically; no statement or proof content altered, the donor module itself still compiled, and LorenzOrder.lean was never edited (sha256 a2b5a09d\u2026 before and after). Exit 1: Unknown identifier `shortfallSlack_eq_zero_iff` at LorenzOrder.lean:64:8 \u2014 the exact invocation site \u2014 plus an unsolved-goals cascade at 63:70 (experiment record; run log l4-1929-remove-eqzero)",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorCredit": "MathEconLib #1704 (merged), authored by Jingyuan Li and Sven Benson \u2014 co-donors. The donorAccount field carries the pilot's provider account (Svyable) for the standard \u00a74.2 adopter count; the credit for the donor work is joint.",
+   "edge": {
+    "callee": {
+     "declaration": "MathEconLib.Probability.FinDist.shortfallSlack_nonneg",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLib.Probability.FinDist.ShortfallSlack",
+     "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+     "signatureDigest": "a5ef6e25b1aafc3307ec332234c1fb9e035333e9bbf31d5c955f7dbf67c1ba31",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "MathEconLib.Probability.FinDist.increasingConcaveLE_iff_bottomMass_le",
+     "dependencyDigest": "bbde4f4fad427f3aa6b63f5e1d428c3d0119637f2b8fc10a077ea89ad03b5a45",
+     "library": {
+      "authority": "github.com",
+      "owner": "matheconlib",
+      "repository": "matheconlib"
+     },
+     "moduleName": "MathEconLib.Probability.FinDist.LorenzOrder",
+     "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+     "signatureDigest": "0239a0b200ac9b16392f6d2d7c97b01db07ebd41ad962f874106b2dc829793d1",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "shortfallslack-nonneg-to-increasing-concave-le",
+   "issuer": "svyable-l4-removal-experiment-20261231",
+   "note": "Same-repository edge (matheconlib/matheconlib): the Registry's HasCrossRepositoryReuseBundle does not apply, and L5 is not implied by this receipt \u2014 the experiment record is explicit on both points. The callee is keyed to the recipient pin 3032f586, at which the donor file is byte-identical to the #1704 provider blob 1b61eff2 (provider head 0881ef9c, per the pilot). Per-declaration attribution: this declaration alone was isolated; the other two shortfall-slack declarations carry their own receipts.",
+   "recipientAccount": {
+    "id": "1121490",
+    "login": "bocowgill"
+   },
+   "recipientForkOfDonor": false,
+   "reference": "LibLib removal experiment #2 (#1704 \u2192 #1929), authorized by Sven on 2026-12-31 22:34 CST ('Go ahead \u2014 build in the #1929 pilot clone and run that removal test too'); record: ~/workspace/liblib-reuse-receipts-20261231/pilot-1929/receipts-1929.json and the EXECUTION section of ~/workspace/liblib-reuse-receipts-20261231/REPORT.md. Invocation site: LorenzOrder.lean:65 (`and_iff_left (shortfallSlack_nonneg d x e y)`).",
+   "removal": {
+    "restored": {
+     "evidence": "Donor file restored with git checkout \u2014 final sha256 1f4effdf\u2026 equals the pristine hash and the checkout is clean for tracked files; rebuild exit 0 (3587 jobs) (experiment record, runs.restore; run log l4-1929-restore)",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Baseline at the recipient pin 3032f586: lake build MathEconLib.Probability.FinDist.LorenzOrder, exit 0 \u2014 'Build completed successfully (3587 jobs)', the donor module ShortfallSlack built in the same run (experiment record, runs.baseline_with; run log l4-1929-baseline)",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Only shortfallSlack_nonneg was neutralized \u2014 renamed to shortfallSlack_nonneg_removedL4 in a scratch copy of ShortfallSlack.lean, that file's internal references updated mechanically; no statement or proof content altered, the donor module itself still compiled, and LorenzOrder.lean was never edited (sha256 a2b5a09d\u2026 before and after). Exit 1: Unknown identifier `shortfallSlack_nonneg` at LorenzOrder.lean:65:18 \u2014 the exact invocation site \u2014 plus an unsolved-goals cascade at 63:70 (experiment record; run log l4-1929-remove-nonneg)",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  }
+ ],
  "levels": [
   {
    "definition": "Explicit source invocation of the donor declaration by the caller, observed at exact pins.",
@@ -159,7 +459,7 @@
    "name": "Independently adopted"
   }
  ],
- "observedAt": "2027-01-01T04:27:55Z",
+ "observedAt": "2027-01-01T04:56:28Z",
  "schemaVersion": 1,
  "survivalChecks": []
 }

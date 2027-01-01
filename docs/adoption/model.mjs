@@ -131,14 +131,15 @@ export function summarizeAdoption(pilot, ext) {
     providerPRs: new Set(all.map((e) => e.provider.repository.toLowerCase() + "#" + e.provider.number)).size,
     receiptsIssued: l4.length,
     receiptsRetracted: l4all.length - l4.length,
+    l4Receipts: l4,
+    l5Adoptions: ext.levelFiveAdoptions,
     adoptions: ext.levelFiveAdoptions.length,
     decorations: [...decorations.values()].map((d) => ({...d, clients: d.clients.size}))
       .sort((a, b) => LEVEL_ORDER.indexOf(b.level) - LEVEL_ORDER.indexOf(a.level) || a.declaration.localeCompare(b.declaration)),
     profile: {
       // Standard §4: each metric is computed only from active (unretracted)
-      // L4 receipts. There are none yet, so every value is zero; the pilot's
-      // L1-L3 observations travel separately as pilotContext and are never
-      // counted in a §4 slot.
+      // L4 receipts; the pilot's L1-L3 observations travel separately as
+      // pilotContext and are never counted in a §4 slot.
       verifiedDownstreamDeclarations: new Set(l4.map((r) => artifactKey(r.edge.caller))).size,
       distinctIndependentAdopters: new Set(l4.filter((r) => r.recipientAccount.id !== r.donorAccount.id).map((r) => r.recipientAccount.id)).size,
       selfReceipts: l4.filter((r) => r.recipientAccount.id === r.donorAccount.id).length,
