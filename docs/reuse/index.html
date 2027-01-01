@@ -4,7 +4,7 @@
 <title>Reuse evidence · LibLib</title>
 <style>
 :root{color-scheme:dark;--bg:#080e1c;--panel:#111b30;--accent:#73f0df;--muted:#afbcd3;--line:#32415c}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at top,#18244c 0%,var(--bg) 48%);color:#f0f5ff}main,header{max-width:1040px;margin:auto;padding:1.25rem clamp(1rem,4vw,2.5rem)}header{display:flex;gap:1rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid white;outline-offset:4px}.hero{padding:1.8rem 0 1rem}.eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2.2rem,7vw,4.3rem);line-height:1.08;margin:.5rem 0}h2{font-size:1.45rem;margin:2rem 0 1rem}h3,p{margin:.45rem 0}.intro{color:var(--muted);max-width:720px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}.metrics>div,.relation,.client,.controls li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}.metrics strong{display:block;color:var(--accent);font-size:2rem}.metrics span,.stamp,.actorid,.receipt{color:var(--muted);font-size:.9rem}.relation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}.relation h3{font-size:1.6rem}.connector{text-align:center;display:flex;flex-direction:column;color:var(--accent)}.connector>span{font-size:2rem}.client{margin:1rem 0}.clienthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}.kind,.status{display:inline-block;font-size:.8rem;color:var(--muted);background:#1c2943;padding:.25rem .65rem;border-radius:20px}.status{color:#f7dca2}.edges,.controls{list-style:none;padding:0;display:grid;gap:.65rem}.edges li{padding:.8rem;border-left:3px solid var(--accent);background:#0c1428}code{overflow-wrap:anywhere;color:#e6efff;font-weight:600}.sourcelinks{display:flex;flex-wrap:wrap;gap:.65rem;font-size:.9rem}.controls p{color:var(--muted)}footer{padding:2rem 0;color:var(--muted)}[role="alert"]{color:#f5bbad}@media(max-width:620px){.metrics{grid-template-columns:repeat(2,1fr)}.relation{grid-template-columns:1fr;gap:.5rem}.connector>span{transform:rotate(90deg)}header{align-items:flex-start;flex-direction:column;gap:.4rem}.metrics span{font-size:.85rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head>
+</style><link rel="stylesheet" href="lifecycle.css"></head>
 <body><header><a href="../">← LibLib Galaxy</a><span>Independent reuse · evidence pilot</span></header>
 <main><div class="hero"><span class="eyebrow">Source-observed reuse</span><h1>Reuse evidence</h1><p class="intro">Explore sampled MathEconLib clients that invoke declarations from other contributors’ PRs. The source and verification links below show exactly what was observed, with draft and merged clients counted separately. This is a bounded pilot, not a complete adoption record. To browse the actual contributor leaderboard, visit <a href="../#builders">Builders</a>.</p></div>
 <div id="evidence" role="status" aria-live="polite">Loading the pinned evidence…</div>
@@ -12,11 +12,14 @@
 <footer><a href="../">LibLib Galaxy</a> · <a href="../#builders">Builder profiles</a> · <a href="pilot.json">Download source evidence (JSON)</a> · <a href="README.md">Methodology</a></footer></main>
 <script type="module">
 import {renderPilot} from "./view.mjs";
+import {mountLifecycle} from "./lifecycle.mjs";
 const el=document.getElementById("evidence");
 try {
   const response=await fetch("./pilot.json",{cache:"no-cache"});
   if(!response.ok)throw Error("Evidence unavailable");
-  el.innerHTML=renderPilot(await response.json());
+  const data=await response.json();
+  el.innerHTML=renderPilot(data);
+  mountLifecycle(el,data);
   el.removeAttribute("role");el.removeAttribute("aria-live");
 }catch(error){el.setAttribute("role","alert");el.textContent="Source evidence could not be loaded or validated. No counts are shown. The JSON and methodology may still be available below.";}
 </script></body></html>

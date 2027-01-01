@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: 0BSD
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {compile,crosswalk,footprint} from './profiles.mjs'
+import {readFileSync} from 'node:fs'
+import {compile,crosswalk,footprint,projectCatalog} from './profiles.mjs'
 import {gigaURL} from '../docs/profiles/links.mjs'
-import {directoryRow,standings} from '../docs/profiles/metrics.mjs'
+import {directoryRow,standings,externalProjects} from '../docs/profiles/metrics.mjs'
 import './profile-evidence.test.mjs'
 import './review-sample.test.mjs'
 import './profile-submissions.test.mjs'
@@ -89,4 +90,35 @@ test('multi-author scope counts distinct eligible authors per repository and nev
   assert.equal(d.index[0][10],0)
   assert.equal(d.index[1][10],1)
   assert.deepEqual(d.meta.histories[0],['ada/one',2,2,100])
+})
+
+test('catalog cards use validated search pins and exclude tracked forks and missing cards',()=>{
+  const read=name=>JSON.parse(readFileSync(new URL('../docs/'+name+'.json',import.meta.url)))
+  const snapshot=read('search/breadth'),registry=read('registry'),locks=read('locks/discovery')
+  const {repos,revision,at}=projectCatalog(snapshot,registry,locks)
+  assert.equal(revision,snapshot.source.revision)
+  assert.equal(at,snapshot.source.checkedAt)
+  const projects=read('search/projects').map(([repo])=>repo.toLowerCase())
+  const expected=registry.libraries.filter(l=>l.role!=='fork'&&projects.includes(l.repo.toLowerCase()))
+  assert.deepEqual(repos,expected.map(l=>l.repo))
+  snapshot.libraries.find(l=>l.status!=='missing').source='https://github.com/example/fake'
+  assert.throws(()=>projectCatalog(snapshot,registry,locks),/Bad source/)
+})
+test('outside primary PRs join existing cards without assigning profile credit',()=>{
+  const date='2026-12-30',catalog={revision:'a'.repeat(40),repos:['Org/Math','Elsewhere/Math','Ada/Math']}
+  const a={id:3,login:'Ada',main:4,fork:1,credit:0,world:[],contributions:[],
+    merges:[[date,'org/Math',1,0],[date,'org/Math',2,0],[date,'ADA/Math',1,0],
+      [date,'Elsewhere/Math',5,1],[date,'Other/Math',1,0]]}
+  const original=structuredClone(a),rank=directoryRow(a,date)
+  assert.equal(externalProjects(a,undefined),null)
+  const {rows,total,matched}=externalProjects(a,catalog)
+  assert.equal(total,rank[10])
+  assert.equal(matched,2)
+  assert.deepEqual(rows,[{repo:'org/Math',count:2,listed:null,
+    card:'https://github.com/ricfulop/mit-cba-gigalean/blob/'+catalog.revision+'/directory/by-repo/Org__Math.md'},
+    {repo:'Other/Math',count:1,listed:null,card:null}])
+  assert.deepEqual(a,original)
+  const linked={...a,giga:{rows:[['OTHER/math',1,1,'author']]}}
+  assert.deepEqual(externalProjects(linked,catalog).rows.map(r=>r.listed),[false,true])
+  assert.deepEqual(directoryRow(linked,date),rank)
 })

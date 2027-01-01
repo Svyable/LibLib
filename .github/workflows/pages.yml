@@ -18,6 +18,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule != '47 0 * * *'
     outputs:
+      social-day-missing: ${{ steps.social-day.outputs.missing }}
       science_sha: ${{ steps.science.outputs.sha }}
       finder_sha: ${{ steps.profiles.outputs.finder }}
       paths_sha: ${{ steps.profiles.outputs.paths }}
@@ -39,12 +40,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Read immutable social-observation branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v4
+        with:
+          ref: social-observations
+          path: .social-data
+          persist-credentials: false
+      - name: Detect missing UTC day for hourly fallback (offline)
+        id: social-day
+        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '17 * * * *'
+        run: |
+          set -euo pipefail
+          day="$(date -u +%F)"
+          archive=".social-data/docs/social/observations"
+          test -d "$archive"
+          if [ -f "$archive/$day.json" ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Test merge ingestion and interface
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           grep -Fq 'href="https://svyable.github.io/FraudLib/observatory.html#funding"' docs/index.html
           node --test scripts/ingest.test.mjs scripts/bors.test.mjs scripts/reservoir-import.test.mjs scripts/social-observations.test.mjs scripts/star-history.test.mjs scripts/public-badges.test.mjs scripts/activity-metrics-pilot.test.mjs scripts/evidence-lanes.test.mjs docs/tests/evidence.cjs docs/tests/discovery-feeds.test.mjs
-          node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
+          node --test scripts/credit.test.mjs scripts/world.test.mjs scripts/profiles.test.mjs scripts/profile-inventory.test.mjs scripts/galaxy.test.mjs
           node --check docs/profiles/app.mjs
           node --check docs/frontier/app.mjs
           node --check scripts/frontier-cert.mjs
@@ -53,8 +74,10 @@ jobs:
           node --test scripts/finder.test.mjs
           node --check docs/credit/world.mjs
           node --check docs/credit/app.mjs
+          python3 checks/pruning_cases.py
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
+          node --test scripts/claims.test.mjs
           node --test scripts/palomar-catalog.test.mjs
           python3 scripts/validate-lean-cohort.py
           python3 scripts/validate-lean-source-batch2.py
@@ -114,7 +137,9 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node docs/tests/coverage-browser.mjs
+          node docs/tests/claims-browser.mjs
           node docs/tests/libraries.mjs
+          node docs/tests/galaxy.mjs
           if [ -f "$RUNNER_TEMP/palomar-catalog.json" ]; then PALOMAR_TEST_CATALOG="$RUNNER_TEMP/palomar-catalog.json" node docs/tests/palomar-catalog.mjs; fi
           node docs/tests/credit.mjs
           if [ -f docs/frontier/index.json ]; then node docs/tests/frontier.mjs; fi
@@ -224,13 +249,6 @@ jobs:
         run: |
           bash scripts/frontier-verify.sh _site
           echo "sha=$(sha256sum _site/frontier/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - name: Read immutable social-observation branch
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/checkout@v4
-        with:
-          ref: social-observations
-          path: .social-data
-          persist-credentials: false
       - name: Assemble observed attention metadata (offline)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
@@ -297,8 +315,11 @@ jobs:
           exit 1
 
   persist-social:
-    # Only this narrowly scoped job can append a new day; never runs for PRs.
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '47 0 * * *'))
+    # Dedicated daily cron skips build; hourly fallback needs an explicit offline receipt.
+    # always() permits skipped/failed build; cancellation, PRs and non-main refs remain excluded.
+    # The append job checks the actual current UTC day again under its existing CAS lock.
+    needs: build
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '47 0 * * *' || (github.event.schedule == '17 * * * *' && needs.build.outputs['social-day-missing'] == 'true'))))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

@@ -1,5 +1,7 @@
 # LibLib
 
+[Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
+
 [Find contributors by work](https://svyable.github.io/LibLib/profiles/bylines.html) · [Explore Yoneda bylines](https://svyable.github.io/LibLib/profiles/bylines.html?q=Yoneda) · [MathEconLib PR authors](https://svyable.github.io/LibLib/profiles/?directory=1&project=matheconlib%2Fmatheconlib) · [Source coverage](docs/profiles/README.md)
 
 Search Lean file headers, Isabelle archive roles, Mizar bibliography entries and Palomar registrations. Each byline opens a list of works, source links, other credited names and an export. The GitHub directory has a separate project filter for merged pull requests. Search results never establish that a byline belongs to a GitHub account.
@@ -139,6 +141,10 @@ Each lane has its own units and visible sample scope; no ranking or new API work
 ## Medical research observatory
 
 [FraudLib](checks/fraudlib.md) uses the registry to count distinct papers covered by surviving evidence revisions. An adapter checks three immediate references in compiled declarations and rejects an import-only control. No ranking credit is added.
+
+## Decision theory reuse
+
+[Feature pruning](checks/feature-pruning.md) checks a draft MEL client against four finite-distribution lemmas and an import-only control. The example includes an exact welfare bound, a safety test and a parity witness. It carries no ranking credit.
 
 ## Exact declaration evidence
 

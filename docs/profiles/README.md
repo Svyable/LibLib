@@ -48,9 +48,17 @@ Project roles link to the [published roster](https://mathecon.dev/#people) when 
 - **Formal files, declarations, repositories and papers** use the public [GigaLean profile snapshot](https://github.com/ricfulop/mit-cba-gigalean/blob/main/api/profiles.json). Each build records its source revision and observation date. The transformation follows profileStatsFromSeed in the [portal source](https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/docs/assets/app.js#L4483-L4505). Use the first attribution for each distinct repository and count distinct nonempty paper IDs. Whole-repository figures can include forks and work by other people. A missing paper link says nothing about a publication record. The snapshot does not supply live follower counts. GigaLean data carries the [upstream MIT license](../recon/gigalean-cohort-LICENSE.md).
 - **Ranks** use one plus the number of strictly larger counts. Primary PRs compare eligible accounts with at least one primary merge. GigaLean figures compare profiles of the same entity type in a point-in-time snapshot, so the rank may differ from the live portal. Svyable uses the same formulas as every other profile. The featured link and additional project audit confer no rank advantage.
 
+## Contributions to projects listed by GigaLean
+
+[Inspect external projects](https://svyable.github.io/LibLib/profiles/?id=129682319#external-projects) on any account with primary merges outside its current namespace. Select a count for the actual merged PRs. Select a catalog record for the repository and revision that GigaLean indexed. The table works for contributors without a linked GigaLean account. When there is a link, the final column checks whether the repository appears in the separate profile snapshot under any role.
+
+The denominator includes all observed primary merges outside the account namespace. The numerator restricts that same set to destinations with an observed or truncated card in the [pinned search inventory](../search/breadth.json). The join uses the whole case-insensitive repository name. Moved projects and name reuse can affect it. Missing cards stay visible. The dates can differ, so a match establishes neither inclusion of a particular PR in that revision nor authorship of its files. These counts do not change rankings or add profile attributions.
+
 ## How much does one repository affect a rank?
 
 Open [Rank sensitivity](https://svyable.github.io/LibLib/profiles/?id=129682319#sensitivity) on any profile with primary PRs. The default removes the account’s largest primary project from every account, recalculates the positive-count population and uses the same rules for ties. Select any other primary project with eligible records. The independent native-only comparison excludes canonical [Tau Ceti queue](../census/queue.md) and Mathlib Bors receipts from everyone. The main comparison still includes all confirmed primary PRs. Each Activity receipt links the PR and, for these queue records, the exact canonical commit.
+
+[Budget sensitivity](../../checks/rank.md) is a separate Lean calculation for every account. With the subject and cohort fixed, it gives the fewest additional competitor receipts that can cause a given drop in rank. It leaves the published ranking unchanged.
 
 ## Repository owner matches
 
@@ -83,3 +91,7 @@ Run `node --test scripts/profiles.test.mjs scripts/profile-inventory.test.mjs`. 
 - [Index](https://svyable.github.io/LibLib/profiles/index.json) contains source dates and revision, the number of eligible matches and two arrays. Version 3 keeps the first six account columns (ID, login, primary, fork, sampled projects, millicredits) and appends primary repository count, active days, 30-day primary, 90-day primary, outside namespace, sampled commits, credited works, default-branch primary PRs and primary PRs in projects with at least two eligible numeric PR authors. The histories array gives repository name, observed merge count, eligible author count and unresolved marker count. The latter is a count of records awaiting evidence. The tracking array stores repository name, track and history status. Account shards add branch counts in `bases` and optional unranked samples in `evidence`. GigaLean rows hold handle, type, files, declarations, repos, papers, matched ID or null and file rank.
 - [Links](https://svyable.github.io/LibLib/profiles/links.json) maps GitHub IDs to GigaLean handles. The compact lookup only loads on expanded views.
 - Account records are grouped by numeric ID modulo 64 in data/0.json through data/63.json. Each merge is a UTC day, repository, PR number and fork flag. [Svyable JSON](https://svyable.github.io/LibLib/profiles/svyable.json) duplicates that account’s shard entry for easy independent inspection.
+
+## Before submitting a GigaLean revision
+
+[Compare the public submission window with a source scan](giga-queue.md) to find existing receipts for a repository and commit. This offline check is separate from attribution and rankings.

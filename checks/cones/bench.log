@@ -1,0 +1,18 @@
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2502 declarations (--verified)
+ab.ndjson wall 17.5721 cpu 8.673 peak_KiB 96356
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2033 declarations (--verified)
+left.ndjson wall 14.1141 cpu 9.7722 peak_KiB 105668
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2174 declarations (--verified)
+right.ndjson wall 13.123 cpu 9.7024 peak_KiB 108088
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2174 declarations (--verified)
+right.ndjson wall 15.7293 cpu 10.6817 peak_KiB 101692
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2033 declarations (--verified)
+left.ndjson wall 11.0554 cpu 8.5205 peak_KiB 102676
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2502 declarations (--verified)
+ab.ndjson wall 17.7711 cpu 12.6942 peak_KiB 98256
