@@ -42,19 +42,24 @@ const rhURL='https://github.com/'+rh.repo+'/blob/'+rh.head+'/'+
 async function checkLivingHero(page,reduced,width){
   const intro=page.locator('.living-hero-intro');
   assert.ok(await page.locator('.living-lib-mark').isVisible());
-  assert.ok(await page.locator('.lib-orbit-motif').isVisible());
-  assert.equal(await page.locator('.lib-orbit-motif').getAttribute('aria-hidden'),'true');
+  const mark=page.locator('.living-lib-mark'),book=page.locator('.lib-library-motif');
+  assert.ok(await book.isVisible());
+  assert.equal(await book.getAttribute('aria-hidden'),'true');
+  for(const svg of [mark,book]){assert.equal(await svg.locator('path').count(),2);assert.equal(await svg.locator('rect,ellipse,circle,polygon,line,text').count(),0)}
+  const pathData=svg=>svg.locator('path').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('d')));
+  assert.deepEqual(await pathData(mark),await pathData(book));
   assert.equal(await page.locator('.living-lib-mark').getAttribute('aria-hidden'),'true');
   const motion=()=>page.locator('.library-motion').evaluateAll(nodes=>nodes.map(n=>{
     const s=getComputedStyle(n);return [s.animationName,s.animationPlayState];
   }));
   const start=await intro.boundingBox(),state=await motion();
-  assert.equal(state.length,3);
+  assert.equal(state.length,2,'Both leaning-spine motion elements are present');
   if(reduced){
-    assert.ok(state.every(([name])=>name==='none'),'Reduced motion disables illustrative orbits');
+    assert.ok(state.every(([name])=>name==='none'),'Reduced motion disables illustrative spine animation');
     assert.equal(await page.locator('.lib-motion-toggle').isVisible(),false);
   }else{
-    assert.ok(state.every(([name,play])=>name!=='none'&&play==='running'));
+    assert.deepEqual(state.map(([name])=>name).sort(),['lib-spine-breathe','lib-spine-breathe']);
+    assert.ok(state.every(([,play])=>play==='running'));
     await page.locator('#finderForm button[type=submit]').focus();
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'pause-lib-motion','Pause control follows search in keyboard order');

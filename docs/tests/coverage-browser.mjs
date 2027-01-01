@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import {runLookupTests} from './lookup.mjs';
 import {runImpactTests} from './impact.mjs';
+import {runSurgeTests} from './surge-browser.mjs';
 import {collectRepo,summarize,snapshotArtifacts} from '../../scripts/ingest.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../'+n,import.meta.url),'utf8'));
 const base='http://127.0.0.1:4173';
@@ -332,6 +333,35 @@ try{
  await noReuse.getByRole('alert').waitFor();assert.match(await noReuse.getByRole('alert').textContent(),/No counts are shown/);assert.equal(await noReuse.locator('.metrics').count(),0);await noReuse.close();
  console.log('LIBLIB_REUSE_ENTRYPOINT_PASS actual Builders contributor anchor; separate reuse page, stable profile links, exact sampled drafts, mobile and missing evidence refusal');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
+ // Native two-spine identity: identical path geometry and keyboard-safe opacity motion.
+ for(const [width,height,reduced] of [[320,640,true],[390,700,false],[1280,850,false]]){
+  const brandPage=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
+  await brandPage.goto(base+'/');
+  const mark=brandPage.locator('.living-lib-mark'),hero=brandPage.locator('.lib-library-motif');
+  await mark.waitFor();await hero.waitFor();
+  assert.equal(await mark.getAttribute('aria-hidden'),'true');
+  assert.equal(await hero.getAttribute('aria-hidden'),'true');
+  for(const svg of [mark,hero]){assert.equal(await svg.locator('path').count(),2);assert.equal(await svg.locator('rect,ellipse,circle,polygon,line,text').count(),0)}
+  const pathData=svg=>svg.locator('path').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('d')));
+  const geometry=await pathData(mark);assert.deepEqual(await pathData(hero),geometry);
+  assert.ok(await brandPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  const faviconResponse=await brandPage.request.get(base+'/mark.svg');
+  assert.equal(faviconResponse.status(),200);const faviconText=await faviconResponse.text();
+  assert.match(faviconText,/two leaning library spines/);assert.doesNotMatch(faviconText,/<(?:rect|ellipse|circle|polygon|line|text)\b/);
+  assert.deepEqual([...faviconText.matchAll(/<path[^>]*\bd="([^"]+)"/g)].map(m=>m[1]),geometry);
+  const pause=brandPage.locator('#pause-lib-motion'),tick=mark.locator('.lib-lean'),pages=hero.locator('.lib-lean');
+  const style=async el=>el.evaluate(e=>({name:getComputedStyle(e).animationName,state:getComputedStyle(e).animationPlayState}));
+  if(reduced){assert.equal((await style(tick)).name,'none');assert.equal((await style(pages)).name,'none');assert.equal(await pause.isVisible(),false)}
+  else{
+   assert.equal((await style(tick)).name,'lib-spine-breathe');assert.equal((await style(pages)).name,'lib-spine-breathe');
+   await pause.focus();await pause.press('Space');assert.equal(await pause.isChecked(),true);
+   assert.equal((await style(tick)).state,'paused');assert.equal((await style(pages)).state,'paused');
+   await pause.press('Space');assert.equal(await pause.isChecked(),false);assert.equal((await style(tick)).state,'running');assert.equal((await style(pages)).state,'running');
+  }
+  await brandPage.locator('body').press('/');assert.equal(await brandPage.locator('#finderQuery').evaluate(e=>document.activeElement===e),true);
+  await brandPage.close();
+ }
+ console.log('LIBLIB_TWO_SPINE_BRAND_PASS native marks, 320/390/1280, reduced motion, keyboard pause/resume and search focus');
  // The lookup identity assertions need docs/profiles/index.json, which is
  // generated only by the live-scoped profile step (it is not committed).
  // Like the sibling suites in the workflow step, run them when that
@@ -339,6 +369,7 @@ try{
  // its designed unavailable state and there is no identity data to test.
  if(existsSync(new URL('../profiles/index.json',import.meta.url))){await runLookupTests(browser,base)}
  else console.log('LIBLIB_LOOKUP_DEFERRED profiles/index.json not generated for this change scope; lookup identity assertions run in the live scope');
+ await runSurgeTests(browser,base);
  await runImpactTests(browser,base);
 }finally{await browser.close()}
 
