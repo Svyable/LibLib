@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: 0BSD
+name: Held GigaLean source reconciliation
+on:
+  push:
+    branches: ["research/liblib-gigalean-reconciliation-gate"]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source, receipt and unaffected rank model
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "f5e78e6e780f13db8d1629d8d9b0ea5a8a76b212"
+          test "$(git rev-parse HEAD^^)" = "813d1bcb0bbd7229a4328eea6a981e224b089769"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/gigalean-reconciliation-gate.yml"
+          git diff --check 813d1bcb0bbd7229a4328eea6a981e224b089769 HEAD
+          git diff --exit-code 813d1bcb0bbd7229a4328eea6a981e224b089769 HEAD^ -- scripts/world.mjs scripts/refresh-profiles.mjs scripts/finder.mjs scripts/profile-inventory.mjs scripts/profiles.mjs scripts/profile-evidence.mjs docs/profiles/app.mjs docs/profiles/credit-evidence-model.mjs docs/profiles/metrics.mjs docs/credit/v1.json docs/registry.json docs/impact/adoptions.json docs/profiles/index.html scripts/social-observations.mjs .github/workflows/pages.yml
+          test "$(git rev-parse HEAD:docs/profiles/gigalean-reconciliation.json)" = "8c8e84424dd798d5b1bf4967c0af8e10a0b6f148"
+          test "$(git rev-parse HEAD:docs/profiles/gigalean-reconciliation-model.mjs)" = "92dc516e45e6dd54f6df6736c72b3ccda714b02a"
+          test "$(git rev-parse HEAD:docs/profiles/gigalean-reconciliation.html)" = "9c726abb20358c333e156600de799c9b11c48b4d"
+          test "$(git rev-parse HEAD:docs/profiles/gigalean-reconciliation.mjs)" = "dc4c10e940f7c773f568ea9d5d21c003ba3ef620"
+          test "$(git rev-parse HEAD:docs/profiles/gigalean-reconciliation.md)" = "68c7bb2b350325390374b61c75061121c155005b"
+          test "$(git rev-parse HEAD:docs/profiles/credit-observatory.mjs)" = "239ced4f8d1cf0138f1df3d5fb0980037281793a"
+          test "$(git rev-parse HEAD:scripts/gigalean-reconciliation.test.mjs)" = "1b04356085d40455fd2fa4281ab99e760d586670"
+          test "$(git rev-parse HEAD:scripts/profiles.test.mjs)" = "f1e489fa5765a7b641a53ec30110e2cc78ba56e5"
+          test "$(git rev-parse HEAD:docs/tests/profiles.mjs)" = "0353de94cd18f832c54d9afc4b51ed35e5548886"
+          test "$(git rev-parse HEAD:scripts/world.mjs)" = "e9c38e920a2992e67350e3c5052255e0f1db6dd3"
+          test "$(git rev-parse HEAD:scripts/refresh-profiles.mjs)" = "b0a163811981e00d233853eb1e415e97192f5076"
+          test "$(git rev-parse HEAD:scripts/finder.mjs)" = "6e42fd3ab8aab13a92bc3d5151a65c26d325935d"
+          test "$(git rev-parse HEAD:scripts/profile-inventory.mjs)" = "b2bcaa00bb7decc1bd5eab0eadf468e47fa6b5eb"
+          test "$(git rev-parse HEAD:scripts/profiles.mjs)" = "e7b577614c7e004f85b2627ce1ef2469eaa0d75f"
+          test "$(git rev-parse HEAD:scripts/profile-evidence.mjs)" = "a3c116628462ffd05024061f13e36965a6ceea05"
+          test "$(git rev-parse HEAD:docs/profiles/app.mjs)" = "f661ad448a3c35902c690daf1f1b64d54c18f1f8"
+          test "$(git rev-parse HEAD:docs/profiles/credit-evidence-model.mjs)" = "59ad996d7e4af7aa0fe7a8062471b5ba89a670c1"
+          test "$(git rev-parse HEAD:docs/profiles/metrics.mjs)" = "7c97722dcb8a43f647ccfd1a3e1ba2447520a6b6"
+          test "$(git rev-parse HEAD:docs/profiles/style.css)" = "f7f912ec4a37a998038f09b0a0c3188269db77a6"
+          test "$(git rev-parse HEAD:docs/profiles/credit-observatory.css)" = "3832a6ed2057f60b732724e12abca83d261614a5"
+          test "$(git rev-parse HEAD:docs/credit/v1.json)" = "a3a7474271d20b6b16a17ca373cf8528b7563ae8"
+          test "$(git rev-parse HEAD:docs/registry.json)" = "e4b09d3d2913a6e38b483b7338cd907052edb241"
+          test "$(git rev-parse HEAD:docs/impact/adoptions.json)" = "2ee9b07d073eb065f8ac335d677938cb9440cf44"
+          test "$(git rev-parse HEAD:docs/profiles/index.html)" = "2ec1dc8a3851bd9987040fdfe002d389e12d2425"
+          test "$(git rev-parse HEAD:scripts/social-observations.mjs)" = "50d7fa1c4af0d8dbd41fa202388c16be1efdc12d"
+          test "$(git rev-parse HEAD:.github/workflows/pages.yml)" = "b4773b566caf7eccd4536c6ac5556ea8dd96713e"
+      - name: Existing profile and inventory unit tests including new source receipt
+        run: |
+          set -euo pipefail
+          node --test scripts/profiles.test.mjs scripts/profile-inventory.test.mjs
+          node --check docs/profiles/gigalean-reconciliation.mjs
+          node --check docs/profiles/gigalean-reconciliation-model.mjs
+          node --check docs/profiles/credit-observatory.mjs
+      - name: Generate existing profile browser fixtures locally (read-only sources)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: f5e78e6e780f13db8d1629d8d9b0ea5a8a76b212
+        run: |
+          set -euo pipefail
+          # Same bounded public-source fixture generation used by ordinary profile PR checks.
+          # Outputs are runner-local only; no source changes, publishing or API writes.
+          node scripts/world.mjs docs/credit/world.json verify
+          node scripts/refresh-profiles.mjs docs verify
+          node scripts/finder.mjs docs
+          node scripts/social-observations.mjs --assemble docs/social/observations docs/social
+      - name: Actual profile and reconciliation navigation at 320, 390 and 1280 pixels
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --directory docs > "$RUNNER_TEMP/liblib-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          node docs/tests/profiles.mjs
