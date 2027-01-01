@@ -136,7 +136,9 @@ Contributor and library history dialogs also expose three bounded samples indepe
 
 Each lane has its own units and visible sample scope; no ranking or new API workflow is activated. The standalone history/role/metrics validators and browser controls run in the existing inexpensive gate.
 
-**Builders navigation:** the main Builders link opens the actual contributor leaderboard and author search; the separate [Reuse evidence](docs/reuse/index.html) page contains two sampled draft-client examples, not a general builder directory. Exact source-observed reuse is also shown on the affected numeric provider/client profiles and MEL's repository view as a short provenance-linked relationship. No reuse is inferred for other profiles or added to rankings.
+**Builders navigation:** the main Builders link opens the actual contributor leaderboard and author search. The separate reuse evidence page is not a general builder directory. Exact source-observed reuse is also shown on affected numeric provider/client profiles and MEL's repository view; no reuse is inferred for other profiles.
+
+[Reuse evidence](docs/reuse/index.html) tests 12 source invocations across five MathEconLib draft clients. The [replay guide](docs/reuse/README.md) explains how to repeat a single-declaration removal, check its restoration and audit both endpoints. Contributor profiles show the results for both PR accounts. The adapted anonymous example has its own label. These tests leave merge rankings unchanged.
 
 ## Medical research observatory
 

@@ -16,6 +16,7 @@ import LibLibTest.PromotionSummary
 import LibLibTest.Irrigation
 import LibLibTest.Registry
 import LibLibTest.ConsumerLock
+import LibLibTest.Removal
 import LibLib.Credit
 #print axioms LibLib.Credit.lineage_congr
 #print axioms LibLib.Credit.lineage_sublist
@@ -294,3 +295,24 @@ import LibLib.Credit
 #print axioms LibLib.LastUse.feasible
 #print axioms LibLib.LastUse.load
 #print axioms LibLib.LastUse.capacity_optimal
+
+#print axioms LibLib.RemovalOutcome
+#print axioms LibLib.RemovalRun
+#print axioms LibLib.RemovalTrial
+#print axioms LibLib.Ledger.ControlledRemoval
+#print axioms LibLib.Ledger.ValidRemoval
+#print axioms LibLib.Ledger.validRemoval
+#print axioms LibLib.Ledger.validRemoval_iff
+#print axioms LibLib.Ledger.invalid_of_other_outcome
+#print axioms LibLib.Ledger.promotion_of_removal_iff
+#print axioms LibLib.Ledger.removalEdges
+#print axioms LibLib.Ledger.removalEdges_nodup
+#print axioms LibLib.Ledger.mem_removalEdges
+#print axioms LibLibTest.Removal.repeated_trial_once
+#print axioms LibLibTest.Removal.local_removal
+#print axioms LibLibTest.Removal.inconclusive_rejected
+#print axioms LibLibTest.Removal.omitted_set_and_cause_checked
+#print axioms LibLibTest.Removal.changes_rejected
+#print axioms LibLibTest.Removal.control_required
+#print axioms LibLibTest.Removal.body_and_lock_required
+#print axioms LibLibTest.Removal.wrong_replay_rejected

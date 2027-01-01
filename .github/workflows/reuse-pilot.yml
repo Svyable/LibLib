@@ -14,12 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate source evidence and rendered view
         run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --check docs/reuse/removal.mjs
           node docs/reuse/model.test.mjs
           node docs/reuse/view.test.mjs
           node --check docs/reuse/model.mjs

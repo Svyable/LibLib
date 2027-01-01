@@ -1,6 +1,40 @@
 # Reuse receipt pilot inventory
 
 Companion to the [reuse receipt standard](reuse-receipt-standard.md).
+
+[Open the replay results](reuse/README.md) · [Inspect the kernel records](reuse/removal.json)
+
+## Results from the pinned client revisions
+
+The [run](https://github.com/Svyable/LibLib/actions/runs/53090013362) tested
+one donor at a time. All nine original-module checks span **six caller
+declarations**, four draft PRs by one receiving PR account, and one
+library. Svyable supplied the provider PRs and bocowgill opened the
+client PRs. Some source files carry joint authorship.
+
+| Selection | Verified original uses | Separate reproduction |
+|---|---:|---:|
+| Row 1, #1487 into #2003 | 1 of 1 | 0 |
+| Row 2, #1704 into #1929 | 3 of 3 | 0 |
+| Row 3, #1920 and #2025 | 5 of 5 | 0 |
+| Row 3, anonymous example in #1451 | 0 of 3 | 3 of 3 |
+
+The original proof in #1451 has no persistent declaration to resubmit.
+Its named reproduction under narrower imports cannot qualify that
+original. The confirmed chains in this sample have depth one. No
+cross-library transfer or survival across revisions is inferred.
+
+The hosted report is a distinct pinned experiment set. The table and
+notes below preserve earlier owner-directed adoption-board observations.
+Their six historically issued receipts are not automatically added to the
+hosted nine original checks or three separate reproductions, and this
+refresh does not establish that the earlier experiments meet the newer
+unrelated-declaration control. Treat the linked hosted report as the source
+of these hosted outcomes. The two experiments use different receipt
+granularities; do not add their counts.
+
+## Earlier inventory and owner-directed experiments
+
 Graded 2026-12-31 from the records cited in each row: the
 source-observed reuse pilot ([`reuse/pilot.json`](reuse/pilot.json),
 observed 2026-12-30), the register formalization
@@ -128,7 +162,7 @@ progress at grading time (unbuilt and unpinned); once it is built,
 pinned, and actually invokes #379's declarations, the pair enters at
 L1 and becomes TEST-RUNNABLE.
 
-## Queue order
+## Queue order in the earlier owner-directed inventory
 
 1. ~~Row 1~~ — done: removal experiment #1, 2027-01-01; three
    receipts issued.

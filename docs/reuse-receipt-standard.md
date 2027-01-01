@@ -10,8 +10,8 @@ to the exact-key evidence register formalized in
 source-observed reuse pilot in [`reuse/`](reuse/). It replaces neither:
 the register defines the record shapes and their gates, the pilot holds
 the current observations, and this standard defines the **evidence
-ladder** those observations climb and the one experiment the program has
-not yet run. A surface that displays reuse at a level governed by this
+ladder** those observations climb and the controlled test used by the
+[pilot](reuse/README.md). A surface that displays reuse at a level governed by this
 standard must meet it or say where it does not, under the
 [leaderboard standard](leaderboard-standard.md); in particular, that
 standard's label *independently reused* is earned at level **L5** of
@@ -53,23 +53,16 @@ for one revision or dependency environment counts for no other.
   part of that contributor's own downstream work, not of the experiment
   that verified it.
 
-## Where the program stands at adoption
+## Historical baseline at adoption
 
-The pilot ([`reuse/pilot.json`](reuse/pilot.json), observed 2026-12-30)
-holds twelve distinct declaration invocations from seven provider PRs
-into five MathEconLib draft clients authored by a different account,
-each client carrying a successful pinned CI observation. Every one of
-the twelve edges stands at **L1**, and each edge's client group carries
-**L2** evidence. One client of the first observation batch carries an
-independently reported fresh kernel replay (**L3**, recorded in the
-pilot's README at client granularity, not yet per-edge). **L4 receipts
-number zero**: the removal experiment has never been run on any edge.
-**L5 numbers zero** in consequence — no verified dependency exists yet
-to be adopted. That is the precise gap this standard exists to close.
-The register can already *record* a complete cross-repository reuse
-bundle (`HasCrossRepositoryReuseBundle`: distinct libraries, a claimed
-edge, and the required evidence at both endpoints); what it cannot yet
-record is that any edge was ever *tested*.
+At adoption, the [source pilot](reuse/pilot.json) recorded twelve
+invocations from seven provider PRs into five draft clients. Each client
+had green CI at the observed revision. One client had an additional
+replay report. No donor had yet been removed. The
+[experiment inventory](reuse-receipt-pilot.md) tracks subsequent changes.
+The [controlled removal gate](../LibLib/Removal.lean) now complements
+the original cross-repository rule. It can record a same-library dependency
+without counting that dependency as a cross-library transfer.
 
 ## §2 The L4 experiment (controlled donor removal)
 
@@ -81,21 +74,22 @@ Protocol, per exact edge:
 2. **With.** Check the caller at its pin with the callee available.
    The check must pass; record the build evidence (command or CI run,
    log reference).
-3. **Remove.** Remove the *single* donor declaration, and only it, from
-   the caller's environment — by deleting it from a scratch copy of the
-   donor source and rebuilding the donor module, or by building the
-   caller against a donor revision that lacks exactly that declaration.
-   The caller's source bytes are never edited. Where single-declaration
-   isolation is impossible (the declaration is entangled with others
-   the caller also uses), the experiment stops and records **not
-   isolable**, with the reason; it does not fall back to removing a set
-   and calling the result equivalent.
+3. **Remove one declaration.** The kernel test holds the caller out of
+   the imported environment in all arms so Lean can check it again.
+   Delete exactly the donor from a disposable copy of that environment.
+   Preserve every other declaration, the caller type and its entire
+   compiled proof. Check that the type still makes sense. A source
+   rebuild is also admissible if it isolates the same removal and the
+   caller source never changes. If isolation is impossible, record the
+   reason. A named reproduction of an anonymous example under other
+   imports is a separate experiment and cannot qualify the original.
 4. **Without.** Recheck the unchanged caller. The check must fail, and
    the failure must be attributable to the missing declaration (an
    unknown-constant or failed-elaboration error naming it, or a proof
    step that cannot close without it). Record the failure evidence.
-5. **Restore.** Restore the donor declaration and recheck the caller:
-   it must pass again. A failure to restore invalidates the run.
+5. **Restore and control.** Restore the donor and recheck the caller.
+   In a separate run remove an unrelated declaration instead. Both
+   runs must pass.
 6. **Record.** File the experiment record (runner, date, toolchains,
    isolation method, the three outcomes and their evidence references)
    as the `reference` of a `ReuseReceipt` for the exact edge, issued by
@@ -239,11 +233,13 @@ across their 300 invalidation trials). One choice is deliberately not
 adopted: their removals were of donor sets, and L4 here is
 declaration-level (§2).
 
-## §7 Worked example: the first L4 experiment
+## §7 Worked example of the first L4 experiment
 
-The pilot's cleanest single-declaration edge is the designated first
-experiment (run by a separate lane; at the adoption of this standard
-the experiment is *unperformed* and the edge stands at L1 + L2):
+The [experiment record](reuse/removal.json) and [reproduction instructions](reuse/README.md)
+document the first trial. Lean accepted the original caller, rejected its proof
+with `unknownConstant` naming `rate_spec`, and accepted it after restoration.
+The caller type still checked. Removing `List.reverse_reverse` instead left the
+proof intact.
 
 - **Callee:** `MathEconLib.Examples.Choice.SerialExpansion.rate_spec`
   — the budget-equality specification of the serial-expansion

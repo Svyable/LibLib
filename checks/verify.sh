@@ -4,7 +4,8 @@ set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$HERE"
 lake build LibLib LibLibTest
-for file in LibLib/LastUse.lean LibLib/RankSensitivity.lean LibLibTest/RankSensitivity.lean LibLib/DeletionAudit.lean LibLibTest/DeletionAudit.lean LibLib/Quorum.lean LibLibTest/Quorum.lean LibLib/UnlockOpportunity.lean LibLib/BinaryAudit.lean LibLibTest/BinaryAudit.lean LibLib/ReceiptInvalidation.lean LibLibTest/ReceiptInvalidation.lean LibLib/LockAlternatives.lean LibLibTest/LockAlternatives.lean LibLibTest/LockSnapshot.lean LibLib/LockPacking.lean LibLib/LockModel.lean LibLib/LockFrontier.lean LibLibTest/Locks.lean checks/batch/Index.lean LibLib/Batch.lean LibLibTest/Batch.lean checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
+lake env lean -DwarningAsError=true --run checks/removal/CheckReport.lean docs/reuse/removal.json
+for file in LibLib/Removal.lean LibLibTest/Removal.lean LibLib/LastUse.lean LibLib/RankSensitivity.lean LibLibTest/RankSensitivity.lean LibLib/DeletionAudit.lean LibLibTest/DeletionAudit.lean LibLib/Quorum.lean LibLibTest/Quorum.lean LibLib/UnlockOpportunity.lean LibLib/BinaryAudit.lean LibLibTest/BinaryAudit.lean LibLib/ReceiptInvalidation.lean LibLibTest/ReceiptInvalidation.lean LibLib/LockAlternatives.lean LibLibTest/LockAlternatives.lean LibLibTest/LockSnapshot.lean LibLib/LockPacking.lean LibLib/LockModel.lean LibLib/LockFrontier.lean LibLibTest/Locks.lean checks/batch/Index.lean LibLib/Batch.lean LibLibTest/Batch.lean checks/AntichainBench.lean LibLib/Antichain.lean LibLibTest/Antichain.lean LibLib/Policy.lean LibLibTest/Policy.lean LibLib/FailureDomains.lean LibLibTest/FailureDomains.lean LibLib/PromotionSummary.lean LibLibTest/PromotionSummary.lean LibLib/Registry.lean LibLib/ConsumerLock.lean LibLibTest/ConsumerLock.lean LibLibTest/Registry.lean LibLibTest/Irrigation.lean LibLib.lean LibLibTest.lean; do
   lake env lean -DwarningAsError=true "$file"
 done
 out="$(mktemp)"
@@ -27,6 +28,8 @@ lake env leanchecker --verbose LibLibTest.Irrigation
 
 lake env leanchecker --verbose LibLib.ConsumerLock
 lake env leanchecker --verbose LibLibTest.ConsumerLock
+lake env leanchecker --verbose LibLib.Removal
+lake env leanchecker --verbose LibLibTest.Removal
 
 lake env leanchecker --verbose LibLib.PromotionSummary
 lake env leanchecker --verbose LibLibTest.PromotionSummary
