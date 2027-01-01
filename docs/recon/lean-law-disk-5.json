@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "scope": "Offline five-source-shard prototype, not served by Lean Search.",
+  "corpusComplete": false,
+  "served": false,
+  "verifiedSourceShards": 5,
+  "providerRevision": "f93da79ad0e0a372f30e41940da80744e41315c9",
+  "manifestBlob": "831e5b2a261f3e4b2d22c4ac0108597ee0a53fd2",
+  "project": {
+    "repo": "lexifina/lean-us-law",
+    "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+    "providerRows": 3677434,
+    "providerBytes": 40552161
+  },
+  "outputLimits": {
+    "rows": 25000,
+    "rawBytes": 8388608
+  },
+  "sourceRows": 414470,
+  "uniqueRows": 414470,
+  "withinShardDuplicates": 0,
+  "crossShardDuplicates": 0,
+  "sourceBytes": 4669982,
+  "sourceRawBytes": 87499239,
+  "sourceReceipts": [
+    {
+      "sourceShard": 1,
+      "path": "index/decls/lexifina__lean-us-law__part01.jsonl.gz",
+      "blob": "20edcfb601e912fd28460fc332142d3b427a02b8",
+      "bytes": 1062305,
+      "sourceSha256": "18b904995b986a5727f39df7a1ab9166d1b8637af4aa0cccd189140c43dab512",
+      "rawBytes": 17499673,
+      "inputRows": 80281,
+      "uniqueAdded": 80281,
+      "withinShardDuplicates": 0,
+      "crossShardDuplicates": 0
+    },
+    {
+      "sourceShard": 2,
+      "path": "index/decls/lexifina__lean-us-law__part02.jsonl.gz",
+      "blob": "d165c0a1e2e661b2af3f5af7abe9a544dcf2e224",
+      "bytes": 910607,
+      "sourceSha256": "7e7e0d2709984d1fbe1d4a0f34b958e8319ac595dd6468760862f621a02105cb",
+      "rawBytes": 17499996,
+      "inputRows": 84171,
+      "uniqueAdded": 84171,
+      "withinShardDuplicates": 0,
+      "crossShardDuplicates": 0
+    },
+    {
+      "sourceShard": 3,
+      "path": "index/decls/lexifina__lean-us-law__part03.jsonl.gz",
+      "blob": "3d20e4db231477a06dbeca1240f818d0ac418d58",
+      "bytes": 1184774,
+      "sourceSha256": "e1fb0b550ff507235a95b40c3ad0cd0a15ff9a0b18a02c6fca7a96b3804c4fc4",
+      "rawBytes": 17499867,
+      "inputRows": 76356,
+      "uniqueAdded": 76356,
+      "withinShardDuplicates": 0,
+      "crossShardDuplicates": 0
+    },
+    {
+      "sourceShard": 4,
+      "path": "index/decls/lexifina__lean-us-law__part04.jsonl.gz",
+      "blob": "6225dad64336d27a8257a63200f44016fa1867bf",
+      "bytes": 754412,
+      "sourceSha256": "9287d281598b047d012a65950719c6952bf328e02dd928a1409adc1b5a93f376",
+      "rawBytes": 17499892,
+      "inputRows": 87160,
+      "uniqueAdded": 87160,
+      "withinShardDuplicates": 0,
+      "crossShardDuplicates": 0
+    },
+    {
+      "sourceShard": 5,
+      "path": "index/decls/lexifina__lean-us-law__part05.jsonl.gz",
+      "blob": "301bfbd5b12dbe3e3c831873fe095a1339325de6",
+      "bytes": 757884,
+      "sourceSha256": "b53f7263f330a6c2a07a9d64fff508f84126ea89cea17880e6ce7dd0543aeefb",
+      "rawBytes": 17499811,
+      "inputRows": 86502,
+      "uniqueAdded": 86502,
+      "withinShardDuplicates": 0,
+      "crossShardDuplicates": 0
+    }
+  ],
+  "parts": [
+    {
+      "id": "law-prototype-5-001",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-001.bin",
+      "ordinal": 1,
+      "count": 25000,
+      "paths": 575,
+      "firstOrdinal": 1,
+      "lastOrdinal": 25000,
+      "firstSource": [
+        1,
+        1
+      ],
+      "lastSource": [
+        1,
+        25000
+      ],
+      "rawBytes": 1456843,
+      "bytes": 159605,
+      "jsonSha256": "9b989633e13c413d6d8b3fe7a2d9b60eddf168a64433d24725e270079db6e7df",
+      "sha256": "3b456099a790cf5383f567a2943f3a9281f931d1593b6526edd450eddcca5ce3"
+    },
+    {
+      "id": "law-prototype-5-002",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-002.bin",
+      "ordinal": 2,
+      "count": 25000,
+      "paths": 113,
+      "firstOrdinal": 25001,
+      "lastOrdinal": 50000,
+      "firstSource": [
+        1,
+        25001
+      ],
+      "lastSource": [
+        1,
+        50000
+      ],
+      "rawBytes": 1391328,
+      "bytes": 140152,
+      "jsonSha256": "b0d36d6eea90f659a09ada7b59eb289d881aa8b7a3883a8b9b2e8f4abe6cdabd",
+      "sha256": "5eabc28023dca223be8a036e2e04f0417bcea75fe0b1410ce2de7a8ee2bbedf8"
+    },
+    {
+      "id": "law-prototype-5-003",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-003.bin",
+      "ordinal": 3,
+      "count": 25000,
+      "paths": 1026,
+      "firstOrdinal": 50001,
+      "lastOrdinal": 75000,
+      "firstSource": [
+        1,
+        50001
+      ],
+      "lastSource": [
+        1,
+        75000
+      ],
+      "rawBytes": 1385595,
+      "bytes": 146122,
+      "jsonSha256": "63489895abeacf042356a78845550571a047c5d5969b45316033295e81384591",
+      "sha256": "bf941f5f06f5047493da6d7920b1bf0983c80ca8c08d05926bef87a45ee92d01"
+    },
+    {
+      "id": "law-prototype-5-004",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-004.bin",
+      "ordinal": 4,
+      "count": 25000,
+      "paths": 211,
+      "firstOrdinal": 75001,
+      "lastOrdinal": 100000,
+      "firstSource": [
+        1,
+        75001
+      ],
+      "lastSource": [
+        2,
+        19719
+      ],
+      "rawBytes": 1513101,
+      "bytes": 191128,
+      "jsonSha256": "29d6f6360debc305840027e6bed87604226cd3658cdbb52781b7ede8b85678bd",
+      "sha256": "231a320dc43f0614ab4195485373c119c37f843c7e1d09f37311b2562187d43a"
+    },
+    {
+      "id": "law-prototype-5-005",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-005.bin",
+      "ordinal": 5,
+      "count": 25000,
+      "paths": 140,
+      "firstOrdinal": 100001,
+      "lastOrdinal": 125000,
+      "firstSource": [
+        2,
+        19720
+      ],
+      "lastSource": [
+        2,
+        44719
+      ],
+      "rawBytes": 1435801,
+      "bytes": 140175,
+      "jsonSha256": "10251ce79a45ea7a4cb706a0221823f98ad9b8dafd7c18015c18db9d8f5c1277",
+      "sha256": "2987d11f1b3564c94d33a3b77ae1b611095e20593865fd77fa9d7282f52fada4"
+    },
+    {
+      "id": "law-prototype-5-006",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-006.bin",
+      "ordinal": 6,
+      "count": 25000,
+      "paths": 111,
+      "firstOrdinal": 125001,
+      "lastOrdinal": 150000,
+      "firstSource": [
+        2,
+        44720
+      ],
+      "lastSource": [
+        2,
+        69719
+      ],
+      "rawBytes": 1359859,
+      "bytes": 138581,
+      "jsonSha256": "448427983be4b4d94d88a8583902b7761d3507ea8390e3bc24b572d022d30d0f",
+      "sha256": "f85c7a979d9572bfb98a0f985a6ebda1179233b0cc4a7c1a655d289375dc76c9"
+    },
+    {
+      "id": "law-prototype-5-007",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-007.bin",
+      "ordinal": 7,
+      "count": 25000,
+      "paths": 112,
+      "firstOrdinal": 150001,
+      "lastOrdinal": 175000,
+      "firstSource": [
+        2,
+        69720
+      ],
+      "lastSource": [
+        3,
+        10548
+      ],
+      "rawBytes": 1361846,
+      "bytes": 138359,
+      "jsonSha256": "c6d2b8a145563f098c1bf69f27e86a8a1f0dc37187617db663d28dd7f6d83501",
+      "sha256": "5012061eb59501c3ad66eb726ed9d230367247b8baf9ffd9ee4e69ca0f827d6a"
+    },
+    {
+      "id": "law-prototype-5-008",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-008.bin",
+      "ordinal": 8,
+      "count": 25000,
+      "paths": 108,
+      "firstOrdinal": 175001,
+      "lastOrdinal": 200000,
+      "firstSource": [
+        3,
+        10549
+      ],
+      "lastSource": [
+        3,
+        35548
+      ],
+      "rawBytes": 1447274,
+      "bytes": 140476,
+      "jsonSha256": "3b75168a4f87a66e4740f0a3922bfc107a8cb480e5e8e310dbf76a5302f3bf7c",
+      "sha256": "4e02119130e04844ec5d9b9265c4390f720db01bb8399f8a7a9e40d7913832cd"
+    },
+    {
+      "id": "law-prototype-5-009",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-009.bin",
+      "ordinal": 9,
+      "count": 25000,
+      "paths": 1169,
+      "firstOrdinal": 200001,
+      "lastOrdinal": 225000,
+      "firstSource": [
+        3,
+        35549
+      ],
+      "lastSource": [
+        3,
+        60548
+      ],
+      "rawBytes": 1461411,
+      "bytes": 205738,
+      "jsonSha256": "9af9cfca8b0756e113ea1658547c44a14a9c1059ed8f97745e7e543770dc62e6",
+      "sha256": "febf170c42454039e8b17d483138ac86638e8e5a8b4240d5037723d8284efb5a"
+    },
+    {
+      "id": "law-prototype-5-010",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-010.bin",
+      "ordinal": 10,
+      "count": 25000,
+      "paths": 125,
+      "firstOrdinal": 225001,
+      "lastOrdinal": 250000,
+      "firstSource": [
+        3,
+        60549
+      ],
+      "lastSource": [
+        4,
+        9192
+      ],
+      "rawBytes": 1429653,
+      "bytes": 157625,
+      "jsonSha256": "6e6cd4a5e294118d1f99f6aef193b82967063b560bd02b902e263ad91fce7a83",
+      "sha256": "b050f64135459b15a538347acf9e90570641b7ab7203914e98a6c7d15791de82"
+    },
+    {
+      "id": "law-prototype-5-011",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-011.bin",
+      "ordinal": 11,
+      "count": 25000,
+      "paths": 106,
+      "firstOrdinal": 250001,
+      "lastOrdinal": 275000,
+      "firstSource": [
+        4,
+        9193
+      ],
+      "lastSource": [
+        4,
+        34192
+      ],
+      "rawBytes": 1379983,
+      "bytes": 138283,
+      "jsonSha256": "6526c1daa92569147f8b86879171b4c3d0592eb4c6d0143ea79f6b8288363f5f",
+      "sha256": "0d6ca6d83fa39ff375c806f15c4414346eeb125dd732c962c1ffef56750f0580"
+    },
+    {
+      "id": "law-prototype-5-012",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-012.bin",
+      "ordinal": 12,
+      "count": 25000,
+      "paths": 105,
+      "firstOrdinal": 275001,
+      "lastOrdinal": 300000,
+      "firstSource": [
+        4,
+        34193
+      ],
+      "lastSource": [
+        4,
+        59192
+      ],
+      "rawBytes": 1410621,
+      "bytes": 140441,
+      "jsonSha256": "f9336368e4ed831ff4f6075c4bffbb0f132637afe70790c64369e23187beb81b",
+      "sha256": "bc5c6a9d3ce80ef28759c2ed0013cb0a4bb78302a448ef0b83b5b619b4184ddd"
+    },
+    {
+      "id": "law-prototype-5-013",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-013.bin",
+      "ordinal": 13,
+      "count": 25000,
+      "paths": 107,
+      "firstOrdinal": 300001,
+      "lastOrdinal": 325000,
+      "firstSource": [
+        4,
+        59193
+      ],
+      "lastSource": [
+        4,
+        84192
+      ],
+      "rawBytes": 1396332,
+      "bytes": 138061,
+      "jsonSha256": "1640f4b0fceb3cf2dc2bbdbcf123198e2373167fbc03a157ba8d5f42beedb4b0",
+      "sha256": "9117f2ed4fe52950650351b16d19364bbd274593cac88c6aa4b5c122482f87d2"
+    },
+    {
+      "id": "law-prototype-5-014",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-014.bin",
+      "ordinal": 14,
+      "count": 25000,
+      "paths": 105,
+      "firstOrdinal": 325001,
+      "lastOrdinal": 350000,
+      "firstSource": [
+        4,
+        84193
+      ],
+      "lastSource": [
+        5,
+        22032
+      ],
+      "rawBytes": 1394949,
+      "bytes": 138874,
+      "jsonSha256": "e080ab7caef22fc040bbe6d0eaad543fe536fb27152dcc0390398dab78c1d75e",
+      "sha256": "016bf5669b80c5316da9ad4f87eb74bdc788f07eafee583dc6e1872c799fd70a"
+    },
+    {
+      "id": "law-prototype-5-015",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-015.bin",
+      "ordinal": 15,
+      "count": 25000,
+      "paths": 105,
+      "firstOrdinal": 350001,
+      "lastOrdinal": 375000,
+      "firstSource": [
+        5,
+        22033
+      ],
+      "lastSource": [
+        5,
+        47032
+      ],
+      "rawBytes": 1421176,
+      "bytes": 140852,
+      "jsonSha256": "6caeabb878f0e564560b3f6dfb894cc9a4f123c2d294e9c486ead772b20da5a9",
+      "sha256": "485e823af22629514f72f40ed7c8918771a6d3f587111b183cb41fb6785ab40e"
+    },
+    {
+      "id": "law-prototype-5-016",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-016.bin",
+      "ordinal": 16,
+      "count": 25000,
+      "paths": 106,
+      "firstOrdinal": 375001,
+      "lastOrdinal": 400000,
+      "firstSource": [
+        5,
+        47033
+      ],
+      "lastSource": [
+        5,
+        72032
+      ],
+      "rawBytes": 1413837,
+      "bytes": 141308,
+      "jsonSha256": "2c9763eae44227111059d6a36a5da163d05b713d21e6677af38d99242e6d2cbb",
+      "sha256": "3ea97b9cb5eeca59981e83e69e71f9a2e4e751fa90d83fe6b25519cd39e002ce"
+    },
+    {
+      "id": "law-prototype-5-017",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "file": "decls/law-prototype-5-017.bin",
+      "ordinal": 17,
+      "count": 14470,
+      "paths": 62,
+      "firstOrdinal": 400001,
+      "lastOrdinal": 414470,
+      "firstSource": [
+        5,
+        72033
+      ],
+      "lastSource": [
+        5,
+        86502
+      ],
+      "rawBytes": 824607,
+      "bytes": 81918,
+      "jsonSha256": "d6c16f178d3620ebc5ce20a9405e4989e28b8d98ab77d510be191a2a1af1c9f1",
+      "sha256": "9fd0c0ff5bbdcd458d5d40e6c5a389fa07241abd059e422dfded9c7f860b1cfa"
+    }
+  ]
+}
