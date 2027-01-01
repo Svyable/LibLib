@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: 0BSD
 // Worker search. No requests leave this origin. Keep a bounded LRU of parsed payloads.
-const cache=new Map();
+import {validKindCounts} from './partitions.mjs';
+import {BITS,BYTE_COUNT,SEEDS,maybeMatches} from './trigrams.mjs';
+const cache=new Map(),synopsisCache=new Map();
 const CACHE_ROWS=250000,CACHE_BYTES=32*1024*1024,PREFIX_LIMIT=512;
 let cachedRows=0,cachedBytes=0;
 function clearCache(){
-  cache.clear();cachedRows=0;cachedBytes=0;
+  cache.clear();synopsisCache.clear();cachedRows=0;cachedBytes=0;
 }
 function evictFor(n,bytes){
   while(cache.size&&(cachedRows+n>CACHE_ROWS||cachedBytes+bytes>CACHE_BYTES)){
@@ -18,10 +20,23 @@ function remember(key,loaded,bytes){
   evictFor(n,bytes);
   cache.set(key,{loaded,bytes});cachedRows+=n;cachedBytes+=bytes;
 }
+function checkedKinds(item,loaded){
+  if(item.kindCounts!==undefined){
+    if(!validKindCounts(item.kindCounts,item.count))throw Error('Invalid kind metadata');
+    if(!loaded.kindCounts){
+      const counts={};for(const r of loaded.rows)counts[r[1]]=(counts[r[1]]||0)+1;
+      loaded.kindCounts=counts;
+    }
+    if(Object.keys(loaded.kindCounts).length!==Object.keys(item.kindCounts).length||
+      Object.entries(loaded.kindCounts).some(([k,v])=>item.kindCounts[k]!==v))
+      throw Error('Kind metadata mismatch for '+item.repo);
+  }
+  return loaded;
+}
 async function read(item,tab,signal) {
   const key=item.file+':'+item.sha256;
   if(cache.has(key)){
-    const e=cache.get(key);cache.delete(key);cache.set(key,e);return e.loaded;
+    const e=cache.get(key);cache.delete(key);cache.set(key,e);return checkedKinds(item,e.loaded);
   }
   if(!/^(modules|decls)\/[\w.-]+\.bin$/.test(item.file)) throw Error('Invalid shard name');
   if(!('DecompressionStream' in globalThis)) throw Error('Gzip support is required. Use a current browser.');
@@ -53,12 +68,59 @@ async function read(item,tab,signal) {
   const payload=JSON.parse(new TextDecoder().decode(buffer));
   const rows=tab==='modules'?payload:payload.rows;
   if(rows.length!==item.count||rows.length>CACHE_ROWS)throw Error('Incomplete or oversized index for '+item.repo);
-  const loaded={rows,paths:payload.paths};
+  const loaded=checkedKinds(item,{rows,paths:payload.paths});
   if(signal?.aborted)throw Error('Search canceled');
   // A concurrent read canceled by a newer search may not insert duplicate cache accounting.
   if(cache.has(key))return cache.get(key).loaded;
   remember(key,loaded,bytes);
   return loaded;
+}
+async function synopsis(desc,signal){
+  if(!desc||desc.file!=='decls/law-synopsis.json'||!/^[a-f0-9]{64}$/.test(desc.sha256)||
+    !Number.isSafeInteger(desc.bytes)||desc.bytes<=0||desc.bytes>4*1024*1024)throw Error('Invalid synopsis metadata');
+  if(synopsisCache.has(desc.sha256))return synopsisCache.get(desc.sha256);
+  const url=new URL(desc.file,import.meta.url);url.searchParams.set('v',desc.sha256.slice(0,12));
+  const response=await fetch(url,{signal});
+  if(!response.ok)throw Error('Synopsis unavailable');
+  const reader=response.body.getReader(),chunks=[];let n=0;
+  try{
+    for(;;){
+      const {done,value}=await reader.read();if(done)break;
+      n+=value.length;if(n>desc.bytes)throw Error('Oversized synopsis');chunks.push(value);
+    }
+  }catch(e){await reader.cancel().catch(()=>{});throw e;}
+  if(n!==desc.bytes)throw Error('Incomplete synopsis');
+  const buffer=new Uint8Array(n);let pos=0;
+  for(const b of chunks){buffer.set(b,pos);pos+=b.length;}
+  const digest=await crypto.subtle.digest('SHA-256',buffer);
+  if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!==desc.sha256)
+    throw Error('Synopsis digest mismatch');
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buffer));
+  if(data.schemaVersion!==1||data.bitCount!==BITS||JSON.stringify(data.seeds)!==JSON.stringify(SEEDS)||
+    !Array.isArray(data.entries))throw Error('Unknown synopsis encoding');
+  const map=new Map();
+  for(const e of data.entries){
+    if(typeof e.id!=='string'||map.has(e.id)||!/^[a-f0-9]{64}$/.test(e.jsonSha256)||
+      typeof e.bits!=='string'||e.bits.length!==4*Math.ceil(BYTE_COUNT/3))throw Error('Invalid synopsis entry');
+    const raw=atob(e.bits);if(raw.length!==BYTE_COUNT)throw Error('Bad synopsis bits');
+    map.set(e.id,{jsonSha256:e.jsonSha256,bits:Uint8Array.from(raw,c=>c.charCodeAt(0))});
+  }
+  if(signal?.aborted)throw Error('Search canceled');
+  const decoded={repo:data.repo,head:data.head,map};
+  synopsisCache.set(desc.sha256,decoded);return decoded;
+}
+// A synopsis is a verified superset of trigrams from every normalized name and
+// path in its exact partition. Any invalid, missing or unindexable case scans.
+async function candidate(item,terms,local,signal){
+  if(!item.synopsis||!terms.some(t=>t.length>=3))return true;
+  const key=item.synopsis.sha256;
+  if(!local.has(key)){
+    try{local.set(key,await synopsis(item.synopsis,signal));}
+    catch(e){if(signal?.aborted)throw e;local.set(key,null);}
+  }
+  const data=local.get(key),entry=data?.map.get(item.id);
+  if(!entry||data.repo!==item.repo||data.head!==item.head||entry.jsonSha256!==item.jsonSha256)return true;
+  return maybeMatches(entry.bits,terms);
 }
 export const normalize = s => s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replaceAll('/','.').replace(/\.lean$/,'');
 const blank=()=>[0,0,0,0];
@@ -138,6 +200,7 @@ if(typeof self!=='undefined' && typeof document==='undefined') {
     if(data.cancel)return;
     controller=new AbortController();
     const signal=controller.signal,scan=scanner(tab,q,kind),totals=blank(),types=new Set();
+    const query=normalize(q.trim()),terms=query.split(/\s+/),localSynopsis=new Map();
     const prefix=buckets(),counts=[],stop=(page+1)*size,small=stop<=PREFIX_LIMIT;
     const current=()=>id===latest&&!signal.aborted;
     // A task-turn yield lets new requests cancel even when the payload is cached.
@@ -145,10 +208,28 @@ if(typeof self!=='undefined' && typeof document==='undefined') {
     try{
       for(const item of items){
         if(!current())return;
-        const loaded=await read(item,tab,signal);
+        const metadata=tab==='declarations'&&validKindCounts(item.kindCounts,item.count);
+        let c;
+        if(metadata){
+          for(const k of Object.keys(item.kindCounts))types.add(k);
+          if(kind&&!item.kindCounts[kind])c=blank();
+          else if(!query){
+            c=blank();c[3]=kind?item.kindCounts[kind]:item.count;
+            if(small&&c[3]&&prefix[3].length<stop){
+              const loaded=await read(item,tab,signal);
+              if(!current())return;
+              const actual=scan(item,loaded,tier=>prefix[tier].length<stop,(tier,row)=>prefix[tier].push(row),types);
+              if(actual[3]!==c[3])throw Error('Kind count does not match '+item.repo);
+            }
+          }else if(!(await candidate(item,terms,localSynopsis,signal)))c=blank();
+        }
+        if(!c){
+          const loaded=await read(item,tab,signal);
+          if(!current())return;
+          c=scan(item,loaded,small?tier=>prefix[tier].length<stop:null,
+            (tier,row)=>prefix[tier].push(row),types);
+        }
         if(!current())return;
-        const c=scan(item,loaded,small?tier=>prefix[tier].length<stop:null,
-          (tier,row)=>prefix[tier].push(row),types);
         counts.push(c);accumulate(totals,c);
         self.postMessage({id,progress:{done:counts.length,total:items.length}});
         await yieldTask();

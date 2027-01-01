@@ -141,7 +141,7 @@ test('declarations use their own pin, exact names first, kind and paging work',(
 
 test('expanded declaration cohort preserves existing receipts and binds every new source pin',()=>{
   assert.deepEqual(declarationBundle.coverage,{providerProjects:31,providerRows:4367585,
-    indexedProjects:30,indexedInputRows:690151});
+    indexedProjects:31,indexedInputRows:4367585});
   assert.deepEqual(decls.slice(0,10).map(p=>[p.id,p.count,p.sha256]),[
     ['mathlib',238351,'25ae23c1c9f5df7b6751765e405ea58bf8d0c48e8eb18a898de343f904e1a420'],
     ['physlib',28118,'75d80aa13c40a1b155a82b47c249e07a25a797ed6e5aea94862c948e84405237'],
@@ -164,7 +164,7 @@ test('expanded declaration cohort preserves existing receipts and binds every ne
     ['Timeroot/Lean-QuantumInfo','56e83a9288a3c616285038748e273b3c0e1a36bf',2314]
   ];
   assert.deepEqual(decls.slice(3,10).map(p=>[p.repo,p.head,p.inputCount]),expected);
-  assert.deepEqual(decls.slice(10).map(p=>[p.repo,p.head,p.inputCount]),[
+  assert.deepEqual(decls.slice(10,30).map(p=>[p.repo,p.head,p.inputCount]),[
     ['opencompl/lean-mlir','b8c4a771319a044854a4bbb49b8821381ef86ff8',50529],
     ['ethereum/EthLib','7e7d0b9cbde480c8803e66105ac00db44158208f',42777],
     ['chainreactors/vulnology','5aaa33bf76b3eaeca3f837f0a5a1cbb79ea7f5ee',35832],
@@ -186,7 +186,7 @@ test('expanded declaration cohort preserves existing receipts and binds every ne
     ['teorth/pfr','33488bffbe72da5f8939701e89d1ccc0d6954ce6',1009],
     ['YaelDillies/cam-combi','844be46b115ffc0b8a72bec5e0423cf5397ee67a',107]
   ]);
-  for(const p of decls.slice(3)){
+  for(const p of decls.slice(3,30)){
     const payload=load(p);
     assert.equal(payload.rows.length,p.count);
     const multiplicity=new Map();
@@ -199,4 +199,11 @@ test('expanded declaration cohort preserves existing receipts and binds every ne
       [row[0],p.head,payload.paths[row[2]],row[3]]);
     assert.ok(sourceUrl(found.repo,found.head,found.path,found.line).includes('/blob/'+p.head+'/'));
   }
+});
+
+test('complete law is one project rather than 148 projects',()=>{
+  const law=decls.find(p=>p.id==='law');
+  assert.equal(decls.length,31);assert.equal(law.partitions.length,148);
+  assert.equal(law.partitions.reduce((n,p)=>n+p.count,0),3677434);
+  assert.equal(declarationBundle.count,4367585);
 });

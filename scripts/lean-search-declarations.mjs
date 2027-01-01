@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import {buildLawEntry,declarationFormat} from './lean-search-law-production.mjs';
 
 const root = new URL('../docs/search/', import.meta.url);
 const metadata = new URL('declarations.json', root);
@@ -306,7 +307,7 @@ const existing = new Map(prior?.projects.map(p => [p.id,p]) || []);
 if (prior) {
   assert.deepEqual(prior.source,source,'Cannot extend a different source revision');
   assert.equal(existing.size,prior.projects.length);
-  assert.ok([...existing.keys()].every(id => pins.some(p => p.id === id)),
+  assert.ok([...existing.keys()].every(id => id==='law'||pins.some(p => p.id === id)),
     'Extension would drop an existing project');
 }
 const projects = [], pending = [];
@@ -326,12 +327,15 @@ for (const pin of pins) {
   if (write && !unchanged) pending.push([path,compressed]);
   console.log(pin.repo, stats.count, 'declaration rows,', stats.paths, 'paths,', compressed.length, 'bytes');
 }
+const law=buildLawEntry();
+if(extend)assert.deepEqual(law,existing.get(law.id),'Existing legal receipt changed');
+projects.push(law);
 const snapshot = {
   schemaVersion: 1, source,
   attribution: 'GigaLean, MIT CBA / Ric Fulop (2026), MIT license. Upstream source files retain their own licenses.',
   license: 'https://github.com/' + source.repo + '/blob/' + source.revision + '/LICENSE',
   scope: 'Parsed declaration locations at the indicated source revisions. Names can recur. The index includes definitions, instances and axioms. It does not certify proofs, completeness, attribution or current status.',
-  format: 'Gzip JSON with paths and rows. Each row contains the reported name, kind, zero-based path index and one-based line. Identical tuples within a project collapse. No proof bodies or documentation are copied.',
+  format: declarationFormat,
   count: projects.reduce((n,p) => n + p.count, 0),
   coverage: {providerProjects:manifestTotals.repositories, providerRows:manifestTotals.inputRows,
     indexedProjects:projects.length, indexedInputRows:projects.reduce((n,p) => n + p.inputCount, 0)},
