@@ -857,6 +857,128 @@
     }
    },
    "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: MathFinLib (mathematical finance) and WaveLib (discrete digital signal processing), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "mathematical finance",
+   "edge": {
+    "callee": {
+     "declaration": "MathFinLib.FlatDecay.exists_neg_weight_isMinOn_iff",
+     "dependencyDigest": "2bedabf3c8ca4e982c395ec868e6ac227ec375fa09f71fbc87a7df0b9fc0c45c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "mathfinlib"
+     },
+     "moduleName": "MathFinLib.Probability.Analysis.FlatDecayKernel",
+     "revision": "e0fc1fca74cb1f741b042fc65a442ba465b1b6af",
+     "signatureDigest": "da049548b55ffb64a6cc6c25bf54d13fc0c800c4ede843e6d678f5eeaa99570d",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "WaveLib.SmoothNoise.exists_times_best_average_neg",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "integration.SmoothNoise",
+     "revision": "4da0c74f38284ed379a38285bec0981f46471575",
+     "signatureDigest": "814381fdc17601b7d7d16ecd4bf5a298e0da7c63646591a94c64dd0d6633c74b",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "flat-decay-weight-to-smooth-noise-average",
+   "issuer": "WaveLib smooth-noise workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a finance library to a signal processing library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module imports only Mathlib and one other MathFinLib module; both were compiled from their pinned blobs in WaveLib's environment, which has the same toolchain and Mathlib revision. WaveLib's default dependency graph is unchanged. WaveLib commits no lake-manifest.json, so the caller's dependency digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. The donor theorem answers Question 4.3 of Deep and Rachev (arXiv:2612.01403); the title of a removed note by Zixuan He (Zenodo 25131375) announces a result of this kind for two traders.",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "signal processing",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and adapter recompiled, adapter SHA-256 unchanged: https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Compile the adapter against the unchanged donor', warnings fatal: https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Step 'Withdraw each donor declaration, then restore it': only exists_neg_weight_isMinOn_iff was renamed in a scratch copy, whose module still compiled; the unchanged adapter exited 1 on the unknown name exists_neg_weight_isMinOn_iff: https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: MathFinLib (mathematical finance) and WaveLib (discrete digital signal processing), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "mathematical finance",
+   "edge": {
+    "callee": {
+     "declaration": "MathFinLib.FlatDecay.posDefKernel_gaussian",
+     "dependencyDigest": "2bedabf3c8ca4e982c395ec868e6ac227ec375fa09f71fbc87a7df0b9fc0c45c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "mathfinlib"
+     },
+     "moduleName": "MathFinLib.Probability.Analysis.FlatDecayKernel",
+     "revision": "e0fc1fca74cb1f741b042fc65a442ba465b1b6af",
+     "signatureDigest": "092d3fc44c90697c374d0698ca52348039f7333dc67ae182b9b9b3f58fdd6842",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "WaveLib.SmoothNoise.exists_times_gaussian_neg",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "integration.SmoothNoise",
+     "revision": "4da0c74f38284ed379a38285bec0981f46471575",
+     "signatureDigest": "bb956e10bc924b1899c7f1d89978695a8f82df8a7599f283eb58a8aee6be258f",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "gaussian-kernel-to-gaussian-noise",
+   "issuer": "WaveLib smooth-noise workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a finance library to a signal processing library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module imports only Mathlib and one other MathFinLib module; both were compiled from their pinned blobs in WaveLib's environment, which has the same toolchain and Mathlib revision. WaveLib's default dependency graph is unchanged. WaveLib commits no lake-manifest.json, so the caller's dependency digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. The donor theorem answers Question 4.3 of Deep and Rachev (arXiv:2612.01403); the title of a removed note by Zixuan He (Zenodo 25131375) announces a result of this kind for two traders.",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "signal processing",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and adapter recompiled, adapter SHA-256 unchanged: https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Compile the adapter against the unchanged donor', warnings fatal: https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Step 'Withdraw each donor declaration, then restore it': only posDefKernel_gaussian was renamed in a scratch copy, whose module still compiled; the unchanged adapter exited 1 on the unknown name posDefKernel_gaussian: https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+     "result": "fail"
+    }
+   },
+   "status": "active"
   }
  ],
  "levels": [
