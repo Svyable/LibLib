@@ -3,6 +3,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 
 import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
 const registry=read('registry.json').libraries;
 const tracked=registry.map(l=>l.repo.toLowerCase());
@@ -11,7 +12,23 @@ const projectCount=new Set([...sources.keys(),...tracked]).size.toLocaleString('
 const inventoryHead=l=>sources.get(l.repo.toLowerCase());
 const sample=registry.find(l=>l.intakeProbe?.leanPath && inventoryHead(l) && inventoryHead(l)!==l.head);
 assert.ok(sample,'Exercise a sampled Lean path at a different revision from the GigaLean inventory');
-const browser=await chromium.launch();
+const declared=read('search/declarations.json');
+const fc=declared.projects.find(p=>p.id==='fc');
+const fcPayload=JSON.parse(gunzipSync(readFileSync(new URL('../search/'+fc.file,import.meta.url))));
+const multiplicity=new Map();
+for(const r of fcPayload.rows)multiplicity.set(r[0],(multiplicity.get(r[0])||0)+1);
+const fcRow=fcPayload.rows.find(r=>r[1]==='theorem'&&multiplicity.get(r[0])===1);
+const fcURL='https://github.com/'+fc.repo+'/blob/'+fc.head+'/'+
+  fcPayload.paths[fcRow[2]].split('/').map(encodeURIComponent).join('/')+'#L'+fcRow[3];
+const rh=declared.projects.find(p=>p.id==='rh');
+const rhPayload=JSON.parse(gunzipSync(readFileSync(new URL('../search/'+rh.file,import.meta.url))));
+const rhMultiplicity=new Map();
+for(const r of rhPayload.rows)rhMultiplicity.set(r[0],(rhMultiplicity.get(r[0])||0)+1);
+const rhRow=rhPayload.rows.find(r=>r[1]==='theorem'&&rhMultiplicity.get(r[0])===1);
+const rhURL='https://github.com/'+rh.repo+'/blob/'+rh.head+'/'+
+  rhPayload.paths[rhRow[2]].split('/').map(encodeURIComponent).join('/')+'#L'+rhRow[3];
+const browser=await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?
+  {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{});
 const root=process.env.FINDER_TEST_URL||'http://127.0.0.1:4173/';
 try {
   for(const width of [1440,390,320]){
@@ -123,7 +140,51 @@ try {
       await fits();
     }
 
+    await open('?tab=declarations&repo='+encodeURIComponent(fc.repo));
+    await ready(fc.count.toLocaleString('en-US')+' declaration locations');
+    assert.match(await get('#scopeNote').textContent(),/31 \/ 31 exact repository pins/);
+    await get('#q').fill(fcRow[0]);
+    await get('#kind').selectOption('theorem');
+    await first.filter({hasText:fcRow[0]}).waitFor();
+    assert.equal(await first.getAttribute('href'),fcURL);
+    await fits();
+
+    await open('?tab=declarations&repo='+encodeURIComponent(rh.repo));
+    await ready(rh.count.toLocaleString('en-US')+' declaration locations');
+    await get('#q').fill(rhRow[0]);
+    await get('#kind').selectOption('theorem');
+    await first.filter({hasText:rhRow[0]}).waitFor();
+    assert.equal(await first.getAttribute('href'),rhURL);
+    await fits();
+
+    await open('?tab=declarations&repo=lexifina%2Flean-us-law');
+    await ready('3,677,434 declaration locations');
+    assert.equal(await get('#scope option[value="lexifina/lean-us-law"]').count(),1);
+    assert.match(await first.getAttribute('href'),/9f8e368526c7a6db4af7a6f9f699249053ca071f\/Godel\/Kernel\/Meta\.lean#L12$/);
+    await get('#kind').selectOption('theorem');
+    await ready('118,831 declaration locations');
+    await fits();
+    await get('#q').fill('Gödel.mem_procOf');
+    await ready(/^1 declaration/);
+    assert.equal(await first.textContent(),'Godel.mem_procOf');
+    await fits();
+    await open('?tab=declarations&repo=lexifina%2Flean-us-law&page=183872');
+    await ready('3,677,434 declaration locations');
+    assert.equal(await get('#rows a.title').count(),14);
+    assert.equal(await get('#pages').textContent(),'183,872 / 183,872');
+    await fits();
+
     if(width===1440){
+      const last=Math.ceil(declared.count/20);
+      assert.ok(last>15001,'The expanded cohort exercises the former pagination ceiling');
+      await open('?tab=declarations&page='+last);
+      await ready(declared.count.toLocaleString('en-US')+' declaration locations');
+      assert.equal(await get('#pages').textContent(),last.toLocaleString('en-US')+' / '+last.toLocaleString('en-US'));
+      assert.equal(await get('#rows a.title').count(),declared.count-(last-1)*20);
+      await page.reload();
+      await ready(declared.count.toLocaleString('en-US')+' declaration locations');
+      assert.equal(await get('#pages').textContent(),last.toLocaleString('en-US')+' / '+last.toLocaleString('en-US'));
+      await fits();
       await open('?tab=modules&repo=unindexed%2Funindexed');
       await ready('no local modules index');
       assert.equal(await first.count(),0);

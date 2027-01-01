@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
-import {test} from 'node:test'
+import {compareQueue} from './giga-queue.mjs'
+import {describe,test} from 'node:test'
 import assert from 'node:assert/strict'
 import {collectInventory,leanFiles} from './profile-inventory.mjs'
 
@@ -115,4 +116,55 @@ test('recognize explicit empty repositories and 64-digit revisions, hold unknown
   assert.equal(d.omitted,1)
   assert.equal(d.projects[0].files,1)
   assert.equal(d.projects[0].sha.length,64)
+})
+
+describe('GigaLean submission window against profile inventory',()=>{
+  const pin = 'a'.repeat(40)
+  const older = 'b'.repeat(40)
+  const long = pin + 'c'.repeat(24)
+  const scan = {projects:[{repo:'Lab/one',sha:pin},{repo:'Lab/two',sha:long}]}
+  const row = (id = 1, hash = pin, name = 'Lab/one') => ({
+    kind:'repository', full_name:name, host:'github.com', repo_url:'https://github.com/' + name,
+    commit_sha:hash, status:'pending_review', submission_id:'sub-' + String(id).padStart(12,'0')
+  })
+  const run = (...submissions) => compareQueue(scan,{submissions},'lab')
+
+  test('one project can have multiple revisions and distinct receipts', () => {
+    const r = run(row(1),row(1),row(2,pin,'lab/ONE'),row(3,older))
+    assert.deepEqual([r.projects,r.revisions,r.receipts,r.sampleSize],[1,2,3,4])
+    assert.deepEqual(r.rows.map(r=>r.match),['same-pin','other-pin'])
+    assert.equal(r.rows[0].receipts.length,2)
+    assert.deepEqual(r,run(row(3,older),row(2,pin,'lab/ONE'),row(1),row(1)))
+  })
+
+  test('full 64-digit Git IDs are accepted without prefix comparison', () => {
+    const r = run(row(1,long,'Lab/two'),row(2,pin,'Lab/two'))
+    assert.equal(r.rows.find(r=>r.commit === long).match,'same-pin')
+    assert.equal(r.rows.find(r=>r.commit === pin).match,'other-pin')
+  })
+
+  test('a fork outside the scan is visible without inferring absence from the index', () => {
+    const r = run(row(1,pin,'Lab/three'),row(2,pin,'Else/one'),{...row(3),kind:'proof_snippet'})
+    assert.equal(r.rows.length,1)
+    assert.equal(r.rows[0].match,'outside-scan')
+    assert.equal(r.rows[0].scanCommit,null)
+    assert.equal(r.rows[0].receipts[0].status,'pending_review')
+    assert.equal('credit' in r.rows[0],false)
+  })
+
+  test('mismatched links, invalid hosts, short pins, malformed IDs and status are excluded', () => {
+    const r = run({...row(),repo_url:'https://github.com/Else/one'},
+      {...row(),host:'else.invalid'},row(3,'abc'),{...row(),submission_id:'bad'},
+      {...row(),status:'?unknown'})
+    assert.equal(r.receipts,0)
+    assert.equal(r.invalid,5)
+  })
+
+  test('conflicting receipt or scan identity fails closed', () => {
+    assert.throws(()=>run(row(),row(1,older)),/Conflicting/)
+    assert.throws(()=>run(row(),{...row(),status:'t0_rejected'}),/Conflicting/)
+    assert.throws(()=>compareQueue({projects:[...scan.projects,{repo:'LAB/ONE',sha:older}]},
+      {submissions:[]},'lab'),/Ambiguous/)
+    assert.throws(()=>compareQueue(null,{},'lab'))
+  })
 })

@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {getResearch} from '../docs/profiles/research.mjs'
+import {getResearch,research} from '../docs/profiles/research.mjs'
 const read=name=>JSON.parse(readFileSync(new URL('../docs/profiles/'+name,import.meta.url)))
 const person={id:129682319,login:'Svyable'}
 test('Research panels require the numeric subject and tolerate missing snapshots',async()=>{
@@ -10,7 +10,7 @@ test('Research panels require the numeric subject and tolerate missing snapshots
     if(path==='submissions.json')throw Error('Unavailable')
     return read(path)
   })
-  assert.equal(Object.keys(data).length,4)
+  assert.equal(Object.keys(data).length,5)
   assert.equal(data.submissions,undefined)
   assert.equal(await getResearch({...person,id:88},read),null)
   assert.deepEqual(await getResearch(person,async()=>({owner:220})),{})
@@ -52,4 +52,88 @@ test('Owner scan counts byte-identical files across different Git formats once',
   assert.equal(s.contentOverlaps.length,s.sharedContents)
   assert.equal(new Set(s.contentOverlaps.map(x=>x.sha256)).size,88)
   assert(s.contentOverlaps.every(x=>new Set(x.locations.map(l=>l.repo)).size>=2))
+})
+
+import {validateManifest,refreshIntegrations} from './profile-integrations.mjs'
+const integration=read('integrations.json')
+const event=integration.records[0]
+const now='2026-12-31T02:00:00Z'
+function api(url){
+  if(url.endsWith('/pulls/'+event.number))return {user:event.integrator,head:{sha:event.head},merge_commit_sha:event.merge,merged_at:event.mergedAt}
+  if(url.includes('/commits?'))return event.modules.map(m=>({sha:m.commit,author:event.author}))
+  if(url.includes('/contents/')){
+    const m=event.modules.find(m=>url.includes(m.path+'?ref=')&&(url.endsWith(m.commit)||url.endsWith(event.merge)))
+    if(m)return {sha:m.blob}
+  }
+  const o=event.originals.find(o=>url.endsWith('/pulls/'+o.number))
+  if(o)return {user:event.author,head:{sha:o.head},state:'closed',merged_at:null}
+  const id=event.runs.find(id=>url.endsWith('/actions/runs/'+id))
+  if(id)return {id,head_sha:event.head,status:'completed',conclusion:'success'}
+  throw Error('Unexpected API path')
+}
+test('Maintainer integrations preserve source authorship without primary merge credit',async()=>{
+  const d=await refreshIntegrations(integration,null,api,now)
+  const [r]=d.records
+  assert.equal(r.status,'verified')
+  assert.equal(r.lastVerified,now)
+  assert.equal(r.author.id,person.id)
+  assert.notEqual(r.integrator.id,r.author.id)
+  assert.equal(r.modules.reduce((n,m)=>n+m.declarations.length,0),30)
+  assert.equal(r.originals.length,2)
+  const untouched=Object.freeze({main:52,fork:149,...person})
+  await getResearch(untouched,async()=>d)
+  assert.equal(untouched.main,52)
+  assert.equal(untouched.fork,149)
+})
+test('Duplicate integration or source receipt fails closed',()=>{
+  assert.throws(()=>validateManifest({...integration,records:[event,event]}),/duplicate/)
+  const duplicate=structuredClone(integration)
+  duplicate.records[0].modules.push(duplicate.records[0].modules[0])
+  assert.throws(()=>validateManifest(duplicate),/duplicate/)
+})
+test('API outage and mismatched author/source/CI retain checked historical evidence only',async()=>{
+  const failures=[
+    ()=>{throw Error('Unavailable')},
+    url=>url.includes('/commits?')?[]:api(url),
+    url=>url.includes('/contents/')?{sha:'0'.repeat(40)}:api(url),
+    url=>url.includes('/actions/runs/')?{...api(url),head_sha:'0'.repeat(40)}:api(url),
+    url=>url.endsWith('/pulls/183')?{...api(url),merged_at:now}:api(url),
+  ]
+  for(const get of failures){
+    const d=await refreshIntegrations(integration,null,get,now)
+    assert.equal(d.records[0].status,'stale')
+    assert.equal(d.records[0].lastVerified,event.lastVerified)
+    assert.equal(d.records[0].lastAttempt,now)
+    const pending=structuredClone(integration)
+    pending.records[0].status='unavailable'
+    pending.records[0].lastVerified=null
+    const unavailable=await refreshIntegrations(pending,null,get,now)
+    assert.equal(unavailable.records[0].status,'unavailable')
+    assert.equal(unavailable.records[0].lastVerified,null)
+  }
+})
+test('An edited pin cannot inherit the previous verified timestamp',async()=>{
+  const changed=structuredClone(integration)
+  changed.records[0].modules[0].blob='0'.repeat(40)
+  changed.records[0].status='unavailable'
+  changed.records[0].lastVerified=null
+  const d=await refreshIntegrations(changed,integration,()=>{throw Error('offline')},now)
+  assert.equal(d.records[0].status,'unavailable')
+  assert.equal(d.records[0].lastVerified,null)
+})
+
+test('Profile Integrations tab offers exact source and original disposition without recasting PR authorship',()=>{
+  function el(...children){return {children,style:{},append(...xs){children.push(...xs)}}}
+  const view=research({...person,merges:[]},{integrations:integration},{
+    node:el,box:el,para:el,line:el,link:el,kpi:el,control:el,paginate:el,fmt:String,date:String
+  })
+  const t=JSON.stringify(view.tiles),p=JSON.stringify(view.views.Integrations())
+  assert(t.includes('?id=129682319&tab=integrations#content'))
+  assert(t.includes('30 source theorem headers'))
+  assert(p.includes('PR author @hukq16'))
+  assert(p.includes('source commit author @Svyable'))
+  assert(p.includes('2026-12-31 01:33:31 UTC'))
+  assert(p.includes('Original #183 closed unmerged'))
+  assert(p.includes(event.merge))
+  assert(p.includes('never extra primary merge points'))
 })

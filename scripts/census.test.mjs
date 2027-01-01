@@ -64,3 +64,43 @@ test('Tau Ceti audit uses non-overlapping closed intervals and no contributor as
   assert.equal(total,result.unresolved)
   assert.deepEqual(result,{commits:89184,unresolved:54302,candidates:43163,withTrailers:40267})
 })
+
+test('legacy Lean 3 registry joins by name without creating ranks or altering the 30-tree comparison',()=>{
+  const f=fixture()
+  const baseline=combine(f)
+  f.legacy=read('census/legacy')
+  const {rows,totals}=combine(f)
+  assert.equal(totals.legacy,20)
+  assert.equal(totals.legacyPinned,1)
+  assert.equal(totals.tracked,baseline.totals.tracked)
+  assert.equal(totals.github,baseline.totals.github)
+  assert.deepEqual([totals.paths,totals.distinct,totals.shared],
+    [baseline.totals.paths,baseline.totals.distinct,baseline.totals.shared])
+  const row=rows.find(r=>r.repo.toLowerCase()==='gebner/super2')
+  assert.equal(row.id,225600688)
+  assert.equal(row.legacy.identity.leanVersion,'leanprover-community/lean:3.34.0')
+  assert.equal(row.legacy.identity.files.length,27)
+  assert.equal(row.legacy.identity.license,null)
+  assert.ok(!row.track&&!row.gh&&!row.tree&&!row.pkg&&!row.giga)
+  assert.equal(rows.filter(r=>r.repo.toLowerCase()==='gebner/super2').length,1)
+  const mapped=new Map(baseline.rows.map(r=>[r.repo.toLowerCase(),r]))
+  for(const r of rows.filter(r=>r.legacy)){
+    const before=mapped.get(r.repo.toLowerCase())
+    if(before)assert.deepEqual(Object.fromEntries(Object.entries(r).filter(([k])=>k!=='legacy')),before)
+  }
+  assert.equal(totals.names-baseline.totals.names,
+    f.legacy.entries.filter(e=>!mapped.has(e.repo.toLowerCase())).length)
+})
+test('legacy intake rejects duplicate names, cross-host ambiguity and explicit numeric ID conflicts',()=>{
+  const f=fixture()
+  const legacy=read('census/legacy')
+  f.legacy={...legacy,entries:[...legacy.entries,{repo:'GEBNER/SUPER2',identity:null}]}
+  assert.throws(()=>combine(f),/duplicate legacy/)
+  f.legacy={...legacy,entries:[...legacy.entries,{repo:'gitlab.com:gebner/super2',identity:null}]}
+  assert.throws(()=>combine(f),/Invalid or duplicate legacy/)
+  f.legacy=legacy
+  f.github={pages:[[]],rows:[[225600688,'other/repo',11,false,0]]}
+  assert.throws(()=>combine(f),/Conflicting legacy numeric/)
+  f.github={pages:[[]],rows:[[12,'gebner/super2',11,false,0]]}
+  assert.throws(()=>combine(f),/Conflicting legacy numeric/)
+})

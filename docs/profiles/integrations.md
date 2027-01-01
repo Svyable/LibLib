@@ -1,0 +1,9 @@
+# Maintainer integrations
+
+A bounded, manually enrolled public receipt identifies a merged pull request by repository and number, its exact PR head and merge, its PR author's numeric GitHub account, and distinct original authored commits whose file blobs survive in the merge. Named theorem headers are anchored at that merge. The exact-head successful workflow runs are separate evidence; this is not a new kernel replay.
+
+The same merged PR remains credited to its actual PR author by the existing primary ledger. This optional research panel confers no additional ranking points. A closed unmerged original submission is not a merge; source-preserved integration is a separate role. A file or commit listed here is counted once per registered event, never once per linked submission or crosspost. This is not exhaustive authorship or an independent-reuse claim.
+
+On each existing profile refresh, the explicit records (maximum 8) are checked against public GitHub REST metadata, exact authored and landed source blobs, original submission dispositions, and exact-head CI. A failed check retains the previous exact matching receipt, marked stale with last verified and attempted times. Conflicting or unavailable data never creates a new verified count. The static checked-in seed is an independently inspected historical receipt; publishing writes only the generated site copy, not the source manifest. A changed manifest record requires a successful fresh check before superseding the old receipt.
+
+Pilot: FormalChem #194 was authored/integrated by hukq16, preserving Svyable's exact two source commits. Original #183 and #185 are closed unmerged. #183's final source differs from the preserved commit only in documentation. The 30 listed declarations are source theorem headers rather than a measure of mathematical novelty or independent proofs.

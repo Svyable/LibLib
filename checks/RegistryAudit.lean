@@ -1,3 +1,9 @@
+import LibLibTest.RankSensitivity
+import LibLibTest.DeletionAudit
+import LibLib.Quorum
+import LibLib.UnlockOpportunity
+import LibLib.BinaryAudit
+import LibLibTest.ReceiptInvalidation
 import LibLibTest.LockAlternatives
 import LibLibTest.LockSnapshot
 import LibLibTest.Locks
@@ -226,3 +232,49 @@ import LibLib.Credit
 #print axioms LibLib.LockPacking.characterize
 #print axioms LibLibTest.LockSnapshot.AllPins.certificate
 #print axioms LibLibTest.LockSnapshot.AllPins.allMaxima
+
+#print axioms LibLib.Invalidation.missingKeys_mono
+#print axioms LibLib.Invalidation.missingKeys_strict
+#print axioms LibLib.Invalidation.scanBudget_drop
+#print axioms LibLib.Invalidation.unfinished_budget
+#print axioms LibLib.Invalidation.rounds_exact_of_budget
+#print axioms LibLib.Invalidation.active_iff_budget_scan
+#print axioms LibLib.Invalidation.scanBudget_le_length
+#print axioms LibLibTest.ReceiptInvalidation.duplicate_budget
+#print axioms LibLibTest.ReceiptInvalidation.vertex_inj
+#print axioms LibLibTest.ReceiptInvalidation.chain_wave
+#print axioms LibLibTest.ReceiptInvalidation.chain_sharp
+
+#print axioms LibLib.BinaryAudit.apart_iff
+#print axioms LibLib.BinaryAudit.minimum
+#print axioms LibLib.BinaryAudit.tight_distances
+
+#print axioms LibLib.Opportunity.union_iff_submod
+#print axioms LibLib.Opportunity.submodular_iff_or
+#print axioms LibLib.Opportunity.supermodular_iff_meet
+#print axioms LibLib.Opportunity.minimal_below
+#print axioms LibLib.Opportunity.submodular_iff_minimal_singletons
+#print axioms LibLib.Opportunity.supermodular_iff_principal
+#print axioms LibLib.Opportunity.bundleUnlock_iff
+#print axioms LibLib.Opportunity.bundle_mono
+#print axioms LibLib.Opportunity.bundle_prune_preserves
+#print axioms LibLib.Opportunity.and_not_submodular
+#print axioms LibLib.Opportunity.or_not_supermodular
+#print axioms LibLib.Opportunity.forced_distractor
+#print axioms LibLib.Opportunity.distractor_cannot_complete
+#print axioms LibLib.Opportunity.complementary_pair
+
+#print axioms LibLib.Ledger.reliable_required_iff
+#print axioms LibLib.Ledger.quorum_reliable
+#print axioms LibLib.Ledger.reliable_bound
+#print axioms LibLib.Ledger.reliable_iff
+
+#print axioms LibLib.Ledger.DeletionAudit.splice
+#print axioms LibLib.Ledger.DeletionAudit.certifies_iff
+#print axioms LibLib.Ledger.DeletionAudit.promotion_iff
+#print axioms LibLibTest.DeletionAudit.runner_iff
+
+#print axioms LibLib.RankSensitivity.Reachable.bound
+#print axioms LibLib.RankSensitivity.cutoff_iff
+#print axioms LibLib.RankSensitivity.reachable_iff
+#print axioms LibLibTest.RankSensitivity.place26

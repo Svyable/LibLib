@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: 0BSD
-import {build, fileUrl, search, sources, systems} from './model.mjs'
+import {build, coverageSummary, declarationCoverage, legacyCoverage, fileUrl, search, sources, systems} from './model.mjs?v=coverage-legacy-20261231'
 import {fold} from '../search/order.mjs'
 const $=id=>document.getElementById(id)
 const fmt=n=>n.toLocaleString('en-US')
@@ -12,7 +12,7 @@ function el(tag,text,cls) {
 }
 function link(name,url,cls) {
   const a=el('a',name,cls)
-  if (!url.startsWith('../')&&!url.startsWith('https://')) throw Error('Invalid link')
+  if (!url.startsWith('../')&&!url.startsWith('https://')&&!url.startsWith('?')) throw Error('Invalid link')
   a.href=url
   return a
 }
@@ -49,16 +49,24 @@ function card({row:r,found}) {
   const head=el('div',null,'meta')
   head.append(el('b',r.system),el('span',r.kind))
   if (r.tracked) head.append(el('span',r.added?'Newly tracked':'Tracked '+r.tracked,'tracking'))
+  else if (r.system==='Lean') head.append(el('span','Discovery only','discovery-badge'))
   block.append(head,el('h2',r.name))
   if (r.id!==r.name) block.append(el('p',r.id,'slug'))
   const topics=r.topics.slice(0,2).map(t=>t.replaceAll('/',' › ').replaceAll('-',' ')).join(' · ')
   if (r.description||topics) block.append(el('p',r.description||topics,'subject'))
   const notes=[]
+  if (r.gigaSource&&!r.inventory) notes.push('GigaLean source discovery')
   if (r.inventory) notes.push(fmt(r.inventory.n)+(r.inventory.truncated?'+':'')+' Lean files in inventory'+(r.inventory.cached?' (cached)':''))
   if (r.history) {
     const [,status,n]=r.history
-    notes.push('PR history '+status+(Number.isInteger(n)?' · '+plural(n,'merge'):''))
-  }
+    notes.push('PR history '+status+(status!=='unavailable'&&Number.isInteger(n)?' · '+plural(n,'observed merge'):''))
+  } else if (r.tracked) notes.push('PR history not recorded in this snapshot')
+  else if (r.system==='Lean') notes.push('No tracked PR history')
+  if (r.survey) notes.push('GitHub survey '+r.survey.at.slice(0,10)+' · repository ID '+r.survey.repositoryId)
+  if (r.dependency) notes.push('Historic Reservoir dependency of '+r.dependency.consumer+' · '+r.dependency.head.slice(0,8))
+  if (r.legacy) notes.push(r.legacy.identity?'Historical Lean 3 registry · pinned '+r.legacy.identity.leanVersion+' · repository ID '+r.legacy.identity.githubId+' · licence unknown · no current build claim':r.legacy.identityConflict?'Historical Lean 3 registry · identity conflict unresolved':'Historical Lean 3 registry · current version and identity not independently verified')
+  if (r.declaration) notes.push(fmt(r.declaration.rows)+' reported declaration rows · pinned '+r.declaration.head.slice(0,8)+
+    (r.declaration.local===null?' · manifest metadata only':' · '+fmt(r.declaration.local)+' rows in local projection'))
   if (r.at) notes.push('Tree dated '+r.at)
   if (notes.length) block.append(el('p',notes.join(' · '),'notes'))
   if (r.packages.length) {
@@ -71,7 +79,7 @@ function card({row:r,found}) {
     const box=el('div',null,'source')
     const first=link(found[0],fileUrl(r,found[0]),'filename')
     const caption=found.length<r.files.length?plural(found.length,'match','matches'):
-      r.system==='Lean'?plural(found.length,'sample'):plural(found.length,'file')
+      r.system==='Lean'&&!r.legacyFiles?plural(found.length,'sample'):plural(found.length,'file')
     const button=el('button','View '+caption)
     button.onclick=()=>showFiles(r,found)
     box.append(first,button)
@@ -84,8 +92,72 @@ function card({row:r,found}) {
   return block
 }
 
+function coveragePanel(data,rows,manifest) {
+  const c=coverageSummary(rows,data.census)
+  const show=n=>n===null?'—':fmt(n)
+  const stats=[
+    ['Lean listings',c.listings,''],['Discovery only',c.discovery,'discovery'],
+    ['Tracked histories',c.tracked,'tracked'],['Complete histories',c.complete,'complete'],
+    ['Partial histories',c.partial,'partial'],['Unavailable histories',c.unavailable,'unavailable'],
+    ['Not recorded',c.notRecorded,'unrecorded']
+  ]
+  if (data.legacy) stats.push(['Historical Lean 3 names',c.legacy,'legacy'],['Pinned Lean 3 identities',c.legacyPinned,'legacy-pinned'])
+  for (const [label,n,view] of stats) {
+    const tile=el(view?'a':'div',null,'coverage-stat')
+    if (view) tile.href='?system=Lean&view='+view
+    tile.append(el('strong',show(n)),el('span',label))
+    $('leanCoverage').append(tile)
+  }
+  const snapshot=data.census?.at
+  $('coverageScope').textContent=(snapshot?'PR collection snapshot '+snapshot.replace('T',' ').slice(0,16)+' UTC. ':
+    'PR collection snapshot unavailable; shown discovery is incomplete. ')+
+    'Only tracked merged-PR histories enter the existing ledger. Complete means the bounded collector completed its history scope, not a proof audit or whole-world coverage.'
+  $('discoverySources').textContent='Additional repository-name leads: '+fmt(c.surveyOnly)+' GitHub survey only, '+
+    fmt(c.dependencyOnly)+' historical Reservoir dependency only, '+fmt(c.surveyAndDependency)+
+    ' both. '+(data.census?'These were already present in the census; source files and PR history are not implied.':'Census missing, so these counts cannot describe the full discovery cohort.')
+  if (!data.census) $('discoverySources').textContent='GitHub survey and historical dependency supplement unavailable.'
+  $('legacyScope').textContent=data.legacy?'Historical Lean 3 registry: '+fmt(c.legacy)+' listed names, '+fmt(c.legacyPinned)+' independently pinned repository/package identities. Legacy listing does not imply current Lean4, source availability, or a verified build.':'Historical Lean 3 registry unavailable; no coverage inferred.'
+  if (!manifest) {
+    $('manifestScope').textContent='Pinned GigaLean declaration manifest unavailable.'
+    return
+  }
+  const {source,manifest:m,localKnown,localRepositories,localRows}=manifest
+  $('manifestScope').textContent='GigaLean repository export '+source.checkedAt.slice(0,10)+': '+
+    fmt(source.totalRepositories)+' reported repositories ('+fmt(source.lean4Repositories)+' Lean4, '+
+    fmt(source.otherRepositories)+' other; '+fmt(source.gitLabLeanRepositories)+' Lean repositories on GitLab). '+
+    'Its historical declaration manifest is dated '+m.checkedAt.slice(0,10)+'.'
+  const stats2=[
+    ['Manifest repositories',m.repoCount],['Reported declaration rows',m.rowCount],
+    ['Locally searchable exact pins',localKnown?localRepositories:null],
+    ['Local projection rows',localKnown?localRows:null]
+  ]
+  for (const [label,n] of stats2) {
+    const item=el('div',null,'coverage-stat')
+    item.append(el('strong',show(n)),el('span',label))
+    $('declarationCoverage').append(item)
+  }
+  const origin='https://github.com/'+source.repo+'/blob/'+source.revision+'/'
+  $('manifestLinks').append(link('See all manifest repositories','?system=Lean&view=declarations'),
+    link('Pinned repository summary',origin+source.summaryPath),
+    link('Pinned declaration manifest',origin+m.path),link('GigaLean licence',origin+'LICENSE'))
+  $('manifestNote').textContent='Reported rows can include definitions, instances and axioms. They are not verified proofs or author credit. Local rows match the exact historical pins; live API coverage can differ.'
+}
+
 function start(data) {
+  let manifest=null
+  const warnings=[]
+  if (!data.census) warnings.push('Lean census supplement unavailable')
+  try {if (!legacyCoverage(data.legacy)) warnings.push('Historical Lean 3 registry unavailable')} catch {data.legacy=null;warnings.push('Invalid historical Lean 3 registry receipt')}
+  try {
+    manifest=declarationCoverage(data.gigaCoverage,data.declarationBundle)
+    if (!manifest) warnings.push('GigaLean declaration manifest unavailable')
+    else if (!manifest.localKnown) warnings.push('Local declaration projection metadata unavailable')
+  } catch {
+    data.gigaCoverage=null
+    warnings.push('Invalid GigaLean coverage receipt')
+  }
   const rows=build(data)
+  coveragePanel(data,rows,manifest)
   const filters=new URLSearchParams(location.search)
   let system=systems.find(s=>s===filters.get('system'))||''
   let page=Math.max(0,parseInt(filters.get('page'),10)||1)-1
@@ -142,8 +214,9 @@ function start(data) {
   q.oninput=()=>{page=0;refresh()}
   view.onchange=()=>{page=0;system='';refresh()}
   $('controls').hidden=false
-  $('message').hidden=!!data.census
-  if (!data.census) $('message').textContent='Lean coverage data is unavailable. Showing the project inventory and registry without the census supplement.'
+  $('coverage').hidden=false
+  $('message').hidden=!warnings.length
+  if (warnings.length) $('message').textContent=warnings.join('. ')+'. Showing available records only.'
   refresh()
 }
 
@@ -153,7 +226,7 @@ Promise.all(Object.entries(sources).map(async ([key,url])=>{
     if (!res.ok) throw Error(url)
     return [key,await res.json()]
   } catch (err) {
-    if (key==='census') return [key,null]
+    if (['census','gigaCoverage','declarationBundle','legacy'].includes(key)) return [key,null]
     throw err
   }
 })).then(entries=>start(Object.fromEntries(entries))).catch(err=>{

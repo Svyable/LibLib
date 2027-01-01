@@ -73,7 +73,7 @@ try{
     assert((await p.innerText('.sheet')).includes(sv.giga.decls.toLocaleString('en-US')))
     await fits()
     assert.equal(await p.locator('.project-role').count(),1)
-    assert.equal(await p.locator('.work-tile').count(),5)
+    assert.equal(await p.locator('.work-tile').count(),6)
     await p.locator('.work-tile').first().click()
     await p.waitForSelector('.references')
     assert.equal(await p.locator('.references .entry').count(),3)
@@ -100,6 +100,14 @@ try{
       await tab('Issues')
       await fits()
     }
+    await tab('Integrations')
+    assert.match(await p.innerText('#content'),/PR author @hukq16/)
+    assert.match(await p.innerText('#content'),/source commit author @Svyable/)
+    assert.match(await p.innerText('#content'),/last verified/)
+    assert.match(await p.innerText('#content'),/30 theorem headers/)
+    await p.locator('#content details summary').first().click()
+    assert.equal(await p.locator('#content details[open] a[href*="/blob/f0443acc4a758041d05677f74671838794d794bf/"][href*="#L"]').count(),17)
+    await fits()
     await tab('Activity')
     await tab('Outside namespace')
     await tab('Forks')
@@ -173,4 +181,39 @@ try{
     console.log('Profile navigation, data reconciliation, missing match and viewport passed',width)
     await p.close()
   }
+
+  for(const width of [320,390,1280]){
+    const p=await browser.newPage({viewport:{width,height:900}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+    for(const id of [129682319,1121490,98733450,66352028]){
+      await p.goto(base+'profiles/?id='+id+'&tab=credits#content');
+      const root=p.locator('#credit-observatory');await root.waitFor({state:'visible'});
+      const badge=k=>root.locator('#ce-metrics [data-lane="'+k+'"] strong');
+      if(id===129682319){
+        await root.locator('#ce-metrics [data-lane="adopted"]').getByText('3',{exact:true}).waitFor();
+        assert.equal(await badge('allocated').textContent(),'5');assert.equal(await badge('reuseOut').textContent(),'12');assert.equal(await badge('audits').textContent(),'3');
+        assert.equal(await root.getByRole('link',{name:'Impact time series',exact:true}).count(),1);
+        await root.locator('#ce-metrics [data-lane="adopted"]').getByText('1 actual consumer merges in sample',{exact:true}).waitFor();
+        await root.locator('[data-lane="adopted"]').first().click();
+        assert.equal(await root.locator('.ce-record a[href="https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456"]').count(),1);
+        await root.locator('#ce-person').selectOption('98733450');assert.equal(await root.locator('.ce-record').count(),2);
+        await root.locator('#ce-query').fill('bounded pareto');assert.equal(await root.locator('.ce-record').count(),1);assert.match(await root.locator('.ce-record').innerText(),/action required/);
+        await root.locator('#ce-clear').click();await root.locator('#ce-lane').selectOption('audits');await root.locator('#ce-query').fill('continuous_action');assert.equal(await root.locator('.ce-record').count(),1);
+        await root.locator('.ce-record summary').click();assert.match(await root.locator('.ce-record details').innerText(),/EnergyLib.WarningCapital.continuous_action/);
+      }else if(id===1121490){
+        await root.locator('#ce-metrics [data-lane="reuseIn"]').getByText('12',{exact:true}).waitFor();
+        await root.locator('#ce-lane').selectOption('reuseIn');await root.locator('#ce-person').selectOption('129682319');
+        assert.match(await root.locator('#ce-status').innerText(),/12 matching/);
+        assert.match(await root.locator('.ce-record').first().innerText(),/Open draft client/);
+      }else if(id===98733450){
+        await root.locator('#ce-metrics [data-lane="implemented"]').getByText('2',{exact:true}).waitFor();assert.equal(await badge('adopted').textContent(),'—');
+        await root.locator('#ce-lane').selectOption('implemented');assert.equal(await root.locator('.ce-record').count(),2);
+        assert.equal(await root.locator('.ce-record').first().locator('a[href*="id=129682319"]').count(),1);
+      }else{
+        assert.equal(await badge('implemented').textContent(),'—');assert.equal(await badge('comment').textContent(),'8');
+      }
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'credits viewport overflow '+width+' '+id);
+    }assert.deepEqual(errors,[]);await p.close();
+  }
+  console.log('LIBLIB_CREDIT_OBSERVATORY_PASS real Svyable, Bo, Yuanhongde, Tetsuya profile URLs; source filters, exact audit names, missing coverage at 320/390/1280');
+
 }finally{await browser.close()}
