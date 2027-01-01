@@ -27,7 +27,7 @@
 .check dd{margin:0;color:#fff}
 @media(max-width:750px){.reach{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.removal-intro{grid-template-columns:1fr;gap:.45rem}.sources{display:flex;flex-wrap:wrap;gap:.35rem 1rem}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.results a{flex-wrap:wrap;padding:.4rem}.check dl div{font-size:.84rem}}
-</style></head>
+</style><link rel="stylesheet" href="lifecycle.css"></head>
 <body><header><a href="../">← LibLib Galaxy</a><span>MathEconLib · evidence pilot</span></header>
 <main><div class="hero"><span class="eyebrow">Declaration-level checks</span><h1>Reuse evidence</h1><p class="intro">Explore sampled MathEconLib clients that invoke declarations from other contributors’ PRs. Read the proof and test records, with draft and merged clients counted separately. For contributor rankings, visit <a href="../#builders">Builders</a>.</p></div>
 <div id="evidence" role="status" aria-live="polite">Loading the pinned evidence…</div>
@@ -35,21 +35,26 @@
 <footer><a href="../">LibLib Galaxy</a> · <a href="../#builders">Builder profiles</a> · <a href="pilot.json">Download source evidence (JSON)</a> · <a href="README.md">Methodology</a></footer></main>
 <script type="module">
 import {renderPilot} from "./view.mjs";
+import {mountLifecycle} from "./lifecycle.mjs";
 import {loadReuse} from "./removal.mjs";
 const el=document.getElementById("evidence");
 try {
   const {reuse,removal}=await loadReuse(()=>fetch("./pilot.json",{cache:"no-cache"}));
   el.innerHTML=renderPilot(reuse,removal);
-  const target=document.getElementById(location.hash.slice(1));
-  if(target && el.contains(target)){
+  mountLifecycle(el,reuse,removal);
+  function showLinkedProof(){
+    el.querySelector(".linked")?.classList.remove("linked");
+    const target=document.getElementById(location.hash.slice(1));
+    if(!target || !el.contains(target))return;
     const checks=target.querySelector(":scope > details.check");
     if(checks){
       checks.open=true;
       target.classList.add("linked");
-      window.addEventListener("hashchange",()=>target.classList.remove("linked"),{once:true});
     }
     target.scrollIntoView();
   }
+  window.addEventListener("hashchange",showLinkedProof);
+  showLinkedProof();
   el.removeAttribute("role");el.removeAttribute("aria-live");
 }catch(error){el.setAttribute("role","alert");el.textContent="Source evidence could not be loaded or validated. No counts are shown. The JSON and methodology may still be available below.";}
 </script></body></html>

@@ -1,5 +1,6 @@
 // Render a bounded source-evidence snapshot without inferring identity or contribution scores.
 import {summarizePilot} from "./model.mjs";
+import {renderLifecycle} from "./lifecycle.mjs";
 import {removalAnchor,removalKey} from "./removal.mjs";
 const esc = x => String(x).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gh = u => /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/(?:pull\/[1-9][0-9]*(?:#[A-Za-z0-9_-]+)?|actions\/runs\/[1-9][0-9]*(?:\/job\/[1-9][0-9]*)?|blob\/[a-f0-9]{40}\/[A-Za-z0-9_.\/-]+#L[1-9][0-9]*)$/.test(u);
@@ -70,6 +71,7 @@ export function renderPilot(data,removal=null) {
       <div><strong>${stats.mergedClients}</strong><span>Merged clients</span></div>
     </div>
     <p class="stamp">Observed <time datetime="${esc(data.observedAt)}">${esc(data.observedAt)}</time> · Bounded, source-inspected sample · ${stats.providerPRs} provider PRs</p>
+    ${renderLifecycle(data,removal)}
     <section aria-labelledby="relationships"><h2 id="relationships">Observed reuse relationship</h2>
     <div class="relations">${stats.relationships.map(r=>`<article class="relation"><div><span class="eyebrow">Provider PR account</span><h3>${person(r.provider)}</h3><p class="actorid">${account(r.provider)}</p></div><div class="connector"><span aria-hidden="true">→</span><strong>${r.declarationEdges} declaration uses</strong><small>${r.clients} clients</small></div><div><span class="eyebrow">Client PR account</span><h3>${person(r.consumer)}</h3><p class="actorid">${account(r.consumer)}</p></div></article>`).join("")}</div>
     <p>The arrow points from the PR account that supplied declarations to the PR account whose draft proof invokes them. The accounts identify PR authors. Some work is coauthored. Each distinct combination of provider PR, declaration and client PR counts once, even when a proof uses the same declaration repeatedly.</p>

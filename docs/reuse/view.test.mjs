@@ -3,6 +3,7 @@ import {readFileSync} from "node:fs";
 import {readPinnedRemoval,removalAnchor} from "./removal.mjs";
 import {buildEvidence,filterEvidence} from "../profiles/credit-evidence-model.mjs";
 import {renderPilot} from "./view.mjs";
+import {lifecycleObservations,renderLifecycleSelection,renderBenchmark} from "./lifecycle.mjs";
 const d=JSON.parse(readFileSync(new URL("./pilot.json",import.meta.url)));
 const html=renderPilot(d);
 for(const s of ["<strong>5</strong><span>Open draft clients","<strong>12</strong><span>Distinct declaration uses","<strong>1</strong><span>Observed account pairs","<strong>0</strong><span>Merged clients","1121490","129682319","source-inspected sample","Separate replay receipt","Independent client replay not recorded here","Do not count these as independent reuse","No citation count"])assert.ok(html.includes(s),s);
@@ -11,6 +12,15 @@ const dup=structuredClone(d);dup.groups.push(structuredClone(dup.groups[0]));ass
 const x=structuredClone(d);x.groups[0].description='<script>bad</script>';assert.ok(renderPilot(x).includes("&lt;script&gt;bad&lt;/script&gt;"));assert.ok(!renderPilot(x).includes("<script>bad</script>"));
 const broken=structuredClone(d);broken.groups[0].edges[0].use.revision="a".repeat(40);assert.throws(()=>renderPilot(broken));
 const page=readFileSync(new URL("./index.html",import.meta.url),"utf8");assert.ok(page.includes('name="viewport"'));assert.ok(page.includes('aria-live="polite"'));assert.ok(page.includes("No counts are shown"));assert.ok(page.includes('fetch("./pilot.json"'));assert.ok(page.includes("<h1>Reuse evidence</h1>"));assert.ok(page.includes('href="../#builders"'));assert.ok(html.includes("../?author=id%3A129682319&amp;role=primary&amp;period=all#leaderboards"));
+const life=lifecycleObservations(d);assert.equal(life.rows.length,12);assert.equal(life.ciClients,5);assert.equal(life.separateReplays,1);
+assert.equal(lifecycleObservations(dup).rows.length,12);
+const example=life.rows.find(r=>r.g.client.number===2003);
+const selected=renderLifecycleSelection(d,example.key);assert.ok(selected.includes('rate_spec'));assert.ok(selected.includes('fc7e4a73'));assert.ok(selected.includes('3501c717'));assert.equal((selected.match(/life-unrecorded/g)||[]).length,2);assert.ok(selected.includes('Unchanged-consumer controlled baseline was not separately recorded'));assert.ok(selected.includes('inconclusive'));assert.throws(()=>renderLifecycleSelection(d,'unbound'));
+const historic=life.rows.find(r=>r.e.provider.number===1359);assert.ok(renderLifecycleSelection(d,historic.key).includes('Source pin differs'));
+const mergedDonor=life.rows.find(r=>r.e.provider.number===1704);assert.ok(renderLifecycleSelection(d,mergedDonor.key).includes('Provider merged at observation'));assert.ok(renderLifecycleSelection(d,mergedDonor.key).includes('Open draft at observation'));
+const benchmark=renderBenchmark();for(const s of ['14.7%','46.7%','60.0%','64.7%','97 / 150','97 / 97','142/142','p = .0127','p = .664','Advantage not established','Holm p = .0391','not independently rerun','fda49af230f16bb532154c57e384f8056eb3fe07'])assert.ok(benchmark.includes(s),s);
+assert.ok(benchmark.includes('class="benchmark-links"'));assert.ok(!benchmark.includes('class="sourcelinks"'));assert.ok(html.includes('Dependency receipt lifecycle'));assert.ok(html.includes('Controlled removal/restoration not recorded'));
+const conflict=structuredClone(d);conflict.groups.push(structuredClone(conflict.groups[0]));conflict.groups.at(-1).verification.upstreamCI='https://github.com/matheconlib/matheconlib/actions/runs/1';assert.throws(()=>renderPilot(conflict));
 console.log("Reuse view: exact counts, all 36 source links, escaped text, duplicate rendering and stale refusal passed.");
 
 const sourceBytes=readFileSync(new URL("./pilot.json",import.meta.url));
@@ -25,6 +35,14 @@ assert.match(verifiedHtml,/Client PR accounts<\/dt><dd>1<\/dd>/);
 assert.match(verifiedHtml,/Receiving repositories<\/dt><dd>1<\/dd>/);
 assert.match(verifiedHtml,/Longest verified chain<\/dt><dd>1 edge<\/dd>/);
 assert.equal(report.adapted,3);
+assert.doesNotMatch(verifiedHtml,/Controlled removal\/restoration not recorded|life-unrecorded/);
+for(const {g,e,key} of life.rows){
+  const panel=renderLifecycleSelection(d,key,report);
+  assert.equal((panel.match(/life-observed/g)||[]).length,5);
+  assert.match(panel,/unknownConstant/);
+  assert.equal(panel.includes('Adapted example'),g.client.number===1451);
+  assert.ok(panel.includes('href="#'+removalAnchor(g.client,e)+'"'));
+}
 assert.match(verifiedHtml,/<strong>9 of 12<\/strong> candidate uses verified in original modules/);
 assert.equal(verifiedHtml.match(/class="check verified"/g).length,12);
 assert.ok(verifiedHtml.includes('href="#client-2003"'));
