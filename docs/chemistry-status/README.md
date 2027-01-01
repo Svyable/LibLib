@@ -28,10 +28,13 @@ landed, each with its source.
 
 - **The two count sets are never collapsed.** `counts.json` keeps the
   registry counts and the owner-updated counts in separate fields.
-  They differ in exactly one row: CHEM-026 is `proposed` in the pinned
+  They differ in exactly two rows: CHEM-026 is `proposed` in the pinned
   registry and **certified, landed as a held draft** in the owner's
-  record (Svyable/FormalChem PR #2 @ `5a569a06`). Quoting either set
-  without naming which one misstates the board.
+  record (Svyable/FormalChem PR #2 @ `5a569a06`); CHEM-022 is
+  `proposed` in the pinned registry and **certified, staged packet
+  only** in the owner's record (leaf SHA-256 `f35f31c5…`, no PR, not
+  landed — counted as `certifiedStaged`, not `certifiedLandedHeld`).
+  Quoting either set without naming which one misstates the board.
 - **CHEM-026 is a same-name, different-statement case.** The certified
   leaf proves the owner's statement, which is broader than the
   registry target text (it adds endpoint-spread error-bound optimality
