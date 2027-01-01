@@ -1,3 +1,4 @@
+import LibLib.Quorum
 import LibLib.UnlockOpportunity
 import LibLib.BinaryAudit
 import LibLibTest.ReceiptInvalidation
@@ -260,3 +261,8 @@ import LibLib.Credit
 #print axioms LibLib.Opportunity.forced_distractor
 #print axioms LibLib.Opportunity.distractor_cannot_complete
 #print axioms LibLib.Opportunity.complementary_pair
+
+#print axioms LibLib.Ledger.reliable_required_iff
+#print axioms LibLib.Ledger.quorum_reliable
+#print axioms LibLib.Ledger.reliable_bound
+#print axioms LibLib.Ledger.reliable_iff
