@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: 0BSD
+name: Held reuse lifecycle narrow viewport verification
+on:
+  push:
+    branches: ["research/liblib-reuse-lifecycle-mobile-gate"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source pins and unchanged receipt/registry model
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "4ba4df5224e9f7bc5d258d554e5e42dff8d74cef"
+          test "$(git rev-parse HEAD^^)" = "540db30324a5d575f243ae142e8b00090c7e1b7c"
+          test "$(git rev-parse HEAD^^^)" = "60a92ce5c687bec2222381c5db3b8addd86a68f1"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/reuse-lifecycle-mobile-gate.yml"
+          test "$(git diff --name-only HEAD^^ HEAD^)" = "$(printf '%s\n' docs/reuse/browser.test.mjs docs/reuse/lifecycle.css)"
+          git diff --check 60a92ce5c687bec2222381c5db3b8addd86a68f1 HEAD
+          git diff --exit-code 60a92ce5c687bec2222381c5db3b8addd86a68f1 HEAD^ -- docs/reuse/model.mjs docs/reuse/pilot.json docs/tests/coverage-browser.mjs LibLib/Registry.lean .github/workflows
+          test "$(git rev-parse HEAD:docs/reuse/lifecycle.mjs)" = "65237b6f6f834ee96497290a8030b2c60a0c7dc8"
+          test "$(git rev-parse HEAD:docs/reuse/lifecycle.css)" = "4be10fc3fd0d7cbf156ff33b1fc124ef05f275a7"
+          test "$(git rev-parse HEAD:docs/reuse/index.html)" = "d73f74ff81418f5693be6604679e6e00d41b5c7a"
+          test "$(git rev-parse HEAD:docs/reuse/view.mjs)" = "9350c572c8a3e296e93a0ace800925cba2800bb4"
+          test "$(git rev-parse HEAD:docs/reuse/view.test.mjs)" = "a2af56cc47e932d9f9f5b1229f8c52d6d8c236d6"
+          test "$(git rev-parse HEAD:docs/reuse/browser.test.mjs)" = "538cbc6373aadea51cf09e00f99a8a6bc18e2159"
+          test "$(git rev-parse HEAD:docs/reuse/model.mjs)" = "8eb904e45fab00521c8d2a1dbd4967aba2814995"
+          test "$(git rev-parse HEAD:docs/reuse/pilot.json)" = "cc0120b8b720b3fe44cceb1139f524b44333526b"
+          test "$(git rev-parse HEAD:docs/reuse/model.test.mjs)" = "aa0f8afe362b29fbc466fbeabf9fdf9b298b9b7a"
+          test "$(git rev-parse HEAD:docs/tests/coverage-browser.mjs)" = "90a2fae1112bcde41b9a683fcb49afd9777590ca"
+          test "$(git rev-parse HEAD:.github/workflows/reuse-pilot.yml)" = "b84f09ad5d5f8591c260fca570aa566bf6265d02"
+          test "$(git rev-parse HEAD:.github/workflows/pages.yml)" = "b4773b566caf7eccd4536c6ac5556ea8dd96713e"
+      - name: Existing model and rendered-view tests, including lifecycle controls
+        run: |
+          set -euo pipefail
+          node docs/reuse/model.test.mjs
+          node docs/reuse/view.test.mjs
+          node --check docs/reuse/model.mjs
+          node --check docs/reuse/view.mjs
+          node --check docs/reuse/lifecycle.mjs
+          node --check docs/reuse/browser.test.mjs
+      - name: Actual /reuse/ entry point, 320, 390, 1280 px
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --directory docs > "$RUNNER_TEMP/reuse-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/reuse/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/reuse/ >/dev/null
+          node docs/reuse/browser.test.mjs
