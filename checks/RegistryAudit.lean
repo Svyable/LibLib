@@ -234,3 +234,8 @@ import LibLib.Credit
 #print axioms LibLib.Invalidation.unfinished_budget
 #print axioms LibLib.Invalidation.rounds_exact_of_budget
 #print axioms LibLib.Invalidation.active_iff_budget_scan
+#print axioms LibLib.Invalidation.scanBudget_le_length
+#print axioms LibLibTest.ReceiptInvalidation.duplicate_budget
+#print axioms LibLibTest.ReceiptInvalidation.vertex_inj
+#print axioms LibLibTest.ReceiptInvalidation.chain_wave
+#print axioms LibLibTest.ReceiptInvalidation.chain_sharp

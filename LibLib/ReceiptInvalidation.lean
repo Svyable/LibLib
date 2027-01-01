@@ -260,4 +260,17 @@ theorem active_iff_budget_scan (xs : List Evidence) (edges : List ReuseEdge)
       HasRequiredEvidence xs a ∧ a ∉ rounds edges obsolete (scanBudget edges obsolete) := by
   rw [Active, rounds_exact_of_budget edges obsolete _ (Nat.le_refl _) a]
 
+/-- The distinct-key budget never exceeds the number of raw observations. -/
+theorem scanBudget_le_length (edges : List ReuseEdge) (xs : List ArtifactId) :
+    scanBudget edges xs ≤ edges.length := by
+  unfold scanBudget
+  induction edges with
+  | nil => exact Nat.le_refl 0
+  | cons e es ih =>
+    rw [List.map_cons, dedup, insertUnique, List.length_cons]
+    split
+    · omega
+    · rw [missingKeys]
+      split <;> omega
+
 end LibLib.Invalidation
