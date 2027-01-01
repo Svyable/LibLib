@@ -7,12 +7,13 @@ permissions:
   contents: read
 jobs:
   exact-assets-and-browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 supports Ubuntu 24.04, not ubuntu-latest 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -22,9 +23,11 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${{ github.sha }}"
-          test "$(git rev-parse HEAD^)" = 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6'
-          test "$(git rev-parse HEAD^^)" = '9f5900b5d51b1205bb3be3d8f2b09779bbbbcf82'
+          test "$(git rev-parse HEAD^)" = '55d8309e22a8eb18cc5113a95ec62d1db0072eb1'
+          test "$(git rev-parse HEAD^^)" = 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6'
+          test "$(git rev-parse HEAD^^^)" = '9f5900b5d51b1205bb3be3d8f2b09779bbbbcf82'
           test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/native-declaration-headers-refresh-replay.yml'
+          test "$(git diff --name-only HEAD^^ HEAD^)" = '.github/workflows/native-declaration-headers-refresh-replay.yml'
           git checkout --detach 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6'
           n=0
           while read -r expected path; do
