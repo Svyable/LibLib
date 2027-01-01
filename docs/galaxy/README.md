@@ -1,0 +1,9 @@
+# Contributor Galaxy
+
+Open [any indexed numeric GitHub account](./?id=129682319), or filter to a particular repository using `q`. This is a cross-library matrix of accepted activity and separate evidence lanes, not a new leaderboard score. The ordinary Pages refresh already builds the source data; the Galaxy creates no new contributor records and has no independent refresh clock.
+
+The profile directory's `tracking`, `histories`, and `breakdown.projects` describe its accepted primary and fork merge population; the numeric account's shard supplies its exact merge events. A first confirmed primary MathFinLib merge appears through the same ingestion rule as every other registered library. A draft or fork PR cannot acquire primary credit. The outside-namespace count is a separate descriptive subset; it is not an ownership or independence assertion. Rank is the competition rank among all positive-count primary authors in that complete tracked history, not among visible filtered rows. A partial or unavailable history yields a lower bound or Unknown, never an invented zero or rank.
+
+The owned Lean inventory, when enrolled, is a dated scan of public nonfork nonarchived repositories, not all individual authorship. GigaLean file/declaration metadata applies to the repository at its provider observation, not verified personal proofs. Independent reuse uses only the validated existing source-observed profile pilot and separates landed clients from observed clients; it is not a causal ablation or comprehensive citation index. Unmerged submissions remain separately described in the contributor profile and its existing source receipts. No new reputation score, rank weighting, or proof count is created.
+
+Source: [profiles compiler](../../scripts/profiles.mjs), [merge evidence standard](../leaderboard-standard.md), [reuse validation](../reuse/model.mjs), [owned inventory](../../scripts/profile-inventory.mjs).
