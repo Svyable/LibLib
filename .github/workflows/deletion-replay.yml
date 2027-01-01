@@ -1,0 +1,44 @@
+name: Deletion audit replay
+on:
+  push:
+    branches: ['audit/deletion-86e97c6ef']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 86e97c6ef936a41f8c7de6ce01e65db3953f0ca8
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 86e97c6ef936a41f8c7de6ce01e65db3953f0ca8
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake build LibLibTest.DeletionAudit
+          cat > "$RUNNER_TEMP/Check.lean" <<'EOF'
+          import LibLibTest.DeletionAudit
+          #print axioms LibLib.Ledger.DeletionAudit.splice
+          #print axioms LibLib.Ledger.DeletionAudit.certifies_iff
+          #print axioms LibLib.Ledger.DeletionAudit.promotion_iff
+          #print axioms LibLibTest.DeletionAudit.runner_iff
+          EOF
+          lake env lean "$RUNNER_TEMP/Check.lean" | tee "$RUNNER_TEMP/axioms"
+          ! grep -Eq 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms" || exit 1
+          mkdir "$RUNNER_TEMP/minus"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/minus"
+          (
+            cd "$RUNNER_TEMP/minus"
+            sed -i '/^theorem promotion_fails_iff /,/^end LibLib.Ledger/{ /^end LibLib.Ledger/!d; }' LibLib/Antichain.lean
+            lake build LibLib.Antichain
+            if lake env lean LibLib/DeletionAudit.lean > minus.log 2>&1; then exit 1; fi
+            cat minus.log
+            grep -i 'unknown identifier.*promotion_fails_iff' minus.log
+          )
+          lake env leanchecker --fresh --verbose LibLibTest.DeletionAudit
+          lake env leanchecker --fresh --verbose LibLib.DeletionAudit
