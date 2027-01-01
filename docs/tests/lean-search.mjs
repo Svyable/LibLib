@@ -13,6 +13,12 @@ const inventoryHead=l=>sources.get(l.repo.toLowerCase());
 const sample=registry.find(l=>l.intakeProbe?.leanPath && inventoryHead(l) && inventoryHead(l)!==l.head);
 assert.ok(sample,'Exercise a sampled Lean path at a different revision from the GigaLean inventory');
 const declared=read('search/declarations.json');
+const native=read('search/native-declarations.json');
+const totalDeclarations=declared.count+native.count;
+const cancer=native.projects.find(p=>p.repo==='Svyable/CancerLib');
+const cancerPayload=JSON.parse(gunzipSync(readFileSync(new URL('../search/'+cancer.file,import.meta.url))));
+const cancerRow=cancerPayload.rows.find(r=>r[1]==='theorem'&&cancerPayload.rows.filter(x=>x[0]===r[0]).length===1);
+const cancerURL='https://github.com/'+cancer.repo+'/blob/'+cancer.head+'/'+cancerPayload.paths[cancerRow[2]].split('/').map(encodeURIComponent).join('/')+'#L'+cancerRow[3];
 const fc=declared.projects.find(p=>p.id==='fc');
 const fcPayload=JSON.parse(gunzipSync(readFileSync(new URL('../search/'+fc.file,import.meta.url))));
 const multiplicity=new Map();
@@ -174,15 +180,27 @@ try {
     assert.equal(await get('#pages').textContent(),'183,872 / 183,872');
     await fits();
 
+    await open('?tab=declarations&repo='+encodeURIComponent(cancer.repo));
+    await ready(cancer.count.toLocaleString('en-US')+' declaration locations');
+    assert.match(await get('#scopeNote').textContent(),/Native supplement:.*lexical source-header locations/);
+    assert.match(await get('#scopeNote').textContent(),/31 \/ 31 exact repository pins/);
+    assert.equal(await get('#scope option[value="Svyable/CancerLib"]').count(),1);
+    await get('#q').fill(cancerRow[0]);
+    await get('#kind').selectOption('theorem');
+    await first.filter({hasText:cancerRow[0]}).waitFor();
+    assert.equal(await first.getAttribute('href'),cancerURL);
+    assert.match(await get('#rows article').first().textContent(),/Source header/);
+    await fits();
+
     if(width===1440){
-      const last=Math.ceil(declared.count/20);
+      const last=Math.ceil(totalDeclarations/20);
       assert.ok(last>15001,'The expanded cohort exercises the former pagination ceiling');
       await open('?tab=declarations&page='+last);
-      await ready(declared.count.toLocaleString('en-US')+' declaration locations');
+      await ready(totalDeclarations.toLocaleString('en-US')+' declaration locations');
       assert.equal(await get('#pages').textContent(),last.toLocaleString('en-US')+' / '+last.toLocaleString('en-US'));
-      assert.equal(await get('#rows a.title').count(),declared.count-(last-1)*20);
+      assert.equal(await get('#rows a.title').count(),totalDeclarations-(last-1)*20);
       await page.reload();
-      await ready(declared.count.toLocaleString('en-US')+' declaration locations');
+      await ready(totalDeclarations.toLocaleString('en-US')+' declaration locations');
       assert.equal(await get('#pages').textContent(),last.toLocaleString('en-US')+' / '+last.toLocaleString('en-US'));
       await fits();
       await open('?tab=modules&repo=unindexed%2Funindexed');

@@ -6,6 +6,7 @@ import {fmt, loadProjects, selectProjects, slugKey, sourceUrl} from './catalog.m
 import {summarize, exactRecordURL} from '../registrations/model.mjs';
 import {validateCatalog, searchCatalog} from '../registrations/catalog.mjs';
 import {validDeclarationProjects,flattenProjects} from './partitions.mjs';
+import {combineDeclarationBundles} from './native.mjs';
 
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{
@@ -44,7 +45,7 @@ const examples={
 };
 let projects=[],lookup=new Map(),modules=[],decls=[],locks=new Set(),registrations=[],dataReady=false;
 let tab='projects',page=0,selected='',serial=0,worker,delay,saved=new Set(),kinds=[];
-let sourceRev='',dates={},failures=new Set(),palomarCatalog=null,palomarLoad=null,declCoverage=null;
+let sourceRev='',dates={},failures=new Set(),palomarCatalog=null,palomarLoad=null,declCoverage=null,nativeProjects=[],nativeUnavailable=false;
 function loadPalomar(){
   if(!palomarLoad)palomarLoad=json('../registrations/catalog.json').then(validateCatalog).catch(()=>null);
   return palomarLoad;
@@ -246,6 +247,7 @@ function sourceRow(item) {
   const row=node('article',null,'result'), main=node('div',null,'main');
   const a=link(item.title,sourceUrl(item.repo,item.head,item.path,item.line),'title code');
   main.append(a,node('span',item.type,'tag'));
+  if(tab==='declarations'&&nativeProjects.some(p=>p.repo===item.repo))main.append(node('span','Source header','tag'));
   const sub=node('p',null,'sub');
   sub.append(link(nameOf(item.repo),URLfor({repo:item.repo})),' · '+item.head.slice(0,8));
   if(item.line)sub.append(' · '+item.path+':'+item.line);
@@ -335,12 +337,17 @@ function render() {
   const items=(tab==='modules'?modules:decls).filter(i=>!scope||i.repo===scope);
   const workerItems=tab==='declarations'?flattenProjects(items):items;
   note.textContent=fmt(items.reduce((n,v)=>n+v.count,0))+' indexed '+(tab==='modules'?'paths':'locations')+
-    ' · '+dates[tab]+' · '+(tab==='modules'?'Path-derived names can include examples, tests and vendored files.':'Parsed names include axioms. Source pins can differ from module pins.')+' ';
+    ' · '+(tab==='declarations'&&items.length&&items.every(p=>p.evidence==='source-header')?'exact native repository pins':dates[tab])+' · '+(tab==='modules'?'Path-derived names can include examples, tests and vendored files.':'Parsed names include axioms. Source pins can differ from module pins.')+' ';
   if(tab==='declarations'&&declCoverage)note.append(
     ' Local projection coverage: '+fmt(declCoverage.indexedProjects)+' / '+fmt(declCoverage.providerProjects)+
     ' exact repository pins; '+fmt(declCoverage.indexedInputRows)+' / '+fmt(declCoverage.providerRows)+
     ' parsed source rows in the pinned manifest. Not a proof count. ');
   if(tab==='declarations'&&items.some(i=>i.partitions))note.append(' Legal corpus: one project with ordered verified partitions; empty/kind counts come from metadata, selected result bytes are checked. ');
+  if(tab==='declarations'){
+    const native=items.filter(v=>v.evidence==='source-header');
+    if(native.length)note.append(' Native supplement: '+fmt(native.reduce((n,p)=>n+p.count,0))+' lexical source-header locations in '+fmt(native.length)+' repository pin(s). Surface names, not elaborated names or proof certificates. ');
+    if(nativeUnavailable)note.append(' Native supplement unavailable; historical data remain separate. ');
+  }
   note.append(link('GigaLean ↗','https://gigalean.org/#'+(tab==='modules'?'modules':'typesearch')));
   status('Searching '+items.length+' project'+(items.length===1?'':'s')+'…');
   message('Preparing the local index…');
@@ -369,9 +376,9 @@ function paginate(amount) {
 }
 async function init(){
   const feeds=await Promise.allSettled([loadProjects(),json('catalog.json'),json('declarations.json'),
-    json('../registrations/registrations.json'),json('../locks/plan.json'),loadGraph()]);
-  evidence=feeds[5].value?.problems??[];
-  const [data,catalog,info,results,plan]=feeds.map(r=>r.value);
+    json('../registrations/registrations.json'),json('../locks/plan.json'),loadGraph(),json('native-declarations.json')]);
+  const [data,catalog,info,results,plan,graph,native]=feeds.map(r=>r.value);
+  evidence=graph?.problems??[];
   projects=data||[];lookup=new Map(projects.map(p=>[p.id,p]));
   if(!data)failures.add('projects');
   if(!catalog)failures.add('modules');
@@ -384,6 +391,10 @@ async function init(){
       .every(n=>Number.isSafeInteger(n)&&n>=0)&&cov.indexedProjects===decls.length&&
       cov.indexedInputRows===decls.reduce((n,p)=>n+p.inputCount,0)&&
       cov.indexedProjects<=cov.providerProjects&&cov.indexedInputRows<=cov.providerRows)declCoverage=cov;
+  if(!failures.has('declarations')){
+    try{decls=combineDeclarationBundles(info,native);nativeProjects=native.projects;}
+    catch{nativeUnavailable=true;}
+  }
   dates={modules:catalog?.observedAt.slice(0,10)||'a pinned snapshot',declarations:info?.source.checkedAt.slice(0,10)};
   locks=new Set(plan?.vertices.map(slugKey)||[]);
   registrations=results?[...summarize(results.entries).ids.values()]:[];
