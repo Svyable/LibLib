@@ -1,3 +1,4 @@
+import LibLib.BinaryAudit
 import LibLibTest.LockAlternatives
 import LibLibTest.LockSnapshot
 import LibLibTest.Locks
@@ -226,3 +227,7 @@ import LibLib.Credit
 #print axioms LibLib.LockPacking.characterize
 #print axioms LibLibTest.LockSnapshot.AllPins.certificate
 #print axioms LibLibTest.LockSnapshot.AllPins.allMaxima
+
+#print axioms LibLib.BinaryAudit.apart_iff
+#print axioms LibLib.BinaryAudit.minimum
+#print axioms LibLib.BinaryAudit.tight_distances

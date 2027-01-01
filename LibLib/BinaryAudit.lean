@@ -57,7 +57,8 @@ private theorem bounds {xs ys zs : List Bool}
     ∃ k : Nat, dist xs ys + dist xs zs + dist ys zs = 2 * k ∧ k ≤ xs.length := by
   induction xs generalizing ys zs with
   | nil =>
-    simp at h k
+    have ey : ys = [] := List.length_eq_zero_iff.mp h.symm
+    have ez : zs = [] := List.length_eq_zero_iff.mp k
     subst ys
     subst zs
     exact ⟨by decide, 0, rfl, Nat.le_refl _⟩
