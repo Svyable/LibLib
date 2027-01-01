@@ -99,6 +99,33 @@ private theorem reflected (w : Nat → Nat) (box : InBox lo hi w) (ys : List Nat
     simp only [score]
     omega
 
+/-- A pruning certificate from any feasible reference cohort r. To achieve
+budget b, a challenger p must clear this threshold on its doubled midpoint
+score. The witness for r can be computed once and reused for every p. -/
+theorem screen (bounds : ∀ i, lo i ≤ hi i) {xs r p : List Nat} {b : Nat}
+    (hr : r.Sublist xs) (ok : Compatible c r)
+    (h : Covers c lo hi xs p b) :
+    regret c lo hi xs r + score (fun i => lo i + hi i) r ≤
+      2 * b + score (fun i => lo i + hi i) p := by
+  let w := adverse lo hi r
+  have box : InBox lo hi w := by
+    intro i
+    unfold w adverse
+    split
+    · exact ⟨Nat.le_refl _, bounds i⟩
+    · exact ⟨bounds i, Nat.le_refl _⟩
+  have revBox : InBox lo hi (fun i => lo i + hi i - w i) := by
+    intro i
+    obtain ⟨l, u⟩ := box i
+    constructor <;> omega
+  have opt := solve_best c w xs
+  have attained := opt.2.2 r hr ok
+  have a := h w box _ opt.1 opt.2.1
+  have d := h _ revBox r hr ok
+  rw [reflected lo hi w box r, reflected lo hi w box p]
+  change score w (solve c w xs) - score w r + _ ≤ _
+  omega
+
 /-- Compare with any feasible selection and any certified budget for it. -/
 theorem mid_covers {xs p : List Nat} {b : Nat} (hp : p.Sublist xs)
     (ok : Compatible c p) (h : Covers c lo hi xs p b) :
