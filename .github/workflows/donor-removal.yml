@@ -31,5 +31,10 @@ jobs:
           curl -fL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Check pins, compile, replay and compare each removal
-        run: python3 checks/removal/replay.py --client ${{ matrix.client }}
+      - name: Check pins, compile, replay and measure each removal
+        run: python3 checks/removal/replay.py --client ${{ matrix.client }} --out "$RUNNER_TEMP/receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: removal-${{ matrix.client }}
+          path: ${{ runner.temp }}/receipt.json
+          if-no-files-found: error

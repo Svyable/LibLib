@@ -111,7 +111,6 @@ def closure(work, roots):
     return modules, external
 
 
-
 def execute(work, group, prepared=False):
     client, edges = group['client'], group['edges']
     n = client['number']
@@ -125,7 +124,8 @@ def execute(work, group, prepared=False):
     out = work / '.lake/build/lib/lean'
     packages = work / '.lake/packages'
     if not prepared:
-        run(work, 'lake', 'exe', 'cache', 'get', *sorted(external), timeout=1200)
+        run(work, 'lake', 'exe', 'cache', 'get', *sorted(external), timeout=1200,
+            env=dict(os.environ, MATHLIB_NO_CACHE_ON_UPDATE='1'))
     manifest = json.loads((work/'lake-manifest.json').read_text())
     for dep in manifest['packages']:
         d = packages/dep['name']
@@ -148,9 +148,10 @@ def execute(work, group, prepared=False):
         (work / (mod + '.lean')).write_text(probe_source)
         compile_one(mod, force=True)
     targets = list(dict.fromkeys([mod] + [module(e['resolvedDefinition']) for e in edges]))
-    replay = run(work, 'leanchecker', '--verbose', *targets, env=env, capture=True)
-    print(replay, flush=True)
+    # One process per target keeps the largest Mathlib imports from overlapping.
     for target in targets:
+        replay = run(work, 'leanchecker', '--verbose', target, env=env, capture=True)
+        print(replay, flush=True)
         need('replaying '+target in replay.splitlines(), 'incomplete kernel replay')
     pairs = [v for e in edges for v in [caller(n, e), e['declaration']]]
     lines = run(work, 'lean', '-DwarningAsError=true', '--run', PROBE, mod, *pairs,
