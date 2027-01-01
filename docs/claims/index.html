@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim explorer · LibLib</title>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../finder/style.css"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script></head>
+<body><header><a href="../"><img src="../mark.svg" width="32" alt="">LibLib</a>
+<nav><a href="../declarations/">Declarations</a><a href="../registrations/">Palomar</a><a href="../profiles/?id=129682319&amp;tab=claims">Contributor claims</a><a href="../frontier/">Science</a></nav></header>
+<main><section class="intro">
+<div class="label">Research evidence</div>
+<h1>Claim explorer</h1>
+<p>Follow a question to its precise statements, proofs and checks. Scope refers to the question shown. Registrations, papers and checks add no ranking points.</p>
+<form role="search" id="search">
+<label>Search across sources<input id="query" type="search" maxlength="250" placeholder="Try #514, liminf, Kuramoto or a theorem"></label>
+<label>Collection<select id="collection">
+<option value="all">All evidence</option><option value="curated">Linked claims</option>
+<option value="negative">Negative results &amp; dead ends</option><option value="problems">Erdős problems</option>
+<option value="theory">Theory &amp; dependencies</option><option value="research">Research leads</option></select></label>
+<label>Scope<select id="scope"><option value="">Any scope</option></select></label>
+<button type="reset">Reset</button></form>
+<nav class="examples"><a href="?problem=erdos-514&amp;claim=threshold">#514 · Shared threshold proof</a>
+<a href="?collection=negative">Failed approaches</a><a href="?problem=blackwell-compression&amp;claim=deterministic">WaveLib × MathEconLib</a>
+<a href="?collection=theory">Theory graph</a></nav>
+</section>
+<div id="warning" role="status"></div>
+<div class="layout">
+<aside><div class="top"><span id="count" role="status">Reading evidence…</span><span id="pages"></span></div>
+<div id="results"></div></aside>
+<article id="detail" tabindex="-1" aria-label="Selected evidence"></article>
+</div>
+<footer><p id="credit">Erdős metadata adapted from Plasma AI’s open record under CC BY 4.0. Third-party works retain their own terms.</p>
+<nav><a href="https://github.com/plasma-ai/erdos">Source corpus ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>
+<a href="https://github.com/Svyable/LibLib/tree/main/docs/claims">Method &amp; coverage</a>
+<a href="evidence.json">Claim data</a><a href="erdos.json">Erdős index</a></nav></footer>
+</main></body></html>

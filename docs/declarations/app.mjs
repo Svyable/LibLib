@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: 0BSD
+import {localClaims,declarationEvidence} from '../claims/links.mjs';
 import {searchDeclarations,exactDeclaration,moduleHeaders,syntaxStatus,reuseMatches} from './model.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
@@ -14,6 +15,14 @@ for(const k of ['theorem','lemma','def','abbrev','structure','class','inductive'
 $('kind').value=q.get('kind')??'';if(q.get('sorry_free')==='false')$('sorryFree').checked=false;
 $('poisson').onclick=()=>{$('q').value='"poisson_variance_eq"';$('repo').value='matheconlib/matheconlib';$('commit').value='';$('q').focus()};
 $('sven').onclick=()=>{$('repo').value='Svyable/matheconlib';$('commit').value='';$('q').focus()};
+function refreshClaims(){
+ const q=$('q').value, repo=$('repo').value;
+ if(!q.trim()&&!repo.trim()){$('claimMatches').replaceChildren();return}
+ localClaims($('claimMatches'),q,repo,$('commit').value.trim());
+}
+for(const k of ['q','repo','commit'])$(k).addEventListener('input',refreshClaims);
+for(const k of ['poisson','sven'])$(k).addEventListener('click',refreshClaims);
+refreshClaims();
 const pilot=fetch('../reuse/pilot.json').then(r=>{if(!r.ok)throw Error();return r.json()});
 pilot.catch(()=>{});
 function receipt(h){
@@ -28,7 +37,7 @@ async function renderReuse(h,container){
 }
 async function select(h){
  current=h;$('detail').hidden=false;$('detailTitle').textContent=h.name;$('detailTitle').focus();$('receipt').replaceChildren(receipt(h));$('header').replaceChildren();$('module').replaceChildren();$('reuse').replaceChildren();$('detailStatus').textContent='Retrieving exact pinned header…';
- renderReuse(h,$('reuse'));
+ renderReuse(h,$('reuse'));declarationEvidence($('claimDetail'),h);
  const pane=$('module');
  async function page(cursor=null){
   if(current!==h)return;pane.replaceChildren(el('p','Reading module headers at selected pin…'));
@@ -43,7 +52,7 @@ async function select(h){
  catch(e){if(current===h)$('detailStatus').textContent=e.message+' The search preview is not an exact-header substitute.'}
 }
 $('search').onsubmit=async e=>{
- e.preventDefault();abort?.abort();const controller=new AbortController();abort=controller;current=null;$('detail').hidden=true;$('results').replaceChildren();$('status').textContent='Searching the public index…';
+ e.preventDefault();refreshClaims();abort?.abort();const controller=new AbortController();abort=controller;current=null;$('detail').hidden=true;$('results').replaceChildren();$('status').textContent='Searching the public index…';
  const args={q:$('q').value,repo:$('repo').value,commit:$('commit').value,kind:$('kind').value,sorryFree:$('sorryFree').checked};
  const params=new URLSearchParams();for(const k of ['q','repo','commit','kind'])if(args[k])params.set(k,args[k]);if(!args.sorryFree)params.set('sorry_free','false');history.replaceState(null,'','?'+params);
  try{const d=await searchDeclarations(args,{signal:controller.signal});if(abort!==controller)return;$('status').textContent=d.hits.length+' pinned matches displayed · '+d.omitted+' unpinned/out-of-scope omitted · snapshot '+d.snapshot+' · indexed '+(d.indexedAt??'unknown')+'. Results capped; zero is not proof of absence.';

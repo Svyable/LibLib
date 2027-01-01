@@ -34,7 +34,7 @@ export function projectKind(data,repo) {
   const match = data.catalogBaseline.matches.find(m=>m.repo === normalizeRepo(repo));
   return match ? {label:"Existing directory entry",id:match.id} : {label:"Source project candidate · not ranked"};
 }
-export function filterProjects(data,query) {
+export function filterProjects(data,query,context=()=>'') {
   const q=query.trim().toLowerCase();
-  return [...summarize(data.entries).projects].filter(([repo,rows]) => !q || repo.includes(q) || rows.some(r=>[r.title,r.id,...r.authors].some(x=>x.toLowerCase().includes(q))));
+  return [...summarize(data.entries).projects].filter(([repo,rows]) => !q || repo.includes(q) || rows.some(r=>[r.title,r.id,...r.authors,context(r)].some(x=>x.toLowerCase().includes(q))));
 }

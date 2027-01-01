@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: 0BSD
+import {profileClaims} from '../claims/links.mjs'
 import {concentration} from './breakdown.mjs'
 import {measures,formal,standings,directoryRow,outsideNamespace,externalProjects} from './metrics.mjs'
 import {getResearch,research} from './research.mjs'
@@ -487,7 +488,7 @@ function display(a,d,row,data){
   }))
   const notice=para('');notice.id='notice';notice.setAttribute('role','status')
   const host=box('');host.id='content'
-  const views={Activity:()=>activity(a,d),...work?.views,Repositories:()=>repositories(a,d),Credits:()=>credits(a),World:()=>world(a,d),Compare:()=>box('',rankTable(a,d,row),compare(a,d))}
+  const views={Activity:()=>activity(a,d),...work?.views,Repositories:()=>repositories(a,d),Claims:()=>profileClaims(id),Credits:()=>credits(a),World:()=>world(a,d),Compare:()=>box('',rankTable(a,d,row),compare(a,d))}
   const show=v=>{
     host.replaceChildren(views[v]())
     history.replaceState(null,'','?id='+id+'&tab='+v.toLowerCase())

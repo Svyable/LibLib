@@ -1,0 +1,11 @@
+gln.ndjson 100000 205a1b47f24c5dedbcf2b15d146596664a137c153d6e1f8d1a831761808df79f
+leaves 13 groups 141 mutual 0
+shadow ordinal 59956 name ID 6172 types 52600 52184
+shadow rejected record mismatch 59956
+omitted rejected missing worker
+duplicate rejected wrong record schedule
+same count rejected obligations
+{"cmd": ["con-ron", "--verified", "--jobs=1", "gln.ndjson"], "exit": 0, "wall": 2.444419204000951, "cpu": 1.6723529999999998, "rssKiB": 61976, "out": "con-ron: accepted 1694 declarations (--verified)\n"}
+{"cmd": ["con-ron", "--verified", "--jobs=1", "left.ndjson"], "exit": 0, "wall": 2.849169866000011, "cpu": 1.920334, "rssKiB": 61936, "out": "con-ron: accepted 1688 declarations (--verified)\n"}
+{"cmd": ["con-ron", "--verified", "--jobs=1", "right.ndjson"], "exit": 0, "wall": 1.6404012990005867, "cpu": 1.115594, "rssKiB": 62024, "out": "con-ron: accepted 1688 declarations (--verified)\n"}
+{"cmd": ["con-ron", "--verified", "--jobs=1", "shadow.ndjson"], "exit": 0, "wall": 3.004452024000784, "cpu": 1.749947, "rssKiB": 57312, "out": "con-ron: accepted 1688 declarations (--verified)\n"}

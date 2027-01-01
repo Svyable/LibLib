@@ -1,5 +1,7 @@
 # LibLib
 
+[Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
+
 [Formal libraries](https://svyable.github.io/LibLib/libraries/) · [Search Yoneda across systems](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [40 newly tracked Lean projects](https://svyable.github.io/LibLib/libraries/?view=latest) · [Sources and scope](docs/libraries/README.md)
 
 Search across Lean, Isabelle, Rocq, Agda, Mizar, HOL Light, HOL4, Metamath and ACL2. The directory groups package IDs by repository when supported, indexes individual archive entries and links directly to versioned files. Cross-system discovery is independent of contributor credit.
@@ -135,6 +137,10 @@ Each lane has its own units and visible sample scope; no ranking or new API work
 ## Medical research observatory
 
 [FraudLib](checks/fraudlib.md) uses the registry to count distinct papers covered by surviving evidence revisions. An adapter checks three immediate references in compiled declarations and rejects an import-only control. No ranking credit is added.
+
+## Decision theory reuse
+
+[Feature pruning](checks/feature-pruning.md) checks a draft MEL client against four finite-distribution lemmas and an import-only control. The example includes an exact welfare bound, a safety test and a parity witness. It carries no ranking credit.
 
 ## Exact declaration evidence
 
