@@ -2,7 +2,8 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdirSync} from 'node:fs';
+mkdirSync('artifacts',{recursive:true});
 import {gunzipSync} from 'node:zlib';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
 const registry=read('registry.json').libraries;
@@ -38,6 +39,33 @@ for(const r of rhPayload.rows)rhMultiplicity.set(r[0],(rhMultiplicity.get(r[0])|
 const rhRow=rhPayload.rows.find(r=>r[1]==='theorem'&&rhMultiplicity.get(r[0])===1);
 const rhURL='https://github.com/'+rh.repo+'/blob/'+rh.head+'/'+
   rhPayload.paths[rhRow[2]].split('/').map(encodeURIComponent).join('/')+'#L'+rhRow[3];
+async function checkLivingHero(page,reduced,width){
+  const intro=page.locator('.living-hero-intro');
+  assert.ok(await page.locator('.living-lib-mark').isVisible());
+  assert.ok(await page.locator('.lib-orbit-motif').isVisible());
+  assert.equal(await page.locator('.lib-orbit-motif').getAttribute('aria-hidden'),'true');
+  assert.equal(await page.locator('.living-lib-mark').getAttribute('aria-hidden'),'true');
+  const motion=()=>page.locator('.library-motion').evaluateAll(nodes=>nodes.map(n=>{
+    const s=getComputedStyle(n);return [s.animationName,s.animationPlayState];
+  }));
+  const start=await intro.boundingBox(),state=await motion();
+  assert.equal(state.length,3);
+  if(reduced){
+    assert.ok(state.every(([name])=>name==='none'),'Reduced motion disables illustrative orbits');
+    assert.equal(await page.locator('.lib-motion-toggle').isVisible(),false);
+  }else{
+    assert.ok(state.every(([name,play])=>name!=='none'&&play==='running'));
+    await page.getByLabel('Pause motion').check();
+    assert.ok((await motion()).every(([,play])=>play==='paused'),'Pause all animations');
+    await page.getByLabel('Pause motion').uncheck();
+    assert.ok((await motion()).every(([,play])=>play==='running'),'Resume animations');
+  }
+  await page.waitForTimeout(700);
+  const end=await intro.boundingBox();
+  for(const key of ['x','y','width','height'])assert.ok(Math.abs(start[key]-end[key])<=1,'Hero geometry shifted: '+key);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Hero overflow at '+width);
+  await intro.screenshot({path:'artifacts/liblib-hero-'+width+'-'+(reduced?'reduced':'normal')+'.png'});
+}
 const browser=await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?
   {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{});
 const root=process.env.FINDER_TEST_URL||'http://127.0.0.1:4173/';
@@ -57,6 +85,7 @@ try {
     const first=get('#rows a.title').first();
 
     await page.goto(root);
+    await checkLivingHero(page,false,width);
     await page.keyboard.press('/');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'finderQuery');
     await get('#finderQuery').fill('MEL');
@@ -231,6 +260,12 @@ try {
     }
     assert.deepEqual(errors,[]);
     console.log(width,'Lean Search keyboard, shortcuts, pinned sources, filters, saved projects and history OK');
+    await page.close();
+  }
+  for(const width of [390,1440]){
+    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    await page.goto(root);
+    await checkLivingHero(page,true,width);
     await page.close();
   }
 }finally{await browser.close()}
