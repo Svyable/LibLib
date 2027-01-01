@@ -1,6 +1,6 @@
 # LibLib
 
-<img src="docs/mark.svg" alt="LibLib open proof book, with a theorem turnstile and verified check" width="72" height="72">
+<img src="docs/mark.svg" alt="LibLib: two simple L-shaped book spines, one leaning against the other" width="72" height="72">
 
 [Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
 

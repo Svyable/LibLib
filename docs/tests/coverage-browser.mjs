@@ -333,7 +333,7 @@ try{
  await noReuse.getByRole('alert').waitFor();assert.match(await noReuse.getByRole('alert').textContent(),/No counts are shown/);assert.equal(await noReuse.locator('.metrics').count(),0);await noReuse.close();
  console.log('LIBLIB_REUSE_ENTRYPOINT_PASS actual Builders contributor anchor; separate reuse page, stable profile links, exact sampled drafts, mobile and missing evidence refusal');
  await p.close();await mobile.close();console.log('LIBLIB_COVERAGE_ENTRYPOINT_PASS actual fallback desktop, native ingest fixture mobile, filter and latest timestamp');
- // Native proof-book identity: same linework as favicon and keyboard-safe motion.
+ // Native two-spine identity: identical path geometry and keyboard-safe opacity motion.
  for(const [width,height,reduced] of [[320,640,true],[390,700,false],[1280,850,false]]){
   const brandPage=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
   await brandPage.goto(base+'/');
@@ -341,26 +341,27 @@ try{
   await mark.waitFor();await hero.waitFor();
   assert.equal(await mark.getAttribute('aria-hidden'),'true');
   assert.equal(await hero.getAttribute('aria-hidden'),'true');
-  assert.equal(await mark.locator('ellipse').count(),0);
-  assert.equal(await hero.locator('ellipse').count(),0);
-  assert.ok(await mark.locator('path').count()>=5&&await hero.locator('path').count()>=12);
+  for(const svg of [mark,hero]){assert.equal(await svg.locator('path').count(),2);assert.equal(await svg.locator('rect,ellipse,circle,polygon,line,text').count(),0)}
+  const pathData=svg=>svg.locator('path').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('d')));
+  const geometry=await pathData(mark);assert.deepEqual(await pathData(hero),geometry);
   assert.ok(await brandPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   const faviconResponse=await brandPage.request.get(base+'/mark.svg');
   assert.equal(faviconResponse.status(),200);const faviconText=await faviconResponse.text();
-  assert.match(faviconText,/open proof book/);assert.doesNotMatch(faviconText,/<ellipse/);
-  const pause=brandPage.locator('#pause-lib-motion'),tick=brandPage.locator('.lib-proof-tick'),pages=brandPage.locator('.lib-book-pages');
+  assert.match(faviconText,/two leaning library spines/);assert.doesNotMatch(faviconText,/<(?:rect|ellipse|circle|polygon|line|text)\b/);
+  assert.deepEqual([...faviconText.matchAll(/<path[^>]*\bd="([^"]+)"/g)].map(m=>m[1]),geometry);
+  const pause=brandPage.locator('#pause-lib-motion'),tick=mark.locator('.lib-lean'),pages=hero.locator('.lib-lean');
   const style=async el=>el.evaluate(e=>({name:getComputedStyle(e).animationName,state:getComputedStyle(e).animationPlayState}));
   if(reduced){assert.equal((await style(tick)).name,'none');assert.equal((await style(pages)).name,'none');assert.equal(await pause.isVisible(),false)}
   else{
-   assert.equal((await style(tick)).name,'lib-proof-pulse');assert.equal((await style(pages)).name,'lib-book-lift');
+   assert.equal((await style(tick)).name,'lib-spine-breathe');assert.equal((await style(pages)).name,'lib-spine-breathe');
    await pause.focus();await pause.press('Space');assert.equal(await pause.isChecked(),true);
    assert.equal((await style(tick)).state,'paused');assert.equal((await style(pages)).state,'paused');
-   await pause.press('Space');assert.equal(await pause.isChecked(),false);assert.equal((await style(tick)).state,'running');
+   await pause.press('Space');assert.equal(await pause.isChecked(),false);assert.equal((await style(tick)).state,'running');assert.equal((await style(pages)).state,'running');
   }
   await brandPage.locator('body').press('/');assert.equal(await brandPage.locator('#finderQuery').evaluate(e=>document.activeElement===e),true);
   await brandPage.close();
  }
- console.log('LIBLIB_PROOF_BOOK_BRAND_PASS native marks, 320/390/1280, reduced motion, keyboard pause/resume and search focus');
+ console.log('LIBLIB_TWO_SPINE_BRAND_PASS native marks, 320/390/1280, reduced motion, keyboard pause/resume and search focus');
  // The lookup identity assertions need docs/profiles/index.json, which is
  // generated only by the live-scoped profile step (it is not committed).
  // Like the sibling suites in the workflow step, run them when that
