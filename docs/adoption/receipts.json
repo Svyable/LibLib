@@ -1,0 +1,165 @@
+{
+ "candidates": [
+  {
+   "basis": "Svyable's MathEconLib #1487 supplies rate_spec; Bo Cowgill's #2003 explicitly uses its budget equality in a new characterization theorem (the pilot pins the consuming site as theorem rate_eq_bound_iff, extending the serial capacity application), which powers two concrete applications \u2014 a depth-3 chain whose first link is the merged foundation #1440, on which #1487 itself is built. The invocation was verified in the source by Sven, and the pilot independently records the #1487 \u2192 #2003 link: the exact theorem block matches the client, whose pinned head has successful CI, so that middle link alone stands at L2. The chain as a whole is L1: the #1440 \u2192 #1487 link and the two application links are owner-recorded invocations, not pilot observations.",
+   "chainDepth": 3,
+   "currentLevel": "L1",
+   "donor": {
+    "declarations": [
+     "MathEconLib.Examples.Choice.SerialExpansion.rate_spec"
+    ],
+    "pin": "3501c71786d686dc28538a5cde6a891188fec414",
+    "pullRequest": 1487,
+    "repository": "matheconlib/matheconlib"
+   },
+   "id": "mel-1487-rate-spec-chain",
+   "missing": "The controlled donor-removal experiment on the #1487 \u2192 #2003 link has not been performed; a separate lane is running it. Until the unchanged #2003 fails without rate_spec and passes with it restored, the chain earns no receipt, and its depth is a candidate depth, not a verified one.",
+   "recipient": {
+    "declarations": [],
+    "pin": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+    "pullRequest": 2003,
+    "repository": "matheconlib/matheconlib"
+   },
+   "scope": "cross-author",
+   "targetLevel": "L4",
+   "testState": "running",
+   "title": "The rate_spec chain: #1440 \u2192 #1487 \u2192 #2003 \u2192 two applications"
+  },
+  {
+   "basis": "The pilot records Bo Cowgill's open draft #1929 invoking all three donor declarations from the merged, jointly authored Jingyuan Li\u2013Sven Hardy Benson #1704, with provider and resolved source blobs identical and successful CI at the client head: L1 and L2 are evidenced.",
+   "chainDepth": 1,
+   "currentLevel": "L2",
+   "donor": {
+    "declarations": [
+     "MathEconLib.Probability.FinDist.shortfallSlack_le_iff",
+     "MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff",
+     "MathEconLib.Probability.FinDist.shortfallSlack_nonneg"
+    ],
+    "pin": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+    "pullRequest": 1704,
+    "repository": "matheconlib/matheconlib"
+   },
+   "id": "mel-1704-into-1929",
+   "missing": "The removal experiment has never been run on this pair: nobody has rechecked #1929 at its pin with the three donor declarations removed. The recipient-side consuming declarations are also not yet pinned in this record.",
+   "recipient": {
+    "declarations": [],
+    "pin": "3032f58657327ae05bbe119af24a29f5fc602f74",
+    "pullRequest": 1929,
+    "repository": "matheconlib/matheconlib"
+   },
+   "scope": "cross-author",
+   "targetLevel": "L4",
+   "testState": "pending",
+   "title": "Three FinDist shortfall declarations: #1704 \u2192 #1929"
+  },
+  {
+   "basis": "Arthur Freitas Ramos's minimax formalization, ported upstream in matheconlib/matheconlib #390, is the base Sven's fork-side braid work composes on (estate record, December 2026).",
+   "chainDepth": 1,
+   "currentLevel": "unlevelled",
+   "donor": {
+    "declarations": [],
+    "pin": null,
+    "pullRequest": 390,
+    "repository": "matheconlib/matheconlib"
+   },
+   "id": "mel-390-minimax-into-svyable-braids",
+   "missing": "Neither side is pinned and the composition has not been source-observed into the pilot, so this candidate is unlevelled: it cannot be scheduled for the removal experiment until the donor declaration and the recipient head are pinned.",
+   "recipient": {
+    "declarations": [],
+    "pin": null,
+    "pullRequest": null,
+    "repository": "Svyable/MathEconLib"
+   },
+   "scope": "cross-author",
+   "targetLevel": "L4",
+   "testState": "pending",
+   "title": "Arthur's minimax formalization \u2192 Sven's fork braids"
+  },
+  {
+   "basis": "Client 1 (held draft Svyable/MathEconLib #383) derives a Mazur convex-hull theorem at its Mathlib pin \u2014 no standalone Mazur exists there \u2014 and its invariant-distribution client theorem consumes that derivation.",
+   "chainDepth": 1,
+   "currentLevel": "unlevelled",
+   "donor": {
+    "declarations": [],
+    "pin": null,
+    "pullRequest": 383,
+    "repository": "Svyable/MathEconLib"
+   },
+   "id": "mel-client1-internal-mazur",
+   "missing": "Same author, same PR: this is internal reuse. If its removal experiment is ever run, the result is recorded as internal and is never counted as independent adoption or toward the adopter metrics.",
+   "recipient": {
+    "declarations": [
+     "ProbabilityMeasure.exists_invariant_of_feller_drift"
+    ],
+    "pin": null,
+    "pullRequest": 383,
+    "repository": "Svyable/MathEconLib"
+   },
+   "scope": "internal",
+   "targetLevel": "L4",
+   "testState": "pending",
+   "title": "Client 1's internal Mazur derivation"
+  }
+ ],
+ "exclusions": [
+  {
+   "reason": "The certified chemistry leaves take the physical relation (the Bloch power-broadening relation; the reversible-relaxation trajectory equations) as named hypotheses. Nothing in those proofs is compiled against a donor lemma, so there is no declaration whose removal could fail a recheck. A hypothesis is not a compiled donor lemma: the pattern does not reach L1, however strong the certification of the leaves themselves.",
+   "reference": "../chemistry-status/",
+   "title": "CHEM-022 / CHEM-026 named-hypothesis pattern"
+  },
+  {
+   "reason": "The source-observed pilot already excludes its controls, and this board inherits the exclusions: #2026 documents credit for generalizing #1352 but shows no observed downstream invocation of the original declaration, and #1748 is a coauthored extension with explicit credit rather than a demonstrated invocation. Credit, citation and coauthorship do not reach L1; only an explicit invocation at exact pins does.",
+   "reference": "../reuse/",
+   "title": "Credit without invocation (the pilot's own controls)"
+  }
+ ],
+ "foundation": {
+  "pilot": {
+   "note": "Levels L1-L3 are rendered live from the source-observed reuse pilot at this path; nothing from it is copied into this file. The pilot counts distinct (provider PR, declaration, client PR) triples, deduplicated, exactly as Registry.lean counts distinctReuseEdges rather than repeated citations.",
+   "observedAt": "2026-12-30T18:33:00Z",
+   "path": "../reuse/pilot.json"
+  },
+  "registry": {
+   "note": "ReuseEdge, ReuseReceipt, Ledger.distinctReuseEdges, EvidenceKind (build, standardAxiomAudit, kernelReplay, hostedCI), HasRequiredEvidence and HasCrossRepositoryReuseBundle are formalized in LibLib/Registry.lean. This page mirrors that vocabulary; it invents no parallel terms.",
+   "path": "../../LibLib/Registry.lean"
+  },
+  "standard": {
+   "note": "The full standard is being published separately as docs/reuse-receipt-standard.md. Until it lands, the level definitions on this page are the operative summary, and no L4 receipt may be recorded here that they do not cover.",
+   "path": "../reuse-receipt-standard.md",
+   "status": "pending",
+   "title": "LibLib reuse receipt standard"
+  }
+ },
+ "levelFiveAdoptions": [],
+ "levelFourReceipts": [],
+ "levels": [
+  {
+   "definition": "Explicit source invocation of the donor declaration by the caller, observed at exact pins.",
+   "id": "L1",
+   "name": "Referenced"
+  },
+  {
+   "definition": "Caller and donor compile: the client carrying the invocation has successful CI at its pinned head (hostedCI evidence).",
+   "id": "L2",
+   "name": "Checked"
+  },
+  {
+   "definition": "Independent kernel replay with axiom audit of the client, reported separately from the client's own CI.",
+   "id": "L3",
+   "name": "Replayed"
+  },
+  {
+   "definition": "The removal experiment: the unchanged caller fails when the isolated donor declaration is removed, and passes when it is restored. This is the reuse receipt.",
+   "id": "L4",
+   "name": "Dependency verified"
+  },
+  {
+   "definition": "An L4-verified dependency is incorporated by an independent downstream contributor.",
+   "id": "L5",
+   "name": "Independently adopted"
+  }
+ ],
+ "observedAt": "2027-01-01T04:27:55Z",
+ "schemaVersion": 1,
+ "survivalChecks": []
+}
