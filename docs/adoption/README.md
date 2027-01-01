@@ -20,10 +20,12 @@ not by being noticed.
   incorporated by an independent downstream contributor.
 
 Launch state, computed from the files below: **L1 = 12 distinct
-declaration edges, L2 = 12, L3 = 3, L4 = 0, L5 = 0.** The L4 tier is
-empty because the controlled donor-removal experiment has never been
-run; L5 is empty because there is no L4-verified dependency to adopt.
-The empty tiers are the story of the board, not a gap in the data.
+declaration edges, L2 = 12, L3 = 3 edges inside the one independently
+replayed client, L4 = 0, L5 = 0.** L3 is recorded at client
+granularity in the pilot, not per-edge. The L4 tier is empty because
+the controlled donor-removal experiment has never been run; L5 is
+empty because there is no L4-verified dependency to adopt. The empty
+tiers are the story of the board, not a gap in the data.
 
 ## Foundation — nothing here is a parallel schema
 
@@ -54,9 +56,15 @@ candidate queue and the exclusions. Exactly how it differs:
   adds an `id`, a `status` (active/retracted, retraction reason
   required) and the `removal` evidence block — `withDonor` pass,
   `withoutDonor` fail, `restored` pass, each with its build evidence —
-  which Registry.lean deliberately leaves to the workflow. A timeout in
-  the without-donor recheck is inconclusive and cannot be recorded as a
-  receipt.
+  which Registry.lean deliberately leaves to the workflow. It also adds
+  the fields the standard's §4 metrics need and the register does not
+  carry: `donorAccount` and `recipientAccount` (explicit GitHub numeric
+  account IDs, for the §4.2 adopter count and its SELF separation),
+  `recipientForkOfDonor` (§4.3: a fork recipient is reported
+  separately, never as an independent library), and the optional paired
+  `donorDomain`/`recipientDomain` with a named `domainSource` (§4.5).
+  A timeout in the without-donor recheck is inconclusive and cannot be
+  recorded as a receipt.
 - An L5 record names the L4 receipt it adopts, the independent adopter
   (explicit GitHub numeric account ID) and the pinned downstream
   artifact.
@@ -72,26 +80,31 @@ candidate queue and the exclusions. Exactly how it differs:
 
 ## Profile metrics
 
-The page's profile panel is computed for the pilot's observed provider
-(Svyable, GitHub 129682319) from the same two files, deduplicated, with
-self-reuse and fork activity excluded by the pilot's own gate:
-verified downstream declarations (3 at L3; 12 at L2; 12 at L1);
-distinct independent adopters (1: bocowgill); distinct downstream
-libraries (1); longest verified dependency chain (0 at L4; pilot edges
-chain to depth 1; the longest candidate chain — the rate_spec chain
-#1440 → #1487 → #2003 → two applications — has depth 3 and is
-untested); cross-disciplinary transfers (0 at L4; every observed edge
-is intra-library and cross-author); reuse surviving upstream revisions
-(0 recorded, 0 survival checks run).
+The page's profile panel implements the standard's §4 exactly: **each
+metric is computed only from active (unretracted) L4 receipts**, with
+its basis stated, and never summed into a composite score. At launch
+there are no L4 receipts, so all six slots read **zero**: verified
+downstream declarations 0; distinct independent adopters 0 (SELF
+receipts reported separately); distinct downstream libraries 0 (fork
+recipients excluded); longest verified dependency chain 0;
+cross-disciplinary transfers 0; reuse surviving upstream revisions 0
+(0 survival checks run). The pilot's L1–L3 observations — 12
+declarations referenced, 12 checked, 3 inside the replayed client; 1
+independent adopter (bocowgill); 1 downstream library; pilot edges
+chaining to depth 1; the longest candidate chain (the rate_spec chain
+#1440 → #1487 → #2003 → two applications) at depth 3, untested — are
+rendered as labelled context in the slots' sublabels and in the level
+chart, and are never counted as §4 values.
 
 ## Boundaries
 
 - This page does not touch the live profile pages, the leaderboard, or
   the source-observed pilot; it reads the pilot and renders its own
   extension file.
-- The full reuse-receipt standard is being published separately as
-  `docs/reuse-receipt-standard.md` (pending). Until it lands, the level
-  definitions above are the operative summary.
+- The full reuse-receipt standard is published separately as
+  `docs/reuse-receipt-standard.md` — open as PR #93 at this board's
+  observation time, not yet landed. This page's level definitions and
+  §4 metric semantics follow it.
 - A citation, module import, similar name, documented credit or green
   CI badge is not a receipt. The pilot's own excluded controls (#2026,
   #1748) and the CHEM named-hypothesis pattern are recorded in

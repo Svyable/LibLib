@@ -29,6 +29,10 @@ function checkLevelFour(r, seen) {
   checkArtifact(r.edge?.callee, "callee");
   assert(artifactKey(r.edge.caller) !== artifactKey(r.edge.callee), "a declaration cannot earn a receipt from itself");
   assert(typeof r.issuer === "string" && r.issuer.length && typeof r.reference === "string" && r.reference.length, "L4 receipt needs issuer and reference (ReuseReceipt)");
+  assert(r.donorAccount && numid.test(r.donorAccount.id) && typeof r.donorAccount.login === "string" && r.donorAccount.login.length, "L4 receipt needs the donor author account (standard §4.2)");
+  assert(r.recipientAccount && numid.test(r.recipientAccount.id) && typeof r.recipientAccount.login === "string" && r.recipientAccount.login.length, "L4 receipt needs the recipient account (standard §4.2)");
+  assert(typeof r.recipientForkOfDonor === "boolean", "L4 receipt needs the fork flag (standard §4.3)");
+  assert((r.donorDomain === undefined && r.recipientDomain === undefined) || (typeof r.donorDomain === "string" && r.donorDomain.length && typeof r.recipientDomain === "string" && r.recipientDomain.length && typeof r.domainSource === "string" && r.domainSource.length), "domain classifications come in pairs with a named source (standard §4.5)");
   assert(r.removal?.withDonor?.result === "pass" && typeof r.removal.withDonor.evidence === "string" && r.removal.withDonor.evidence.length, "L4 needs a passing with-donor build");
   assert(r.removal?.withoutDonor?.result === "fail" && typeof r.removal.withoutDonor.evidence === "string" && r.removal.withoutDonor.evidence.length, "L4 needs a failing without-donor recheck; a timeout is inconclusive, not a receipt");
   assert(r.removal?.restored?.result === "pass" && typeof r.removal.restored.evidence === "string" && r.removal.restored.evidence.length, "L4 needs a passing restored build");
@@ -92,7 +96,7 @@ export function summarizeAdoption(pilot, ext) {
   const decorations = new Map();
   for (const e of all) {
     const cur = decorations.get(e.declaration);
-    if (!cur || LEVEL_ORDER.indexOf(e.level) > LEVEL_ORDER.indexOf(cur.level)) decorations.set(e.declaration, {declaration: e.declaration, provider: e.provider, level: e.level, clients: new Set()});
+    if (!cur || LEVEL_ORDER.indexOf(e.level) > LEVEL_ORDER.indexOf(cur.level)) decorations.set(e.declaration, {declaration: e.declaration, provider: e.provider, level: e.level, viaClientReplay: e.level === "L3", clients: new Set()});
     decorations.get(e.declaration).clients.add(e.client.repository.toLowerCase() + "#" + e.client.number);
   }
   // L4 receipts: deduplicated on the exact edge, as Ledger.distinctReuseEdges.
@@ -119,6 +123,7 @@ export function summarizeAdoption(pilot, ext) {
   for (const e of ext.exclusions) assert(typeof e.title === "string" && e.title.length && typeof e.reason === "string" && e.reason.length, "bad exclusion");
   const adopters = new Map();
   for (const e of all) adopters.set(e.client.actor.id, e.client.actor.login);
+  const libKey = (a) => artifactKey(a).split("#")[0];
   return {
     pilotObservedAt: pilot.observedAt,
     edgesAtLevel: {L1: atLeast("L1").length, L2: atLeast("L2").length, L3: atLeast("L3").length, L4: l4.length, L5: ext.levelFiveAdoptions.length},
@@ -130,13 +135,28 @@ export function summarizeAdoption(pilot, ext) {
     decorations: [...decorations.values()].map((d) => ({...d, clients: d.clients.size}))
       .sort((a, b) => LEVEL_ORDER.indexOf(b.level) - LEVEL_ORDER.indexOf(a.level) || a.declaration.localeCompare(b.declaration)),
     profile: {
-      verifiedDownstreamDeclarations: {L3: new Set(atLeast("L3").map((e) => e.declaration)).size, L2: new Set(atLeast("L2").map((e) => e.declaration)).size, L1: new Set(atLeast("L1").map((e) => e.declaration)).size},
-      distinctIndependentAdopters: {count: adopters.size, logins: [...adopters.values()]},
-      distinctDownstreamLibraries: new Set(all.map((e) => e.client.repository.toLowerCase())).size,
-      longestVerifiedChain: {L4: l4chain, pilot: chainDepth(all.map((e) => [e.provider.repository.toLowerCase() + "#" + e.provider.number, e.client.repository.toLowerCase() + "#" + e.client.number])), candidate: Math.max(0, ...ext.candidates.map((c) => c.chainDepth))},
-      crossDisciplinaryTransfers: {L4: l4.filter((r) => artifactKey(r.edge.caller).split("#")[0] !== artifactKey(r.edge.callee).split("#")[0]).length, pilotCrossRepository: all.filter((e) => e.provider.repository.toLowerCase() !== e.client.repository.toLowerCase()).length},
-      reuseSurvivingUpstreamRevisions: ext.survivalChecks.filter((s) => s.result === "survives").length,
-      survivalChecksRun: ext.survivalChecks.length
+      // Standard §4: each metric is computed only from active (unretracted)
+      // L4 receipts. There are none yet, so every value is zero; the pilot's
+      // L1-L3 observations travel separately as pilotContext and are never
+      // counted in a §4 slot.
+      verifiedDownstreamDeclarations: new Set(l4.map((r) => artifactKey(r.edge.caller))).size,
+      distinctIndependentAdopters: new Set(l4.filter((r) => r.recipientAccount.id !== r.donorAccount.id).map((r) => r.recipientAccount.id)).size,
+      selfReceipts: l4.filter((r) => r.recipientAccount.id === r.donorAccount.id).length,
+      distinctDownstreamLibraries: new Set(l4.filter((r) => !r.recipientForkOfDonor).map((r) => libKey(r.edge.caller))).size,
+      forkReceipts: l4.filter((r) => r.recipientForkOfDonor).length,
+      longestVerifiedChain: l4chain,
+      crossDisciplinaryTransfers: l4.filter((r) => r.donorDomain !== undefined && r.donorDomain !== r.recipientDomain).length,
+      crossLibraryTransfers: l4.filter((r) => libKey(r.edge.caller) !== libKey(r.edge.callee)).length,
+      reuseSurvivingUpstreamRevisions: new Set(ext.survivalChecks.filter((x) => x.result === "survives").map((x) => x.declaration)).size,
+      survivalChecksRun: ext.survivalChecks.length,
+      pilotContext: {
+        downstreamDeclarations: {L1: new Set(atLeast("L1").map((e) => e.declaration)).size, L2: new Set(atLeast("L2").map((e) => e.declaration)).size, L3: new Set(atLeast("L3").map((e) => e.declaration)).size},
+        independentAdopters: {count: adopters.size, logins: [...adopters.values()]},
+        downstreamLibraries: new Set(all.map((e) => e.client.repository.toLowerCase())).size,
+        pilotChain: chainDepth(all.map((e) => [e.provider.repository.toLowerCase() + "#" + e.provider.number, e.client.repository.toLowerCase() + "#" + e.client.number])),
+        candidateChain: Math.max(0, ...ext.candidates.map((c) => c.chainDepth)),
+        crossRepositoryEdges: all.filter((e) => e.provider.repository.toLowerCase() !== e.client.repository.toLowerCase()).length
+      }
     },
     levels: ext.levels,
     candidates: ext.candidates,

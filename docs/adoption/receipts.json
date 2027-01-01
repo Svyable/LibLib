@@ -124,7 +124,7 @@
    "path": "../../LibLib/Registry.lean"
   },
   "standard": {
-   "note": "The full standard is being published separately as docs/reuse-receipt-standard.md. Until it lands, the level definitions on this page are the operative summary, and no L4 receipt may be recorded here that they do not cover.",
+   "note": "The full standard is published as PR #93 (docs/reuse-receipt-standard.md), open at this file's observation time and not yet landed. This page's level definitions and \u00a74 metric semantics follow it; until it lands, no L4 receipt may be recorded here that they do not cover.",
    "path": "../reuse-receipt-standard.md",
    "status": "pending",
    "title": "LibLib reuse receipt standard"

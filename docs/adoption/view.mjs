@@ -13,6 +13,7 @@ const declList = (list) => list.length
   : `<p class="stamp">No declaration pinned yet.</p>`;
 const stars = (n) => "★".repeat(n);
 const LEVEL_STORY = {
+  L3: "Recorded at client granularity in the pilot: one client was independently replayed, and the edges shown are that client's. The replay is not per-edge evidence.",
   L4: "Zero. The controlled donor-removal experiment has never been run on any pair, so no receipt exists. This empty tier is the story of the board, not an embarrassment to hide.",
   L5: "Zero. Nothing can be independently adopted until an L4-verified dependency exists to adopt."
 };
@@ -20,12 +21,13 @@ export function renderBoard(pilot, ext) {
   const s = summarizeAdoption(pilot, ext);
   const maxEdges = Math.max(1, s.edgesAtLevel.L1);
   const p = s.profile;
+  const ctx = p.pilotContext;
   return `
     <div class="metrics">
       <div><strong>${s.receiptsIssued}</strong><span>Reuse receipts · L4 dependency verified</span></div>
       <div><strong>${s.adoptions}</strong><span>Independently adopted · L5</span></div>
       <div><strong>${s.edgesAtLevel.L1}</strong><span>Declaration edges referenced · L1</span></div>
-      <div><strong>${s.edgesAtLevel.L3}</strong><span>Edges independently replayed · L3</span></div>
+      <div><strong>${s.edgesAtLevel.L3}</strong><span>Edges in the independently replayed client · L3</span></div>
     </div>
     <p class="stamp">Pilot observed <time datetime="${esc(s.pilotObservedAt)}">${esc(s.pilotObservedAt)}</time> · Extension file observed <time datetime="${esc(ext.observedAt)}">${esc(ext.observedAt)}</time> · ${s.providerPRs} provider PRs · ${s.receiptsRetracted} retracted receipts · Counts computed from <a href="../reuse/pilot.json">pilot.json</a> and <a href="receipts.json">receipts.json</a> at render time</p>
     <section aria-labelledby="levels"><h2 id="levels">The five levels, as the evidence stands</h2>
@@ -39,16 +41,16 @@ export function renderBoard(pilot, ext) {
     }).join("")}</div></section>
     <section aria-labelledby="decorations"><h2 id="decorations">Decorations so far</h2>
     <p>Distinct donor declarations ranked by the highest level their evidence reaches. Stars mark evidence level, not receipts: the receipt star is L4, and no declaration carries it yet. Repeated invocations of one declaration never add a star — edges are deduplicated, as <code>Ledger.distinctReuseEdges</code> deduplicates receipts in Registry.lean.</p>
-    <ol class="board">${s.decorations.map((d) => `<li class="boardrow"><span class="stars" aria-hidden="true">${stars(Number(d.level.slice(1)))}</span><span class="boardmain"><code>${esc(d.declaration)}</code><span class="stamp">${esc(d.level)} ${esc(s.levels.find((l) => l.id === d.level).name)} · provider <a href="${esc(d.provider.url)}">#${d.provider.number}</a> (${esc(d.provider.repository)}) · ${d.clients} client${d.clients === 1 ? "" : "s"}</span></span></li>`).join("")}</ol></section>
-    <section aria-labelledby="profile"><h2 id="profile">Profile metrics · the observed provider</h2>
-    <p>The pilot's provider side is one account (Svyable, GitHub 129682319); its clients are another account's, so these slots describe that observed relationship, deduplicated, with self-reuse and fork activity excluded by the pilot's own gate. Slots whose evidence does not exist yet read zero and say why.</p>
+    <ol class="board">${s.decorations.map((d) => `<li class="boardrow"><span class="stars" aria-hidden="true">${stars(Number(d.level.slice(1)))}</span><span class="boardmain"><code>${esc(d.declaration)}</code><span class="stamp">${esc(d.level)} ${esc(s.levels.find((l) => l.id === d.level).name)}${d.viaClientReplay ? " · via client replay (client granularity, not per-edge)" : ""} · provider <a href="${esc(d.provider.url)}">#${d.provider.number}</a> (${esc(d.provider.repository)}) · ${d.clients} client${d.clients === 1 ? "" : "s"}</span></span></li>`).join("")}</ol></section>
+    <section aria-labelledby="profile"><h2 id="profile">Profile metrics · standard §4</h2>
+    <p>Each metric is computed <strong>only from active (unretracted) L4 receipts</strong>, as the standard's §4 defines it, and is never summed with any other unit into a composite score. There are no L4 receipts yet, so every slot reads zero. The pilot context in each sublabel is L1–L3 evidence about the observed provider (Svyable, GitHub 129682319), shown for scale and never counted in the slot.</p>
     <div class="metrics profile">
-      <div><strong>${p.verifiedDownstreamDeclarations.L3}</strong><span>Verified downstream declarations · L3 replayed (${p.verifiedDownstreamDeclarations.L2} checked at L2, ${p.verifiedDownstreamDeclarations.L1} referenced at L1)</span></div>
-      <div><strong>${p.distinctIndependentAdopters.count}</strong><span>Distinct independent adopters · ${p.distinctIndependentAdopters.logins.map(esc).join(", ")}</span></div>
-      <div><strong>${p.distinctDownstreamLibraries}</strong><span>Distinct downstream libraries</span></div>
-      <div><strong>${p.longestVerifiedChain.L4}</strong><span>Longest verified dependency chain · L4 (pilot edges chain to ${p.longestVerifiedChain.pilot}; longest candidate chain ${p.longestVerifiedChain.candidate}, untested)</span></div>
-      <div><strong>${p.crossDisciplinaryTransfers.L4}</strong><span>Cross-disciplinary transfers · L4 (${p.crossDisciplinaryTransfers.pilotCrossRepository} cross-repository edges in the pilot; every observed edge is intra-library and cross-author)</span></div>
-      <div><strong>${p.reuseSurvivingUpstreamRevisions}</strong><span>Reuse surviving upstream revisions · ${p.survivalChecksRun} survival checks run (a changed revision is a different edge in Registry.lean; none has been re-verified yet)</span></div>
+      <div><strong>${p.verifiedDownstreamDeclarations}</strong><span>Verified downstream declarations · §4.1 distinct caller declarations holding L4 receipts (pilot context: ${ctx.downstreamDeclarations.L1} declarations referenced at L1, ${ctx.downstreamDeclarations.L2} checked at L2, ${ctx.downstreamDeclarations.L3} inside the one replayed client)</span></div>
+      <div><strong>${p.distinctIndependentAdopters}</strong><span>Distinct independent adopters · §4.2 recipient accounts on L4 receipts, donor's author excluded, SELF reported separately (${p.selfReceipts} self receipts; pilot observes ${ctx.independentAdopters.count} independent adopter at L1–L3: ${ctx.independentAdopters.logins.map(esc).join(", ")})</span></div>
+      <div><strong>${p.distinctDownstreamLibraries}</strong><span>Distinct downstream libraries · §4.3 recipient LibraryIds on L4 receipts, forks excluded (${p.forkReceipts} fork receipts; pilot recipient side spans ${ctx.downstreamLibraries} library)</span></div>
+      <div><strong>${p.longestVerifiedChain}</strong><span>Longest verified dependency chain · §4.4 edges in the callee → caller graph of L4 receipts (pilot edges chain to ${ctx.pilotChain}; longest candidate chain ${ctx.candidateChain}, untested)</span></div>
+      <div><strong>${p.crossDisciplinaryTransfers}</strong><span>Cross-disciplinary transfers · §4.5 L4 receipts whose endpoints carry different domain classifications, source named (${p.crossLibraryTransfers} cross-library L4 receipts; pilot cross-repository edges: ${ctx.crossRepositoryEdges} — every observed edge is intra-library, cross-author)</span></div>
+      <div><strong>${p.reuseSurvivingUpstreamRevisions}</strong><span>Reuse surviving upstream revisions · §4.6 edges holding an unbroken L4 chain across at least one donor revision (${p.survivalChecksRun} survival checks run; a changed revision is a different edge in Registry.lean)</span></div>
     </div></section>
     <section aria-labelledby="receiptboard"><h2 id="receiptboard">The receipt board · L4</h2>
     <div class="empty"><h3>No receipts yet</h3><p>No donor-removal experiment has been run, so this board is empty and every L4 count on the page is zero. The first receipt will be issued by an experiment — an unchanged caller failing without its donor and passing with it restored — never by this page, a citation count, or a green CI badge.</p></div></section>
