@@ -107,11 +107,17 @@ function showStars(panel,result){
  const pane=node("div");panel.append(pane);const draw=()=>pane.replaceChildren(chart(result.points.map(p=>({date:p.label,values:{creations:p.creations,cumulative:p.cumulative}})),[{key:select.value,label:select.value==="creations"?"Returned creations":"Within-window sum",color:"#ffce75"}],select.value==="creations"?"provider daily star creations":"within-window star creations"));
  select.addEventListener("change",draw);draw();
 }
+function contributor(login,githubId){
+ if(!id(githubId)||typeof login!=="string"||!Number.isSafeInteger(Number(githubId))||!/^[-a-z0-9]{1,39}$/i.test(login))return node("span",login);
+ const a=node("a",login);a.href="./profiles/?id="+githubId;return a;
+}
 function showBadges(panel,groups){
  panel.append(para("Repository-scoped public record association, observed activity and project-listed/proposed recognition are independent. No current permission or admin inference."));
  if(!groups.length){panel.append(para("No badge evidence in this bounded sample; unobserved is not declined.","empty"));return}
  for(const g of groups){
-  const card=node("div",null,"badge-evidence-card");card.append(node("h4",g.login+" · "+g.repository),para("GitHub account ID "+g.actorId));
+  const card=node("div",null,"badge-evidence-card"),title=node("h4");
+  title.append(contributor(g.login,g.actorId)," · "+g.repository);
+  card.append(title,para("GitHub account ID "+g.actorId));
   for(const a of [...g.association,...g.activity,...g.recognition]){
    const line=node("div",null,"badge-evidence-row"),badge=node("span",a.label,"evidence-badge");
    if(a.value==="proposed")badge.classList.add("badge-proposed");if(a.value==="published")badge.classList.add("badge-published");
@@ -127,7 +133,9 @@ function showReuse(panel,relationships){
  if(!relationships.length)return;
  const group=node("div",null,"badge-evidence-card");group.append(node("h4","Observed theorem reuse"),para("Small source-inspected pilot, not complete adoption or a ranking."));
  for(const r of relationships){
-  const p=node("p");p.append(node("strong",r.provider.login+" → "+r.consumer.login),document.createTextNode(": "+r.draftClients+" sampled draft client"+(r.draftClients===1?"":"s")+", "+r.invocations+" explicit invocations ("+r.distinctUses+" distinct declaration uses), "+r.landedClients+" landed clients at observation."));
+  const p=node("p"),pair=node("strong");
+  pair.append(contributor(r.provider.login,r.provider.id)," → ",contributor(r.consumer.login,r.consumer.id));
+  p.append(pair,document.createTextNode(": "+r.draftClients+" sampled draft client"+(r.draftClients===1?"":"s")+", "+r.invocations+" explicit invocations ("+r.distinctUses+" distinct declaration uses), "+r.landedClients+" landed clients at observation."));
   group.append(p);
   for(const c of r.clients)group.append(urlLink("MEL #"+c.number+" ↗",c.url));
   group.append(para("Observed "+r.observedAt+"; PR account relationship, not sole human authorship."));

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scope": "Three successful one-record public metadata GETs. Two DOI works. No proof, license-of-formalization, contributor identity, ranking or independent adoption claim. Raw response SHA256 is an observation, not an immutable future API response; the reduction excludes abstracts and mutable citation totals.",
+  "observedAt": "2026-12-31T17:15:00Z",
+  "observations": [
+    {
+      "provider": "crossref", "expectedDoi": "10.1145/3372885.3373824", "uri": "https://api.crossref.org/works/10.1145/3372885.3373824", "http": 200,
+      "sha256": "7699d829d94c384b07e5ae4114542b35960104300908e352aa22f3389041f2b5",
+      "fields": {"DOI":"10.1145/3372885.3373824","title":["The lean mathematical library"],"author":[{"family":"The mathlib Community"}],"type":"proceedings-article","published":{"date-parts":[[2020,1,20]]},"relation":{},"update-to":null}
+    },
+    {
+      "provider": "openalex", "expectedDoi": "10.1145/3372885.3373824", "uri": "https://api.openalex.org/works/https://doi.org/10.1145/3372885.3373824?select=id,doi,title,publication_year,type,authorships", "http": 200,
+      "sha256": "b793d79b6014397b24eb370c085d9d48020a08078fccb541fa49f85c0625ebde",
+      "fields":{"id":"https://openalex.org/W2981188613","doi":"https://doi.org/10.1145/3372885.3373824","title":"The lean mathematical library","publication_year":2020,"type":"conference-paper","authorships":[{"author":{"id":"https://openalex.org/A5054175515","display_name":"The mathlib Community","orcid":null},"raw_author_name":"The mathlib Community"}]}
+    },
+    {
+      "provider":"datacite","expectedDoi":"10.48550/arxiv.2407.14091","uri":"https://api.datacite.org/dois/10.48550/arxiv.2407.14091","http":200,
+      "sha256":"a312bbb26ad0c0bba44ec500000b3e99461f115c56156167f645b9a5340eff9d",
+      "fields":{"doi":"10.48550/arxiv.2407.14091","titles":[{"title":"On a $d$-degree Erdős-Ko-Rado Theorem"}],"creators":[{"name":"Huang, Hao","nameIdentifiers":[]},{"name":"Zhang, Yi","nameIdentifiers":[]}],"publicationYear":2024,"types":{"resourceTypeGeneral":"Preprint"},"url":"https://arxiv.org/abs/2407.14091","rightsList":[{"rightsUri":"https://creativecommons.org/licenses/by/4.0/legalcode","rightsIdentifier":"cc-by-4.0"}],"relatedIdentifiers":[]}
+    }
+  ],
+  "links":[{"kind":"library-citation","from":"https://mathlib.org/cite.html","to":"doi:10.1145/3372885.3373824","scope":"explicit official project citation; not a proof claim"},{"kind":"source-work-reference","from":"arXiv:2407.14091v1","to":"doi:10.48550/arxiv.2407.14091","scope":"work-level DOI without arXiv version; separate versioned formalization manifest required for exact theorem matching"}]
+}

@@ -4,3 +4,9 @@
 /* Coverage is a directory-status partition, not a leaderboard score. */
 .coverage-funnel{border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--panel);max-width:910px;min-width:0}
 .coverage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.8rem 0}.coverage-grid>div{min-width:0;background:#14213b;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem}.coverage-grid dt{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}.coverage-grid dd{margin:0;color:var(--ink);font-size:1.4rem;font-weight:750;font-variant-numeric:tabular-nums}.coverage-stamp,.coverage-note{font-size:.8rem;color:var(--muted);margin:.5rem 0;overflow-wrap:anywhere}.coverage-stamp strong{color:var(--gold);font-weight:600}@media(max-width:600px){.coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.profile-example,.profile-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem 1rem}
+.hero>.profile-example{font-size:.95rem;margin:1.5rem 0}
+.profile-example a,.profile-links .profile-link{font-weight:700}
+.profile-links{margin:0 0 1rem}
+#userBoard .profile-link,.receipt .profile-link{display:block;width:max-content;font-size:.8rem;padding:.2rem 0}
+#userBoard .history-name{display:block;min-height:32px;overflow-wrap:anywhere}

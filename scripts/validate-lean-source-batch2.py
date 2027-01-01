@@ -10,10 +10,11 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from registry_baseline import historical_registry
 
 SHA = re.compile(r"[0-9a-f]{40}")
 SLUG = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
-BASE_PATHS = ("docs/registry.json", "docs/recon/reservoir-cohort-500.json",
+BASE_PATHS = ("docs/recon/reservoir-cohort-500.json",
               "docs/recon/agda-cohort.json", "docs/recon/rocq-cohort.json",
               "docs/recon/lean-source-cohort.json")
 
@@ -27,10 +28,13 @@ def git_blob(raw):
 
 
 def baseline(root, data, pin):
+    registry = historical_registry(root, data["baseline"]["sourceBlobs"]["docs/registry.json"])
     if pin:
         for path, digest in data["baseline"]["sourceBlobs"].items():
+            if path == "docs/registry.json":
+                continue  # Already checked against the exact historical blob.
             assert git_blob((root/path).read_bytes()) == digest, path
-    rows = [row for path in BASE_PATHS for row in read(root/path)["libraries"]]
+    rows = registry + [row for path in BASE_PATHS for row in read(root/path)["libraries"]]
     pal = read(root/"docs/registrations/registrations.json")
     rows += [{"repo": r["source"]["repository"]} for r in pal["entries"]]
     observed = read(root/"docs/recon/identity-observations.json")["observations"]
