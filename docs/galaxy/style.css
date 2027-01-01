@@ -15,3 +15,52 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:default}input[type=numb
 .pager{margin-top:16px;justify-content:space-between}.error{color:#ffc9ad}footer{border-top:1px solid var(--line)}
 @media(max-width:900px){.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:repeat(3,minmax(0,1fr))}.identity{grid-column:1/-1}}
 @media(max-width:480px){.card,.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.card .identity{grid-column:1/-1}.summary strong{font-size:22px}.controls input,.controls select{width:100%}.pager{gap:6px}.label{font-size:10px}}
+
+/* The star atlas is a visual projection of the existing receipt model, not a ranking. */
+:root {--starlight:#bceaff;--gold:#ffd58f;--space:#060c1b}
+body{background:radial-gradient(ellipse at 50% -10%,#24314f 0%,#0b121c 48%);min-height:100vh}
+h1{letter-spacing:-.035em} h2{letter-spacing:-.035em}
+.summary .cell{background:linear-gradient(145deg,#18283d,#101a2a);border-color:#314561}
+.summary strong{color:#d6edff;letter-spacing:-.045em}
+.constellation{margin:24px 0 18px;background:linear-gradient(145deg,#0d182b,#080f20 62%,#111b30);border:1px solid #354968;border-radius:20px;overflow:hidden;box-shadow:0 25px 80px #0006}
+.constellation-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 22px 13px;flex-wrap:wrap}
+.constellation h3{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:4px 0 5px;color:#eef5ff;letter-spacing:-.035em}
+.map-kicker{font-size:10px;letter-spacing:.17em;color:#a6bde7;font-weight:700;margin:0 0 7px}
+.map-subtitle,.map-repo{font-size:13px;color:#a3b8ce;margin:4px 0;overflow-wrap:anywhere}
+#map-lane{border:1px solid #496582;background:#111e31;color:#dcecff;padding:10px 12px;max-width:100%}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,274px);margin:0 13px;gap:10px}
+.map-chart{min-width:0;overflow:hidden;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at center,#1a264c91 0%,#111b3855 30%,#060c1b 75%);border:1px solid #273b56;border-radius:15px}
+.star-map{display:block;width:100%;height:auto;max-height:650px;overflow:hidden}
+.orbit-rings ellipse{stroke:#6d88bb;stroke-opacity:.23;stroke-width:1;stroke-dasharray:3 6}
+.orbit-spokes line{stroke:#7d9ad1;stroke-opacity:.14;stroke-width:1}
+.core-name{font-size:18px;font-weight:800;fill:#ffe1a8;paint-order:stroke;stroke:#10182b;stroke-width:3px;stroke-linejoin:round}
+.core-total{font-size:11px;letter-spacing:.035em;fill:#a8bddd}
+.galaxy-star{cursor:pointer;outline:none}
+.star-hit{fill:transparent}
+.star-outline{fill:none;stroke:#638bc3;stroke-width:1;opacity:.7}
+.star-body{fill:#c1eaff;stroke:#fff;stroke-width:.7;filter:drop-shadow(0 0 6px #81b9ff)}
+.galaxy-star.zero .star-body{fill:#0b1528;stroke:#83a9d8;stroke-width:1.6;filter:none}
+.galaxy-star.unknown .star-body,.galaxy-star.incomplete .star-outline{stroke:#c4a77b;stroke-dasharray:3 3;filter:none}
+.galaxy-star.unknown .star-body{fill:#0e1425}
+.star-label,.star-count{fill:#deedff;font-size:13px;font-weight:640;paint-order:stroke;stroke:#0a1122;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.star-count{font-size:11px;font-weight:500;fill:#adbfdb;stroke-width:3px}
+.galaxy-star:hover .star-outline,.galaxy-star:focus-visible .star-outline,.galaxy-star.selected .star-outline{stroke:var(--gold);stroke-width:2.5;opacity:1}
+.galaxy-star.selected .star-label,.galaxy-star.selected .star-count{fill:var(--gold)}
+.star-detail{padding:17px;background:linear-gradient(150deg,#1b2944,#101b2f);border:1px solid #364c6b;border-radius:15px;min-width:0;overflow-wrap:anywhere;align-self:stretch}
+.star-detail h4{font-size:24px;line-height:1.1;color:#eff7ff;margin:4px 0;letter-spacing:-.045em}
+.star-detail .map-repo{font-size:11px}
+.star-metric{display:flex;flex-direction:column;margin:14px 0 8px}
+.star-metric strong{color:var(--gold);font-size:clamp(32px,4vw,55px);font-weight:760;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.star-metric span{font-size:13px;margin:6px 0;color:#c1d0e4}
+.share-track{height:5px;background:#354661;border-radius:999px;margin:11px 0 17px;overflow:hidden}
+.share-track span{display:block;background:linear-gradient(90deg,#8dafff,#ffdb95);height:100%}
+.star-facts{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:16px 0;padding-top:12px;border-top:1px solid #3b5070;font-size:12px}
+.star-facts dt{color:#adc2dc}.star-facts dd{margin:0;text-align:right;color:#e6efff;font-weight:600;min-width:0}
+.star-receipts{display:grid;gap:5px;margin:8px 0 17px;font-size:12px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:13px 20px 4px;font-size:11px;color:#9eb4d1}
+.legend-positive{color:#c2e7ff}.legend-zero{color:#d0ddf5}.legend-unknown{color:#e3c38e}
+.map-scope{font-size:12px;color:#a5b9d1;padding:0 20px 14px;margin:4px 0}
+.ledger-title{font-size:21px;margin:24px 0 8px}
+@media(max-width:830px){.map-layout{grid-template-columns:1fr}.star-detail{padding:16px}.star-facts{grid-template-columns:minmax(0,1fr) auto}.star-detail h4{font-size:23px}.star-detail .star-metric strong{font-size:42px}.map-chart .star-map{max-height:560px}}
+@media(max-width:480px){.constellation{margin-left:-3px;margin-right:-3px;border-radius:16px}.constellation-heading{padding:15px}.map-layout{margin:0 7px;gap:8px}.map-legend{padding:10px 13px 4px}.map-scope{padding:0 13px 12px}.core-name{font-size:15px}.star-label{font-size:14px}.star-count{font-size:12px}.constellation-heading select{width:100%}.star-detail .map-kicker{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){.star-outline,.star-body{transition:stroke .15s,stroke-width .15s}}

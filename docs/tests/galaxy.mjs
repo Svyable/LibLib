@@ -16,15 +16,26 @@ try{
     await card.waitFor();
     assert.equal(await card.locator('.primary strong').textContent(),'0');
     assert.match(await card.textContent(),/Unranked \(2 authors\)/);
+    const star=page.locator('[data-star-repo="'+finance+'"]');
+    await star.waitFor();assert.match(await star.getAttribute('class'),/zero/);
+    await star.focus();await star.press('Enter');assert.equal(await page.locator('.star-metric strong').textContent(),'0');
+    assert.equal(await star.getAttribute('aria-pressed'),'true');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     data=fixture({landed:true});await page.reload();await card.waitFor();
     assert.equal(await card.locator('.primary strong').textContent(),'1');
     assert.match(await card.textContent(),/#2 of 3/);
+    await star.waitFor();assert.match(await star.getAttribute('class'),/landed/);
+    await star.click();assert.equal(await page.locator('.star-metric strong').textContent(),'1');
+    assert.match(await page.locator('.star-detail').textContent(),/#2 of 3/);
+    assert.equal(await page.locator('.star-receipts a').getAttribute('href'),'https://github.com/'+finance+'/pull/9');
     await page.locator('#mode').selectOption('forks');
     await page.locator('[data-repo="fixture/mathfinlib-fork"]').waitFor();
     assert.equal(await page.locator('[data-repo="fixture/mathfinlib-fork"] .fork strong').textContent(),'1');
+    assert.equal(await page.locator('#map-lane').inputValue(),'fork');
+    const forkStar=page.locator('[data-star-repo="fixture/mathfinlib-fork"]');await forkStar.click();
+    assert.match(await page.locator('.star-metric').textContent(),/1accepted fork merges/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await page.close();
   }
-  console.log('Galaxy first accepted landing, draft/fork segregation, ranks, filters and responsive views pass at 320/390/1280');
+  console.log('Galaxy constellation: zero-to-landing, keyboard/click selection, source receipt, fork segregation, ranks and responsive 320/390/1280 pass');
 }finally{await browser.close()}
