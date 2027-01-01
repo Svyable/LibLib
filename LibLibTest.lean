@@ -5,6 +5,7 @@ import LibLibTest.Registry
 import LibLibTest.Irrigation
 
 import LibLibTest.ConsumerLock
+import LibLibTest.Removal
 import LibLibTest.PromotionSummary
 import LibLibTest.FailureDomains
 import LibLibTest.Policy
