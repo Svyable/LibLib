@@ -1,0 +1,280 @@
+# SPDX-License-Identifier: 0BSD
+name: Exact full historical declaration search replay
+on:
+  push:
+    branches: [ci/decl-law-production-browser24]
+permissions:
+  contents: read
+jobs:
+  exact-asset-and-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin semantic source, all 148 legal and 30 original blobs, receipts and code
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test "$(git rev-parse HEAD^)" = '2dda6d8785d27ffbb587840eea229373fd4ed208'
+          test "$(git rev-parse HEAD^^)" = 'dbbca9b0e4efa4122f966194fddbad5f98e1d647'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/decl-law-production-replay.yml'
+          git checkout --detach '2dda6d8785d27ffbb587840eea229373fd4ed208'
+          n=0
+          while read -r expected path; do
+            test "$(git hash-object --no-filters "$path")" = "$expected"
+            n=$((n+1))
+          done <<'PIN_MANIFEST'
+          f47c0c4fea4e763dae4b72e98d453fa371dbb50f docs/libraries/model.mjs
+          5749482f553fd69822c9eb13c2df5770a636d4de docs/libraries/README.md
+          d309ff3f9a94574af10acc61fdf3fcfff1c95f41 docs/recon/lean-law-disk-45-independent.json
+          f24108e8704cdfef23cacd16279b03a93f31d184 docs/recon/lean-law-disk-45.json
+          6e61dce12ce380d05a5225ed03144edb10b823ef docs/recon/lean-law-disk-45.md
+          30d62cb046b691a82658a262e4a46698b3255ad0 docs/recon/lean-law-disk-5.json
+          55a76e91470ab512ec48f3b5c0dac1c5065403d6 docs/recon/lean-law-disk-5.md
+          07ff5f1bbc28d72ea09ae9bce4710a1e2f209b0b docs/recon/lean-law-prototype.json
+          c5bf779dc2d6da1fc603e0336cfbb22c89683cc7 docs/recon/lean-law-prototype.md
+          3e90cfdea857687460d08c8e21528073014760cf docs/recon/lean-law-source-pins.json
+          6036c929e850a7680d92c0ff74c567153808ed2c docs/search/app.mjs
+          31e5353c0ed1b32117a15aefad77001ead82c34f docs/search/declarations.json
+          2f1648189fb471b8c0ce39c960422a96c78ca83e docs/search/decls/law-001.bin
+          0a46e086455a674da026108a2e4bc20e27e11ed6 docs/search/decls/law-002.bin
+          6fe9f192be71fddc12788e0e05b542279951f279 docs/search/decls/law-003.bin
+          6509ea8de75d5acd9d7d54e3095937aa6020e243 docs/search/decls/law-004.bin
+          34f6b7b033c2f92f9620a18a36f545e0dc577779 docs/search/decls/law-005.bin
+          778afdf226db1ba67cd8a130fdd2507fe391ab8b docs/search/decls/law-006.bin
+          f87b5560b302e0764912962ff0d7ad1d4d3db645 docs/search/decls/law-007.bin
+          0aec9f6bc3e4f42ca5da455554f767ba8795dde1 docs/search/decls/law-008.bin
+          5b2a1b766b2a1b4acbd9fdb535ae97a296223ac7 docs/search/decls/law-009.bin
+          98f8c04c46098adaf1d4fb92aa3f4eee0abcb7c0 docs/search/decls/law-010.bin
+          88d9fff33ec45254f67ecb6b6f1162873765c4f7 docs/search/decls/law-011.bin
+          997f763b9f1b8687e7b680672252a39973d31e42 docs/search/decls/law-012.bin
+          0a664c25253d7048ab84d4ba43dba789bbb97728 docs/search/decls/law-013.bin
+          0ff3b1398cee52665ceab86e5527d0b0027d0da0 docs/search/decls/law-014.bin
+          61213097f45dbb5b3520eaf7dbee3134830ffa6c docs/search/decls/law-015.bin
+          72549aa90884d9614b7ceca80f39cebba7054d5b docs/search/decls/law-016.bin
+          de6f7b6ef021a2557964af7eb7ce0107f831f60f docs/search/decls/law-017.bin
+          9925f90b1d25ea4f17a1ce7d85473d273830c9cc docs/search/decls/law-018.bin
+          fb92d6df27aff4967403aadeb8860cc9785347bf docs/search/decls/law-019.bin
+          47eff7102e310e4527b9e1a114e07c456458d79c docs/search/decls/law-020.bin
+          f5fd07f873e2d173320fc2bb74dbaf2b6f90d693 docs/search/decls/law-021.bin
+          fcd87f89b80743413830fefbad0c8061bdbdc85b docs/search/decls/law-022.bin
+          929d4db2d6011f5aa8603540c53bd93651c2de2c docs/search/decls/law-023.bin
+          afa9cc98598e627fad164f69861af17205e9f3ca docs/search/decls/law-024.bin
+          5524e11be8be6c391ed4a66dd33b8927b8464bdc docs/search/decls/law-025.bin
+          8ee98468720b4fa7b21951a6cd9b61c4f5af85a5 docs/search/decls/law-026.bin
+          876611c19f9f235e8711f214c7216ada5ef75a2f docs/search/decls/law-027.bin
+          8f6a86fd351121948c3b47d5a18cb709a2cf1aee docs/search/decls/law-028.bin
+          08d66dd8b1f2cdc05fa8b21cbc51f194446454af docs/search/decls/law-029.bin
+          0fe86bebb4da723c0d3230d3a603e645a71c2363 docs/search/decls/law-030.bin
+          e9682035204ea4a9cfa5ca02ec9297f839395f96 docs/search/decls/law-031.bin
+          8064270fe21e98134f1e2953d8164ce0ff5b193c docs/search/decls/law-032.bin
+          fc52bb0d7e35dd1479f73d6228b02bb0b90222aa docs/search/decls/law-033.bin
+          ddf1effd9619f234dfa49a05709926bc407583b7 docs/search/decls/law-034.bin
+          000296433ab2f110a9de49e62d7434f5885c88d7 docs/search/decls/law-035.bin
+          a03cf94cca9de5be0f9efd8c9d3423206d5ef227 docs/search/decls/law-036.bin
+          f565c10bcade32058c53454f6bcb079465b86cb3 docs/search/decls/law-037.bin
+          5196609043d06bbb9fa89284853dc847909bfcd0 docs/search/decls/law-038.bin
+          93ae724273e3f7fde2473bff1c2e147927f27c38 docs/search/decls/law-039.bin
+          fa0c76d133815ee50545ef9ea0fb0d542f706185 docs/search/decls/law-040.bin
+          7b2247b2909e78da105dc205d9b2097248727acf docs/search/decls/law-041.bin
+          ca73ce735a9427f0614e0bca5620f6451f249e06 docs/search/decls/law-042.bin
+          32f34cf3baeb55269a9e44ad76e98574840de098 docs/search/decls/law-043.bin
+          d4afb9ae3a471deb9b46719e631f7cb11e6194c5 docs/search/decls/law-044.bin
+          fe917ecd63ea15e091eae678e16872e3ec47d591 docs/search/decls/law-045.bin
+          948bf1819f2625c469ff17d3cac403ab75eafc46 docs/search/decls/law-046.bin
+          5e85c5961ed55dcb3d2edbaba381241ea664c795 docs/search/decls/law-047.bin
+          7ce2b3af12c28f14b455b89664c12e3999f52ada docs/search/decls/law-048.bin
+          8bcaf04f98f472f61328ba26b03a59d0424dbffe docs/search/decls/law-049.bin
+          7ab9015d43b3720ddabda7904f871e4b8a3497a4 docs/search/decls/law-050.bin
+          165f64b61f403bc717be05a37a0a8cfac95320f6 docs/search/decls/law-051.bin
+          59fb909d9eb5e80e153b6ddef4659fb34e289116 docs/search/decls/law-052.bin
+          3d4e74d1ae4c5ca25cf19eea3d657a2a23aca890 docs/search/decls/law-053.bin
+          48bceb9df929e32a31b19e026cad2cf9621dc474 docs/search/decls/law-054.bin
+          2c910dbcc68074277c471c12e8ee707239aff866 docs/search/decls/law-055.bin
+          f0a6ecd0600c12f0d9c11826746ac46ddc564115 docs/search/decls/law-056.bin
+          98ed2132adbe101dd20091981afbbdf7744e910f docs/search/decls/law-057.bin
+          10bb1bd84a2fa3280e20d8f3a2f5d4f3fd22f809 docs/search/decls/law-058.bin
+          6973c6cfed763c90e8cb94f141fd531750746bb1 docs/search/decls/law-059.bin
+          802f467d304182cdcbda8713ae10855107a0e96f docs/search/decls/law-060.bin
+          e8fdc9937fd79ed6bdd9a8e866c9c55125b3a10f docs/search/decls/law-061.bin
+          03b719f7e899e9a6904dd6c4e2bae8dbfab83088 docs/search/decls/law-062.bin
+          b80b5b7fcf61245b0c158f3d2ac73bb6c5202297 docs/search/decls/law-063.bin
+          c8c3dc4e8ab4ae65ca1b608100aa9ac16cc4c997 docs/search/decls/law-064.bin
+          f5f5f3e29c4f39194ed856e484c74d176112542d docs/search/decls/law-065.bin
+          07ac8fb25be2174e1973323dba41da8f9cd0530f docs/search/decls/law-066.bin
+          94012da3dc672bc9793d16613790ffdb5cbd49a9 docs/search/decls/law-067.bin
+          168b618d5e02e33c2dca233d80963e5a990976b8 docs/search/decls/law-068.bin
+          1875a599785b9f6b41fb04584852c51372b8da78 docs/search/decls/law-069.bin
+          baf34267ea8ddad018437f2927e1d8eb25c130e5 docs/search/decls/law-070.bin
+          f2249894dce04aab3d64c1972456937b3db07665 docs/search/decls/law-071.bin
+          434cb20cd8c7bd509cdbeb46ba4913748b6aa6d2 docs/search/decls/law-072.bin
+          2d91667de991c92491dcb2c32b7ff116e38b6c4c docs/search/decls/law-073.bin
+          565273bd0e7e3f4e14cec6ee0e8ba67b9f9f9a18 docs/search/decls/law-074.bin
+          ca21ab28a75fb423898f8394f2068890fceaaf11 docs/search/decls/law-075.bin
+          3529dbd5cf27d1c70d35f484ae5e928a1589a1cc docs/search/decls/law-076.bin
+          97303083b5f43f3cec9e43b47df6e09099117065 docs/search/decls/law-077.bin
+          3987aaf705c6c000c941a877a1ca2e7b9159aad3 docs/search/decls/law-078.bin
+          75bb1d2cf8048b3d4c6aa69b92819cb6d556e42d docs/search/decls/law-079.bin
+          e4f8e11fd2b3dfeb464619c35d0ec4d57f124c11 docs/search/decls/law-080.bin
+          3e947b1596587b328f97bed31a49240834ddbfc3 docs/search/decls/law-081.bin
+          5062c35bd0a73f87c2288fc415c62400ea339f9a docs/search/decls/law-082.bin
+          c7cb72905a93d415daac33a8b63312c50dc871f7 docs/search/decls/law-083.bin
+          83c20b2115cbaef6c80663ba1e28e83fdbb7d32f docs/search/decls/law-084.bin
+          156d477f405755f5a704db6d180d5058a7c544ae docs/search/decls/law-085.bin
+          2155a82281f014172bd5209816b6a20190c649d3 docs/search/decls/law-086.bin
+          afad39ae6fe19605c63537f2d374b26451400471 docs/search/decls/law-087.bin
+          38a82825fda3faadaf387d8d628eece34b47c5c7 docs/search/decls/law-088.bin
+          2fd05f958ef2967606e6aaf304d40fae6fd1fe14 docs/search/decls/law-089.bin
+          6f7a6ec9702e516bfcb302164dfd7c7e87dbd5ec docs/search/decls/law-090.bin
+          6e7f12524880d737f563cfe3bbd608900d553b24 docs/search/decls/law-091.bin
+          200d7256dff02430a21360ac2fb4de7a482d61e4 docs/search/decls/law-092.bin
+          4d024e3725127d29d8fb71a7a803b9b1536c109a docs/search/decls/law-093.bin
+          654c3207a975d24e2f907a1a1fed7d252383f243 docs/search/decls/law-094.bin
+          7e60667545d2ec757f3e1e48cc96c1e7b31d07bf docs/search/decls/law-095.bin
+          db77f40ad81259da80031d1feec2de586be23e16 docs/search/decls/law-096.bin
+          fe8627cc60fb6b747d30d451756e239125165b8d docs/search/decls/law-097.bin
+          4beb025683088172b093fd61db3807751cd075fc docs/search/decls/law-098.bin
+          83e9d10eb464f42a8ab5860795e97a772a9273b5 docs/search/decls/law-099.bin
+          2f38fb6cf0c868731267bade1d8b11d857265393 docs/search/decls/law-100.bin
+          f6b32ae57ffa8975be086683c3d09a0c452940df docs/search/decls/law-101.bin
+          240b71b73433e783d8fdb9b9af52d6f0d60ec01a docs/search/decls/law-102.bin
+          a84963de355c2f6eefab52b96d90ad44cb0a000a docs/search/decls/law-103.bin
+          044bbc6bfd0b72b7dd4fb0679c3521f31e1c851e docs/search/decls/law-104.bin
+          a5c1ee7a605a4c63fae4855824112f9d02d4d09c docs/search/decls/law-105.bin
+          5e7d3da369dc259128dc234bdfa80f7dc546f991 docs/search/decls/law-106.bin
+          a3c982da3e056cbc6f37609f663f1f08215e6fcd docs/search/decls/law-107.bin
+          a613d989b4657088f9c4ba70b963ba15459d81e2 docs/search/decls/law-108.bin
+          4850063b9e42367513ba764983a9d4cbd83c41f4 docs/search/decls/law-109.bin
+          1cae5d2c87d36d81e6d583053cb24edb24f7e22b docs/search/decls/law-110.bin
+          11e2574eb4d85ee401220cfc44963059f0940701 docs/search/decls/law-111.bin
+          65c71093c9081fcbfc642d371f99cdc26b729ae1 docs/search/decls/law-112.bin
+          1bd405c7ba86eb7ca2cd7e077891c0d1c0834af8 docs/search/decls/law-113.bin
+          756764af6c2517417ae571a7a854873b05ff484f docs/search/decls/law-114.bin
+          cdb17368fa35863c888cfcc53cddf0d3229ab61f docs/search/decls/law-115.bin
+          8effc25daa89f2ced80aa96b354af3fe9b3a0f2b docs/search/decls/law-116.bin
+          262a03a9dfd844fcf812dcb3115cac79b4a53597 docs/search/decls/law-117.bin
+          817a704a4341cf0f6c63a71b2272674c1ca86be3 docs/search/decls/law-118.bin
+          76773e4b0415826e2b9b3da9c3b0e6afab939934 docs/search/decls/law-119.bin
+          571deb7aa11cb1be58ca8901103dc0d9e7051ea6 docs/search/decls/law-120.bin
+          4a4342127e0021036947572353873b4e4e997128 docs/search/decls/law-121.bin
+          b89cf746c44832bb642809a2d5624668cfb667fa docs/search/decls/law-122.bin
+          808b2a7822275d725a6b514e765853218eb8f22a docs/search/decls/law-123.bin
+          6539a2eb51eb5bd0a9afd0018fa2fc8d163c4a41 docs/search/decls/law-124.bin
+          e8add0f9da6a9f8ef9392612ae5bcf0f310e6b7e docs/search/decls/law-125.bin
+          c558a07318151d556ec5a54c3006b9023415357d docs/search/decls/law-126.bin
+          2bb9381fab7e75076e6041b8ad0284baebee416a docs/search/decls/law-127.bin
+          b1334546019a803007146e797aa5e642cca58426 docs/search/decls/law-128.bin
+          28b0a3cdf942e9bc666520bfa39c4e80b06b6826 docs/search/decls/law-129.bin
+          c806ecf4910589920864d46d7a54554e7e548909 docs/search/decls/law-130.bin
+          2eb66612e39a2214c9bb0d6a9249aab4791f04e0 docs/search/decls/law-131.bin
+          223591825dfc0750e29f3e90a917ef2512141764 docs/search/decls/law-132.bin
+          2857fb2302670afa4f1a9c6c0c35dc3bf827ae59 docs/search/decls/law-133.bin
+          f330a89e641e001b8d31290b54018405bf56df39 docs/search/decls/law-134.bin
+          9388a654d4af255d7091d6e5c707407256f43c34 docs/search/decls/law-135.bin
+          55f20de2f64a222f461e6a7e043a4234dcf47b84 docs/search/decls/law-136.bin
+          4e4658a5a81e38f8ec16dd97199ff005bf0f300a docs/search/decls/law-137.bin
+          6235aa7ad92cf1f69f3ecbaf09f5667d4a26c524 docs/search/decls/law-138.bin
+          62456acce9bc10f73f33e252c4e974e9a028991d docs/search/decls/law-139.bin
+          03b7e8c6cf13762a92939be38b814c1795448884 docs/search/decls/law-140.bin
+          45e2c7be38cccd51ccd3e357918bb844c46feaae docs/search/decls/law-141.bin
+          68a8e0b08f216eb1e5c8d2e674521e7cabdd40ea docs/search/decls/law-142.bin
+          6d3b64b6248cb0119b88c9ba573eb670831c3daa docs/search/decls/law-143.bin
+          2c8d9bed3c2bef41f67132a788238821ab492c60 docs/search/decls/law-144.bin
+          a78ce7ae7c27bd729f911eb7f54669b02faba3e6 docs/search/decls/law-145.bin
+          42822da2e7666652fc64ff8daf4363473e989788 docs/search/decls/law-146.bin
+          da26a0accc97296cc00533d0d293eae5ebf3ff3c docs/search/decls/law-147.bin
+          41b2479333b9899cd56993eb1fa76de127719961 docs/search/decls/law-148.bin
+          8292532202d3fabe682b5ca8b79a299812dda32a docs/search/decls/law-synopsis.json
+          065f85785424b5f970caa04bed8f18d080a8824f docs/search/partitions.mjs
+          5bdbc1224639b65f452b8c90ab058f7c61d11fa4 docs/search/README.md
+          c0d937ed573e08364d97e3507a1ffa2f4e36b084 docs/search/search.mjs
+          fff52c9013de4340299034db2789fb94c4d726ac docs/search/trigrams.mjs
+          e2ee356cbf2dc93cbb7b9f89deeecf3d9e3535ee docs/tests/lean-search.mjs
+          b3ae69ba4a5c6398ec645120aef9c33630673558 docs/tests/libraries.mjs
+          ce86deba592e2995ad436677c7cce5d3ceafbed0 scripts/lean-search-declarations.mjs
+          a09c636c72b2ac813af17a5dc263d212f930241a scripts/lean-search-law-disk.py
+          8671edf97ccc3ec780d69c253c883f11455c5e54 scripts/lean-search-law-disk.test.mjs
+          f18017a5a302694c7fb8db5ba91875514ae1b5f9 scripts/lean-search-law-full.test.mjs
+          566be0ba52abb7bcc55bdd49b2b4facc77a044be scripts/lean-search-law-production.mjs
+          5930fcd1bcb008b11022d6eada8f9b431ba7660e scripts/lean-search-law-production.test.mjs
+          806f90446f7b28c6fcab677b537cd205a5ab878e scripts/lean-search-law-prototype.mjs
+          81154ac7ccbda620ee22fba15ea78c70e5b40dd3 scripts/lean-search-law-prototype.test.mjs
+          3b22d85f6d4824955d70fdca2c1135e2997963bd scripts/lean-search-stream.test.mjs
+          bf4ed2986a66d6645ab9388c5117b487ba4851a7 scripts/lean-search.test.mjs
+          b1c515fad94c07438bc6b3fb5a9d4329b0d9c522 scripts/libraries.test.mjs
+          4fc2b66e739ecaab7b80507c63aa313b436d39b7 scripts/test_lean_search_law_disk.py
+          d693393fed18a8e942167a86e51ab37cef8bc90c scripts/test_lean_search_law_verify.py
+          fae104b7a1a7068114cbb3e1a5f28de8e4b6ba3e scripts/verify-lean-search-law-disk.py
+          91f3f1978d3772c204d9a6b3e88dd8465eb42ac6 docs/search/decls/arklib.bin
+          a975e447cfee1f54f8318c59c977399d5d4c969f docs/search/decls/batteries.bin
+          428afd859696c62d22b6b2e54ccbdc64ce6c5102 docs/search/decls/cam-combi.bin
+          96fcfef98b683b1a4d093dbc1174a785e2b70a67 docs/search/decls/carleson.bin
+          a20a3b3d03bdbefaf2d17186e80fb83ab246a06e docs/search/decls/cedar.bin
+          533f21a4940928553f71404dc483d538a216d9a2 docs/search/decls/clean.bin
+          da3f1e75cc3489b7d6b71bfe08581ba56c5caf28 docs/search/decls/con-leche.bin
+          da6da77d144fd71b633cc53d8e4cb4133060f531 docs/search/decls/equational.bin
+          30b31097a26dfaa85cc1aa147ca3c03a3cea2c22 docs/search/decls/ethlib.bin
+          4bd172ad3b19acafadba418876c421e56c9ab938 docs/search/decls/exotic-s4.bin
+          f8d5ac0f980a2a82f5a88cadd1205839828cb102 docs/search/decls/fc.bin
+          e786c02d6f380e36fbcd3b91a66493b5f3e3ebe8 docs/search/decls/flt.bin
+          1f4bac5e48da93a1bc29a6fd2ac81eb9e0106b10 docs/search/decls/formalbook.bin
+          0f1c38dae5515df62c9a2c67b9ee9c3d5683e582 docs/search/decls/fuzzy-gravity.bin
+          659a1a820be6da646e3a6cc8ef5c79554050ae1e docs/search/decls/leanncd.bin
+          a57b8fdcb844717819e65a4535af1100c2dcd5b4 docs/search/decls/mathlib.bin
+          cd6f767bfd852571343817a559022d88c40a3364 docs/search/decls/mel.bin
+          cc37f937f090f5f0220a7de3902a6478cdbb1fd7 docs/search/decls/mlir.bin
+          9f413de08d9a88a38c99c583ba9f8b2cd651bd61 docs/search/decls/pfr.bin
+          51fd4094c56cf2988b97ed542634ac1d6ec0f8ca docs/search/decls/physlib.bin
+          eff5cede54dd113b8bfa93eb87bd39bb94cd1f1b docs/search/decls/pnt.bin
+          40ff71a525b721f3bf08efa4c35473911c365604 docs/search/decls/qeclean.bin
+          be5468140462da883fa990ccb7a05d55e426f86a docs/search/decls/quantuminfo.bin
+          36fb5eace25d6291b176458028a5ac1300d7646a docs/search/decls/rh.bin
+          1b3883ad7d3660987aa014ea335a17f52ccdc797 docs/search/decls/sparkle.bin
+          917f480ea6419cf497e70fdbf9f2954a0ecd7ad5 docs/search/decls/tau.bin
+          38fcb1a8d6365ac3fad0b114a895b1f15ab1fbed docs/search/decls/tensorlean.bin
+          02d9a5597bfdba1edd75f02dc4a45be34b388321 docs/search/decls/torchlean.bin
+          72511310c27c3be11c329ea97ef67d49ee3c5dc9 docs/search/decls/vcvio.bin
+          661fc60fbda573e4185cbfaa41b594cf43ce202d docs/search/decls/vulnology.bin
+          PIN_MANIFEST
+          test "$n" -eq 211
+          echo "All $n exact Git blob pins verified"
+      - name: Verify all compressed and raw payloads and exact legal synopsis
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/lean-search-declarations.mjs --check
+          node scripts/lean-search-breadth.mjs --check
+          node scripts/lean-search-build.mjs --check
+          node scripts/lean-search-quick.mjs --check
+          python3 -B scripts/test_lean_search_law_disk.py
+          python3 -B scripts/test_lean_search_law_verify.py
+      - name: Independent full-corpus comparator and actual worker regression controls
+        run: |
+          node --test scripts/lean-search-law-production.test.mjs scripts/lean-search.test.mjs scripts/lean-search-stream.test.mjs scripts/libraries.test.mjs
+      - name: Install fixed browser harness
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Actual mobile and desktop search and library controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/liblib-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for j in $(seq 1 25); do
+            if curl --silent --fail http://127.0.0.1:4173/search/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:4173/search/ >/dev/null
+          node docs/tests/lean-search.mjs
+          node docs/tests/libraries.mjs
+          git diff --exit-code
+          test "$(git rev-parse HEAD)" = '2dda6d8785d27ffbb587840eea229373fd4ed208'
