@@ -109,3 +109,53 @@ original payloads (6,846,471 bytes / 1,145 ms), and the last page read one
 additional legal partition. These are one observed replay, not guarantees.
 An independent streaming comparator checked all 178 data parts, 1,036
 term-partition candidates and 1,028 safe rejections with zero false negatives.
+
+## Native source-header supplement
+
+Separate from the historical 31-project GigaLean manifest, the local search
+also includes a bounded native-source cohort. The [immutable source pins](../recon/lean-native-source-pins.json)
+record each exact commit, full recursive Git tree and selected source-file
+blob. The library root and root umbrella only are selected; tests, evidence,
+documentation, bridge directories and other revisions are excluded. Every
+selected file and the five repository licenses was fetched and validated
+against its Git blob; no donor program was executed.
+
+| Repository | Pinned revision | Selected Lean files | Lexical header locations |
+| --- | --- | ---: | ---: |
+| EnergyLib | 89833cd3 | 65 | 775 |
+| WaveLib | 1fe2a5ae | 51 | 709 |
+| AgriLib | 6d48bbd3 | 50 | 521 |
+| CancerLib | 870df142 | 10 | 206 |
+| FraudLib | 0c807c3f | 16 | 290 |
+| **Native supplement** | | **192** | **2,501** |
+
+The surface names are conservative lexical header observations, not elaborated
+Lean names or kernel proof receipts. They may include private names, repeated
+names and definitions; generated declarations, unnamed instances and headers
+outside the selected syntax can be absent. A new main revision is not covered
+until independently pinned and replayed (for example AgriLib's later
+cbd96013 is outside this snapshot). Native supplement licenses are linked by
+exact blob in the receipt. No author contribution or leaderboard is inferred.
+
+The combined search has 4,370,086 indexed locations across 36 disjoint
+repository pins, of which 4,367,585 locations across 31 belong to the unchanged
+historical provider denominator. The five new gzip payloads total 24,945 bytes.
+Native source-header rows have their own badge and source links; they cannot
+replace or double-count a historical provider project. Missing or malformed
+native metadata does not remove the historical result set or silently claim
+complete native coverage.
+
+Reproduce from exact source blobs (public pinned source files only):
+
+```sh
+node scripts/lean-search-native.mjs --fetch /tmp/native-sources
+node scripts/lean-search-native.mjs /tmp/native-sources
+node scripts/lean-search-native.mjs --check
+python3 -B scripts/verify-native-source-lines.py /tmp/native-sources
+node --test scripts/lean-search-native.test.mjs
+```
+
+The native source parser is separate from the provider generator; do not
+change the historical provider counts or revision when adding native sources.
+A future elaborated declaration catalog, e.g. FormalChem's versioned type
+index, requires a separate evidence class and native export validation.
