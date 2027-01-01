@@ -1,5 +1,7 @@
 # LibLib
 
+[Claim explorer](https://svyable.github.io/LibLib/claims/) · [Erdős #514](https://svyable.github.io/LibLib/claims/?problem=erdos-514&claim=threshold) · [Evidence model and reproduction](docs/claims/README.md)
+
 [Formal libraries](https://svyable.github.io/LibLib/libraries/) · [Search Yoneda across systems](https://svyable.github.io/LibLib/libraries/?q=Yoneda) · [40 newly tracked Lean projects](https://svyable.github.io/LibLib/libraries/?view=latest) · [Sources and scope](docs/libraries/README.md)
 
 Search across Lean, Isabelle, Rocq, Agda, Mizar, HOL Light, HOL4, Metamath and ACL2. The directory groups package IDs by repository when supported, indexes individual archive entries and links directly to versioned files. Cross-system discovery is independent of contributor credit.

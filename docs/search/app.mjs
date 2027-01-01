@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: 0BSD
+import {loadGraph,forRegistration,href} from '../claims/model.mjs';
+let evidence=[];
 import {major, nameOf, fold, compareText} from './order.mjs';
 import {fmt, loadProjects, selectProjects, slugKey, sourceUrl} from './catalog.mjs';
 import {summarize, exactRecordURL} from '../registrations/model.mjs';
@@ -38,7 +40,7 @@ const examples={
     ['MEL · WinnersCurse','WinnersCurse',mel],['Tau Ceti · LatticeTopology','LatticeTopology',tau]],
   declarations:[['Mathlib · map_add','map_add',mathlib],['Physlib · Euler–Lagrange','euler_lagrange_varGradient',physlib],
     ['MEL · Affiliation','mul_sup_inf_eq',mel]],
-  palomar:[['Erdős 460','Erdos 460'],['Formal Conjectures','formal-conjectures'],['Svyable','Svyable']]
+  palomar:[['Erdős 460','Erdos 460'],['Erdős 514','Erdos 514'],['Formal Conjectures','formal-conjectures'],['Svyable','Svyable']]
 };
 let projects=[],lookup=new Map(),modules=[],decls=[],locks=new Set(),registrations=[],dataReady=false;
 let tab='projects',page=0,selected='',serial=0,worker,delay,saved=new Set(),kinds=[];
@@ -258,6 +260,8 @@ function resultRow(r){
   if(r.source)sub.append(link(r.source.repository,sourceUrl(r.source.repository,r.source.commit)),' · ');
   else sub.append('Original source unavailable in summary · ');
   sub.append(link('Record JSON',exactRecordURL(r)));
+  const p=forRegistration(evidence,r);
+  if(p)sub.append(' · ',link(p.title+' →',href(p)));
   if(r.abbreviated)main.append(node('p','Provider summary abbreviated; see exact record for full fields.','sub'));
   main.append(sub);row.append(main);return row;
 }
@@ -306,7 +310,12 @@ function render() {
         status('Palomar index unavailable.');
         message('No complete snapshot or historical sample could be loaded.');
       }else{
-        const rows=searchCatalog(source,q,fold);
+        // Claim titles are temporary search aliases for exact source joins only.
+        // Keep complete catalog coverage, exact ID lookup and source records unchanged.
+        const rows=searchCatalog(source.map(r=>{
+          const p=forRegistration(evidence,r);
+          return p?{...r,theoremNames:[...(r.theoremNames??[]),p.title]}:r;
+        }),q,fold);
         if(catalog){
           const omitted=source.filter(r=>r.sourceOmitted).length;
           note.textContent=(catalog.status==='stale'?'Stale complete snapshot · latest refresh incomplete. ':'Complete current-ID traversal at recorded release. ')+
@@ -360,7 +369,8 @@ function paginate(amount) {
 }
 async function init(){
   const feeds=await Promise.allSettled([loadProjects(),json('catalog.json'),json('declarations.json'),
-    json('../registrations/registrations.json'),json('../locks/plan.json')]);
+    json('../registrations/registrations.json'),json('../locks/plan.json'),loadGraph()]);
+  evidence=feeds[5].value?.problems??[];
   const [data,catalog,info,results,plan]=feeds.map(r=>r.value);
   projects=data||[];lookup=new Map(projects.map(p=>[p.id,p]));
   if(!data)failures.add('projects');
@@ -379,7 +389,7 @@ async function init(){
   registrations=results?[...summarize(results.entries).ids.values()]:[];
   for(const t of [...new Set(projects.flatMap(p=>p.area))].sort())$('topic').add(new Option(t.replaceAll('-',' '),t));
   for(const [repo,name] of major.slice(0,4))$('jump').append(link(name,URLfor({repo})));
-  $('jump').append(link('Palomar',URLfor({tab:'palomar'})));
+  $('jump').append(link('Palomar',URLfor({tab:'palomar'})),link('Claims','../claims/'));
   $('form').onsubmit=e=>{e.preventDefault();change()};
   for (const field of inputs.slice(1))$(field).onchange=change;
   $('q').oninput=()=>{clearTimeout(delay);serial++;worker?.postMessage({id:serial,cancel:true});delay=setTimeout(change,130)};
