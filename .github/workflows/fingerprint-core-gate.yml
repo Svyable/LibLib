@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: 0BSD
+name: Exact core fingerprint fixture gate
+on:
+  push:
+    branches: [research/fingerprint-core-gate-retry]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact own source and core import pins
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD^)" = "de59d144be07b9fd3c4b2c2735af80e9ce29d947"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/fingerprint-core-gate.yml"
+          test "$(git hash-object research/fingerprint/Fingerprint.lean)" = "2db0b31633b1f59d88bd2fdd4087bcfd91cf2a75"
+          test "$(git hash-object research/fingerprint/Fixtures.lean)" = "6949315161ce848e9c829f2f361a794ad9173303"
+          test "$(git hash-object research/fingerprint/README.md)" = "67e61993c253c606fc89ac6ee7ab2e4aa5b83b33"
+          test "$(git hash-object research/fingerprint/check.py)" = "47f3c7331c4639b38fc3b39cbfe1e1c206af146c"
+          test "$(git hash-object research/fingerprint/replay.sh)" = "84920427767f91e4aa17a72f2155607bc3d63600"
+          test "$(git hash-object lean-toolchain)" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          test "$(grep '^import ' research/fingerprint/Fingerprint.lean)" = 'import Lean'
+          test "$(grep '^import ' research/fingerprint/Fixtures.lean)" = 'import Fingerprint'
+          if grep -nE '\b(sorry|admit|native_decide|unsafe|implemented_by)\b|^[[:space:]]*(axiom|constant)[[:space:]]' research/fingerprint/{Fingerprint,Fixtures}.lean; then exit 1; fi
+      - name: Install official pinned Lean toolchain without Lake or Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict owned core fixtures and independent canonical hashes
+        shell: bash
+        run: |
+          set -euxo pipefail
+          elan toolchain install leanprover/lean4:v4.36.0
+          bin="$(dirname "$(elan which lean)")"
+          export PATH="$bin:$PATH"
+          "$bin/lean" --version | grep -F '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          cp lean-toolchain research/fingerprint/{Fingerprint,Fixtures}.lean research/fingerprint/check.py "$tmp/"
+          cd "$tmp"
+          export LEAN_PATH="$tmp"
+          "$bin/lean" -DwarningAsError=true -o Fingerprint.olean Fingerprint.lean
+          "$bin/lean" -DwarningAsError=true -o Fixtures.olean Fixtures.lean > fixtures.log
+          python3 check.py --self-test
+          python3 -O check.py --self-test
+          python3 check.py fixtures.log > normal
+          python3 -O check.py fixtures.log > optimized
+          diff -u normal optimized
+          cat normal
+          # Named axioms belong to the eleven actual fixture theorem proofs.
+          # Canonical encoder is executable metadata code, not a proof theorem.
+          cat > Audit.lean <<'LEAN'
+          import Fixtures
+          #print axioms FingerprintFixtures.alphaA
+          #print axioms FingerprintFixtures.alphaB
+          #print axioms FingerprintFixtures.proofAlias
+          #print axioms FingerprintFixtures.explicitBinder
+          #print axioms FingerprintFixtures.natIdentity
+          #print axioms FingerprintFixtures.intCastIdentity
+          #print axioms FingerprintFixtures.localLet
+          #print axioms FingerprintFixtures.renamedLet
+          #print axioms FingerprintFixtures.integerZero
+          #print axioms FingerprintFixtures.integerOne
+          #print axioms FingerprintFixtures.naturalZero
+          LEAN
+          "$bin/lean" -DwarningAsError=true -Dpp.fullNames=true Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          names=[r.split()[2] for r in Path('Audit.lean').read_text().splitlines() if r.startswith('#print axioms')]
+          assert len(names)==len(set(names))==11,names
+          log=Path('audit.log').read_text()
+          for name in names:
+              rows=re.findall(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log)
+              if rows:
+                  assert len(rows)==1 and {a.strip() for a in rows[0].split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'},(name,rows)
+              else:
+                  assert log.count(f"'{name}' does not depend on any axioms")==1,name
+          print('PASS 11 named standard-only core fixture theorems')
+          PY
+          "$bin/leanchecker" -v --fresh Fixtures
+          echo 'PASS exact core fixture independent fresh kernel replay exit 0'
