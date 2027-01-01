@@ -69,3 +69,5 @@ lake env leanchecker --verbose LibLibTest.RankSensitivity
 
 lake env leanchecker --fresh LibLib.LastUse
 bash checks/live/smoke.sh
+
+bash checks/cones/check.sh
