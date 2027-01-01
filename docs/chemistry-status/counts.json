@@ -9,8 +9,9 @@
     "verified": 7,
     "written": 1,
     "certifiedLandedHeld": 1,
-    "proposed": 41,
+    "certifiedStaged": 1,
+    "proposed": 40,
     "total": 50
   },
-  "note": "Two count sets, never collapsed. registryCounts are recomputed from the pinned lightcone registry (fd9f67b1). ownerUpdatedCounts differ only by CHEM-026 (registry: proposed; owner: certified and landed as held draft Svyable/FormalChem#2). The design-matrix packet and the two-film molecule are not registry rows and are not counted in either set."
+  "note": "Two count sets, never collapsed. registryCounts are recomputed from the pinned lightcone registry (fd9f67b1). ownerUpdatedCounts differ by two rows: CHEM-026 (registry: proposed; owner: certified and landed as held draft Svyable/FormalChem#2) and CHEM-022 (registry: proposed; owner: certified in a standalone gate, staged packet only — no PR, not landed, so it is counted as certifiedStaged, not certifiedLandedHeld). The design-matrix packet and the two-film molecule are not registry rows and are not counted in either set."
 }

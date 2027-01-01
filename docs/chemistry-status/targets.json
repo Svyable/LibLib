@@ -254,7 +254,11 @@
       "title": "Reversible first-order reaction × relaxation inverse",
       "registryStatus": "proposed",
       "destination": "Chemlib reversible kinetics inverse companion",
-      "consumer": "Determine both directions of a reaction from equilibrium and transient data"
+      "consumer": "Determine both directions of a reaction from equilibrium and transient data",
+      "ownerUpdate": {
+        "status": "certified-staged",
+        "note": "Certified 2026-12-31 in a standalone gate at the estate pin (Lean v4.36.0 / Mathlib fc4f59e5): the registry row's claim is proved in full — recovery formulas, uniqueness, realization, and both halves of the falsifier — in leaf ReversibleFirstOrderInverse.lean (213 lines, SHA-256 f35f31c5ade7682da5fb1765158764f2b6b12f369ea2489a1a8f0995fa0ba556), 12 headline declarations on exactly [propext, Classical.choice, Quot.sound], no sorry; a fresh replay from pristine copies reproduced all 12 axiom records identically, and checker check_chem022.py passes 5,109 exact-rational checks with 0 failures, including under python3 -O. The equilibrium and deviation-decay relations enter as named hypotheses matching the donor's statements at the registry pin (FormalChem/chemlib @ 2ffd3133), not re-derived from the ODE; three reading choices are recorded in the packet's SPEC.md, none widening the claim. Staged packet only (~/workspace/chem022-20261231/: SPEC.md, REPORT.md, leaf, AxiomAudit.lean, checker, build/audit/replay logs): no branch, no PR, no push — not landed in FormalChem or chemlib, so the owner count records it as certifiedStaged, not certifiedLandedHeld. Registry row still reads proposed; updating the lightcone registry is a separate step, not done here."
+      }
     },
     {
       "id": "CHEM-023",

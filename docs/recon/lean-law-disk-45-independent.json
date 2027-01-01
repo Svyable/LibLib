@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent external-sort tuple and ordinal replay; offline",
+  "served": false,
+  "verifiedSourceShards": 45,
+  "corpusComplete": true,
+  "project": {
+    "repo": "lexifina/lean-us-law",
+    "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+    "providerRows": 3677434,
+    "providerBytes": 40552161
+  },
+  "providerRevision": "f93da79ad0e0a372f30e41940da80744e41315c9",
+  "manifestBlob": "831e5b2a261f3e4b2d22c4ac0108597ee0a53fd2",
+  "sourceRows": 3677434,
+  "uniqueRows": 3677434,
+  "duplicateCounts": {
+    "uniqueAdded": 3677434,
+    "withinShardDuplicates": 0,
+    "crossShardDuplicates": 0
+  },
+  "sourceChecks": [
+    {
+      "sourceShard": 1,
+      "inputRows": 80281,
+      "rawBytes": 17499673,
+      "sourceGitBlob": "20edcfb601e912fd28460fc332142d3b427a02b8"
+    },
+    {
+      "sourceShard": 2,
+      "inputRows": 84171,
+      "rawBytes": 17499996,
+      "sourceGitBlob": "d165c0a1e2e661b2af3f5af7abe9a544dcf2e224"
+    },
+    {
+      "sourceShard": 3,
+      "inputRows": 76356,
+      "rawBytes": 17499867,
+      "sourceGitBlob": "3d20e4db231477a06dbeca1240f818d0ac418d58"
+    },
+    {
+      "sourceShard": 4,
+      "inputRows": 87160,
+      "rawBytes": 17499892,
+      "sourceGitBlob": "6225dad64336d27a8257a63200f44016fa1867bf"
+    },
+    {
+      "sourceShard": 5,
+      "inputRows": 86502,
+      "rawBytes": 17499811,
+      "sourceGitBlob": "301bfbd5b12dbe3e3c831873fe095a1339325de6"
+    },
+    {
+      "sourceShard": 6,
+      "inputRows": 87756,
+      "rawBytes": 17499845,
+      "sourceGitBlob": "35eddf8345781ea1a419e7a824b713ac7a5abc16"
+    },
+    {
+      "sourceShard": 7,
+      "inputRows": 82819,
+      "rawBytes": 17499954,
+      "sourceGitBlob": "e20f84b0c0d6f4d5fd615d117b7165197d171003"
+    },
+    {
+      "sourceShard": 8,
+      "inputRows": 83828,
+      "rawBytes": 17499943,
+      "sourceGitBlob": "d46333f934dd508a469918e4af3e6a7a9d4167dc"
+    },
+    {
+      "sourceShard": 9,
+      "inputRows": 81897,
+      "rawBytes": 17499945,
+      "sourceGitBlob": "f3e2eb410b9d47e2fee7fe11bbf13dde8968f251"
+    },
+    {
+      "sourceShard": 10,
+      "inputRows": 83358,
+      "rawBytes": 17499867,
+      "sourceGitBlob": "87ba49df9d83364ec4623a86720466e7306cbd9e"
+    },
+    {
+      "sourceShard": 11,
+      "inputRows": 80349,
+      "rawBytes": 17499957,
+      "sourceGitBlob": "d75d76abd05ec05543ca9101368c80bc9191dc8b"
+    },
+    {
+      "sourceShard": 12,
+      "inputRows": 83477,
+      "rawBytes": 17499873,
+      "sourceGitBlob": "507a79c8b8deb313ac6b7006ed37d04bb2c48cef"
+    },
+    {
+      "sourceShard": 13,
+      "inputRows": 87686,
+      "rawBytes": 17499846,
+      "sourceGitBlob": "1189baad9f4080dcce4bae6710d7c09c9e110fa8"
+    },
+    {
+      "sourceShard": 14,
+      "inputRows": 87205,
+      "rawBytes": 17499973,
+      "sourceGitBlob": "550960ded10ec76db72fb82a08fe4c510103bbef"
+    },
+    {
+      "sourceShard": 15,
+      "inputRows": 78244,
+      "rawBytes": 17499885,
+      "sourceGitBlob": "ecaaf811be90114b0828712e3505863cfb5a2d07"
+    },
+    {
+      "sourceShard": 16,
+      "inputRows": 81332,
+      "rawBytes": 17499874,
+      "sourceGitBlob": "25b077bce4a9597430f6e434458910a25149a1fe"
+    },
+    {
+      "sourceShard": 17,
+      "inputRows": 86439,
+      "rawBytes": 17499891,
+      "sourceGitBlob": "f2f65569bf3b6a96dc5f832f2af844eb06aa4d57"
+    },
+    {
+      "sourceShard": 18,
+      "inputRows": 83356,
+      "rawBytes": 17499946,
+      "sourceGitBlob": "7ab2d091fb698ff3760589e348c86744570db62c"
+    },
+    {
+      "sourceShard": 19,
+      "inputRows": 84280,
+      "rawBytes": 17499806,
+      "sourceGitBlob": "c71f8e1fc39c90fdfcee4a2fb13a446cd59c507f"
+    },
+    {
+      "sourceShard": 20,
+      "inputRows": 85807,
+      "rawBytes": 17499972,
+      "sourceGitBlob": "0f73fc260235b47a7f2926d7e57437d4694fc684"
+    },
+    {
+      "sourceShard": 21,
+      "inputRows": 83680,
+      "rawBytes": 17499806,
+      "sourceGitBlob": "e18cc03e73acb15368fe439356e1e5bfe2fb5fe1"
+    },
+    {
+      "sourceShard": 22,
+      "inputRows": 86783,
+      "rawBytes": 17499935,
+      "sourceGitBlob": "bc9a2adb8f3f236e7ee5d6432fc3b817c72ef71b"
+    },
+    {
+      "sourceShard": 23,
+      "inputRows": 77350,
+      "rawBytes": 17499898,
+      "sourceGitBlob": "2e6a01ce08414532e86dbe51782ac554e9d73590"
+    },
+    {
+      "sourceShard": 24,
+      "inputRows": 85404,
+      "rawBytes": 17499989,
+      "sourceGitBlob": "5ce1d3155fe994b76263dc5751c3feb55ed0294a"
+    },
+    {
+      "sourceShard": 25,
+      "inputRows": 84952,
+      "rawBytes": 17499851,
+      "sourceGitBlob": "d249ea83a0cd18b3b08d4b5cc7e09b83a641c195"
+    },
+    {
+      "sourceShard": 26,
+      "inputRows": 85380,
+      "rawBytes": 17499933,
+      "sourceGitBlob": "a65c69fc2a2d029f09633edcc604577d77d9bfbf"
+    },
+    {
+      "sourceShard": 27,
+      "inputRows": 88293,
+      "rawBytes": 17499843,
+      "sourceGitBlob": "e3cc0348aecfcfb7596542e8ee65a5cbe89faea8"
+    },
+    {
+      "sourceShard": 28,
+      "inputRows": 87223,
+      "rawBytes": 17499954,
+      "sourceGitBlob": "4ba656bf6b86b59b7fb12e38b137d02705525f4a"
+    },
+    {
+      "sourceShard": 29,
+      "inputRows": 87581,
+      "rawBytes": 17499815,
+      "sourceGitBlob": "20b526ffd7d7de6031569f30fa18c60330c6806e"
+    },
+    {
+      "sourceShard": 30,
+      "inputRows": 83844,
+      "rawBytes": 17499823,
+      "sourceGitBlob": "4262cc11d2ff7769a06ccd8996b4205569affdd1"
+    },
+    {
+      "sourceShard": 31,
+      "inputRows": 84158,
+      "rawBytes": 17499956,
+      "sourceGitBlob": "e6281caf42961d473d66d3f01383f216bcb58b2e"
+    },
+    {
+      "sourceShard": 32,
+      "inputRows": 83172,
+      "rawBytes": 17499867,
+      "sourceGitBlob": "497ddcc0e901cb61b2f73684e988cb88dd26fe5a"
+    },
+    {
+      "sourceShard": 33,
+      "inputRows": 85863,
+      "rawBytes": 17499767,
+      "sourceGitBlob": "cebf2e1acc58e764cee086ab93c583df74116563"
+    },
+    {
+      "sourceShard": 34,
+      "inputRows": 80455,
+      "rawBytes": 17499971,
+      "sourceGitBlob": "1add99d0434ec1b3543eb2bd55743fd4e7c83263"
+    },
+    {
+      "sourceShard": 35,
+      "inputRows": 86970,
+      "rawBytes": 17499992,
+      "sourceGitBlob": "adcacd57f61781c19cb288432bf738e5a3961806"
+    },
+    {
+      "sourceShard": 36,
+      "inputRows": 83731,
+      "rawBytes": 17499975,
+      "sourceGitBlob": "865c11ada69077b9034b83e89cfe8a2cfd478896"
+    },
+    {
+      "sourceShard": 37,
+      "inputRows": 77175,
+      "rawBytes": 17499986,
+      "sourceGitBlob": "f9c1e866989e2789f38d06bfda617f122ae196b7"
+    },
+    {
+      "sourceShard": 38,
+      "inputRows": 86079,
+      "rawBytes": 17499916,
+      "sourceGitBlob": "8390e9e8e5e46323816a1d29a4262a22b5fd83b8"
+    },
+    {
+      "sourceShard": 39,
+      "inputRows": 83198,
+      "rawBytes": 17499763,
+      "sourceGitBlob": "722f62364df4ec68738de0baaace61d5563067f4"
+    },
+    {
+      "sourceShard": 40,
+      "inputRows": 51715,
+      "rawBytes": 17499872,
+      "sourceGitBlob": "ab0ba4dc92e23a5117141456e8f69fff30b1dac0"
+    },
+    {
+      "sourceShard": 41,
+      "inputRows": 72446,
+      "rawBytes": 17499848,
+      "sourceGitBlob": "31755459bd853b48121f95004b76374488e35fcf"
+    },
+    {
+      "sourceShard": 42,
+      "inputRows": 85047,
+      "rawBytes": 17499933,
+      "sourceGitBlob": "4ac59bc53d9b84d60060b22cef1d4c8f81e58ef1"
+    },
+    {
+      "sourceShard": 43,
+      "inputRows": 85528,
+      "rawBytes": 17499905,
+      "sourceGitBlob": "233182bee25f3138c3cb86aba2abf434eeab37fb"
+    },
+    {
+      "sourceShard": 44,
+      "inputRows": 85284,
+      "rawBytes": 17499969,
+      "sourceGitBlob": "fb9d484ebf6827e89d9fc754e0f47416e0a85b7e"
+    },
+    {
+      "sourceShard": 45,
+      "inputRows": 23820,
+      "rawBytes": 4831041,
+      "sourceGitBlob": "978f357cdff8b351e6c14ab7467e1c4047eddc53"
+    }
+  ],
+  "orderedWitnessSha256": "8359611eb1ffaaf23f605a704fc5fd21ca9b18bba2aab3133517f990412719a6",
+  "orderedWitnessBytes": 404009828,
+  "verifiedOutputPartitions": 148,
+  "oracle": {
+    "count": 3677434,
+    "kindCounts": {
+      "abbrev": 1478235,
+      "def": 2080307,
+      "inductive": 30,
+      "structure": 31,
+      "theorem": 118831
+    },
+    "firstSourceTuple": [
+      "Godel.mem_procOf",
+      "theorem",
+      "Godel/Kernel/Meta.lean",
+      12
+    ],
+    "lastSourceTuple": [
+      "UsLaw.Usc.T9.S0.index",
+      "def",
+      "UsLaw/Usc/T9/S0.lean",
+      45
+    ],
+    "cases": [
+      {
+        "label": "first page",
+        "query": "",
+        "kind": "",
+        "page": 0,
+        "expected": {
+          "count": 3677434,
+          "rows": [
+            {
+              "title": "Godel.mem_procOf",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 12,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.entrenchment",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 16,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.mem_entrenchments",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 21,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.routeOnlyBy_of_mem",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 27,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.absorbing",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 42,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.frozen",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 47,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.strip",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "def",
+              "line": 62,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.procOf_strip",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 64,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.entrenchments_strip",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 71,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.two_steps",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 81,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.blocked",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 92,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.entrenchOk_self",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 101,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.survives",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 112,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.suffrage_kept",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 120,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.concentrated_of_sovereign",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 139,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.never_concentrated",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 145,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.no_dictatorship_under_implied_limits",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 151,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.blankAmend",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "def",
+              "line": 161,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.handAmendTo_only_amend",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 168,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "Godel.procOf_handAmendTo",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 178,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      },
+      {
+        "label": "first partition end",
+        "query": "",
+        "kind": "",
+        "page": 1249,
+        "expected": {
+          "count": 3677434,
+          "rows": [
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_085",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 128,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_087",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 154,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_090",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 173,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_200",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 240,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_205",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 260,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_210",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 273,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_215",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 278,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_220",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 287,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_225",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 293,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_31_900",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 300,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_020",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 354,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_025",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 360,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_060",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 365,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_070",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 372,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_080",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 383,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_090",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 401,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_100",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 457,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_110",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 465,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_113",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 521,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_115",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 530,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      },
+      {
+        "label": "next partition",
+        "query": "",
+        "kind": "",
+        "page": 1250,
+        "expected": {
+          "count": 3677434,
+          "rows": [
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_117",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 537,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_119",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 547,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_200",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 557,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_205",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 562,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_210",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 572,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_215",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 586,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_220",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 598,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_225",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 607,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_230",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 613,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_235",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 624,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_240",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 629,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_245",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 643,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_290",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 650,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_300",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 662,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_310",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 667,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_320",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 691,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_330",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 698,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_405",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 704,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_410",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 709,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Rules.Admin.T4.N2.c_s4_AAC_33_420",
+              "path": "States/AK/Rules/Admin/T4/N2.lean",
+              "type": "def",
+              "line": 717,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      },
+      {
+        "label": "first source boundary",
+        "query": "",
+        "kind": "",
+        "page": 4014,
+        "expected": {
+          "count": 3677434,
+          "rows": [
+            {
+              "title": "States.AL.Faults.Typo.F12.f_Rd1f8a25713d5",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 23,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R815e10225a98",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 25,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R33c2af1172f8",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 27,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R09f524a048dc",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 29,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R98a0d4700955",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 31,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_Ref857beac97f",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 33,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_Rabfa60b0705d",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 35,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R05e12a7aaa15",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 37,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R52b113ba485e",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 39,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_Rcec754911869",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 41,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R2f6fa52b35d6",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 43,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R64b5b596bfe9",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 45,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_Rf2868d4200b1",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 47,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R4269a0474360",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 49,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R6665da4f8227",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 51,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R5e879f70e019",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 53,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R8be295f23eb9",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 55,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_Rb066c7f08bca",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 57,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_Rabe709320ce3",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 59,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AL.Faults.Typo.F12.f_R0ede7c29428e",
+              "path": "States/AL/Faults/Typo/F12.lean",
+              "type": "def",
+              "line": 61,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      },
+      {
+        "label": "last page",
+        "query": "",
+        "kind": "",
+        "page": 183871,
+        "expected": {
+          "count": 3677434,
+          "rows": [
+            {
+              "title": "UsLaw.Usc.T8.Refs3.r2_ok",
+              "path": "UsLaw/Usc/T8/R3.lean",
+              "type": "theorem",
+              "line": 401,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.Refs3.r3",
+              "path": "UsLaw/Usc/T8/R3.lean",
+              "type": "def",
+              "line": 403,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.Refs3.r3_ok",
+              "path": "UsLaw/Usc/T8/R3.lean",
+              "type": "theorem",
+              "line": 496,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.S0.secs",
+              "path": "UsLaw/Usc/T8/S0.lean",
+              "type": "def",
+              "line": 310,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.S0.index",
+              "path": "UsLaw/Usc/T8/S0.lean",
+              "type": "def",
+              "line": 312,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.S1.secs",
+              "path": "UsLaw/Usc/T8/S1.lean",
+              "type": "def",
+              "line": 310,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.S1.index",
+              "path": "UsLaw/Usc/T8/S1.lean",
+              "type": "def",
+              "line": 312,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.S2.secs",
+              "path": "UsLaw/Usc/T8/S2.lean",
+              "type": "def",
+              "line": 47,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T8.S2.index",
+              "path": "UsLaw/Usc/T8/S2.lean",
+              "type": "def",
+              "line": 49,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T9.Idx.index",
+              "path": "UsLaw/Usc/T9/Index.lean",
+              "type": "def",
+              "line": 8,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T9.Refs0.r0",
+              "path": "UsLaw/Usc/T9/R0.lean",
+              "type": "def",
+              "line": 11,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T9.Refs0.r0_ok",
+              "path": "UsLaw/Usc/T9/R0.lean",
+              "type": "theorem",
+              "line": 34,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T9.S0.secs",
+              "path": "UsLaw/Usc/T9/S0.lean",
+              "type": "def",
+              "line": 43,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "UsLaw.Usc.T9.S0.index",
+              "path": "UsLaw/Usc/T9/S0.lean",
+              "type": "def",
+              "line": 45,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      },
+      {
+        "label": "kind-filtered page",
+        "query": "",
+        "kind": "theorem",
+        "page": 26,
+        "expected": {
+          "count": 118831,
+          "rows": [
+            {
+              "title": "States.AK.Admin.T3.Refs3.r1_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 263,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r2_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 386,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r3_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 509,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r4_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 632,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r5_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 755,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r6_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 878,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r7_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 1001,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r8_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 1124,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs3.r9_ok",
+              "path": "States/AK/Admin/T3/R3.lean",
+              "type": "theorem",
+              "line": 1247,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r0_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 154,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r1_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 277,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r2_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 400,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r3_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 523,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r4_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 646,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r5_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 769,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r6_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 892,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r7_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 1015,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T3.Refs4.r8_ok",
+              "path": "States/AK/Admin/T3/R4.lean",
+              "type": "theorem",
+              "line": 1129,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T4.Coarse0.c0_ok",
+              "path": "States/AK/Admin/T4/C0.lean",
+              "type": "theorem",
+              "line": 16,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            },
+            {
+              "title": "States.AK.Admin.T4.Refs0.r0_ok",
+              "path": "States/AK/Admin/T4/R0.lean",
+              "type": "theorem",
+              "line": 143,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      },
+      {
+        "label": "exact first-source declaration",
+        "query": "Godel.mem_procOf",
+        "kind": "theorem",
+        "page": 0,
+        "expected": {
+          "count": 1,
+          "rows": [
+            {
+              "title": "Godel.mem_procOf",
+              "path": "Godel/Kernel/Meta.lean",
+              "type": "theorem",
+              "line": 12,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      },
+      {
+        "label": "exact last-source declaration",
+        "query": "UsLaw.Usc.T9.S0.index",
+        "kind": "def",
+        "page": 0,
+        "expected": {
+          "count": 1,
+          "rows": [
+            {
+              "title": "UsLaw.Usc.T9.S0.index",
+              "path": "UsLaw/Usc/T9/S0.lean",
+              "type": "def",
+              "line": 45,
+              "repo": "lexifina/lean-us-law",
+              "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f"
+            }
+          ],
+          "types": [
+            "abbrev",
+            "def",
+            "inductive",
+            "structure",
+            "theorem"
+          ]
+        }
+      }
+    ]
+  }
+}
