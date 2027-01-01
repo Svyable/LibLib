@@ -3,6 +3,7 @@ import LibLibTest.LockSnapshot
 import LibLibTest.Registry
 
 import LibLibTest.Irrigation
+import LibLibTest.ReceiptInvalidation
 
 import LibLibTest.ConsumerLock
 import LibLibTest.PromotionSummary
