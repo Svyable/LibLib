@@ -1,3 +1,4 @@
+import LibLibTest.DeletionAudit
 import LibLib.Quorum
 import LibLib.UnlockOpportunity
 import LibLib.BinaryAudit
@@ -266,3 +267,8 @@ import LibLib.Credit
 #print axioms LibLib.Ledger.quorum_reliable
 #print axioms LibLib.Ledger.reliable_bound
 #print axioms LibLib.Ledger.reliable_iff
+
+#print axioms LibLib.Ledger.DeletionAudit.splice
+#print axioms LibLib.Ledger.DeletionAudit.certifies_iff
+#print axioms LibLib.Ledger.DeletionAudit.promotion_iff
+#print axioms LibLibTest.DeletionAudit.runner_iff
