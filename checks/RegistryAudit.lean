@@ -1,3 +1,4 @@
+import LibLib.UnlockOpportunity
 import LibLib.BinaryAudit
 import LibLibTest.ReceiptInvalidation
 import LibLibTest.LockAlternatives
@@ -244,3 +245,18 @@ import LibLib.Credit
 #print axioms LibLib.BinaryAudit.apart_iff
 #print axioms LibLib.BinaryAudit.minimum
 #print axioms LibLib.BinaryAudit.tight_distances
+
+#print axioms LibLib.Opportunity.union_iff_submod
+#print axioms LibLib.Opportunity.submodular_iff_or
+#print axioms LibLib.Opportunity.supermodular_iff_meet
+#print axioms LibLib.Opportunity.minimal_below
+#print axioms LibLib.Opportunity.submodular_iff_minimal_singletons
+#print axioms LibLib.Opportunity.supermodular_iff_principal
+#print axioms LibLib.Opportunity.bundleUnlock_iff
+#print axioms LibLib.Opportunity.bundle_mono
+#print axioms LibLib.Opportunity.bundle_prune_preserves
+#print axioms LibLib.Opportunity.and_not_submodular
+#print axioms LibLib.Opportunity.or_not_supermodular
+#print axioms LibLib.Opportunity.forced_distractor
+#print axioms LibLib.Opportunity.distractor_cannot_complete
+#print axioms LibLib.Opportunity.complementary_pair

@@ -12,3 +12,4 @@ import LibLib.LockFrontier
 import LibLib.LockAlternatives
 import LibLib.LockRegret
 import LibLib.BinaryAudit
+import LibLib.UnlockOpportunity
