@@ -75,6 +75,106 @@ const pins = [
     id: 'quantuminfo', repo: 'Timeroot/Lean-QuantumInfo',
     head: '56e83a9288a3c616285038748e273b3c0e1a36bf', inputCount: 2314,
     blobs: ['39c85f33b0eeb1f72b315c4b93872d9d7d2ef337']
+  },
+  {
+    id: 'mlir', repo: 'opencompl/lean-mlir',
+    head: 'b8c4a771319a044854a4bbb49b8821381ef86ff8', inputCount: 50529,
+    blobs: ['59e15dea1777cd000684b509b545add57de31317']
+  },
+  {
+    id: 'ethlib', repo: 'ethereum/EthLib',
+    head: '7e7d0b9cbde480c8803e66105ac00db44158208f', inputCount: 42777,
+    blobs: ['030ad5eb52f70074fd667aad06d98546f7cd8ab3', '2217223c2d878bcebdb999d2f1be24989533e731']
+  },
+  {
+    id: 'vulnology', repo: 'chainreactors/vulnology',
+    head: '5aaa33bf76b3eaeca3f837f0a5a1cbb79ea7f5ee', inputCount: 35832,
+    blobs: ['2e234a6dbaf3e4aa3ce2ecc37343e075d08da76e']
+  },
+  {
+    id: 'exotic-s4', repo: 'kim-em/exotic-s4',
+    head: 'b25fcaac56529a4e400c359288e4dd34d2f8a077', inputCount: 33667,
+    blobs: ['d1dbb27f852cd660d92ae1353c850fd8d52d1e4c']
+  },
+  {
+    id: 'vcvio', repo: 'Verified-zkEVM/VCVio',
+    head: '258e173ccae3e1bca659f69e4bd9a4b5cd7787f0', inputCount: 28574,
+    blobs: ['1ad80fdcc3fc7a9214779c1d726ef8d7998d47af']
+  },
+  {
+    id: 'rh', repo: 'leanprover-community/riemann-hypothesis',
+    head: 'a00e38b8deff48295e52b93edf48168fa7529ce9', inputCount: 24505,
+    blobs: ['f0aee7f8cda6b439d7cd4e2a0d0cbbfdee995aaa']
+  },
+  {
+    id: 'arklib', repo: 'Verified-zkEVM/ArkLib',
+    head: '30b8a9bbe53b192bede1b8e1a2940512073ffa4b', inputCount: 23717,
+    blobs: ['39b5388785d64759a88c8155303d0ec3bb4bb975']
+  },
+  {
+    id: 'torchlean', repo: 'lean-dojo/TorchLean',
+    head: '9231d5792134706d66f8837a0330413ef36b4d4f', inputCount: 22239,
+    blobs: ['3073fe00fee02e5c9e0faaf2fe5d8174ef6b2412']
+  },
+  {
+    id: 'con-leche', repo: 'leanprover/con-leche',
+    head: 'e43b32ccf03c6528d4cb4802bbd9f340377692e4', inputCount: 16938,
+    blobs: ['d1570f4ea655126d51186ba02869d097c2f68a59']
+  },
+  {
+    id: 'fuzzy-gravity', repo: 'ricfulop/fuzzy-null-cone-gravity',
+    head: '1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb', inputCount: 16120,
+    blobs: ['cc1c60e78486a65bec43fb00128975fd8252e586']
+  },
+  {
+    id: 'sparkle', repo: 'Verilean/sparkle',
+    head: 'd572f1c82f7793d07c037e976622464e40782517', inputCount: 13564,
+    blobs: ['7a00193616993ca727122830df2aaab363cb3d81']
+  },
+  {
+    id: 'clean', repo: 'Verified-zkEVM/clean',
+    head: 'f8b5502aa4d96a9c06a0e8ae1261e869ecc3fb6f', inputCount: 7467,
+    blobs: ['e4684c827f3173b9b050705f5802c6936830eb89']
+  },
+  {
+    id: 'cedar', repo: 'cedar-policy/cedar-spec',
+    head: '7e39b9363271d6adc71780a793a41dc762c9cd3f', inputCount: 4522,
+    blobs: ['2c2cba0390903e608aef9ecea533cd2883eb3dbb']
+  },
+  {
+    id: 'flt', repo: 'ImperialCollegeLondon/FLT',
+    head: '9b206551518fab091d7c5170fece4e0f414646cc', inputCount: 3029,
+    blobs: ['980d9e8a7ae431bcf405c402e3811d5a3c9c3300']
+  },
+  {
+    id: 'carleson', repo: 'fpvandoorn/carleson',
+    head: 'cda88b755539ed32a86b5af7de69cd04f80750e0', inputCount: 2816,
+    blobs: ['0cb33040df27ee4ff9fa55cd2375c52c2c21f206']
+  },
+  {
+    id: 'formalbook', repo: 'mo271/FormalBook',
+    head: '7df264a4d5e57f9036acdf85f7a2702b3ad82a06', inputCount: 2520,
+    blobs: ['462df9d6d8708d46b2f62b3ef81102e8477d4c73']
+  },
+  {
+    id: 'leanncd', repo: 'mit-zardini-lab/leanncd',
+    head: '6aa907970b5a133527ce37142153bd8286736c94', inputCount: 2441,
+    blobs: ['2c27f9140396dc721c152eb9220290298d52f4ad']
+  },
+  {
+    id: 'batteries', repo: 'leanprover-community/batteries',
+    head: '647da92a5d4481809bf0f1d3fbe6165a219efbe2', inputCount: 2319,
+    blobs: ['0990aacabc726ebf8f00be4bacddceb67f869f15']
+  },
+  {
+    id: 'pfr', repo: 'teorth/pfr',
+    head: '33488bffbe72da5f8939701e89d1ccc0d6954ce6', inputCount: 1009,
+    blobs: ['42cfe99252cb9ac5beb302757e698ca9e03109c8']
+  },
+  {
+    id: 'cam-combi', repo: 'YaelDillies/cam-combi',
+    head: '844be46b115ffc0b8a72bec5e0423cf5397ee67a', inputCount: 107,
+    blobs: ['7d0effb56e08760ed3f82077addd404c49531e53']
   }
 ];
 // Counts come from the exact manifest blob above; they are not the live API.

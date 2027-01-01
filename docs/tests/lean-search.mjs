@@ -20,6 +20,13 @@ for(const r of fcPayload.rows)multiplicity.set(r[0],(multiplicity.get(r[0])||0)+
 const fcRow=fcPayload.rows.find(r=>r[1]==='theorem'&&multiplicity.get(r[0])===1);
 const fcURL='https://github.com/'+fc.repo+'/blob/'+fc.head+'/'+
   fcPayload.paths[fcRow[2]].split('/').map(encodeURIComponent).join('/')+'#L'+fcRow[3];
+const rh=declared.projects.find(p=>p.id==='rh');
+const rhPayload=JSON.parse(gunzipSync(readFileSync(new URL('../search/'+rh.file,import.meta.url))));
+const rhMultiplicity=new Map();
+for(const r of rhPayload.rows)rhMultiplicity.set(r[0],(rhMultiplicity.get(r[0])||0)+1);
+const rhRow=rhPayload.rows.find(r=>r[1]==='theorem'&&rhMultiplicity.get(r[0])===1);
+const rhURL='https://github.com/'+rh.repo+'/blob/'+rh.head+'/'+
+  rhPayload.paths[rhRow[2]].split('/').map(encodeURIComponent).join('/')+'#L'+rhRow[3];
 const browser=await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?
   {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{});
 const root=process.env.FINDER_TEST_URL||'http://127.0.0.1:4173/';
@@ -135,11 +142,19 @@ try {
 
     await open('?tab=declarations&repo='+encodeURIComponent(fc.repo));
     await ready(fc.count.toLocaleString('en-US')+' declaration locations');
-    assert.match(await get('#scopeNote').textContent(),/10 \/ 31 exact repository pins/);
+    assert.match(await get('#scopeNote').textContent(),/30 \/ 31 exact repository pins/);
     await get('#q').fill(fcRow[0]);
     await get('#kind').selectOption('theorem');
     await first.filter({hasText:fcRow[0]}).waitFor();
     assert.equal(await first.getAttribute('href'),fcURL);
+    await fits();
+
+    await open('?tab=declarations&repo='+encodeURIComponent(rh.repo));
+    await ready(rh.count.toLocaleString('en-US')+' declaration locations');
+    await get('#q').fill(rhRow[0]);
+    await get('#kind').selectOption('theorem');
+    await first.filter({hasText:rhRow[0]}).waitFor();
+    assert.equal(await first.getAttribute('href'),rhURL);
     await fits();
 
     if(width===1440){
