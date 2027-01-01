@@ -1,0 +1,3933 @@
+{
+  "schemaVersion": 1,
+  "day": "2027-01-01",
+  "observedAt": "2027-01-01T07:42:53.761Z",
+  "source": {
+    "registryRevision": "a3f64e0cc2ff4122dcf71dc2bbfdca2f1f636b17",
+    "leaderboardObservedAt": "2027-01-01T07:32:20.939Z",
+    "leaderboardHistoryStamp": "a926497186f71940ed264d57967c52647e3457a18d00b0f205c3bef0a642ab23"
+  },
+  "cohortPolicy": "All tracked repos; up to 50 stable numeric actor IDs ranked by observed primary merged PRs, distinct tracked repo breadth as tie-break, include Svyable if observed. Explicit bot logins excluded; API verifies public User type.",
+  "rows": [
+    {
+      "kind": "repo",
+      "key": "lean",
+      "requested": "leanprover/lean4",
+      "role": "primary",
+      "expectedId": "129571436",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/129571436",
+      "githubId": "129571436",
+      "name": "leanprover/lean4",
+      "observedAt": "2027-01-01T07:42:54.298Z",
+      "metrics": {
+        "stars": 11340,
+        "forks": 1270
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "mathlib",
+      "requested": "leanprover-community/mathlib4",
+      "role": "primary",
+      "expectedId": "365697493",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/365697493",
+      "githubId": "365697493",
+      "name": "leanprover-community/mathlib4",
+      "observedAt": "2027-01-01T07:42:54.289Z",
+      "metrics": {
+        "stars": 4970,
+        "forks": 2161
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "tauceti",
+      "requested": "TauCetiProject/TauCeti",
+      "role": "primary",
+      "expectedId": "1256881326",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1256881326",
+      "githubId": "1256881326",
+      "name": "TauCetiProject/TauCeti",
+      "observedAt": "2027-01-01T07:42:54.369Z",
+      "metrics": {
+        "stars": 438,
+        "forks": 389
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "mel",
+      "requested": "matheconlib/matheconlib",
+      "role": "primary",
+      "expectedId": "1161314259",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1161314259",
+      "githubId": "1161314259",
+      "name": "matheconlib/matheconlib",
+      "observedAt": "2027-01-01T07:42:54.680Z",
+      "metrics": {
+        "stars": 81,
+        "forks": 51
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "physlib",
+      "requested": "leanprover-community/physlib",
+      "role": "primary",
+      "expectedId": "787574978",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/787574978",
+      "githubId": "787574978",
+      "name": "leanprover-community/physlib",
+      "observedAt": "2027-01-01T07:42:54.617Z",
+      "metrics": {
+        "stars": 1012,
+        "forks": 316
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "formalchem",
+      "requested": "FormalChem/FormalChem",
+      "role": "primary",
+      "expectedId": "1490483843",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1490483843",
+      "githubId": "1490483843",
+      "name": "FormalChem/FormalChem",
+      "observedAt": "2027-01-01T07:42:54.687Z",
+      "metrics": {
+        "stars": 18,
+        "forks": 7
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "englib",
+      "requested": "englib-community/Englib",
+      "role": "primary",
+      "expectedId": "1478529985",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1478529985",
+      "githubId": "1478529985",
+      "name": "englib-community/Englib",
+      "observedAt": "2027-01-01T07:42:54.905Z",
+      "metrics": {
+        "stars": 4,
+        "forks": 2
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fc",
+      "requested": "google-deepmind/formal-conjectures",
+      "role": "primary",
+      "expectedId": "982001159",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/982001159",
+      "githubId": "982001159",
+      "name": "google-deepmind/formal-conjectures",
+      "observedAt": "2027-01-01T07:42:54.997Z",
+      "metrics": {
+        "stars": 1600,
+        "forks": 1014
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "ecolib",
+      "requested": "jdhart81/ecolib",
+      "role": "primary",
+      "expectedId": "1448961976",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1448961976",
+      "githubId": "1448961976",
+      "name": "jdhart81/ecolib",
+      "observedAt": "2027-01-01T07:42:55.016Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "agri",
+      "requested": "Svyable/AgriLib",
+      "role": "primary",
+      "expectedId": "1515426424",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515426424",
+      "githubId": "1515426424",
+      "name": "Svyable/AgriLib",
+      "observedAt": "2027-01-01T07:42:55.188Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "wave",
+      "requested": "Svyable/WaveLib",
+      "role": "primary",
+      "expectedId": "1515428003",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515428003",
+      "githubId": "1515428003",
+      "name": "Svyable/WaveLib",
+      "observedAt": "2027-01-01T07:42:55.302Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "energy",
+      "requested": "Svyable/EnergyLib",
+      "role": "primary",
+      "expectedId": "1515429388",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515429388",
+      "githubId": "1515429388",
+      "name": "Svyable/EnergyLib",
+      "observedAt": "2027-01-01T07:42:55.320Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "sb",
+      "requested": "Svyable/snowball",
+      "role": "primary",
+      "expectedId": "1515254343",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515254343",
+      "githubId": "1515254343",
+      "name": "Svyable/snowball",
+      "observedAt": "2027-01-01T07:42:55.480Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lc",
+      "requested": "Svyable/lightcone",
+      "role": "primary",
+      "expectedId": "1513171807",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1513171807",
+      "githubId": "1513171807",
+      "name": "Svyable/lightcone",
+      "observedAt": "2027-01-01T07:42:55.628Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "liblib",
+      "requested": "Svyable/LibLib",
+      "role": "primary",
+      "expectedId": "1515729354",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515729354",
+      "githubId": "1515729354",
+      "name": "Svyable/LibLib",
+      "observedAt": "2027-01-01T07:42:55.561Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "openai--navierstokesandeuler",
+      "requested": "openai/NavierStokesAndEuler",
+      "role": "primary",
+      "expectedId": "1361260630",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1361260630",
+      "githubId": "1361260630",
+      "name": "openai/NavierStokesAndEuler",
+      "observedAt": "2027-01-01T07:42:55.785Z",
+      "metrics": {
+        "stars": 2173,
+        "forks": 238
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--analysis",
+      "requested": "teorth/analysis",
+      "role": "primary",
+      "expectedId": "993895164",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/993895164",
+      "githubId": "993895164",
+      "name": "teorth/analysis",
+      "observedAt": "2027-01-01T07:42:55.819Z",
+      "metrics": {
+        "stars": 2043,
+        "forks": 297
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--riemann-hypothesis",
+      "requested": "leanprover-community/riemann-hypothesis",
+      "role": "primary",
+      "expectedId": "1465547415",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1465547415",
+      "githubId": "1465547415",
+      "name": "leanprover-community/riemann-hypothesis",
+      "observedAt": "2027-01-01T07:42:55.877Z",
+      "metrics": {
+        "stars": 1840,
+        "forks": 626
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--formal-papers",
+      "requested": "google-deepmind/formal-papers",
+      "role": "primary",
+      "expectedId": "1483794163",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1483794163",
+      "githubId": "1483794163",
+      "name": "google-deepmind/formal-papers",
+      "observedAt": "2027-01-01T07:42:56.088Z",
+      "metrics": {
+        "stars": 1742,
+        "forks": 223
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "anthropics--fermats-last-theorem",
+      "requested": "anthropics/fermats-last-theorem",
+      "role": "primary",
+      "expectedId": "1357228959",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1357228959",
+      "githubId": "1357228959",
+      "name": "anthropics/fermats-last-theorem",
+      "observedAt": "2027-01-01T07:42:56.118Z",
+      "metrics": {
+        "stars": 1361,
+        "forks": 126
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "imperialcollegelondon--flt",
+      "requested": "ImperialCollegeLondon/FLT",
+      "role": "primary",
+      "expectedId": "720818377",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/720818377",
+      "githubId": "720818377",
+      "name": "ImperialCollegeLondon/FLT",
+      "observedAt": "2027-01-01T07:42:56.143Z",
+      "metrics": {
+        "stars": 1074,
+        "forks": 185
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--cslib",
+      "requested": "leanprover/cslib",
+      "role": "primary",
+      "expectedId": "1003510928",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1003510928",
+      "githubId": "1003510928",
+      "name": "leanprover/cslib",
+      "observedAt": "2027-01-01T07:42:56.403Z",
+      "metrics": {
+        "stars": 938,
+        "forks": 270
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "cocosgt--riemann-hypothesis-lean",
+      "requested": "CocoSgt/riemann-hypothesis-lean",
+      "role": "primary",
+      "expectedId": "1465559592",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1465559592",
+      "githubId": "1465559592",
+      "name": "CocoSgt/riemann-hypothesis-lean",
+      "observedAt": "2027-01-01T07:42:56.429Z",
+      "metrics": {
+        "stars": 640,
+        "forks": 108
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--equational_theories",
+      "requested": "teorth/equational_theories",
+      "role": "primary",
+      "expectedId": "863611788",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/863611788",
+      "githubId": "863611788",
+      "name": "teorth/equational_theories",
+      "observedAt": "2027-01-01T07:42:56.494Z",
+      "metrics": {
+        "stars": 585,
+        "forks": 121
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lecopivo--scilean",
+      "requested": "lecopivo/SciLean",
+      "role": "primary",
+      "expectedId": "411052875",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/411052875",
+      "githubId": "411052875",
+      "name": "lecopivo/SciLean",
+      "observedAt": "2027-01-01T07:42:56.752Z",
+      "metrics": {
+        "stars": 565,
+        "forks": 49
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "verse-lab--veil",
+      "requested": "verse-lab/veil",
+      "role": "primary",
+      "expectedId": "925604254",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/925604254",
+      "githubId": "925604254",
+      "name": "verse-lab/veil",
+      "observedAt": "2027-01-01T07:42:56.729Z",
+      "metrics": {
+        "stars": 530,
+        "forks": 50
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--batteries",
+      "requested": "leanprover-community/batteries",
+      "role": "primary",
+      "expectedId": "529900532",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/529900532",
+      "githubId": "529900532",
+      "name": "leanprover-community/batteries",
+      "observedAt": "2027-01-01T07:42:56.848Z",
+      "metrics": {
+        "stars": 452,
+        "forks": 186
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--verso",
+      "requested": "leanprover/verso",
+      "role": "primary",
+      "expectedId": "728109556",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/728109556",
+      "githubId": "728109556",
+      "name": "leanprover/verso",
+      "observedAt": "2027-01-01T07:42:57.028Z",
+      "metrics": {
+        "stars": 447,
+        "forks": 137
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--nng4",
+      "requested": "leanprover-community/NNG4",
+      "role": "primary",
+      "expectedId": "632549439",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/632549439",
+      "githubId": "632549439",
+      "name": "leanprover-community/NNG4",
+      "observedAt": "2027-01-01T07:42:57.042Z",
+      "metrics": {
+        "stars": 431,
+        "forks": 110
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--aesop",
+      "requested": "leanprover-community/aesop",
+      "role": "primary",
+      "expectedId": "372832100",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/372832100",
+      "githubId": "372832100",
+      "name": "leanprover-community/aesop",
+      "observedAt": "2027-01-01T07:42:57.150Z",
+      "metrics": {
+        "stars": 430,
+        "forks": 66
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--code-verification",
+      "requested": "google-deepmind/code-verification",
+      "role": "primary",
+      "expectedId": "1434640768",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1434640768",
+      "githubId": "1434640768",
+      "name": "google-deepmind/code-verification",
+      "observedAt": "2027-01-01T07:42:57.331Z",
+      "metrics": {
+        "stars": 392,
+        "forks": 55
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "tensorlean--tensorlean",
+      "requested": "TensorLean/TensorLean",
+      "role": "primary",
+      "expectedId": "1463617542",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1463617542",
+      "githubId": "1463617542",
+      "name": "TensorLean/TensorLean",
+      "observedAt": "2027-01-01T07:42:57.358Z",
+      "metrics": {
+        "stars": 384,
+        "forks": 29
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "verified-zkevm--arklib",
+      "requested": "Verified-zkEVM/ArkLib",
+      "role": "primary",
+      "expectedId": "905336586",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/905336586",
+      "githubId": "905336586",
+      "name": "Verified-zkEVM/ArkLib",
+      "observedAt": "2027-01-01T07:42:57.444Z",
+      "metrics": {
+        "stars": 373,
+        "forks": 148
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--alphaproof-nexus-results",
+      "requested": "google-deepmind/alphaproof-nexus-results",
+      "role": "primary",
+      "expectedId": "1237573710",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1237573710",
+      "githubId": "1237573710",
+      "name": "google-deepmind/alphaproof-nexus-results",
+      "observedAt": "2027-01-01T07:42:57.615Z",
+      "metrics": {
+        "stars": 344,
+        "forks": 36
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "strata-org--strata",
+      "requested": "strata-org/Strata",
+      "role": "primary",
+      "expectedId": "1025097945",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1025097945",
+      "githubId": "1025097945",
+      "name": "strata-org/Strata",
+      "observedAt": "2027-01-01T07:42:57.754Z",
+      "metrics": {
+        "stars": 342,
+        "forks": 71
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "ufmg-smite--lean-smt",
+      "requested": "ufmg-smite/lean-smt",
+      "role": "primary",
+      "expectedId": "431250460",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/431250460",
+      "githubId": "431250460",
+      "name": "ufmg-smite/lean-smt",
+      "observedAt": "2027-01-01T07:42:57.730Z",
+      "metrics": {
+        "stars": 329,
+        "forks": 62
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "math-inc--strongpnt",
+      "requested": "math-inc/strongpnt",
+      "role": "primary",
+      "expectedId": "1050822358",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1050822358",
+      "githubId": "1050822358",
+      "name": "math-inc/strongpnt",
+      "observedAt": "2027-01-01T07:42:57.900Z",
+      "metrics": {
+        "stars": 329,
+        "forks": 23
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "nyxfoundation--nyxis",
+      "requested": "NyxFoundation/nyxis",
+      "role": "primary",
+      "expectedId": "1433899399",
+      "status": "unavailable",
+      "reason": "repository-not-verified-public",
+      "source": "https://api.github.com/repositories/1433899399",
+      "observedAt": "2027-01-01T07:42:58.029Z"
+    },
+    {
+      "kind": "repo",
+      "key": "formalizedformallogic--foundation",
+      "requested": "FormalizedFormalLogic/Foundation",
+      "role": "primary",
+      "expectedId": "600521950",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/600521950",
+      "githubId": "600521950",
+      "name": "FormalizedFormalLogic/Foundation",
+      "observedAt": "2027-01-01T07:42:58.069Z",
+      "metrics": {
+        "stars": 310,
+        "forks": 35
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "digama0--lean4lean",
+      "requested": "digama0/lean4lean",
+      "role": "primary",
+      "expectedId": "704323189",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/704323189",
+      "githubId": "704323189",
+      "name": "digama0/lean4lean",
+      "observedAt": "2027-01-01T07:42:58.211Z",
+      "metrics": {
+        "stars": 306,
+        "forks": 53
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "opencompl--lean-mlir",
+      "requested": "opencompl/lean-mlir",
+      "role": "primary",
+      "expectedId": "603407164",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/603407164",
+      "githubId": "603407164",
+      "name": "opencompl/lean-mlir",
+      "observedAt": "2027-01-01T07:42:58.292Z",
+      "metrics": {
+        "stars": 303,
+        "forks": 37
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "konne88--functorio",
+      "requested": "konne88/functorio",
+      "role": "primary",
+      "expectedId": "1042554142",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1042554142",
+      "githubId": "1042554142",
+      "name": "konne88/functorio",
+      "observedAt": "2027-01-01T07:42:58.402Z",
+      "metrics": {
+        "stars": 297,
+        "forks": 3
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--torchlean",
+      "requested": "lean-dojo/TorchLean",
+      "role": "primary",
+      "expectedId": "1235168970",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1235168970",
+      "githubId": "1235168970",
+      "name": "lean-dojo/TorchLean",
+      "observedAt": "2027-01-01T07:42:58.489Z",
+      "metrics": {
+        "stars": 280,
+        "forks": 30
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--lean4-metaprogramming-book",
+      "requested": "leanprover-community/lean4-metaprogramming-book",
+      "role": "primary",
+      "expectedId": "473383667",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/473383667",
+      "githubId": "473383667",
+      "name": "leanprover-community/lean4-metaprogramming-book",
+      "observedAt": "2027-01-01T07:42:58.567Z",
+      "metrics": {
+        "stars": 330,
+        "forks": 82
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--leancopilot",
+      "requested": "lean-dojo/LeanCopilot",
+      "role": "primary",
+      "expectedId": "689172454",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/689172454",
+      "githubId": "689172454",
+      "name": "lean-dojo/LeanCopilot",
+      "observedAt": "2027-01-01T07:42:58.666Z",
+      "metrics": {
+        "stars": 1362,
+        "forks": 130
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--leandojo",
+      "requested": "lean-dojo/LeanDojo",
+      "role": "primary",
+      "expectedId": "653344081",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/653344081",
+      "githubId": "653344081",
+      "name": "lean-dojo/LeanDojo",
+      "observedAt": "2027-01-01T07:42:58.744Z",
+      "metrics": {
+        "stars": 868,
+        "forks": 123
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--leansearchclient",
+      "requested": "leanprover-community/LeanSearchClient",
+      "role": "primary",
+      "expectedId": "855548023",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/855548023",
+      "githubId": "855548023",
+      "name": "leanprover-community/LeanSearchClient",
+      "observedAt": "2027-01-01T07:42:58.796Z",
+      "metrics": {
+        "stars": 42,
+        "forks": 15
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--proofwidgets4",
+      "requested": "leanprover-community/ProofWidgets4",
+      "role": "primary",
+      "expectedId": "566256168",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/566256168",
+      "githubId": "566256168",
+      "name": "leanprover-community/ProofWidgets4",
+      "observedAt": "2027-01-01T07:42:58.964Z",
+      "metrics": {
+        "stars": 239,
+        "forks": 50
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--quote4",
+      "requested": "leanprover-community/quote4",
+      "role": "primary",
+      "expectedId": "365590674",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/365590674",
+      "githubId": "365590674",
+      "name": "leanprover-community/quote4",
+      "observedAt": "2027-01-01T07:42:59.026Z",
+      "metrics": {
+        "stars": 115,
+        "forks": 28
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--import-graph",
+      "requested": "leanprover-community/import-graph",
+      "role": "primary",
+      "expectedId": "733661380",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/733661380",
+      "githubId": "733661380",
+      "name": "leanprover-community/import-graph",
+      "observedAt": "2027-01-01T07:42:59.111Z",
+      "metrics": {
+        "stars": 34,
+        "forks": 18
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "formal-quantum",
+      "requested": "google-deepmind/formal-quantum-computation",
+      "role": "primary",
+      "expectedId": "1457222455",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1457222455",
+      "githubId": "1457222455",
+      "name": "google-deepmind/formal-quantum-computation",
+      "observedAt": "2027-01-01T07:42:59.263Z",
+      "metrics": {
+        "stars": 186,
+        "forks": 50
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--physlib",
+      "requested": "Svyable/physlib",
+      "role": "fork",
+      "expectedId": "1511831811",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1511831811",
+      "githubId": "1511831811",
+      "name": "Svyable/physlib",
+      "observedAt": "2027-01-01T07:42:59.313Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--matheconlib",
+      "requested": "Svyable/matheconlib",
+      "role": "fork",
+      "expectedId": "1477282312",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1477282312",
+      "githubId": "1477282312",
+      "name": "Svyable/matheconlib",
+      "observedAt": "2027-01-01T07:42:59.485Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--formal-conjectures",
+      "requested": "Svyable/formal-conjectures",
+      "role": "fork",
+      "expectedId": "1474950624",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1474950624",
+      "githubId": "1474950624",
+      "name": "Svyable/formal-conjectures",
+      "observedAt": "2027-01-01T07:42:59.529Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--formal-quantum-computation",
+      "requested": "Svyable/formal-quantum-computation",
+      "role": "fork",
+      "expectedId": "1512018755",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1512018755",
+      "githubId": "1512018755",
+      "name": "Svyable/formal-quantum-computation",
+      "observedAt": "2027-01-01T07:42:59.598Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--mathlib4",
+      "requested": "Svyable/mathlib4",
+      "role": "fork",
+      "expectedId": "1512104471",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1512104471",
+      "githubId": "1512104471",
+      "name": "Svyable/mathlib4",
+      "observedAt": "2027-01-01T07:42:59.857Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fork--svyable--formalchem",
+      "requested": "Svyable/FormalChem",
+      "role": "fork",
+      "expectedId": "1514203880",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1514203880",
+      "githubId": "1514203880",
+      "name": "Svyable/FormalChem",
+      "observedAt": "2027-01-01T07:42:59.814Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fraudlib",
+      "requested": "Svyable/FraudLib",
+      "role": "primary",
+      "expectedId": "1515792712",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515792712",
+      "githubId": "1515792712",
+      "name": "Svyable/FraudLib",
+      "observedAt": "2027-01-01T07:42:59.916Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "tokenlib",
+      "requested": "Svyable/TokenLib",
+      "role": "primary",
+      "expectedId": "1515737043",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1515737043",
+      "githubId": "1515737043",
+      "name": "Svyable/TokenLib",
+      "observedAt": "2027-01-01T07:43:00.087Z",
+      "metrics": {
+        "stars": 0,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "chemlib",
+      "requested": "FormalChem/chemlib",
+      "role": "primary",
+      "expectedId": "1495027752",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1495027752",
+      "githubId": "1495027752",
+      "name": "FormalChem/chemlib",
+      "observedAt": "2027-01-01T07:43:00.202Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "langlands",
+      "requested": "math-yiluo/Langlands-lib",
+      "role": "primary",
+      "expectedId": "1428938121",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1428938121",
+      "githubId": "1428938121",
+      "name": "math-yiluo/Langlands-lib",
+      "observedAt": "2027-01-01T07:43:00.287Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "proof-atlas",
+      "requested": "Svyable/500",
+      "role": "primary",
+      "expectedId": "1494411170",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1494411170",
+      "githubId": "1494411170",
+      "name": "Svyable/500",
+      "observedAt": "2027-01-01T07:43:00.404Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "erdos-460",
+      "requested": "Svyable/erdos-460",
+      "role": "primary",
+      "expectedId": "1484293899",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1484293899",
+      "githubId": "1484293899",
+      "name": "Svyable/erdos-460",
+      "observedAt": "2027-01-01T07:43:00.456Z",
+      "metrics": {
+        "stars": 2,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "erdos-650",
+      "requested": "Svyable/erdos-650",
+      "role": "primary",
+      "expectedId": "1493496982",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1493496982",
+      "githubId": "1493496982",
+      "name": "Svyable/erdos-650",
+      "observedAt": "2027-01-01T07:43:00.625Z",
+      "metrics": {
+        "stars": 1,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "1337isnot1337--solved-conjectures",
+      "requested": "1337isnot1337/solved-conjectures",
+      "role": "primary",
+      "expectedId": "1462295748",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1462295748",
+      "githubId": "1462295748",
+      "name": "1337isnot1337/solved-conjectures",
+      "observedAt": "2027-01-01T07:43:00.726Z",
+      "metrics": {
+        "stars": 274,
+        "forks": 60
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "abdoo8080--lean-cvc5",
+      "requested": "abdoo8080/lean-cvc5",
+      "role": "primary",
+      "expectedId": "736765099",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/736765099",
+      "githubId": "736765099",
+      "name": "abdoo8080/lean-cvc5",
+      "observedAt": "2027-01-01T07:43:00.766Z",
+      "metrics": {
+        "stars": 29,
+        "forks": 18
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "acmepjz--lean-iwasawa",
+      "requested": "acmepjz/lean-iwasawa",
+      "role": "primary",
+      "expectedId": "956453947",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/956453947",
+      "githubId": "956453947",
+      "name": "acmepjz/lean-iwasawa",
+      "observedAt": "2027-01-01T07:43:01.010Z",
+      "metrics": {
+        "stars": 13,
+        "forks": 7
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "amellendijk--lean-bombieri-vinogradov",
+      "requested": "amellendijk/lean-bombieri-vinogradov",
+      "role": "primary",
+      "expectedId": "1092520002",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1092520002",
+      "githubId": "1092520002",
+      "name": "amellendijk/lean-bombieri-vinogradov",
+      "observedAt": "2027-01-01T07:43:01.026Z",
+      "metrics": {
+        "stars": 5,
+        "forks": 1
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "anthropics--formal-math",
+      "requested": "anthropics/formal-math",
+      "role": "primary",
+      "expectedId": "1326008263",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1326008263",
+      "githubId": "1326008263",
+      "name": "anthropics/formal-math",
+      "observedAt": "2027-01-01T07:43:01.077Z",
+      "metrics": {
+        "stars": 2631,
+        "forks": 313
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "avigad--mathematics_in_lean_source",
+      "requested": "avigad/mathematics_in_lean_source",
+      "role": "primary",
+      "expectedId": "258659670",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/258659670",
+      "githubId": "258659670",
+      "name": "avigad/mathematics_in_lean_source",
+      "observedAt": "2027-01-01T07:43:01.269Z",
+      "metrics": {
+        "stars": 229,
+        "forks": 121
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "axiommath--mmp",
+      "requested": "AxiomMath/MMP",
+      "role": "primary",
+      "expectedId": "1460420852",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1460420852",
+      "githubId": "1460420852",
+      "name": "AxiomMath/MMP",
+      "observedAt": "2027-01-01T07:43:01.357Z",
+      "metrics": {
+        "stars": 10,
+        "forks": 0
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "axiommath--stacks",
+      "requested": "AxiomMath/Stacks",
+      "role": "primary",
+      "expectedId": "1445183526",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1445183526",
+      "githubId": "1445183526",
+      "name": "AxiomMath/Stacks",
+      "observedAt": "2027-01-01T07:43:01.460Z",
+      "metrics": {
+        "stars": 167,
+        "forks": 39
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "b-mehta--primecert",
+      "requested": "b-mehta/PrimeCert",
+      "role": "primary",
+      "expectedId": "1076457766",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1076457766",
+      "githubId": "1076457766",
+      "name": "b-mehta/PrimeCert",
+      "observedAt": "2027-01-01T07:43:01.532Z",
+      "metrics": {
+        "stars": 14,
+        "forks": 7
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "cedar-policy--cedar-spec",
+      "requested": "cedar-policy/cedar-spec",
+      "role": "primary",
+      "expectedId": "632592450",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/632592450",
+      "githubId": "632592450",
+      "name": "cedar-policy/cedar-spec",
+      "observedAt": "2027-01-01T07:43:01.738Z",
+      "metrics": {
+        "stars": 255,
+        "forks": 61
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "constantterm--gln",
+      "requested": "constantterm/gln",
+      "role": "primary",
+      "expectedId": "1516168762",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1516168762",
+      "githubId": "1516168762",
+      "name": "constantterm/gln",
+      "observedAt": "2027-01-01T07:43:01.779Z",
+      "metrics": {
+        "stars": 3041,
+        "forks": 627
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "cslib-community--cslib-frontier",
+      "requested": "cslib-community/cslib-frontier",
+      "role": "primary",
+      "expectedId": "1420662136",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1420662136",
+      "githubId": "1420662136",
+      "name": "cslib-community/cslib-frontier",
+      "observedAt": "2027-01-01T07:43:01.788Z",
+      "metrics": {
+        "stars": 122,
+        "forks": 97
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "dwrensha--compfiles",
+      "requested": "dwrensha/compfiles",
+      "role": "primary",
+      "expectedId": "575144756",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/575144756",
+      "githubId": "575144756",
+      "name": "dwrensha/compfiles",
+      "observedAt": "2027-01-01T07:43:02.032Z",
+      "metrics": {
+        "stars": 262,
+        "forks": 75
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "formal-applied-math--mathfinlib",
+      "requested": "formal-applied-math/mathfinlib",
+      "role": "primary",
+      "expectedId": "1233201140",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1233201140",
+      "githubId": "1233201140",
+      "name": "formal-applied-math/mathfinlib",
+      "observedAt": "2027-01-01T07:43:02.031Z",
+      "metrics": {
+        "stars": 73,
+        "forks": 33
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "fpvandoorn--carleson",
+      "requested": "fpvandoorn/carleson",
+      "role": "primary",
+      "expectedId": "707728768",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/707728768",
+      "githubId": "707728768",
+      "name": "fpvandoorn/carleson",
+      "observedAt": "2027-01-01T07:43:02.096Z",
+      "metrics": {
+        "stars": 119,
+        "forks": 47
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--superhuman",
+      "requested": "google-deepmind/superhuman",
+      "role": "primary",
+      "expectedId": "1085936443",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1085936443",
+      "githubId": "1085936443",
+      "name": "google-deepmind/superhuman",
+      "observedAt": "2027-01-01T07:43:02.364Z",
+      "metrics": {
+        "stars": 863,
+        "forks": 98
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "google--anneal",
+      "requested": "google/anneal",
+      "role": "primary",
+      "expectedId": "1470611610",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1470611610",
+      "githubId": "1470611610",
+      "name": "google/anneal",
+      "observedAt": "2027-01-01T07:43:02.329Z",
+      "metrics": {
+        "stars": 4942,
+        "forks": 167
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "inqwire--leanquantum",
+      "requested": "inQWIRE/LeanQuantum",
+      "role": "primary",
+      "expectedId": "916276306",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/916276306",
+      "githubId": "916276306",
+      "name": "inQWIRE/LeanQuantum",
+      "observedAt": "2027-01-01T07:43:02.369Z",
+      "metrics": {
+        "stars": 32,
+        "forks": 6
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "josevalim--lynx",
+      "requested": "josevalim/lynx",
+      "role": "primary",
+      "expectedId": "1359010097",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1359010097",
+      "githubId": "1359010097",
+      "name": "josevalim/lynx",
+      "observedAt": "2027-01-01T07:43:02.591Z",
+      "metrics": {
+        "stars": 508,
+        "forks": 38
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "knowsys--certifyingdatalog",
+      "requested": "knowsys/CertifyingDatalog",
+      "role": "primary",
+      "expectedId": "699559612",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/699559612",
+      "githubId": "699559612",
+      "name": "knowsys/CertifyingDatalog",
+      "observedAt": "2027-01-01T07:43:02.629Z",
+      "metrics": {
+        "stars": 18,
+        "forks": 3
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-cn-law--lean-cn-law",
+      "requested": "lean-cn-law/lean-cn-law",
+      "role": "primary",
+      "expectedId": "1488999601",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1488999601",
+      "githubId": "1488999601",
+      "name": "lean-cn-law/lean-cn-law",
+      "observedAt": "2027-01-01T07:43:02.668Z",
+      "metrics": {
+        "stars": 350,
+        "forks": 108
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-ja--lean-by-example",
+      "requested": "lean-ja/lean-by-example",
+      "role": "primary",
+      "expectedId": "692180151",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/692180151",
+      "githubId": "692180151",
+      "name": "lean-ja/lean-by-example",
+      "observedAt": "2027-01-01T07:43:02.893Z",
+      "metrics": {
+        "stars": 209,
+        "forks": 18
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lean-mods--statsmllib",
+      "requested": "Lean-MoDS/StatsMLlib",
+      "role": "primary",
+      "expectedId": "1315362620",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1315362620",
+      "githubId": "1315362620",
+      "name": "Lean-MoDS/StatsMLlib",
+      "observedAt": "2027-01-01T07:43:02.932Z",
+      "metrics": {
+        "stars": 34,
+        "forks": 6
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--con-nf",
+      "requested": "leanprover-community/con-nf",
+      "role": "primary",
+      "expectedId": "476157715",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/476157715",
+      "githubId": "476157715",
+      "name": "leanprover-community/con-nf",
+      "observedAt": "2027-01-01T07:43:02.957Z",
+      "metrics": {
+        "stars": 89,
+        "forks": 10
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--duper",
+      "requested": "leanprover-community/duper",
+      "role": "primary",
+      "expectedId": "424281445",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/424281445",
+      "githubId": "424281445",
+      "name": "leanprover-community/duper",
+      "observedAt": "2027-01-01T07:43:03.145Z",
+      "metrics": {
+        "stars": 123,
+        "forks": 15
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--iris-lean",
+      "requested": "leanprover-community/iris-lean",
+      "role": "primary",
+      "expectedId": "469080782",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/469080782",
+      "githubId": "469080782",
+      "name": "leanprover-community/iris-lean",
+      "observedAt": "2027-01-01T07:43:03.197Z",
+      "metrics": {
+        "stars": 282,
+        "forks": 76
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--lean-auto",
+      "requested": "leanprover-community/lean-auto",
+      "role": "primary",
+      "expectedId": "665270182",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/665270182",
+      "githubId": "665270182",
+      "name": "leanprover-community/lean-auto",
+      "observedAt": "2027-01-01T07:43:03.253Z",
+      "metrics": {
+        "stars": 202,
+        "forks": 37
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--lean-liquid",
+      "requested": "leanprover-community/lean-liquid",
+      "role": "primary",
+      "expectedId": "317198790",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/317198790",
+      "githubId": "317198790",
+      "name": "leanprover-community/lean-liquid",
+      "observedAt": "2027-01-01T07:43:03.430Z",
+      "metrics": {
+        "stars": 261,
+        "forks": 21
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--plausible",
+      "requested": "leanprover-community/plausible",
+      "role": "primary",
+      "expectedId": "877610518",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/877610518",
+      "githubId": "877610518",
+      "name": "leanprover-community/plausible",
+      "observedAt": "2027-01-01T07:43:03.458Z",
+      "metrics": {
+        "stars": 133,
+        "forks": 29
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--repl",
+      "requested": "leanprover-community/repl",
+      "role": "primary",
+      "expectedId": "621561162",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/621561162",
+      "githubId": "621561162",
+      "name": "leanprover-community/repl",
+      "observedAt": "2027-01-01T07:43:03.508Z",
+      "metrics": {
+        "stars": 245,
+        "forks": 73
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--con-leche",
+      "requested": "leanprover/con-leche",
+      "role": "primary",
+      "expectedId": "1339983174",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1339983174",
+      "githubId": "1339983174",
+      "name": "leanprover/con-leche",
+      "observedAt": "2027-01-01T07:43:03.741Z",
+      "metrics": {
+        "stars": 242,
+        "forks": 27
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--doc-gen4",
+      "requested": "leanprover/doc-gen4",
+      "role": "primary",
+      "expectedId": "426835377",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/426835377",
+      "githubId": "426835377",
+      "name": "leanprover/doc-gen4",
+      "observedAt": "2027-01-01T07:43:03.770Z",
+      "metrics": {
+        "stars": 179,
+        "forks": 82
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--fp-lean",
+      "requested": "leanprover/fp-lean",
+      "role": "primary",
+      "expectedId": "479047937",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/479047937",
+      "githubId": "479047937",
+      "name": "leanprover/fp-lean",
+      "observedAt": "2027-01-01T07:43:03.792Z",
+      "metrics": {
+        "stars": 226,
+        "forks": 92
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--lnsym",
+      "requested": "leanprover/LNSym",
+      "role": "primary",
+      "expectedId": "739003338",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/739003338",
+      "githubId": "739003338",
+      "name": "leanprover/LNSym",
+      "observedAt": "2027-01-01T07:43:04.056Z",
+      "metrics": {
+        "stars": 134,
+        "forks": 34
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--reference-manual",
+      "requested": "leanprover/reference-manual",
+      "role": "primary",
+      "expectedId": "822450976",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/822450976",
+      "githubId": "822450976",
+      "name": "leanprover/reference-manual",
+      "observedAt": "2027-01-01T07:43:04.073Z",
+      "metrics": {
+        "stars": 149,
+        "forks": 74
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--sos",
+      "requested": "leanprover/sos",
+      "role": "primary",
+      "expectedId": "1232997943",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1232997943",
+      "githubId": "1232997943",
+      "name": "leanprover/sos",
+      "observedAt": "2027-01-01T07:43:04.107Z",
+      "metrics": {
+        "stars": 8,
+        "forks": 2
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--subverso",
+      "requested": "leanprover/subverso",
+      "role": "primary",
+      "expectedId": "764638973",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/764638973",
+      "githubId": "764638973",
+      "name": "leanprover/subverso",
+      "observedAt": "2027-01-01T07:43:04.396Z",
+      "metrics": {
+        "stars": 10,
+        "forks": 18
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--theorem_proving_in_lean4",
+      "requested": "leanprover/theorem_proving_in_lean4",
+      "role": "primary",
+      "expectedId": "399570296",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/399570296",
+      "githubId": "399570296",
+      "name": "leanprover/theorem_proving_in_lean4",
+      "observedAt": "2027-01-01T07:43:04.435Z",
+      "metrics": {
+        "stars": 323,
+        "forks": 157
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "lfglabs-dev--verity",
+      "requested": "lfglabs-dev/verity",
+      "role": "primary",
+      "expectedId": "1152936905",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1152936905",
+      "githubId": "1152936905",
+      "name": "lfglabs-dev/verity",
+      "observedAt": "2027-01-01T07:43:04.394Z",
+      "metrics": {
+        "stars": 200,
+        "forks": 34
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "loganrjmurphy--leaneuclid",
+      "requested": "loganrjmurphy/LeanEuclid",
+      "role": "primary",
+      "expectedId": "806353877",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/806353877",
+      "githubId": "806353877",
+      "name": "loganrjmurphy/LeanEuclid",
+      "observedAt": "2027-01-01T07:43:04.755Z",
+      "metrics": {
+        "stars": 151,
+        "forks": 22
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "nomeata--loogle",
+      "requested": "nomeata/loogle",
+      "role": "primary",
+      "expectedId": "680453196",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/680453196",
+      "githubId": "680453196",
+      "name": "nomeata/loogle",
+      "observedAt": "2027-01-01T07:43:04.656Z",
+      "metrics": {
+        "stars": 168,
+        "forks": 33
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "opencompl--fp-lean",
+      "requested": "opencompl/fp-lean",
+      "role": "primary",
+      "expectedId": "924773462",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/924773462",
+      "githubId": "924773462",
+      "name": "opencompl/fp-lean",
+      "observedAt": "2027-01-01T07:43:04.697Z",
+      "metrics": {
+        "stars": 31,
+        "forks": 3
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "opencompl--veir",
+      "requested": "opencompl/veir",
+      "role": "primary",
+      "expectedId": "1112405121",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1112405121",
+      "githubId": "1112405121",
+      "name": "opencompl/veir",
+      "observedAt": "2027-01-01T07:43:05.011Z",
+      "metrics": {
+        "stars": 178,
+        "forks": 63
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "remydegenne--brownian-motion",
+      "requested": "RemyDegenne/brownian-motion",
+      "role": "primary",
+      "expectedId": "695803897",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/695803897",
+      "githubId": "695803897",
+      "name": "RemyDegenne/brownian-motion",
+      "observedAt": "2027-01-01T07:43:04.948Z",
+      "metrics": {
+        "stars": 74,
+        "forks": 51
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "richardsondx--lean-canadian-law",
+      "requested": "richardsondx/lean-canadian-law",
+      "role": "primary",
+      "expectedId": "1488096929",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1488096929",
+      "githubId": "1488096929",
+      "name": "richardsondx/lean-canadian-law",
+      "observedAt": "2027-01-01T07:43:05.059Z",
+      "metrics": {
+        "stars": 294,
+        "forks": 50
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "sinhp--hottlean",
+      "requested": "sinhp/HoTTLean",
+      "role": "primary",
+      "expectedId": "815026715",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/815026715",
+      "githubId": "815026715",
+      "name": "sinhp/HoTTLean",
+      "observedAt": "2027-01-01T07:43:05.219Z",
+      "metrics": {
+        "stars": 92,
+        "forks": 24
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--expdb",
+      "requested": "teorth/expdb",
+      "role": "primary",
+      "expectedId": "838429026",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/838429026",
+      "githubId": "838429026",
+      "name": "teorth/expdb",
+      "observedAt": "2027-01-01T07:43:05.405Z",
+      "metrics": {
+        "stars": 86,
+        "forks": 28
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--pfr",
+      "requested": "teorth/pfr",
+      "role": "primary",
+      "expectedId": "717905871",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/717905871",
+      "githubId": "717905871",
+      "name": "teorth/pfr",
+      "observedAt": "2027-01-01T07:43:05.358Z",
+      "metrics": {
+        "stars": 250,
+        "forks": 62
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "thefundamentaltheor3m--sphere-packing-lean",
+      "requested": "thefundamentaltheor3m/Sphere-Packing-Lean",
+      "role": "primary",
+      "expectedId": "764529766",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/764529766",
+      "githubId": "764529766",
+      "name": "thefundamentaltheor3m/Sphere-Packing-Lean",
+      "observedAt": "2027-01-01T07:43:05.536Z",
+      "metrics": {
+        "stars": 118,
+        "forks": 66
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "timeroot--lean-quantuminfo",
+      "requested": "Timeroot/Lean-QuantumInfo",
+      "role": "primary",
+      "expectedId": "788545251",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/788545251",
+      "githubId": "788545251",
+      "name": "Timeroot/Lean-QuantumInfo",
+      "observedAt": "2027-01-01T07:43:05.626Z",
+      "metrics": {
+        "stars": 157,
+        "forks": 37
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "trishullab--putnambench",
+      "requested": "trishullab/PutnamBench",
+      "role": "primary",
+      "expectedId": "792390027",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/792390027",
+      "githubId": "792390027",
+      "name": "trishullab/PutnamBench",
+      "observedAt": "2027-01-01T07:43:05.663Z",
+      "metrics": {
+        "stars": 275,
+        "forks": 51
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "tristanbuckmaster--navier-stokes",
+      "requested": "tristanbuckmaster/navier-stokes",
+      "role": "primary",
+      "expectedId": "1465302366",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/1465302366",
+      "githubId": "1465302366",
+      "name": "tristanbuckmaster/navier-stokes",
+      "observedAt": "2027-01-01T07:43:05.822Z",
+      "metrics": {
+        "stars": 504,
+        "forks": 35
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "vca-epfl--graphiti",
+      "requested": "VCA-EPFL/graphiti",
+      "role": "primary",
+      "expectedId": "819343088",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/819343088",
+      "githubId": "819343088",
+      "name": "VCA-EPFL/graphiti",
+      "observedAt": "2027-01-01T07:43:05.932Z",
+      "metrics": {
+        "stars": 31,
+        "forks": 2
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "verified-optimization--cvxlean",
+      "requested": "verified-optimization/CvxLean",
+      "role": "primary",
+      "expectedId": "551391090",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/551391090",
+      "githubId": "551391090",
+      "name": "verified-optimization/CvxLean",
+      "observedAt": "2027-01-01T07:43:05.983Z",
+      "metrics": {
+        "stars": 89,
+        "forks": 12
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "vihdzp--combinatorial-games",
+      "requested": "vihdzp/combinatorial-games",
+      "role": "primary",
+      "expectedId": "938524437",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/938524437",
+      "githubId": "938524437",
+      "name": "vihdzp/combinatorial-games",
+      "observedAt": "2027-01-01T07:43:06.139Z",
+      "metrics": {
+        "stars": 120,
+        "forks": 21
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "yaeldillies--gibbs-measure",
+      "requested": "YaelDillies/gibbs-measure",
+      "role": "primary",
+      "expectedId": "801438661",
+      "status": "observed",
+      "source": "https://api.github.com/repositories/801438661",
+      "githubId": "801438661",
+      "name": "YaelDillies/gibbs-measure",
+      "observedAt": "2027-01-01T07:43:06.181Z",
+      "metrics": {
+        "stars": 12,
+        "forks": 6
+      }
+    },
+    {
+      "kind": "repo",
+      "key": "ajt60gaibb--openproblemsinnla",
+      "requested": "ajt60gaibb/OpenProblemsInNLA",
+      "role": "primary",
+      "expectedId": "1360959635",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "alerad--leancert",
+      "requested": "alerad/leancert",
+      "role": "primary",
+      "expectedId": "1126490876",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "alexeymilovanov--kolmogorov-complexity-lean",
+      "requested": "AlexeyMilovanov/kolmogorov-complexity-lean",
+      "role": "primary",
+      "expectedId": "1164227886",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "alexkontorovich--realanalysisgame",
+      "requested": "AlexKontorovich/RealAnalysisGame",
+      "role": "primary",
+      "expectedId": "1037635114",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "anandgokhale--controllib",
+      "requested": "AnandGokhale/ControlLib",
+      "role": "primary",
+      "expectedId": "1214571198",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "apnelson1--matroid",
+      "requested": "apnelson1/Matroid",
+      "role": "primary",
+      "expectedId": "658945704",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "astrainfinita--algorithm",
+      "requested": "astrainfinita/Algorithm",
+      "role": "primary",
+      "expectedId": "603166932",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "atomslab--leanlj",
+      "requested": "ATOMSLab/LeanLJ",
+      "role": "primary",
+      "expectedId": "845125509",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "auto-res--lean-rademacher",
+      "requested": "auto-res/lean-rademacher",
+      "role": "primary",
+      "expectedId": "954654896",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "avigad--lamr",
+      "requested": "avigad/lamr",
+      "role": "primary",
+      "expectedId": "401182422",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "axiommath--cfsg",
+      "requested": "AxiomMath/CFSG",
+      "role": "primary",
+      "expectedId": "1435758206",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "b-mehta--formalising-mathematics-notes",
+      "requested": "b-mehta/formalising-mathematics-notes",
+      "role": "primary",
+      "expectedId": "914349168",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "beneficial-ai-foundation--floatspec",
+      "requested": "Beneficial-AI-Foundation/FloatSpec",
+      "role": "primary",
+      "expectedId": "1023327892",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "cbirkbeck--resolutionofsingularities",
+      "requested": "CBirkbeck/resolutionOfSingularities",
+      "role": "primary",
+      "expectedId": "1486309746",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "chrisflav--proetale",
+      "requested": "chrisflav/proetale",
+      "role": "primary",
+      "expectedId": "977037565",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "cslib-community--fad",
+      "requested": "cslib-community/fad",
+      "role": "primary",
+      "expectedId": "951506080",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "ctchou--automatatheory",
+      "requested": "ctchou/AutomataTheory",
+      "role": "primary",
+      "expectedId": "973963631",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "databasetheory--dblib",
+      "requested": "DatabaseTheory/DBLib",
+      "role": "primary",
+      "expectedId": "1197794574",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "degrootruben--lean-dutch-law",
+      "requested": "degrootruben/lean-dutch-law",
+      "role": "primary",
+      "expectedId": "1490942397",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "dwrensha--rupert.lean",
+      "requested": "dwrensha/Rupert.lean",
+      "role": "primary",
+      "expectedId": "969292363",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "emilyriehl--infinity-cosmos",
+      "requested": "emilyriehl/infinity-cosmos",
+      "role": "primary",
+      "expectedId": "836719262",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "emilyriehl--reintroductiontoproofs",
+      "requested": "emilyriehl/ReintroductionToProofs",
+      "role": "primary",
+      "expectedId": "1042333130",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "eric-wieser--lean-matrix-cookbook",
+      "requested": "eric-wieser/lean-matrix-cookbook",
+      "role": "primary",
+      "expectedId": "419797173",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "ethanwsussman--yang--mills-llm-experiment",
+      "requested": "ethanwsussman/Yang--Mills-LLM-experiment",
+      "role": "primary",
+      "expectedId": "1407061960",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "fpvandoorn--leancourse25",
+      "requested": "fpvandoorn/LeanCourse25",
+      "role": "primary",
+      "expectedId": "1067816920",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "gaearon--conway-refinement",
+      "requested": "gaearon/conway-refinement",
+      "role": "primary",
+      "expectedId": "1349160944",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "gametheoryinlean--econcslib",
+      "requested": "gametheoryinlean/EconCSLib",
+      "role": "primary",
+      "expectedId": "1256152017",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "girving--interval",
+      "requested": "girving/interval",
+      "role": "primary",
+      "expectedId": "806075318",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "girving--ray",
+      "requested": "girving/ray",
+      "role": "primary",
+      "expectedId": "518988838",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "google-deepmind--formal-putnam-like",
+      "requested": "google-deepmind/formal-putnam-like",
+      "role": "primary",
+      "expectedId": "1062510812",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "imperialcollegelondon--formalising-mathematics-2024",
+      "requested": "ImperialCollegeLondon/formalising-mathematics-2024",
+      "role": "primary",
+      "expectedId": "720194183",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "ivan-sergeyev--seymour",
+      "requested": "Ivan-Sergeyev/seymour",
+      "role": "primary",
+      "expectedId": "867972095",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "jcreedcmu--noperthedron",
+      "requested": "jcreedcmu/Noperthedron",
+      "role": "primary",
+      "expectedId": "1039628443",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "jjdishere--eg",
+      "requested": "jjdishere/EG",
+      "role": "primary",
+      "expectedId": "683424990",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "kbuzzard--classfieldtheory",
+      "requested": "kbuzzard/ClassFieldTheory",
+      "role": "primary",
+      "expectedId": "958850685",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--floatlib",
+      "requested": "lean-dojo/FloatLib",
+      "role": "primary",
+      "expectedId": "1370294993",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "lean-dojo--leanmillenniumprizeproblems",
+      "requested": "lean-dojo/LeanMillenniumPrizeProblems",
+      "role": "primary",
+      "expectedId": "948620695",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leaneconomics--leaneconomics",
+      "requested": "LeanEconomics/LeanEconomics",
+      "role": "primary",
+      "expectedId": "1369575626",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanmachinelearning--lml",
+      "requested": "LeanMachineLearning/LML",
+      "role": "primary",
+      "expectedId": "957466053",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--add-combi",
+      "requested": "leanprover-community/add-combi",
+      "role": "primary",
+      "expectedId": "927149306",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--flt-regular",
+      "requested": "leanprover-community/flt-regular",
+      "role": "primary",
+      "expectedId": "421021216",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--sphere-eversion",
+      "requested": "leanprover-community/sphere-eversion",
+      "role": "primary",
+      "expectedId": "269087351",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--sampcert",
+      "requested": "leanprover/SampCert",
+      "role": "primary",
+      "expectedId": "749192496",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "linglib-community--linglib",
+      "requested": "linglib-community/linglib",
+      "role": "primary",
+      "expectedId": "1140904952",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "lionsr--tnlean",
+      "requested": "LionSR/TNLean",
+      "role": "primary",
+      "expectedId": "1152326647",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "math-xmum--brouwer",
+      "requested": "math-xmum/Brouwer",
+      "role": "primary",
+      "expectedId": "1051728690",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "mathephysics--4d_wilson_loop_rg",
+      "requested": "MathePhysics/4D_Wilson_Loop_RG",
+      "role": "primary",
+      "expectedId": "1428103421",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "mo271--formalbook",
+      "requested": "mo271/FormalBook",
+      "role": "primary",
+      "expectedId": "537006181",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "mo271--zeta5",
+      "requested": "mo271/Zeta5",
+      "role": "primary",
+      "expectedId": "1383371041",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "mostlyharmfuleconometrics--lean-hansen-econometrics",
+      "requested": "mostlyharmfuleconometrics/lean-hansen-econometrics",
+      "role": "primary",
+      "expectedId": "1210018508",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "mrdouglasny--osforgff",
+      "requested": "mrdouglasny/OSforGFF",
+      "role": "primary",
+      "expectedId": "1153079019",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "nikhgarg--appliedmodelinglib",
+      "requested": "nikhgarg/AppliedModelingLib",
+      "role": "primary",
+      "expectedId": "1255240664",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "openai--math",
+      "requested": "openai/math",
+      "role": "primary",
+      "expectedId": "1407950271",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "optsuite--optlib",
+      "requested": "optsuite/optlib",
+      "role": "primary",
+      "expectedId": "691026029",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "pandaman64--lean-regex",
+      "requested": "pandaman64/lean-regex",
+      "role": "primary",
+      "expectedId": "736886696",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "patrickmassot--glimpseoflean",
+      "requested": "PatrickMassot/GlimpseOfLean",
+      "role": "primary",
+      "expectedId": "638003982",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "peterkementzey--graph-library-for-lean4",
+      "requested": "PeterKementzey/graph-library-for-lean4",
+      "role": "primary",
+      "expectedId": "346092724",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "project-numina--kakeya-3d",
+      "requested": "project-numina/kakeya-3d",
+      "role": "primary",
+      "expectedId": "1361107480",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "provables--sequencelib",
+      "requested": "provables/sequencelib",
+      "role": "primary",
+      "expectedId": "964264301",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "qeclean--qeclean",
+      "requested": "QECLean/QECLean",
+      "role": "primary",
+      "expectedId": "1060429520",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "qinz1yang--differential-geometry",
+      "requested": "qinz1yang/differential-geometry",
+      "role": "primary",
+      "expectedId": "1163562657",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "qiuzhen-cfsg--cfsg",
+      "requested": "Qiuzhen-CFSG/CFSG",
+      "role": "primary",
+      "expectedId": "1305541382",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "queuingtheorydotcom--11squaresformalized",
+      "requested": "Queuingtheorydotcom/11SquaresFormalized",
+      "role": "primary",
+      "expectedId": "1398386821",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "rami3l--plfalean",
+      "requested": "rami3l/PLFaLean",
+      "role": "primary",
+      "expectedId": "629765394",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "robby955--formalslt",
+      "requested": "Robby955/FormalSLT",
+      "role": "primary",
+      "expectedId": "1232602279",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "samuelschlesinger--complexitylib-v1",
+      "requested": "SamuelSchlesinger/complexitylib-v1",
+      "role": "primary",
+      "expectedId": "1174141518",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "shangtongzhang--rl-theory-in-lean",
+      "requested": "ShangtongZhang/rl-theory-in-lean",
+      "role": "primary",
+      "expectedId": "1089918458",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "shreyas4991--algolean",
+      "requested": "Shreyas4991/Algolean",
+      "role": "primary",
+      "expectedId": "1184597274",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "sinhp--poly",
+      "requested": "sinhp/Poly",
+      "role": "primary",
+      "expectedId": "799978482",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "stat-lib--statlib",
+      "requested": "stat-lib/statlib",
+      "role": "primary",
+      "expectedId": "1251470613",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "statlean--stat-lean",
+      "requested": "StatLean/Stat-Lean",
+      "role": "primary",
+      "expectedId": "1266352934",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--sendov",
+      "requested": "teorth/sendov",
+      "role": "primary",
+      "expectedId": "1331585800",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "teorth--symmetric_project",
+      "requested": "teorth/symmetric_project",
+      "role": "primary",
+      "expectedId": "704250441",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "timeroot--computablereal",
+      "requested": "Timeroot/ComputableReal",
+      "role": "primary",
+      "expectedId": "783004850",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "verifiedqc--lean-qec",
+      "requested": "VerifiedQC/Lean-QEC",
+      "role": "primary",
+      "expectedId": "1062990841",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "verse-lab--lentil",
+      "requested": "verse-lab/Lentil",
+      "role": "primary",
+      "expectedId": "796562647",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "volland--rdf-lean",
+      "requested": "Volland/rdf-lean",
+      "role": "primary",
+      "expectedId": "1438850703",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "weiran-sun--pde",
+      "requested": "weiran-sun/pde",
+      "role": "primary",
+      "expectedId": "1121305945",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "wuprover--groebner_proj",
+      "requested": "WuProver/groebner_proj",
+      "role": "primary",
+      "expectedId": "966681402",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "yaeldillies--apap",
+      "requested": "YaelDillies/apap",
+      "role": "primary",
+      "expectedId": "614287103",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "yaeldillies--cam-combi",
+      "requested": "YaelDillies/cam-combi",
+      "role": "primary",
+      "expectedId": "567778665",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "yaeldillies--toric",
+      "requested": "YaelDillies/toric",
+      "role": "primary",
+      "expectedId": "934254977",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "yuanhez--lean-stat-learning-theory",
+      "requested": "YuanheZ/lean-stat-learning-theory",
+      "role": "primary",
+      "expectedId": "1147464825",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "aeneasverif--kraken",
+      "requested": "AeneasVerif/kraken",
+      "role": "primary",
+      "expectedId": "1162886012",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "argumentcomputer--ix",
+      "requested": "argumentcomputer/ix",
+      "role": "primary",
+      "expectedId": "925460362",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "argumentcomputer--yatima",
+      "requested": "argumentcomputer/yatima",
+      "role": "primary",
+      "expectedId": "491287935",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "cmu-l3--llmlean",
+      "requested": "cmu-l3/llmlean",
+      "role": "primary",
+      "expectedId": "780087624",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "ethereum--ethlib",
+      "requested": "ethereum/EthLib",
+      "role": "primary",
+      "expectedId": "847966561",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "frenzymath--jixia",
+      "requested": "frenzymath/jixia",
+      "role": "primary",
+      "expectedId": "817769633",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "input-output-hk--lean-blaster",
+      "requested": "input-output-hk/Lean-blaster",
+      "role": "primary",
+      "expectedId": "1055554820",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "merely-true--merely-true",
+      "requested": "merely-true/merely-true",
+      "role": "primary",
+      "expectedId": "1080256311",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "nethermindeth--evmyullean",
+      "requested": "NethermindEth/EVMYulLean",
+      "role": "primary",
+      "expectedId": "830607626",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "opencompl--sail-riscv-lean",
+      "requested": "opencompl/sail-riscv-lean",
+      "role": "primary",
+      "expectedId": "933138361",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "patrickmassot--verbose-lean4",
+      "requested": "PatrickMassot/verbose-lean4",
+      "role": "primary",
+      "expectedId": "516203463",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "rems-project--lean-sail",
+      "requested": "rems-project/lean-sail",
+      "role": "primary",
+      "expectedId": "1129640791",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "siddhartha-gadgil--leanaide",
+      "requested": "siddhartha-gadgil/LeanAide",
+      "role": "primary",
+      "expectedId": "532817427",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "succinctlabs--sp1-lean",
+      "requested": "succinctlabs/sp1-lean",
+      "role": "primary",
+      "expectedId": "991527315",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "sunblaze-ucb--verina",
+      "requested": "sunblaze-ucb/verina",
+      "role": "primary",
+      "expectedId": "984593913",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "verified-zkevm--clean",
+      "requested": "Verified-zkEVM/clean",
+      "role": "primary",
+      "expectedId": "836669090",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "verified-zkevm--vcvio",
+      "requested": "Verified-zkEVM/VCVio",
+      "role": "primary",
+      "expectedId": "770205373",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "verilean--sparkle",
+      "requested": "Verilean/sparkle",
+      "role": "primary",
+      "expectedId": "1135339607",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "verse-lab--velvet",
+      "requested": "verse-lab/velvet",
+      "role": "primary",
+      "expectedId": "1157060267",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "arthur742ramos--metatheory",
+      "requested": "Arthur742Ramos/Metatheory",
+      "role": "primary",
+      "expectedId": "1111959157",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "plclub--sf-in-lean",
+      "requested": "plclub/sf-in-lean",
+      "role": "primary",
+      "expectedId": "1189057529",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "paper-proof--paperproof",
+      "requested": "Paper-Proof/paperproof",
+      "role": "primary",
+      "expectedId": "614919385",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "argumentcomputer--lspec",
+      "requested": "argumentcomputer/LSpec",
+      "role": "primary",
+      "expectedId": "491653591",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "argumentcomputer--megaparsec.lean",
+      "requested": "argumentcomputer/Megaparsec.lean",
+      "role": "primary",
+      "expectedId": "499661292",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "argumentcomputer--wasm.lean",
+      "requested": "argumentcomputer/Wasm.lean",
+      "role": "primary",
+      "expectedId": "476263426",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "beneficial-ai-foundation--vericoding",
+      "requested": "Beneficial-AI-Foundation/vericoding",
+      "role": "primary",
+      "expectedId": "1004427964",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "boundlessresearch--openproblems",
+      "requested": "BoundlessResearch/OpenProblems",
+      "role": "primary",
+      "expectedId": "1500224097",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "cajal-technologies--talos",
+      "requested": "cajal-technologies/talos",
+      "role": "primary",
+      "expectedId": "1245073249",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "chasenorman--canonicallean",
+      "requested": "chasenorman/CanonicalLean",
+      "role": "primary",
+      "expectedId": "963715057",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "cslib-community--algolib",
+      "requested": "cslib-community/AlgoLib",
+      "role": "primary",
+      "expectedId": "1103412368",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "eic--epsiloneridani",
+      "requested": "eic/EpsilonEridani",
+      "role": "primary",
+      "expectedId": "1389688314",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "felixpernegger--pibase-lean",
+      "requested": "felixpernegger/pibase-lean",
+      "role": "primary",
+      "expectedId": "1087714900",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "fgdorais--lean4-parser",
+      "requested": "fgdorais/lean4-parser",
+      "role": "primary",
+      "expectedId": "586647855",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "frenzymath--reap",
+      "requested": "frenzymath/reap",
+      "role": "primary",
+      "expectedId": "1032362585",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "hhu-adam--robo",
+      "requested": "hhu-adam/Robo",
+      "role": "primary",
+      "expectedId": "632667859",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "higher-category-formalization--lean-formalizations",
+      "requested": "higher-category-formalization/lean-formalizations",
+      "role": "primary",
+      "expectedId": "1490370741",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "ilyasergey--vermilion",
+      "requested": "ilyasergey/vermilion",
+      "role": "primary",
+      "expectedId": "1340310292",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "joshclune--leanhammer",
+      "requested": "JOSHCLUNE/LeanHammer",
+      "role": "primary",
+      "expectedId": "964750102",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "kkytola--extremevalueproject",
+      "requested": "kkytola/ExtremeValueProject",
+      "role": "primary",
+      "expectedId": "965710098",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanmachinelearning--lmlexplore",
+      "requested": "LeanMachineLearning/LMLExplore",
+      "role": "primary",
+      "expectedId": "1439718163",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover-community--mathematics_in_lean",
+      "requested": "leanprover-community/mathematics_in_lean",
+      "role": "primary",
+      "expectedId": "258659552",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--human-eval-lean",
+      "requested": "leanprover/human-eval-lean",
+      "role": "primary",
+      "expectedId": "975403009",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--illuminate",
+      "requested": "leanprover/illuminate",
+      "role": "primary",
+      "expectedId": "1183419468",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--lean-eval",
+      "requested": "leanprover/lean-eval",
+      "role": "primary",
+      "expectedId": "1206705574",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--lean4-cli",
+      "requested": "leanprover/lean4-cli",
+      "role": "primary",
+      "expectedId": "341363356",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--lean4export",
+      "requested": "leanprover/lean4export",
+      "role": "primary",
+      "expectedId": "608155024",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "leanprover--verso-slides",
+      "requested": "leanprover/verso-slides",
+      "role": "primary",
+      "expectedId": "1167602933",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "lightlikeproject--lightlike",
+      "requested": "LightLikeProject/lightlike",
+      "role": "primary",
+      "expectedId": "1456583964",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "lukaskawerau--lean4germanlaw",
+      "requested": "lukaskawerau/lean4germanlaw",
+      "role": "primary",
+      "expectedId": "1489496169",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "mccorvie--riemann-masullo",
+      "requested": "mccorvie/riemann-masullo",
+      "role": "primary",
+      "expectedId": "1465783492",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "nasa-jpl--l4yaml",
+      "requested": "nasa-jpl/L4YAML",
+      "role": "primary",
+      "expectedId": "1215286798",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "nasa-jpl--propertykindcalculus",
+      "requested": "nasa-jpl/PropertyKindCalculus",
+      "role": "primary",
+      "expectedId": "1374775966",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "ooovi--polyhedral",
+      "requested": "ooovi/Polyhedral",
+      "role": "primary",
+      "expectedId": "1048941428",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "paul-lez--hodgeconjecture",
+      "requested": "Paul-Lez/HodgeConjecture",
+      "role": "primary",
+      "expectedId": "1360064811",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "rhovision-org--quantum-logical-framework",
+      "requested": "rhovision-org/quantum-logical-framework",
+      "role": "primary",
+      "expectedId": "1190847670",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "shilun-allan-li--tcslib",
+      "requested": "Shilun-Allan-Li/tcslib",
+      "role": "primary",
+      "expectedId": "743322646",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "siddhartha-gadgil--pastalean",
+      "requested": "siddhartha-gadgil/PastaLean",
+      "role": "primary",
+      "expectedId": "1221284911",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "strata-org--specimen",
+      "requested": "strata-org/specimen",
+      "role": "primary",
+      "expectedId": "1223925090",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "thefundamentaltheor3m--sphereceti",
+      "requested": "thefundamentaltheor3m/SphereCeti",
+      "role": "primary",
+      "expectedId": "1346330495",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "theoriclabs--leandb",
+      "requested": "theoriclabs/LeanDB",
+      "role": "primary",
+      "expectedId": "1348894331",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "valentinstrach--eu-law-lean",
+      "requested": "ValentinStrach/eu-law-lean",
+      "role": "primary",
+      "expectedId": "1491423431",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "repo",
+      "key": "verse-lab--loom",
+      "requested": "verse-lab/loom",
+      "role": "primary",
+      "expectedId": "1038389353",
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:10200200",
+      "requested": "SamuelSchlesinger",
+      "role": "account",
+      "expectedId": "10200200",
+      "buildEvidence": {
+        "primaryMerged": 10782,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 8
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:477956",
+      "requested": "kim-em",
+      "role": "account",
+      "expectedId": "477956",
+      "buildEvidence": {
+        "primaryMerged": 9494,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 60
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:14889516",
+      "requested": "LionSR",
+      "role": "account",
+      "expectedId": "14889516",
+      "buildEvidence": {
+        "primaryMerged": 7398,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:240895760",
+      "requested": "sqrt-of-2",
+      "role": "account",
+      "expectedId": "240895760",
+      "buildEvidence": {
+        "primaryMerged": 7106,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 6
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:5262024",
+      "requested": "hawkrobe",
+      "role": "account",
+      "expectedId": "5262024",
+      "buildEvidence": {
+        "primaryMerged": 7004,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:6145801",
+      "requested": "harahu",
+      "role": "account",
+      "expectedId": "6145801",
+      "buildEvidence": {
+        "primaryMerged": 3929,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:60488569",
+      "requested": "tcoratger",
+      "role": "account",
+      "expectedId": "60488569",
+      "buildEvidence": {
+        "primaryMerged": 3618,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:56166236",
+      "requested": "CBirkbeck",
+      "role": "account",
+      "expectedId": "56166236",
+      "buildEvidence": {
+        "primaryMerged": 3500,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:339378563",
+      "requested": "tauceti-ai-for-science",
+      "role": "account",
+      "expectedId": "339378563",
+      "buildEvidence": {
+        "primaryMerged": 3486,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:131229172",
+      "requested": "alkor2000",
+      "role": "account",
+      "expectedId": "131229172",
+      "buildEvidence": {
+        "primaryMerged": 3307,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:14090593",
+      "requested": "YaelDillies",
+      "role": "account",
+      "expectedId": "14090593",
+      "buildEvidence": {
+        "primaryMerged": 2063,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 19
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:41830259",
+      "requested": "Th0rgal",
+      "role": "account",
+      "expectedId": "41830259",
+      "buildEvidence": {
+        "primaryMerged": 2042,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:4094732",
+      "requested": "RemyDegenne",
+      "role": "account",
+      "expectedId": "4094732",
+      "buildEvidence": {
+        "primaryMerged": 1972,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 9
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:188813",
+      "requested": "urkud",
+      "role": "account",
+      "expectedId": "188813",
+      "buildEvidence": {
+        "primaryMerged": 1942,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:2778936",
+      "requested": "leodemoura",
+      "role": "account",
+      "expectedId": "2778936",
+      "buildEvidence": {
+        "primaryMerged": 1881,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 4
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:142473042",
+      "requested": "dysfunctor",
+      "role": "account",
+      "expectedId": "142473042",
+      "buildEvidence": {
+        "primaryMerged": 1726,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:7894649",
+      "requested": "bjbraams",
+      "role": "account",
+      "expectedId": "7894649",
+      "buildEvidence": {
+        "primaryMerged": 1698,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:115330",
+      "requested": "david-christiansen",
+      "role": "account",
+      "expectedId": "115330",
+      "buildEvidence": {
+        "primaryMerged": 1653,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 19
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:12880920",
+      "requested": "dga471",
+      "role": "account",
+      "expectedId": "12880920",
+      "buildEvidence": {
+        "primaryMerged": 1612,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:17099055",
+      "requested": "schoppmp",
+      "role": "account",
+      "expectedId": "17099055",
+      "buildEvidence": {
+        "primaryMerged": 1491,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:284476520",
+      "requested": "roed-math",
+      "role": "account",
+      "expectedId": "284476520",
+      "buildEvidence": {
+        "primaryMerged": 1478,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:10105016",
+      "requested": "grunweg",
+      "role": "account",
+      "expectedId": "10105016",
+      "buildEvidence": {
+        "primaryMerged": 1468,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 9
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:370199771",
+      "requested": "ShaoweiWangGZHU",
+      "role": "account",
+      "expectedId": "370199771",
+      "buildEvidence": {
+        "primaryMerged": 1428,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:109126",
+      "requested": "Kha",
+      "role": "account",
+      "expectedId": "109126",
+      "buildEvidence": {
+        "primaryMerged": 1413,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 16
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:164028474",
+      "requested": "1337isnot1337",
+      "role": "account",
+      "expectedId": "164028474",
+      "buildEvidence": {
+        "primaryMerged": 1383,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:37772949",
+      "requested": "joelriou",
+      "role": "account",
+      "expectedId": "37772949",
+      "buildEvidence": {
+        "primaryMerged": 1370,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:425260",
+      "requested": "eric-wieser",
+      "role": "account",
+      "expectedId": "425260",
+      "buildEvidence": {
+        "primaryMerged": 1368,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 25
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:207572815",
+      "requested": "CollinYuanjieRen",
+      "role": "account",
+      "expectedId": "207572815",
+      "buildEvidence": {
+        "primaryMerged": 1331,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:306128062",
+      "requested": "chris-ai1",
+      "role": "account",
+      "expectedId": "306128062",
+      "buildEvidence": {
+        "primaryMerged": 1324,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:65465670",
+      "requested": "vihdzp",
+      "role": "account",
+      "expectedId": "65465670",
+      "buildEvidence": {
+        "primaryMerged": 1235,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:37917934",
+      "requested": "Deicyde",
+      "role": "account",
+      "expectedId": "37917934",
+      "buildEvidence": {
+        "primaryMerged": 1213,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 10
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:22353552",
+      "requested": "quangvdao",
+      "role": "account",
+      "expectedId": "22353552",
+      "buildEvidence": {
+        "primaryMerged": 1176,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 7
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:521960",
+      "requested": "tobiasgrosser",
+      "role": "account",
+      "expectedId": "521960",
+      "buildEvidence": {
+        "primaryMerged": 1167,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 7
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:2218736",
+      "requested": "edemaine",
+      "role": "account",
+      "expectedId": "2218736",
+      "buildEvidence": {
+        "primaryMerged": 1157,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:65514131",
+      "requested": "Ruben-VandeVelde",
+      "role": "account",
+      "expectedId": "65514131",
+      "buildEvidence": {
+        "primaryMerged": 1151,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 10
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:136261474",
+      "requested": "chrisflav",
+      "role": "account",
+      "expectedId": "136261474",
+      "buildEvidence": {
+        "primaryMerged": 1110,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 5
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:75283304",
+      "requested": "Yonoha",
+      "role": "account",
+      "expectedId": "75283304",
+      "buildEvidence": {
+        "primaryMerged": 1062,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:38018421",
+      "requested": "hanjiadong0",
+      "role": "account",
+      "expectedId": "38018421",
+      "buildEvidence": {
+        "primaryMerged": 1061,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:8967928",
+      "requested": "mccorvie",
+      "role": "account",
+      "expectedId": "8967928",
+      "buildEvidence": {
+        "primaryMerged": 1024,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:339360129",
+      "requested": "BoundlessResearch",
+      "role": "account",
+      "expectedId": "339360129",
+      "buildEvidence": {
+        "primaryMerged": 966,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:319511900",
+      "requested": "mm3141-bot",
+      "role": "account",
+      "expectedId": "319511900",
+      "buildEvidence": {
+        "primaryMerged": 911,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:3491627",
+      "requested": "mo271",
+      "role": "account",
+      "expectedId": "3491627",
+      "buildEvidence": {
+        "primaryMerged": 908,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 16
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:45337732",
+      "requested": "marwuint",
+      "role": "account",
+      "expectedId": "45337732",
+      "buildEvidence": {
+        "primaryMerged": 905,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 2
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:148037",
+      "requested": "nomeata",
+      "role": "account",
+      "expectedId": "148037",
+      "buildEvidence": {
+        "primaryMerged": 893,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 15
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:104937",
+      "requested": "ludovicc",
+      "role": "account",
+      "expectedId": "104937",
+      "buildEvidence": {
+        "primaryMerged": 855,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 1
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:15009772",
+      "requested": "weiwensangsang",
+      "role": "account",
+      "expectedId": "15009772",
+      "buildEvidence": {
+        "primaryMerged": 839,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:54175463",
+      "requested": "Parcly-Taxel",
+      "role": "account",
+      "expectedId": "54175463",
+      "buildEvidence": {
+        "primaryMerged": 837,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 6
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:56355248",
+      "requested": "JovanGerb",
+      "role": "account",
+      "expectedId": "56355248",
+      "buildEvidence": {
+        "primaryMerged": 805,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 7
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:72603918",
+      "requested": "jstoobysmith",
+      "role": "account",
+      "expectedId": "72603918",
+      "buildEvidence": {
+        "primaryMerged": 796,
+        "forkMerged": 0,
+        "distinctTrackedRepos": 3
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    },
+    {
+      "kind": "user",
+      "key": "id:129682319",
+      "requested": "Svyable",
+      "role": "account",
+      "expectedId": "129682319",
+      "buildEvidence": {
+        "primaryMerged": 1464,
+        "forkMerged": 159,
+        "distinctTrackedRepos": 18
+      },
+      "status": "not-sampled",
+      "reason": "daily request/time budget"
+    }
+  ]
+}
