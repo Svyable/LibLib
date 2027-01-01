@@ -6,11 +6,11 @@ const pilot = JSON.parse(readFileSync(new URL("../reuse/pilot.json", import.meta
 const ext = JSON.parse(readFileSync(new URL("./receipts.json", import.meta.url)));
 const html = renderBoard(pilot, ext);
 for (const t of [
-  "<strong>8</strong><span>Reuse receipts · L4 dependency verified",
+  "<strong>11</strong><span>Reuse receipts · L4 dependency verified",
   "<strong>0</strong><span>Independently adopted · L5",
   "<strong>12</strong><span>Declaration edges referenced · L1",
   "<strong>3</strong><span>Edges in the independently replayed client · L3",
-  "12 distinct declaration edges", "3 distinct declaration edges", "8 receipts",
+  "12 distinct declaration edges", "3 distinct declaration edges", "11 receipts",
   "client granularity, not per-edge",
   "The receipt board", "Unknown identifier", "standard §4",
   "MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
@@ -19,6 +19,8 @@ for (const t of [
   "Jingyuan Li and Sven Benson",
   "MathFinLib.ConvexDecay.exists_weights_isMinOn_iff",
   "WaveLib.FIR.exists_levelTaps_iff",
+  "WaveLib.Sampling.exists_bounded_error_iff",
+  "EnergyLib.PhasorAngle.exists_bounded_flowError_iff",
   "experiment: pending",
   "Not receipts", "named-hypothesis",
   "bocowgill", "129682319"
