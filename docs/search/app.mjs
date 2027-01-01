@@ -276,6 +276,7 @@ function output(count,rows) {
 }
 function render() {
   const id=++serial, q=$('q').value.trim();
+  worker?.postMessage({id,cancel:true});
   const note=$('scopeNote');
   const slice=rows=>rows.slice(page*size,(page+1)*size);
   showDetail(lookup.get(selected||slugKey($('scope').value)));
@@ -337,6 +338,7 @@ function render() {
     worker.onmessage=({data})=>{
       if(data.id!==serial)return;
       if(data.error){status('Index unavailable.');message(data.error);return;}
+      if(data.progress){status('Scanned '+data.progress.done+' of '+data.progress.total+' projects…');return;}
       if(tab==='declarations') {
         const old=$('kind').value;
         updateKinds(data.types);
@@ -376,7 +378,7 @@ async function init(){
   $('jump').append(link('Palomar',URLfor({tab:'palomar'})));
   $('form').onsubmit=e=>{e.preventDefault();change()};
   for (const field of inputs.slice(1))$(field).onchange=change;
-  $('q').oninput=()=>{clearTimeout(delay);serial++;delay=setTimeout(change,130)};
+  $('q').oninput=()=>{clearTimeout(delay);serial++;worker?.postMessage({id:serial,cancel:true});delay=setTimeout(change,130)};
   $('q').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();$('q').value='';change()}};
   document.addEventListener('keydown',e=>{
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select')){

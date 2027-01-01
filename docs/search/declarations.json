@@ -11,12 +11,12 @@
   "license": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/LICENSE",
   "scope": "Parsed declaration locations at the indicated source revisions. Names can recur. The index includes definitions, instances and axioms. It does not certify proofs, completeness, attribution or current status.",
   "format": "Gzip JSON with paths and rows. Each row contains the reported name, kind, zero-based path index and one-based line. Identical tuples within a project collapse. No proof bodies or documentation are copied.",
-  "count": 355459,
+  "count": 690151,
   "coverage": {
     "providerProjects": 31,
     "providerRows": 4367585,
-    "indexedProjects": 10,
-    "indexedInputRows": 355459
+    "indexedProjects": 30,
+    "indexedInputRows": 690151
   },
   "projects": [
     {
@@ -173,6 +173,307 @@
       "bytes": 23125,
       "sha256": "3e978c30bc6536a601cab74de9b5e90137ea5cc53b80c681b7a75784566421a3",
       "jsonSha256": "49fc5e5df5752388f765744427bef8cc46b118eda72a8675af0289034c30ebf4"
+    },
+    {
+      "id": "mlir",
+      "repo": "opencompl/lean-mlir",
+      "head": "b8c4a771319a044854a4bbb49b8821381ef86ff8",
+      "inputCount": 50529,
+      "blobs": [
+        "59e15dea1777cd000684b509b545add57de31317"
+      ],
+      "file": "decls/mlir.bin",
+      "count": 50529,
+      "paths": 9319,
+      "bytes": 363279,
+      "sha256": "3b6b061b90b15fefaea8cd5d8701887fd774df1bf579d30578d22f398f586c5d",
+      "jsonSha256": "8c05f5283d8a42077af1c09470da484e74a71651c2256b1d93950ae93b760ec8"
+    },
+    {
+      "id": "ethlib",
+      "repo": "ethereum/EthLib",
+      "head": "7e7d0b9cbde480c8803e66105ac00db44158208f",
+      "inputCount": 42777,
+      "blobs": [
+        "030ad5eb52f70074fd667aad06d98546f7cd8ab3",
+        "2217223c2d878bcebdb999d2f1be24989533e731"
+      ],
+      "file": "decls/ethlib.bin",
+      "count": 42777,
+      "paths": 2265,
+      "bytes": 441313,
+      "sha256": "2b3ec2c1b85056f8b522430feffecf5200fc9c6e1101021aa902a9e1702e3859",
+      "jsonSha256": "ce5c198d7b663f905139eaa81af6461bca868a4073138e9d270e9ce96853ad57"
+    },
+    {
+      "id": "vulnology",
+      "repo": "chainreactors/vulnology",
+      "head": "5aaa33bf76b3eaeca3f837f0a5a1cbb79ea7f5ee",
+      "inputCount": 35832,
+      "blobs": [
+        "2e234a6dbaf3e4aa3ce2ecc37343e075d08da76e"
+      ],
+      "file": "decls/vulnology.bin",
+      "count": 35832,
+      "paths": 3978,
+      "bytes": 469814,
+      "sha256": "fb6c7fadfd5340cf682f5fc7265d3a83fc3cd8dc1b3fe340b21c8e4c39500797",
+      "jsonSha256": "4347929ed5ddc50632c2423acdfb82a3ed6cc548788bc1168c0afb0d9c063d7c"
+    },
+    {
+      "id": "exotic-s4",
+      "repo": "kim-em/exotic-s4",
+      "head": "b25fcaac56529a4e400c359288e4dd34d2f8a077",
+      "inputCount": 33667,
+      "blobs": [
+        "d1dbb27f852cd660d92ae1353c850fd8d52d1e4c"
+      ],
+      "file": "decls/exotic-s4.bin",
+      "count": 33667,
+      "paths": 2161,
+      "bytes": 358878,
+      "sha256": "10588358e899aac8376461465fbcc918914a26e65a30a5bd0a742e57c3dad4a3",
+      "jsonSha256": "d8cfeadc3e5f6725575aff38896805988dd39dde6c07afc0bf4f2569bd65676e"
+    },
+    {
+      "id": "vcvio",
+      "repo": "Verified-zkEVM/VCVio",
+      "head": "258e173ccae3e1bca659f69e4bd9a4b5cd7787f0",
+      "inputCount": 28574,
+      "blobs": [
+        "1ad80fdcc3fc7a9214779c1d726ef8d7998d47af"
+      ],
+      "file": "decls/vcvio.bin",
+      "count": 28574,
+      "paths": 2138,
+      "bytes": 316089,
+      "sha256": "097a206923473cee0a4101aedfaa1a70c8588251dbe4b9a44d0b554c3b6c940d",
+      "jsonSha256": "976f1330f1c0549ce0af302860549a80f955e70af4bb674ba24f2068a98ea0f3"
+    },
+    {
+      "id": "rh",
+      "repo": "leanprover-community/riemann-hypothesis",
+      "head": "a00e38b8deff48295e52b93edf48168fa7529ce9",
+      "inputCount": 24505,
+      "blobs": [
+        "f0aee7f8cda6b439d7cd4e2a0d0cbbfdee995aaa"
+      ],
+      "file": "decls/rh.bin",
+      "count": 24505,
+      "paths": 813,
+      "bytes": 294499,
+      "sha256": "240c7b2d6e2161faab2b8d1adb0baa7587a6c68ce6bf6f5911b065089433f338",
+      "jsonSha256": "ef3dc158b123c760642cf39cf9607fe074323e7bbaaf973ef6d5e60b21533a27"
+    },
+    {
+      "id": "arklib",
+      "repo": "Verified-zkEVM/ArkLib",
+      "head": "30b8a9bbe53b192bede1b8e1a2940512073ffa4b",
+      "inputCount": 23717,
+      "blobs": [
+        "39b5388785d64759a88c8155303d0ec3bb4bb975"
+      ],
+      "file": "decls/arklib.bin",
+      "count": 23717,
+      "paths": 1688,
+      "bytes": 260039,
+      "sha256": "62db6f5218d4a9b984509f6842830c0f9917f899b12bc34b4ca61ee93ceaf04a",
+      "jsonSha256": "1c15393972fb15803b14cef632282f71d07d14bac1015b0926fff2316a89de0f"
+    },
+    {
+      "id": "torchlean",
+      "repo": "lean-dojo/TorchLean",
+      "head": "9231d5792134706d66f8837a0330413ef36b4d4f",
+      "inputCount": 22239,
+      "blobs": [
+        "3073fe00fee02e5c9e0faaf2fe5d8174ef6b2412"
+      ],
+      "file": "decls/torchlean.bin",
+      "count": 22239,
+      "paths": 1395,
+      "bytes": 228033,
+      "sha256": "10cb8fb45b5fe3612049fa30767775dd21e0440357d40067f8b68782458b6375",
+      "jsonSha256": "38c5ee27a7468bb144c42309178ca91fd1f70db385b3f9820f34879131fda547"
+    },
+    {
+      "id": "con-leche",
+      "repo": "leanprover/con-leche",
+      "head": "e43b32ccf03c6528d4cb4802bbd9f340377692e4",
+      "inputCount": 16938,
+      "blobs": [
+        "d1570f4ea655126d51186ba02869d097c2f68a59"
+      ],
+      "file": "decls/con-leche.bin",
+      "count": 16938,
+      "paths": 1280,
+      "bytes": 154590,
+      "sha256": "abfc46cf0e230bdbcbe3f1c2548ea0906172c369a92dfb20fe33ce8c6e284b14",
+      "jsonSha256": "db5d8390cfc308dd14d32578983077bba0bed65862f78b9917710044f0087a36"
+    },
+    {
+      "id": "fuzzy-gravity",
+      "repo": "ricfulop/fuzzy-null-cone-gravity",
+      "head": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "inputCount": 16120,
+      "blobs": [
+        "cc1c60e78486a65bec43fb00128975fd8252e586"
+      ],
+      "file": "decls/fuzzy-gravity.bin",
+      "count": 16120,
+      "paths": 361,
+      "bytes": 160295,
+      "sha256": "39354c51e7f49e3817c53405706245ccec5a8b80252e63d0fa73cd56ba12b498",
+      "jsonSha256": "55ff086e55a0fdc93965c2e23b59cfdf80b76b9f6650bf1898dfe4025f2ab2cf"
+    },
+    {
+      "id": "sparkle",
+      "repo": "Verilean/sparkle",
+      "head": "d572f1c82f7793d07c037e976622464e40782517",
+      "inputCount": 13564,
+      "blobs": [
+        "7a00193616993ca727122830df2aaab363cb3d81"
+      ],
+      "file": "decls/sparkle.bin",
+      "count": 13564,
+      "paths": 1352,
+      "bytes": 134933,
+      "sha256": "8a9e9f89d36a16a94ece75e61012e2801212576d01afa88f0ffcef200bad706e",
+      "jsonSha256": "dea5ee65a97e02c9d445ba8a26743edd4482a5d3cba6d9eac0178b6f3e249171"
+    },
+    {
+      "id": "clean",
+      "repo": "Verified-zkEVM/clean",
+      "head": "f8b5502aa4d96a9c06a0e8ae1261e869ecc3fb6f",
+      "inputCount": 7467,
+      "blobs": [
+        "e4684c827f3173b9b050705f5802c6936830eb89"
+      ],
+      "file": "decls/clean.bin",
+      "count": 7467,
+      "paths": 305,
+      "bytes": 73913,
+      "sha256": "7902243071571f890c4098937d5dec7386ae252f81aa2848e2440e63fb6d6c71",
+      "jsonSha256": "49d20ed6b36bfb779f0900dbec3b6fec91cfa30c998dfd42838ce2d4b52c7a19"
+    },
+    {
+      "id": "cedar",
+      "repo": "cedar-policy/cedar-spec",
+      "head": "7e39b9363271d6adc71780a793a41dc762c9cd3f",
+      "inputCount": 4522,
+      "blobs": [
+        "2c2cba0390903e608aef9ecea533cd2883eb3dbb"
+      ],
+      "file": "decls/cedar.bin",
+      "count": 4522,
+      "paths": 315,
+      "bytes": 43531,
+      "sha256": "0c52d3d4da5d7d2a4152567c863ba8efc08d537b0228c5feaecf83d298f69e88",
+      "jsonSha256": "0df4a0ec4a70eb8e549f3a3927355fad9abf3d7e2031092a2bdd0c953e942efb"
+    },
+    {
+      "id": "flt",
+      "repo": "ImperialCollegeLondon/FLT",
+      "head": "9b206551518fab091d7c5170fece4e0f414646cc",
+      "inputCount": 3029,
+      "blobs": [
+        "980d9e8a7ae431bcf405c402e3811d5a3c9c3300"
+      ],
+      "file": "decls/flt.bin",
+      "count": 3029,
+      "paths": 245,
+      "bytes": 35550,
+      "sha256": "1a03402eb978a4c5eae3fb13b377c8065498c3c891b561fe5428dfae5d6d9e59",
+      "jsonSha256": "5ceed09ba318a060fcd90873bac8944029d73a7cf82398e4b52fea599dc11565"
+    },
+    {
+      "id": "carleson",
+      "repo": "fpvandoorn/carleson",
+      "head": "cda88b755539ed32a86b5af7de69cd04f80750e0",
+      "inputCount": 2816,
+      "blobs": [
+        "0cb33040df27ee4ff9fa55cd2375c52c2c21f206"
+      ],
+      "file": "decls/carleson.bin",
+      "count": 2816,
+      "paths": 125,
+      "bytes": 27405,
+      "sha256": "b58263202462cf1b511902ab1eed15aa1eaf8506912691e907cd09fd00a40000",
+      "jsonSha256": "e8ca554c2a6644bf94eee12e996bb3a19820cf52a532112d562067cb411f30b7"
+    },
+    {
+      "id": "formalbook",
+      "repo": "mo271/FormalBook",
+      "head": "7df264a4d5e57f9036acdf85f7a2702b3ad82a06",
+      "inputCount": 2520,
+      "blobs": [
+        "462df9d6d8708d46b2f62b3ef81102e8477d4c73"
+      ],
+      "file": "decls/formalbook.bin",
+      "count": 2520,
+      "paths": 55,
+      "bytes": 26093,
+      "sha256": "814d0f740a808a2dec0e3dfc6af01e45517223003055fa9585a9401c5b545277",
+      "jsonSha256": "4838aa746b113601f58da9a4f10bd9836d45e80d4bed5854b6bf8852183b8ff6"
+    },
+    {
+      "id": "leanncd",
+      "repo": "mit-zardini-lab/leanncd",
+      "head": "6aa907970b5a133527ce37142153bd8286736c94",
+      "inputCount": 2441,
+      "blobs": [
+        "2c27f9140396dc721c152eb9220290298d52f4ad"
+      ],
+      "file": "decls/leanncd.bin",
+      "count": 2441,
+      "paths": 96,
+      "bytes": 23275,
+      "sha256": "87a4d10f8f23cb33fcf3fb8d520d979a1ef51422dae7123d605690a2ed095d58",
+      "jsonSha256": "41ab04cae25d619f04a48b3bf71d4d1780ee8bc107937c305316c58caf5f0a45"
+    },
+    {
+      "id": "batteries",
+      "repo": "leanprover-community/batteries",
+      "head": "647da92a5d4481809bf0f1d3fbe6165a219efbe2",
+      "inputCount": 2319,
+      "blobs": [
+        "0990aacabc726ebf8f00be4bacddceb67f869f15"
+      ],
+      "file": "decls/batteries.bin",
+      "count": 2319,
+      "paths": 166,
+      "bytes": 21561,
+      "sha256": "89fc6474a725be75da886f96f4bb67b608f4a7ee5428ca32f65610c08a7ae70c",
+      "jsonSha256": "b136874c6c50af4be51d7810f5ea79930418e85961be60f47ba6b0e382c51e6b"
+    },
+    {
+      "id": "pfr",
+      "repo": "teorth/pfr",
+      "head": "33488bffbe72da5f8939701e89d1ccc0d6954ce6",
+      "inputCount": 1009,
+      "blobs": [
+        "42cfe99252cb9ac5beb302757e698ca9e03109c8"
+      ],
+      "file": "decls/pfr.bin",
+      "count": 1009,
+      "paths": 66,
+      "bytes": 9900,
+      "sha256": "7eb8f8891f3a740251b1acb49281c7e1dd21ffa67f88b1a43ef04722dedc6c2a",
+      "jsonSha256": "fd2287640683758bd41d3296370217edf67428059595f58ee2449ff706d3fbcf"
+    },
+    {
+      "id": "cam-combi",
+      "repo": "YaelDillies/cam-combi",
+      "head": "844be46b115ffc0b8a72bec5e0423cf5397ee67a",
+      "inputCount": 107,
+      "blobs": [
+        "7d0effb56e08760ed3f82077addd404c49531e53"
+      ],
+      "file": "decls/cam-combi.bin",
+      "count": 107,
+      "paths": 17,
+      "bytes": 1389,
+      "sha256": "2168a41e6568a7e98d7265ed004102acf70d3645dc96d24159564d96429442bd",
+      "jsonSha256": "3b10ae6919a8fe838bb6bfcd7da2f295354af2b68bc2a5b582692dde68cee80c"
     }
   ]
 }
