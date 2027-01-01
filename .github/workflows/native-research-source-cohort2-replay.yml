@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: 0BSD
+name: Native research source cohort two replay
+on:
+  push:
+    branches: [ci/native-research-source-cohort2-replay]
+permissions:
+  contents: read
+jobs:
+  exact-assets-and-browser:
+    # Match the supported pinned Playwright 1.56.1 browser harness.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin source, both old and new native assets and existing claims regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test "$(git rev-parse HEAD^)" = '98bb6537c8d8f7cb4d5fc9c68ca6b10a82ba5e06'
+          test "$(git rev-parse HEAD^^)" = 'b1215bf44059f3ba1a3e7f14d9b807ecde30a69f'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/native-research-source-cohort2-replay.yml'
+          git checkout --detach '98bb6537c8d8f7cb4d5fc9c68ca6b10a82ba5e06'
+          n=0
+          while read -r expected path; do
+            test "$(git hash-object --no-filters "$path")" = "$expected"
+            n=$((n+1))
+          done <<'PIN_MANIFEST'
+          e8a6d6f69d97e55176e0a1177c5a623d747e68c7 docs/search/README.md
+          a8af9e1490099721b287544cd5b5649f0de31b74 docs/search/app.mjs
+          892dc9eda6d923f66a2c082c96cec923e782b4a2 docs/search/native-declarations.json
+          f5beb91ee86cf04c8ca5550293d67f9b24c98122 docs/search/native.mjs
+          71802dbe32415eebf075d7f78483b6ec3953806b docs/tests/lean-search.mjs
+          aec56a81ed4e15ed97f38e1379393ff9f74e4b7c scripts/lean-search-native.mjs
+          cbc92304c10cb9b258f19b5b866f85204f282af1 scripts/lean-search-native.test.mjs
+          96396fa1da079bcf47c04c4fc6d8b5c7e665cb4a scripts/verify-native-source-lines.py
+          17c607b30ab100c1bf2c5679f7278fe64a37d9fc docs/recon/lean-native-source-pins-2.json
+          4a0bf4b6b406bc11e538a706e01bb88ea7fd25ae docs/search/decls/native-formalchem.bin
+          f50294dd7611e4a22483b08c0b2ce48d6cb60b5b docs/search/decls/native-graph-pebbling.bin
+          02bcaa9485da51e05f2058bb4ac82ae84eed251a docs/recon/lean-native-source-pins.json
+          cbb387d9ae982f9d8bfc4e35cd4fd2947dfa390f docs/search/decls/native-agrilib.bin
+          7414fbd6b4b1542f4ca565665bc044d8208bd268 docs/search/decls/native-cancerlib.bin
+          ea3f54b972dda5516c012f5b1713a086bdb8717d docs/search/decls/native-energylib.bin
+          21b0b4dfaca72f0f8b43c74c308b2af980b137bf docs/search/decls/native-fraudlib.bin
+          cdc6a0d8b8d464a1dea4b4ac1c19da6b7809ac93 docs/search/decls/native-wavelib.bin
+          92d82fccaf48b7da2bb5e2a2dc387a3138897e62 docs/tests/claims-browser.mjs
+          2827bbfe51b411f1b2586ebf3008bc0f2468a690 scripts/claims.test.mjs
+          PIN_MANIFEST
+          test "$n" -eq 19
+          test -z "$(git diff --name-only 'b1215bf44059f3ba1a3e7f14d9b807ecde30a69f' '98bb6537c8d8f7cb4d5fc9c68ca6b10a82ba5e06' -- docs/search/declarations.json docs/recon/lean-native-source-pins.json)"
+          test "$(git diff --name-only 'b1215bf44059f3ba1a3e7f14d9b807ecde30a69f' '98bb6537c8d8f7cb4d5fc9c68ca6b10a82ba5e06' -- docs/search/decls/ | grep -vcE '^docs/search/decls/native-(formalchem|graph-pebbling)\.bin$' || true)" -eq 0
+      - name: Generated payloads, duplicate location evidence and historical/claims regression
+        run: |
+          set -euo pipefail
+          node --check docs/search/app.mjs
+          node scripts/lean-search-native.mjs --check
+          node scripts/lean-search-declarations.mjs --check
+          node --test scripts/lean-search-native.test.mjs scripts/lean-search.test.mjs scripts/lean-search-stream.test.mjs scripts/lean-search-law-production.test.mjs scripts/libraries.test.mjs scripts/claims.test.mjs
+      - name: Install fixed browser harness on supported platform
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Browser source links, mixed coverage, historical and claim controls
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/liblib-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for j in $(seq 1 25); do
+            if curl --silent --fail http://127.0.0.1:4173/search/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:4173/search/ >/dev/null
+          node docs/tests/lean-search.mjs
+          node docs/tests/libraries.mjs
+          node docs/tests/claims-browser.mjs
+          git diff --exit-code
+          test "$(git rev-parse HEAD)" = '98bb6537c8d8f7cb4d5fc9c68ca6b10a82ba5e06'
