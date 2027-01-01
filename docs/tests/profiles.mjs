@@ -199,7 +199,16 @@ try{
         await root.locator('#ce-query').fill('bounded pareto');assert.equal(await root.locator('.ce-record').count(),1);assert.match(await root.locator('.ce-record').innerText(),/action required/);
         await root.locator('#ce-clear').click();await root.locator('#ce-lane').selectOption('audits');await root.locator('#ce-query').fill('continuous_action');assert.equal(await root.locator('.ce-record').count(),1);
         await root.locator('.ce-record summary').click();assert.match(await root.locator('.ce-record details').innerText(),/EnergyLib.WarningCapital.continuous_action/);
+        await root.getByRole('link',{name:'GigaLean source reconciliation',exact:true}).click();
+        await p.waitForFunction(()=>document.querySelector('#giga-status')?.textContent.includes('15 of 15 source observations'));
+        assert.deepEqual(await p.locator('#giga-counts strong').allTextContents(),['9','7','2','6']);
+        await p.selectOption('#giga-filter','different');assert.equal(await p.locator('#giga-rows article').count(),2);
+        assert.equal(await p.locator('#giga-rows a[href="https://github.com/Svyable/500/commit/02cfca72677f55d634b693cee69323368350ea52"]').count(),1);
+        await p.selectOption('#giga-filter','fork');assert.equal(await p.locator('#giga-rows article').count(),1);assert.match(await p.locator('#giga-rows').innerText(),/not personal credit/);
+        await p.selectOption('#giga-filter','absent');assert.equal(await p.locator('#giga-rows article').count(),6);
+        assert.equal(await p.locator('#giga-rows a[href="https://github.com/Svyable/EnergyLib/blob/9368f70cbc53521126ff3ccbb46d46655c28c121/EnergyLib.lean"]').count(),1);
       }else if(id===1121490){
+        assert.equal(await root.getByRole('link',{name:'GigaLean source reconciliation',exact:true}).count(),0);
         await root.locator('#ce-metrics [data-lane="reuseIn"]').getByText('12',{exact:true}).waitFor();
         await root.locator('#ce-lane').selectOption('reuseIn');await root.locator('#ce-person').selectOption('129682319');
         assert.match(await root.locator('#ce-status').innerText(),/12 matching/);

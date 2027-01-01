@@ -13,7 +13,7 @@ export function mountCreditExplorer(a){
  styles();
  const root=el('div','','credit-observatory');root.id='credit-observatory';
  const heading=el('div','','ce-head');heading.append(el('div','EVIDENCE / NOT ALLOCATED SCORE','eyebrow'),el('h3','Contribution evidence explorer'),el('p','Explore separate observed roles and evidence. A review is not a theorem; acknowledging or adopting a suggestion does not confer its author credit. “—” means this evidence lane is not covered, not zero work.'));
- const shortcuts=el('div','','ce-links');shortcuts.append(link('Raw credit ledger','../credit/v1.json'),link('Reuse source evidence','../reuse/'),link('Adoption records','../impact/adoptions.json'));if(a.id===subject)shortcuts.append(link('Impact time series','../impact/?id='+a.id));heading.append(shortcuts);root.append(heading);
+ const shortcuts=el('div','','ce-links');shortcuts.append(link('Raw credit ledger','../credit/v1.json'),link('Reuse source evidence','../reuse/'),link('Adoption records','../impact/adoptions.json'));if(a.id===subject)shortcuts.append(link('Impact time series','../impact/?id='+a.id),link('GigaLean source reconciliation','gigalean-reconciliation.html'));heading.append(shortcuts);root.append(heading);
  const tiles=el('div','','ce-cards');tiles.id='ce-metrics';root.append(tiles);
  // Controls stay mounted while optional snapshots arrive. No public API call or mutation.
  const filters=el('div','','ce-controls'),make=(label,node)=>{const l=el('label',label);l.append(node);filters.append(l);return node};
