@@ -5,7 +5,9 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {normalize,search} from '../docs/search/search.mjs';
-const manifest=JSON.parse(readFileSync('docs/search/declarations.json'));
+const bundle=JSON.parse(readFileSync('docs/search/declarations.json'));
+const projects=bundle.projects.filter(p=>!p.partitions);
+const manifest={projects,count:projects.reduce((n,p)=>n+p.count,0)};
 const load=p=>JSON.parse(gunzipSync(readFileSync('docs/search/'+p.file)));
 // Original exact matching/tier semantics: retained as a regression oracle only.
 function reference(data,tab,q,kind,page,size){

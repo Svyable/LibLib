@@ -3,6 +3,7 @@ import {major, nameOf, fold, compareText} from './order.mjs';
 import {fmt, loadProjects, selectProjects, slugKey, sourceUrl} from './catalog.mjs';
 import {summarize, exactRecordURL} from '../registrations/model.mjs';
 import {validateCatalog, searchCatalog} from '../registrations/catalog.mjs';
+import {validDeclarationProjects,flattenProjects} from './partitions.mjs';
 
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{
@@ -323,12 +324,14 @@ function render() {
   }
   const scope=$('scope').value;
   const items=(tab==='modules'?modules:decls).filter(i=>!scope||i.repo===scope);
+  const workerItems=tab==='declarations'?flattenProjects(items):items;
   note.textContent=fmt(items.reduce((n,v)=>n+v.count,0))+' indexed '+(tab==='modules'?'paths':'locations')+
     ' · '+dates[tab]+' · '+(tab==='modules'?'Path-derived names can include examples, tests and vendored files.':'Parsed names include axioms. Source pins can differ from module pins.')+' ';
   if(tab==='declarations'&&declCoverage)note.append(
     ' Local projection coverage: '+fmt(declCoverage.indexedProjects)+' / '+fmt(declCoverage.providerProjects)+
     ' exact repository pins; '+fmt(declCoverage.indexedInputRows)+' / '+fmt(declCoverage.providerRows)+
     ' parsed source rows in the pinned manifest. Not a proof count. ');
+  if(tab==='declarations'&&items.some(i=>i.partitions))note.append(' Legal corpus: one project with ordered verified partitions; empty/kind counts come from metadata, selected result bytes are checked. ');
   note.append(link('GigaLean ↗','https://gigalean.org/#'+(tab==='modules'?'modules':'typesearch')));
   status('Searching '+items.length+' project'+(items.length===1?'':'s')+'…');
   message('Preparing the local index…');
@@ -338,7 +341,7 @@ function render() {
     worker.onmessage=({data})=>{
       if(data.id!==serial)return;
       if(data.error){status('Index unavailable.');message(data.error);return;}
-      if(data.progress){status('Scanned '+data.progress.done+' of '+data.progress.total+' projects…');return;}
+      if(data.progress){status('Scanned '+data.progress.done+' of '+data.progress.total+' index parts…');return;}
       if(tab==='declarations') {
         const old=$('kind').value;
         updateKinds(data.types);
@@ -347,7 +350,7 @@ function render() {
       output(data.count,data.rows.map(sourceRow));
     };
   }
-  worker.postMessage({id,tab,items,q,kind:$('kind').value,page,size});
+  worker.postMessage({id,tab,items:workerItems,q,kind:$('kind').value,page,size});
 }
 function change(){
   clearTimeout(delay);selected='';page=0;reflect();render();
@@ -362,9 +365,10 @@ async function init(){
   projects=data||[];lookup=new Map(projects.map(p=>[p.id,p]));
   if(!data)failures.add('projects');
   if(!catalog)failures.add('modules');
-  if(!info)failures.add('declarations');
+  if(!info||!validDeclarationProjects(info.projects)||!Number.isSafeInteger(info.count)||
+    info.projects.reduce((n,p)=>n+p.count,0)!==info.count)failures.add('declarations');
   sourceRev=catalog?.source.revision||info?.source.revision;
-  modules=catalog?.modules||[];decls=info?.projects||[];
+  modules=catalog?.modules||[];decls=failures.has('declarations')?[]:(info?.projects||[]);
   const cov=info?.coverage;
   if(cov&&[cov.providerProjects,cov.providerRows,cov.indexedProjects,cov.indexedInputRows]
       .every(n=>Number.isSafeInteger(n)&&n>=0)&&cov.indexedProjects===decls.length&&

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 import {sourceUrl, sourceProbe} from '../search/catalog.mjs'
 import {fold, words} from '../search/order.mjs'
+import {validDeclarationProject,validDeclarationProjects} from '../search/partitions.mjs'
 
 export const systems = ['Lean','Isabelle','Rocq','Agda','Mizar','HOL Light','HOL4','Metamath','ACL2']
 export const sources = {
@@ -73,10 +74,10 @@ export function declarationCoverage(giga,bundle) {
   // The existing local projection may have a different catalogue revision.
   // A matching repo and exact declaration-source commit and input count binds it.
   let localKnown=false
-  if (bundle?.schemaVersion===1 && Array.isArray(bundle.projects)) {
+  if (bundle?.schemaVersion===1 && validDeclarationProjects(bundle.projects)) {
     const seen=new Set()
     localKnown=bundle.projects.every(x=>{
-      if (!githubSlug(x.repo)||!sha(x.head)||!positive(x.inputCount)||!natural(x.count)||
+      if (!validDeclarationProject(x)||!githubSlug(x.repo)||!sha(x.head)||!positive(x.inputCount)||!natural(x.count)||
           x.count>x.inputCount||seen.has(x.repo.toLowerCase())) return false
       seen.add(x.repo.toLowerCase())
       return true

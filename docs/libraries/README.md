@@ -53,12 +53,14 @@ The December 30 repository export has 7,444 unique reported repositories:
 7,440 Lean4 and four other entries, including 19 GitLab-hosted Lean repositories.
 The historical declaration manifest is dated December 8 and has 31 repositories
 and 4,367,585 reported parsed declaration rows. The January 1 local [Lean Search
-projection](../search/declarations.json) covers thirty exact historical
-repository-source pins and 690,151 deduplicated location rows (15.80% of the
-pinned provider row count). The previous ten project projections are unchanged;
-twenty additional repositories supply 334,692 location rows. The remaining
-lean-us-law project alone accounts for 3,677,434 provider rows; it is not yet
-locally searchable under this bounded projection. A manifest row alone
+projection](../search/declarations.json) covers all thirty-one exact historical
+repository-source pins and 4,367,585 distinct location rows (100% of the
+pinned provider row count). The prior thirty non-law projections are unchanged;
+the legal project accounts for 3,677,434 locations in 148 bounded ordered
+partitions, counted as one project. Its independent external-sort replay is
+[recorded here](../recon/lean-law-disk-45-independent.json). This is complete
+coverage of the December 8 historical declaration manifest, not a claim about
+the current live provider index or independently verified proofs. A manifest row alone
 does not make declarations locally searchable; the provider's live API can have
 a different serving snapshot. Only parsed names and locations are indexed, not
 declaration bodies. This is not a proof or attribution count. The earlier

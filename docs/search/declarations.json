@@ -10,13 +10,13 @@
   "attribution": "GigaLean, MIT CBA / Ric Fulop (2026), MIT license. Upstream source files retain their own licenses.",
   "license": "https://github.com/ricfulop/mit-cba-gigalean/blob/f93da79ad0e0a372f30e41940da80744e41315c9/LICENSE",
   "scope": "Parsed declaration locations at the indicated source revisions. Names can recur. The index includes definitions, instances and axioms. It does not certify proofs, completeness, attribution or current status.",
-  "format": "Gzip JSON with paths and rows. Each row contains the reported name, kind, zero-based path index and one-based line. Identical tuples within a project collapse. No proof bodies or documentation are copied.",
-  "count": 690151,
+  "format": "Gzip JSON with paths and rows, optionally ordered project partitions. Each row contains the reported name, kind, zero-based path index and one-based line. Identical tuples within a project collapse. No proof bodies or documentation are copied.",
+  "count": 4367585,
   "coverage": {
     "providerProjects": 31,
     "providerRows": 4367585,
-    "indexedProjects": 30,
-    "indexedInputRows": 690151
+    "indexedProjects": 31,
+    "indexedInputRows": 4367585
   },
   "projects": [
     {
@@ -474,6 +474,2731 @@
       "bytes": 1389,
       "sha256": "2168a41e6568a7e98d7265ed004102acf70d3645dc96d24159564d96429442bd",
       "jsonSha256": "3b10ae6919a8fe838bb6bfcd7da2f295354af2b68bc2a5b582692dde68cee80c"
+    },
+    {
+      "id": "law",
+      "repo": "lexifina/lean-us-law",
+      "head": "9f8e368526c7a6db4af7a6f9f699249053ca071f",
+      "inputCount": 3677434,
+      "count": 3677434,
+      "paths": 61143,
+      "bytes": 22077944,
+      "corpusComplete": true,
+      "sourceShards": 45,
+      "kindCounts": {
+        "abbrev": 1478235,
+        "def": 2080307,
+        "inductive": 30,
+        "structure": 31,
+        "theorem": 118831
+      },
+      "blobs": [
+        "20edcfb601e912fd28460fc332142d3b427a02b8",
+        "d165c0a1e2e661b2af3f5af7abe9a544dcf2e224",
+        "3d20e4db231477a06dbeca1240f818d0ac418d58",
+        "6225dad64336d27a8257a63200f44016fa1867bf",
+        "301bfbd5b12dbe3e3c831873fe095a1339325de6",
+        "35eddf8345781ea1a419e7a824b713ac7a5abc16",
+        "e20f84b0c0d6f4d5fd615d117b7165197d171003",
+        "d46333f934dd508a469918e4af3e6a7a9d4167dc",
+        "f3e2eb410b9d47e2fee7fe11bbf13dde8968f251",
+        "87ba49df9d83364ec4623a86720466e7306cbd9e",
+        "d75d76abd05ec05543ca9101368c80bc9191dc8b",
+        "507a79c8b8deb313ac6b7006ed37d04bb2c48cef",
+        "1189baad9f4080dcce4bae6710d7c09c9e110fa8",
+        "550960ded10ec76db72fb82a08fe4c510103bbef",
+        "ecaaf811be90114b0828712e3505863cfb5a2d07",
+        "25b077bce4a9597430f6e434458910a25149a1fe",
+        "f2f65569bf3b6a96dc5f832f2af844eb06aa4d57",
+        "7ab2d091fb698ff3760589e348c86744570db62c",
+        "c71f8e1fc39c90fdfcee4a2fb13a446cd59c507f",
+        "0f73fc260235b47a7f2926d7e57437d4694fc684",
+        "e18cc03e73acb15368fe439356e1e5bfe2fb5fe1",
+        "bc9a2adb8f3f236e7ee5d6432fc3b817c72ef71b",
+        "2e6a01ce08414532e86dbe51782ac554e9d73590",
+        "5ce1d3155fe994b76263dc5751c3feb55ed0294a",
+        "d249ea83a0cd18b3b08d4b5cc7e09b83a641c195",
+        "a65c69fc2a2d029f09633edcc604577d77d9bfbf",
+        "e3cc0348aecfcfb7596542e8ee65a5cbe89faea8",
+        "4ba656bf6b86b59b7fb12e38b137d02705525f4a",
+        "20b526ffd7d7de6031569f30fa18c60330c6806e",
+        "4262cc11d2ff7769a06ccd8996b4205569affdd1",
+        "e6281caf42961d473d66d3f01383f216bcb58b2e",
+        "497ddcc0e901cb61b2f73684e988cb88dd26fe5a",
+        "cebf2e1acc58e764cee086ab93c583df74116563",
+        "1add99d0434ec1b3543eb2bd55743fd4e7c83263",
+        "adcacd57f61781c19cb288432bf738e5a3961806",
+        "865c11ada69077b9034b83e89cfe8a2cfd478896",
+        "f9c1e866989e2789f38d06bfda617f122ae196b7",
+        "8390e9e8e5e46323816a1d29a4262a22b5fd83b8",
+        "722f62364df4ec68738de0baaace61d5563067f4",
+        "ab0ba4dc92e23a5117141456e8f69fff30b1dac0",
+        "31755459bd853b48121f95004b76374488e35fcf",
+        "4ac59bc53d9b84d60060b22cef1d4c8f81e58ef1",
+        "233182bee25f3138c3cb86aba2abf434eeab37fb",
+        "fb9d484ebf6827e89d9fc754e0f47416e0a85b7e",
+        "978f357cdff8b351e6c14ab7467e1c4047eddc53"
+      ],
+      "receipt": "recon/lean-law-disk-45.json",
+      "independentReceipt": "recon/lean-law-disk-45-independent.json",
+      "synopsis": {
+        "file": "decls/law-synopsis.json",
+        "bytes": 824680,
+        "sha256": "adf9dd81484b54d1a2d71c70cafd49b621743c9bbc859ee6edbef6702ddd33ed"
+      },
+      "partitions": [
+        {
+          "id": "law-001",
+          "file": "decls/law-001.bin",
+          "ordinal": 1,
+          "count": 25000,
+          "paths": 575,
+          "firstOrdinal": 1,
+          "lastOrdinal": 25000,
+          "rawBytes": 1456843,
+          "bytes": 159605,
+          "sha256": "3b456099a790cf5383f567a2943f3a9281f931d1593b6526edd450eddcca5ce3",
+          "jsonSha256": "9b989633e13c413d6d8b3fe7a2d9b60eddf168a64433d24725e270079db6e7df",
+          "kindCounts": {
+            "abbrev": 10072,
+            "def": 13340,
+            "inductive": 25,
+            "structure": 21,
+            "theorem": 1542
+          }
+        },
+        {
+          "id": "law-002",
+          "file": "decls/law-002.bin",
+          "ordinal": 2,
+          "count": 25000,
+          "paths": 113,
+          "firstOrdinal": 25001,
+          "lastOrdinal": 50000,
+          "rawBytes": 1391328,
+          "bytes": 140152,
+          "sha256": "5eabc28023dca223be8a036e2e04f0417bcea75fe0b1410ce2de7a8ee2bbedf8",
+          "jsonSha256": "b0d36d6eea90f659a09ada7b59eb289d881aa8b7a3883a8b9b2e8f4abe6cdabd",
+          "kindCounts": {
+            "abbrev": 12255,
+            "def": 12409,
+            "theorem": 336
+          }
+        },
+        {
+          "id": "law-003",
+          "file": "decls/law-003.bin",
+          "ordinal": 3,
+          "count": 25000,
+          "paths": 1026,
+          "firstOrdinal": 50001,
+          "lastOrdinal": 75000,
+          "rawBytes": 1385595,
+          "bytes": 146122,
+          "sha256": "bf941f5f06f5047493da6d7920b1bf0983c80ca8c08d05926bef87a45ee92d01",
+          "jsonSha256": "63489895abeacf042356a78845550571a047c5d5969b45316033295e81384591",
+          "kindCounts": {
+            "abbrev": 10809,
+            "def": 13010,
+            "theorem": 1181
+          }
+        },
+        {
+          "id": "law-004",
+          "file": "decls/law-004.bin",
+          "ordinal": 4,
+          "count": 25000,
+          "paths": 211,
+          "firstOrdinal": 75001,
+          "lastOrdinal": 100000,
+          "rawBytes": 1513101,
+          "bytes": 191128,
+          "sha256": "231a320dc43f0614ab4195485373c119c37f843c7e1d09f37311b2562187d43a",
+          "jsonSha256": "29d6f6360debc305840027e6bed87604226cd3658cdbb52781b7ede8b85678bd",
+          "kindCounts": {
+            "abbrev": 7898,
+            "def": 15908,
+            "theorem": 1194
+          }
+        },
+        {
+          "id": "law-005",
+          "file": "decls/law-005.bin",
+          "ordinal": 5,
+          "count": 25000,
+          "paths": 140,
+          "firstOrdinal": 100001,
+          "lastOrdinal": 125000,
+          "rawBytes": 1435801,
+          "bytes": 140175,
+          "sha256": "2987d11f1b3564c94d33a3b77ae1b611095e20593865fd77fa9d7282f52fada4",
+          "jsonSha256": "10251ce79a45ea7a4cb706a0221823f98ad9b8dafd7c18015c18db9d8f5c1277",
+          "kindCounts": {
+            "abbrev": 12233,
+            "def": 12410,
+            "theorem": 357
+          }
+        },
+        {
+          "id": "law-006",
+          "file": "decls/law-006.bin",
+          "ordinal": 6,
+          "count": 25000,
+          "paths": 111,
+          "firstOrdinal": 125001,
+          "lastOrdinal": 150000,
+          "rawBytes": 1359859,
+          "bytes": 138581,
+          "sha256": "f85c7a979d9572bfb98a0f985a6ebda1179233b0cc4a7c1a655d289375dc76c9",
+          "jsonSha256": "448427983be4b4d94d88a8583902b7761d3507ea8390e3bc24b572d022d30d0f",
+          "kindCounts": {
+            "abbrev": 12351,
+            "def": 12420,
+            "theorem": 229
+          }
+        },
+        {
+          "id": "law-007",
+          "file": "decls/law-007.bin",
+          "ordinal": 7,
+          "count": 25000,
+          "paths": 112,
+          "firstOrdinal": 150001,
+          "lastOrdinal": 175000,
+          "rawBytes": 1361846,
+          "bytes": 138359,
+          "sha256": "5012061eb59501c3ad66eb726ed9d230367247b8baf9ffd9ee4e69ca0f827d6a",
+          "jsonSha256": "c6d2b8a145563f098c1bf69f27e86a8a1f0dc37187617db663d28dd7f6d83501",
+          "kindCounts": {
+            "abbrev": 12299,
+            "def": 12450,
+            "theorem": 251
+          }
+        },
+        {
+          "id": "law-008",
+          "file": "decls/law-008.bin",
+          "ordinal": 8,
+          "count": 25000,
+          "paths": 108,
+          "firstOrdinal": 175001,
+          "lastOrdinal": 200000,
+          "rawBytes": 1447274,
+          "bytes": 140476,
+          "sha256": "4e02119130e04844ec5d9b9265c4390f720db01bb8399f8a7a9e40d7913832cd",
+          "jsonSha256": "3b75168a4f87a66e4740f0a3922bfc107a8cb480e5e8e310dbf76a5302f3bf7c",
+          "kindCounts": {
+            "abbrev": 12351,
+            "def": 12453,
+            "theorem": 196
+          }
+        },
+        {
+          "id": "law-009",
+          "file": "decls/law-009.bin",
+          "ordinal": 9,
+          "count": 25000,
+          "paths": 1169,
+          "firstOrdinal": 200001,
+          "lastOrdinal": 225000,
+          "rawBytes": 1461411,
+          "bytes": 205738,
+          "sha256": "febf170c42454039e8b17d483138ac86638e8e5a8b4240d5037723d8284efb5a",
+          "jsonSha256": "9af9cfca8b0756e113ea1658547c44a14a9c1059ed8f97745e7e543770dc62e6",
+          "kindCounts": {
+            "abbrev": 4207,
+            "def": 17408,
+            "theorem": 3385
+          }
+        },
+        {
+          "id": "law-010",
+          "file": "decls/law-010.bin",
+          "ordinal": 10,
+          "count": 25000,
+          "paths": 125,
+          "firstOrdinal": 225001,
+          "lastOrdinal": 250000,
+          "rawBytes": 1429653,
+          "bytes": 157625,
+          "sha256": "b050f64135459b15a538347acf9e90570641b7ab7203914e98a6c7d15791de82",
+          "jsonSha256": "6e6cd4a5e294118d1f99f6aef193b82967063b560bd02b902e263ad91fce7a83",
+          "kindCounts": {
+            "abbrev": 10964,
+            "def": 13566,
+            "theorem": 470
+          }
+        },
+        {
+          "id": "law-011",
+          "file": "decls/law-011.bin",
+          "ordinal": 11,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 250001,
+          "lastOrdinal": 275000,
+          "rawBytes": 1379983,
+          "bytes": 138283,
+          "sha256": "0d6ca6d83fa39ff375c806f15c4414346eeb125dd732c962c1ffef56750f0580",
+          "jsonSha256": "6526c1daa92569147f8b86879171b4c3d0592eb4c6d0143ea79f6b8288363f5f",
+          "kindCounts": {
+            "abbrev": 12284,
+            "def": 12478,
+            "theorem": 238
+          }
+        },
+        {
+          "id": "law-012",
+          "file": "decls/law-012.bin",
+          "ordinal": 12,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 275001,
+          "lastOrdinal": 300000,
+          "rawBytes": 1410621,
+          "bytes": 140441,
+          "sha256": "bc5c6a9d3ce80ef28759c2ed0013cb0a4bb78302a448ef0b83b5b619b4184ddd",
+          "jsonSha256": "f9336368e4ed831ff4f6075c4bffbb0f132637afe70790c64369e23187beb81b",
+          "kindCounts": {
+            "abbrev": 12387,
+            "def": 12386,
+            "theorem": 227
+          }
+        },
+        {
+          "id": "law-013",
+          "file": "decls/law-013.bin",
+          "ordinal": 13,
+          "count": 25000,
+          "paths": 107,
+          "firstOrdinal": 300001,
+          "lastOrdinal": 325000,
+          "rawBytes": 1396332,
+          "bytes": 138061,
+          "sha256": "9117f2ed4fe52950650351b16d19364bbd274593cac88c6aa4b5c122482f87d2",
+          "jsonSha256": "1640f4b0fceb3cf2dc2bbdbcf123198e2373167fbc03a157ba8d5f42beedb4b0",
+          "kindCounts": {
+            "abbrev": 12371,
+            "def": 12485,
+            "theorem": 144
+          }
+        },
+        {
+          "id": "law-014",
+          "file": "decls/law-014.bin",
+          "ordinal": 14,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 325001,
+          "lastOrdinal": 350000,
+          "rawBytes": 1394949,
+          "bytes": 138874,
+          "sha256": "016bf5669b80c5316da9ad4f87eb74bdc788f07eafee583dc6e1872c799fd70a",
+          "jsonSha256": "e080ab7caef22fc040bbe6d0eaad543fe536fb27152dcc0390398dab78c1d75e",
+          "kindCounts": {
+            "abbrev": 12291,
+            "def": 12496,
+            "theorem": 213
+          }
+        },
+        {
+          "id": "law-015",
+          "file": "decls/law-015.bin",
+          "ordinal": 15,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 350001,
+          "lastOrdinal": 375000,
+          "rawBytes": 1421176,
+          "bytes": 140852,
+          "sha256": "485e823af22629514f72f40ed7c8918771a6d3f587111b183cb41fb6785ab40e",
+          "jsonSha256": "6caeabb878f0e564560b3f6dfb894cc9a4f123c2d294e9c486ead772b20da5a9",
+          "kindCounts": {
+            "abbrev": 12387,
+            "def": 12425,
+            "theorem": 188
+          }
+        },
+        {
+          "id": "law-016",
+          "file": "decls/law-016.bin",
+          "ordinal": 16,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 375001,
+          "lastOrdinal": 400000,
+          "rawBytes": 1413837,
+          "bytes": 141308,
+          "sha256": "3ea97b9cb5eeca59981e83e69e71f9a2e4e751fa90d83fe6b25519cd39e002ce",
+          "jsonSha256": "2c9763eae44227111059d6a36a5da163d05b713d21e6677af38d99242e6d2cbb",
+          "kindCounts": {
+            "abbrev": 12337,
+            "def": 12421,
+            "theorem": 242
+          }
+        },
+        {
+          "id": "law-017",
+          "file": "decls/law-017.bin",
+          "ordinal": 17,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 400001,
+          "lastOrdinal": 425000,
+          "rawBytes": 1410901,
+          "bytes": 139914,
+          "sha256": "d6dbd7d3c7e94ed8796b148976c11ce5b2b92bbaf7a68d741a2e16a5151da1a6",
+          "jsonSha256": "fe8cbd32961f9481e6f63e4048b2c424d784ea404cdf83ba84af48818ede98ce",
+          "kindCounts": {
+            "abbrev": 12313,
+            "def": 12432,
+            "theorem": 255
+          }
+        },
+        {
+          "id": "law-018",
+          "file": "decls/law-018.bin",
+          "ordinal": 18,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 425001,
+          "lastOrdinal": 450000,
+          "rawBytes": 1359681,
+          "bytes": 137124,
+          "sha256": "9524b3c5313949bcb031cc82193d723ce051893875656d24b4edd11ba92918a1",
+          "jsonSha256": "18e0d61523540608475e881c1a79b4012ed29478ef9d3f3e8b0297d7e71a6d6b",
+          "kindCounts": {
+            "abbrev": 12340,
+            "def": 12432,
+            "theorem": 228
+          }
+        },
+        {
+          "id": "law-019",
+          "file": "decls/law-019.bin",
+          "ordinal": 19,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 450001,
+          "lastOrdinal": 475000,
+          "rawBytes": 1400096,
+          "bytes": 138075,
+          "sha256": "eb92d0aa0536c89bafb07abc16bd162e932a835a6ee60e74ecfd90f7ea528f6b",
+          "jsonSha256": "475b6d56270735fb692bcbb2fed11319be2588d781068995aa309a17831ad3c3",
+          "kindCounts": {
+            "abbrev": 12327,
+            "def": 12472,
+            "theorem": 201
+          }
+        },
+        {
+          "id": "law-020",
+          "file": "decls/law-020.bin",
+          "ordinal": 20,
+          "count": 25000,
+          "paths": 104,
+          "firstOrdinal": 475001,
+          "lastOrdinal": 500000,
+          "rawBytes": 1368808,
+          "bytes": 136053,
+          "sha256": "e5f5116fab42137f70ac2731fa040c8ef5b82465fd0fea5bde5b1a5dd1dcd60e",
+          "jsonSha256": "4a48a4468554c557bd99a11b2a4d25cb5adfd15ecfe0bf8c364fdd04d20eade0",
+          "kindCounts": {
+            "abbrev": 12353,
+            "def": 12455,
+            "theorem": 192
+          }
+        },
+        {
+          "id": "law-021",
+          "file": "decls/law-021.bin",
+          "ordinal": 21,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 500001,
+          "lastOrdinal": 525000,
+          "rawBytes": 1368517,
+          "bytes": 137675,
+          "sha256": "ec38fd99d68f2fd9554c3824480268a9cb0e1e08926c1e559f14ba6e50214cd4",
+          "jsonSha256": "7452c2e9483da2bb17d647f16f2aa8133e71f2a3e6ae5f13c1bb477b9c76d5c0",
+          "kindCounts": {
+            "abbrev": 12378,
+            "def": 12447,
+            "theorem": 175
+          }
+        },
+        {
+          "id": "law-022",
+          "file": "decls/law-022.bin",
+          "ordinal": 22,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 525001,
+          "lastOrdinal": 550000,
+          "rawBytes": 1397330,
+          "bytes": 138103,
+          "sha256": "15bded3251616bda7bd077cf25607105b6a6d96bb559ff3200c1d8bd79987872",
+          "jsonSha256": "08dfcc477af7bf09d829bf4e6a73bf0bcd5ecfaa31fce19f5308c35644522dde",
+          "kindCounts": {
+            "abbrev": 12321,
+            "def": 12493,
+            "theorem": 186
+          }
+        },
+        {
+          "id": "law-023",
+          "file": "decls/law-023.bin",
+          "ordinal": 23,
+          "count": 25000,
+          "paths": 929,
+          "firstOrdinal": 550001,
+          "lastOrdinal": 575000,
+          "rawBytes": 1446378,
+          "bytes": 177617,
+          "sha256": "feb5016e21e9d247a0a7f427e727cec4fd5059cdfb3630482a4411339e56776b",
+          "jsonSha256": "15e76d27914519dfe5f236ab65ef555738538caebebe50020679273518782182",
+          "kindCounts": {
+            "abbrev": 8233,
+            "def": 14889,
+            "theorem": 1878
+          }
+        },
+        {
+          "id": "law-024",
+          "file": "decls/law-024.bin",
+          "ordinal": 24,
+          "count": 25000,
+          "paths": 136,
+          "firstOrdinal": 575001,
+          "lastOrdinal": 600000,
+          "rawBytes": 1392905,
+          "bytes": 142154,
+          "sha256": "ee20b6f2f96e46f4c1d419adf72aaa95964fbb87f910aea45815da0c7f92be73",
+          "jsonSha256": "c14baea03ee231e8efb0a54d65fda1ce9e6380c15dfcf7b08bb1ce69512aa674",
+          "kindCounts": {
+            "abbrev": 12231,
+            "def": 12386,
+            "theorem": 383
+          }
+        },
+        {
+          "id": "law-025",
+          "file": "decls/law-025.bin",
+          "ordinal": 25,
+          "count": 25000,
+          "paths": 122,
+          "firstOrdinal": 600001,
+          "lastOrdinal": 625000,
+          "rawBytes": 1353088,
+          "bytes": 140915,
+          "sha256": "352ef7bd88f054ae0b3ff32ad00635be29cf4865ff240250473c0752e9a7a9e0",
+          "jsonSha256": "139d03a8466a2e19cdb3b2b58c96becc0ce994064e65810473b03a4367a0e022",
+          "kindCounts": {
+            "abbrev": 12367,
+            "def": 12400,
+            "theorem": 233
+          }
+        },
+        {
+          "id": "law-026",
+          "file": "decls/law-026.bin",
+          "ordinal": 26,
+          "count": 25000,
+          "paths": 497,
+          "firstOrdinal": 625001,
+          "lastOrdinal": 650000,
+          "rawBytes": 1373900,
+          "bytes": 157965,
+          "sha256": "91385e4be8fd79e733cba100e3124040d66ddb06fe5bd6ec27310c6ef4729593",
+          "jsonSha256": "e559df418ee6591279ec13ad8d804358ba8a03cbb97823e8c390db18218e939a",
+          "kindCounts": {
+            "abbrev": 10387,
+            "def": 13665,
+            "theorem": 948
+          }
+        },
+        {
+          "id": "law-027",
+          "file": "decls/law-027.bin",
+          "ordinal": 27,
+          "count": 25000,
+          "paths": 131,
+          "firstOrdinal": 650001,
+          "lastOrdinal": 675000,
+          "rawBytes": 1400063,
+          "bytes": 151857,
+          "sha256": "3e1945964ad887e1c3c16f38732b3c95432c2cb9dfc55861129f55a6c0ab854d",
+          "jsonSha256": "cbf4441d96a715b1745160f97bbd832aa7d9aa012fa6e4ea7f63dbf0418fa7d2",
+          "kindCounts": {
+            "abbrev": 10928,
+            "def": 13345,
+            "theorem": 727
+          }
+        },
+        {
+          "id": "law-028",
+          "file": "decls/law-028.bin",
+          "ordinal": 28,
+          "count": 25000,
+          "paths": 111,
+          "firstOrdinal": 675001,
+          "lastOrdinal": 700000,
+          "rawBytes": 1314501,
+          "bytes": 138305,
+          "sha256": "bd03b38e01bdc5b8bf979752222cdb9072415c2f3ef47cfeda8543a7cbb4bf95",
+          "jsonSha256": "3560eeac5b0e356a3660c534e0d6dd5f8f4936df723bf9cf86034b4e0b5d954e",
+          "kindCounts": {
+            "abbrev": 12296,
+            "def": 12387,
+            "theorem": 317
+          }
+        },
+        {
+          "id": "law-029",
+          "file": "decls/law-029.bin",
+          "ordinal": 29,
+          "count": 25000,
+          "paths": 755,
+          "firstOrdinal": 700001,
+          "lastOrdinal": 725000,
+          "rawBytes": 1345911,
+          "bytes": 158987,
+          "sha256": "89ea59449f4d2cf7ba8ac94448f9952ad627e73a1e040e73c630e9fbf8fc83f5",
+          "jsonSha256": "31cfc337a7b3917753f6a0dbc79cc04441b822e70d6fb3261870326bd3093719",
+          "kindCounts": {
+            "abbrev": 9125,
+            "def": 13746,
+            "theorem": 2129
+          }
+        },
+        {
+          "id": "law-030",
+          "file": "decls/law-030.bin",
+          "ordinal": 30,
+          "count": 25000,
+          "paths": 150,
+          "firstOrdinal": 725001,
+          "lastOrdinal": 750000,
+          "rawBytes": 1434582,
+          "bytes": 167941,
+          "sha256": "93d86a8bba5ed91d660c5f2898df5a28629629e47573dd54a74fad68d42aa106",
+          "jsonSha256": "bde5f14d4412feaa5fbb03504e5f23847eea8960425b9194e18e72019f10ef2e",
+          "kindCounts": {
+            "abbrev": 10010,
+            "def": 14034,
+            "theorem": 956
+          }
+        },
+        {
+          "id": "law-031",
+          "file": "decls/law-031.bin",
+          "ordinal": 31,
+          "count": 25000,
+          "paths": 119,
+          "firstOrdinal": 750001,
+          "lastOrdinal": 775000,
+          "rawBytes": 1382282,
+          "bytes": 141517,
+          "sha256": "29e010ef456c6bc430154d7cb9e4bd045122a28c2e15db4032007069f87b019a",
+          "jsonSha256": "e615658e202f49ea4116ae38ad9fa3ea98e82c63c2a3dfb6d8b0fad44ec90a54",
+          "kindCounts": {
+            "abbrev": 12198,
+            "def": 12305,
+            "theorem": 497
+          }
+        },
+        {
+          "id": "law-032",
+          "file": "decls/law-032.bin",
+          "ordinal": 32,
+          "count": 25000,
+          "paths": 113,
+          "firstOrdinal": 775001,
+          "lastOrdinal": 800000,
+          "rawBytes": 1425964,
+          "bytes": 142458,
+          "sha256": "51806f2eb9c88c06cb9d40109905d533fb44bf1f8990c7cb1945b5bfc4ef3444",
+          "jsonSha256": "1543d4193bd9cb4a0e2863fc5e7cfc15b9c8247c898c5940ce4dafd8f0914857",
+          "kindCounts": {
+            "abbrev": 12198,
+            "def": 12361,
+            "theorem": 441
+          }
+        },
+        {
+          "id": "law-033",
+          "file": "decls/law-033.bin",
+          "ordinal": 33,
+          "count": 25000,
+          "paths": 709,
+          "firstOrdinal": 800001,
+          "lastOrdinal": 825000,
+          "rawBytes": 1450522,
+          "bytes": 159208,
+          "sha256": "3c16a6f803dda66623574874b4716dcd6699aa206016ded1e5277e5b25c7fd1f",
+          "jsonSha256": "9a2aa33a671bb2809745e42519e80e584369a5837142dd7c8cadc40c740e8033",
+          "kindCounts": {
+            "abbrev": 10030,
+            "def": 13701,
+            "theorem": 1269
+          }
+        },
+        {
+          "id": "law-034",
+          "file": "decls/law-034.bin",
+          "ordinal": 34,
+          "count": 25000,
+          "paths": 136,
+          "firstOrdinal": 825001,
+          "lastOrdinal": 850000,
+          "rawBytes": 1429644,
+          "bytes": 139514,
+          "sha256": "80b9f98be98bf4f30c6e06810fc238503e0713da50b3ed4c495620fe0eb0b9bc",
+          "jsonSha256": "41ee86d4e09fc700a826f26016b92da05a7a95787d38d9be116c3b848582e650",
+          "kindCounts": {
+            "abbrev": 12168,
+            "def": 12377,
+            "theorem": 455
+          }
+        },
+        {
+          "id": "law-035",
+          "file": "decls/law-035.bin",
+          "ordinal": 35,
+          "count": 25000,
+          "paths": 108,
+          "firstOrdinal": 850001,
+          "lastOrdinal": 875000,
+          "rawBytes": 1343728,
+          "bytes": 138241,
+          "sha256": "458529bf5aaefb4432f19be76a839ebb0b3f27152ddbd8c96ede5c318e0869c8",
+          "jsonSha256": "cc39420b16bcec2bc89d9c4d0bb64dfb8e48a8a3e1de78950ddf9c1976b1cb0a",
+          "kindCounts": {
+            "abbrev": 12329,
+            "def": 12387,
+            "theorem": 284
+          }
+        },
+        {
+          "id": "law-036",
+          "file": "decls/law-036.bin",
+          "ordinal": 36,
+          "count": 25000,
+          "paths": 108,
+          "firstOrdinal": 875001,
+          "lastOrdinal": 900000,
+          "rawBytes": 1371991,
+          "bytes": 139558,
+          "sha256": "be8629f66d9c0b02d647e784dcd9d7dc242a220a09ddef34ecc90cd09a144dfe",
+          "jsonSha256": "edc496ddafa3e892daa590ab899317b1794d56679aade0bd8ba839f3337a1b4c",
+          "kindCounts": {
+            "abbrev": 12304,
+            "def": 12426,
+            "theorem": 270
+          }
+        },
+        {
+          "id": "law-037",
+          "file": "decls/law-037.bin",
+          "ordinal": 37,
+          "count": 25000,
+          "paths": 1136,
+          "firstOrdinal": 900001,
+          "lastOrdinal": 925000,
+          "rawBytes": 1510108,
+          "bytes": 213998,
+          "sha256": "efc8116779e2bd7fff29cf9d9d29e12d399a0b587bf5d6e50b75c56cc871595b",
+          "jsonSha256": "9cfa8847ce05ad30be8eed49a907f5e56021af3560a3ce51b28e3ed2fd8a3542",
+          "kindCounts": {
+            "abbrev": 4248,
+            "def": 17891,
+            "theorem": 2861
+          }
+        },
+        {
+          "id": "law-038",
+          "file": "decls/law-038.bin",
+          "ordinal": 38,
+          "count": 25000,
+          "paths": 109,
+          "firstOrdinal": 925001,
+          "lastOrdinal": 950000,
+          "rawBytes": 1402334,
+          "bytes": 141063,
+          "sha256": "bd80b07fc0ca0be803bde17bf8ee9d5c9207b883f321e5a14c39895d4a51a3b1",
+          "jsonSha256": "de79d036dd5e8d07b5618eef1b00c2dd0ca769e1a340924c5d28ba9f9db51740",
+          "kindCounts": {
+            "abbrev": 12238,
+            "def": 12366,
+            "theorem": 396
+          }
+        },
+        {
+          "id": "law-039",
+          "file": "decls/law-039.bin",
+          "ordinal": 39,
+          "count": 25000,
+          "paths": 115,
+          "firstOrdinal": 950001,
+          "lastOrdinal": 975000,
+          "rawBytes": 1401063,
+          "bytes": 141815,
+          "sha256": "f60d2e4ab969e2dcf38c88fa3afcadc45039f1da77a42b858d3bfe75b47b9c7e",
+          "jsonSha256": "4fb67152b9a84aa366330d8f26d87c1c1ab659bf750b18d6a40e2c2dc2b5dd9a",
+          "kindCounts": {
+            "abbrev": 12255,
+            "def": 12324,
+            "theorem": 421
+          }
+        },
+        {
+          "id": "law-040",
+          "file": "decls/law-040.bin",
+          "ordinal": 40,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 975001,
+          "lastOrdinal": 1000000,
+          "rawBytes": 1393707,
+          "bytes": 142261,
+          "sha256": "553c58efab5ddfad26834fc583661a2bf6eb9850ea356bed239e45e691e3b266",
+          "jsonSha256": "54e6140458adeea8bc7524e306cecc1de9b76c8df51d5e6382ed36a0a7ab08f6",
+          "kindCounts": {
+            "abbrev": 12199,
+            "def": 12356,
+            "theorem": 445
+          }
+        },
+        {
+          "id": "law-041",
+          "file": "decls/law-041.bin",
+          "ordinal": 41,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 1000001,
+          "lastOrdinal": 1025000,
+          "rawBytes": 1385559,
+          "bytes": 140029,
+          "sha256": "1d04defa1a605f0dece09c70f2048fbced80dd9aee89bb3007416e028fe02adb",
+          "jsonSha256": "3a5018e1fdbd9f2aaef99123158cd85c2058ff7a72e5120f27f30978cd41d028",
+          "kindCounts": {
+            "abbrev": 12320,
+            "def": 12325,
+            "theorem": 355
+          }
+        },
+        {
+          "id": "law-042",
+          "file": "decls/law-042.bin",
+          "ordinal": 42,
+          "count": 25000,
+          "paths": 108,
+          "firstOrdinal": 1025001,
+          "lastOrdinal": 1050000,
+          "rawBytes": 1377977,
+          "bytes": 139482,
+          "sha256": "25250ccc7f04af2a87f92936f715628029e5e314fd6d103a350a5ef12feef266",
+          "jsonSha256": "99ffbb488be6718517bcdb6a4e5e357400263597592dda6b1ce3d471394ce535",
+          "kindCounts": {
+            "abbrev": 12317,
+            "def": 12425,
+            "theorem": 258
+          }
+        },
+        {
+          "id": "law-043",
+          "file": "decls/law-043.bin",
+          "ordinal": 43,
+          "count": 25000,
+          "paths": 110,
+          "firstOrdinal": 1050001,
+          "lastOrdinal": 1075000,
+          "rawBytes": 1373914,
+          "bytes": 139263,
+          "sha256": "48cb5b52b8c2b7620f692fc9c183df4e81b98627ccc4928fccdc17feaf9ebf6b",
+          "jsonSha256": "793a5a267431f0e8265a6b113d4496e9e53bb2f14657d9cd2fe0c0edac6a1ac8",
+          "kindCounts": {
+            "abbrev": 12302,
+            "def": 12474,
+            "theorem": 224
+          }
+        },
+        {
+          "id": "law-044",
+          "file": "decls/law-044.bin",
+          "ordinal": 44,
+          "count": 25000,
+          "paths": 113,
+          "firstOrdinal": 1075001,
+          "lastOrdinal": 1100000,
+          "rawBytes": 1358476,
+          "bytes": 139154,
+          "sha256": "9a6d4e4ab6c6aff4eb2ce2ad50f597235031f9e98cd61c968afb95c4585255ce",
+          "jsonSha256": "e5b081ca4388354078f1c1c4e1e1e924264198b57dff5f6d117340bdce64701c",
+          "kindCounts": {
+            "abbrev": 12321,
+            "def": 12462,
+            "theorem": 217
+          }
+        },
+        {
+          "id": "law-045",
+          "file": "decls/law-045.bin",
+          "ordinal": 45,
+          "count": 25000,
+          "paths": 110,
+          "firstOrdinal": 1100001,
+          "lastOrdinal": 1125000,
+          "rawBytes": 1376543,
+          "bytes": 138742,
+          "sha256": "358a0e50acfb27812f37c4a7292f11aa74c34e424625fa2c0576672c4f4893b1",
+          "jsonSha256": "74e10fc6f8a497b224b454742f432ec5041b806276b4b6db4412adbc70220099",
+          "kindCounts": {
+            "abbrev": 12374,
+            "def": 12457,
+            "theorem": 169
+          }
+        },
+        {
+          "id": "law-046",
+          "file": "decls/law-046.bin",
+          "ordinal": 46,
+          "count": 25000,
+          "paths": 133,
+          "firstOrdinal": 1125001,
+          "lastOrdinal": 1150000,
+          "rawBytes": 1369147,
+          "bytes": 138901,
+          "sha256": "2d95dc68d54d61eb7dfac1e9ef31748f362e6008f12f3244778de144f3127735",
+          "jsonSha256": "34347ca25f2e5cd18bb24794f89ea93e63cf13780c18267e4b19e47023ff234b",
+          "kindCounts": {
+            "abbrev": 12264,
+            "def": 12452,
+            "theorem": 284
+          }
+        },
+        {
+          "id": "law-047",
+          "file": "decls/law-047.bin",
+          "ordinal": 47,
+          "count": 25000,
+          "paths": 504,
+          "firstOrdinal": 1150001,
+          "lastOrdinal": 1175000,
+          "rawBytes": 1373321,
+          "bytes": 149185,
+          "sha256": "4a9b68826771ecbc2d9fa08a1160762b6e35af8716ea6f65b8b67de612a84acc",
+          "jsonSha256": "fb521cd64a7a3a40ab5ddecf19ef6580a0a74208084abebc096ff0b890570c1d",
+          "kindCounts": {
+            "abbrev": 11022,
+            "def": 13105,
+            "theorem": 873
+          }
+        },
+        {
+          "id": "law-048",
+          "file": "decls/law-048.bin",
+          "ordinal": 48,
+          "count": 25000,
+          "paths": 116,
+          "firstOrdinal": 1175001,
+          "lastOrdinal": 1200000,
+          "rawBytes": 1337466,
+          "bytes": 140099,
+          "sha256": "a1ef231b5d75930585807922cf5b24944f7e15ceeeb2ffc46d9c9c5fb3dc8609",
+          "jsonSha256": "f7e043b2e39d77caed6c94187c4c33ef7d01d6f5593513a53549584edf727652",
+          "kindCounts": {
+            "abbrev": 12263,
+            "def": 12394,
+            "theorem": 343
+          }
+        },
+        {
+          "id": "law-049",
+          "file": "decls/law-049.bin",
+          "ordinal": 49,
+          "count": 25000,
+          "paths": 5796,
+          "firstOrdinal": 1200001,
+          "lastOrdinal": 1225000,
+          "rawBytes": 1613364,
+          "bytes": 214379,
+          "sha256": "f256b7070a406e232ae8e5f61ad0b70ab5971f911d605ac6bd17a2029b6580c0",
+          "jsonSha256": "59467bc23a656ca5ce72071504eb04a1e5db93e440fddbf61f86fb2ef3d4d8a8",
+          "kindCounts": {
+            "abbrev": 2281,
+            "def": 18956,
+            "theorem": 3763
+          }
+        },
+        {
+          "id": "law-050",
+          "file": "decls/law-050.bin",
+          "ordinal": 50,
+          "count": 25000,
+          "paths": 402,
+          "firstOrdinal": 1225001,
+          "lastOrdinal": 1250000,
+          "rawBytes": 1471229,
+          "bytes": 149095,
+          "sha256": "73aea557ae164d1bca29f2a82ccbe35c1f1dcd9af5bc7521c8901b3806ee850d",
+          "jsonSha256": "cdfa0dd9a4baf351431ee9b4fdfdd14248a907acd98673b0ce365a22c3eacbb7",
+          "kindCounts": {
+            "abbrev": 11404,
+            "def": 12878,
+            "theorem": 718
+          }
+        },
+        {
+          "id": "law-051",
+          "file": "decls/law-051.bin",
+          "ordinal": 51,
+          "count": 25000,
+          "paths": 411,
+          "firstOrdinal": 1250001,
+          "lastOrdinal": 1275000,
+          "rawBytes": 1427455,
+          "bytes": 144515,
+          "sha256": "de19b0f91327a4ea4c8676173f00e444b37acbfef840929789566c5c1d9294bd",
+          "jsonSha256": "101b32e00ab233f4da484a3921361626b1f9bacc7aa8cc335b9e9c988cc6742a",
+          "kindCounts": {
+            "abbrev": 11953,
+            "def": 12365,
+            "theorem": 682
+          }
+        },
+        {
+          "id": "law-052",
+          "file": "decls/law-052.bin",
+          "ordinal": 52,
+          "count": 25000,
+          "paths": 387,
+          "firstOrdinal": 1275001,
+          "lastOrdinal": 1300000,
+          "rawBytes": 1400268,
+          "bytes": 141836,
+          "sha256": "8c8721c5ddf9d2f4856d34a327926a7a45724baf138a8227c82b717bc82c0f1d",
+          "jsonSha256": "e0ddf680d4a2933506e233625983058c61b7108af0b4b2b731833a705aaa67cd",
+          "kindCounts": {
+            "abbrev": 12051,
+            "def": 12361,
+            "theorem": 588
+          }
+        },
+        {
+          "id": "law-053",
+          "file": "decls/law-053.bin",
+          "ordinal": 53,
+          "count": 25000,
+          "paths": 799,
+          "firstOrdinal": 1300001,
+          "lastOrdinal": 1325000,
+          "rawBytes": 1430489,
+          "bytes": 173478,
+          "sha256": "97a23eac403b4a7e9e6637abde09d0b58725cb071024fb3fbed4982f8e6d9fc2",
+          "jsonSha256": "b76e149828608dad2af835a01af1d1b3e3b97f0bd0397b27ac71a01baa856d13",
+          "kindCounts": {
+            "abbrev": 8721,
+            "def": 14615,
+            "theorem": 1664
+          }
+        },
+        {
+          "id": "law-054",
+          "file": "decls/law-054.bin",
+          "ordinal": 54,
+          "count": 25000,
+          "paths": 119,
+          "firstOrdinal": 1325001,
+          "lastOrdinal": 1350000,
+          "rawBytes": 1375567,
+          "bytes": 140720,
+          "sha256": "ad24a3a8a67ff28e55e2e29bb70c28b191d9f39db1de4a274e3eb58b3989b344",
+          "jsonSha256": "074d516451f84450f74e4e46b8cf373f64d96dfac676d2c2d4e3e2cec922d900",
+          "kindCounts": {
+            "abbrev": 12175,
+            "def": 12327,
+            "theorem": 498
+          }
+        },
+        {
+          "id": "law-055",
+          "file": "decls/law-055.bin",
+          "ordinal": 55,
+          "count": 25000,
+          "paths": 111,
+          "firstOrdinal": 1350001,
+          "lastOrdinal": 1375000,
+          "rawBytes": 1373357,
+          "bytes": 141221,
+          "sha256": "4fa05b8866e8397853ffe0441d1cff403a0d5a1d7081876f02217f1585c6d007",
+          "jsonSha256": "9c1b83e47c54eafbc641f81fa231cfa5b691810bdc407537abd5c5f5f502b009",
+          "kindCounts": {
+            "abbrev": 12327,
+            "def": 12403,
+            "theorem": 270
+          }
+        },
+        {
+          "id": "law-056",
+          "file": "decls/law-056.bin",
+          "ordinal": 56,
+          "count": 25000,
+          "paths": 265,
+          "firstOrdinal": 1375001,
+          "lastOrdinal": 1400000,
+          "rawBytes": 1409158,
+          "bytes": 142815,
+          "sha256": "c20939885d99b3300c4036f883decef12a6238e857d0b1dadbd1b124552319ab",
+          "jsonSha256": "0ef044d9ce0dba2b3090eded0d6c230594cad8d69defd08b3297a703ab86c462",
+          "kindCounts": {
+            "abbrev": 11672,
+            "def": 12552,
+            "theorem": 776
+          }
+        },
+        {
+          "id": "law-057",
+          "file": "decls/law-057.bin",
+          "ordinal": 57,
+          "count": 25000,
+          "paths": 483,
+          "firstOrdinal": 1400001,
+          "lastOrdinal": 1425000,
+          "rawBytes": 1430179,
+          "bytes": 148443,
+          "sha256": "38c18a2eea41d28e17cdc7667c2331508f767b97d6e8ffa9cc3f9c7c34d719c9",
+          "jsonSha256": "d976e2a40c5c1ec347b5dfb0c4cb49b1956645c2c060778300acc7cecc3a6026",
+          "kindCounts": {
+            "abbrev": 11261,
+            "def": 12758,
+            "theorem": 981
+          }
+        },
+        {
+          "id": "law-058",
+          "file": "decls/law-058.bin",
+          "ordinal": 58,
+          "count": 25000,
+          "paths": 116,
+          "firstOrdinal": 1425001,
+          "lastOrdinal": 1450000,
+          "rawBytes": 1366275,
+          "bytes": 140032,
+          "sha256": "f782049ff7f9b5913818c281d4ec9b1750925bcc49b89849ba5cb657379bfe2e",
+          "jsonSha256": "8a078930f369668950af10177fbdd6227547fffe75ef362d954ad32045247356",
+          "kindCounts": {
+            "abbrev": 12309,
+            "def": 12381,
+            "theorem": 310
+          }
+        },
+        {
+          "id": "law-059",
+          "file": "decls/law-059.bin",
+          "ordinal": 59,
+          "count": 25000,
+          "paths": 113,
+          "firstOrdinal": 1450001,
+          "lastOrdinal": 1475000,
+          "rawBytes": 1368802,
+          "bytes": 138297,
+          "sha256": "5fb04ebca9b3c2d17c672e4f0c55ff1187539d4de7bbc50e986e1695939b05ab",
+          "jsonSha256": "54b98663e31221d99a9dd575048ba35823bf20fdb11831f235b81db9fecf32f5",
+          "kindCounts": {
+            "abbrev": 12253,
+            "def": 12437,
+            "theorem": 310
+          }
+        },
+        {
+          "id": "law-060",
+          "file": "decls/law-060.bin",
+          "ordinal": 60,
+          "count": 25000,
+          "paths": 1699,
+          "firstOrdinal": 1475001,
+          "lastOrdinal": 1500000,
+          "rawBytes": 1441882,
+          "bytes": 166581,
+          "sha256": "49d5b5e80862ba653d676c8eba8e3e03b69eb622e53fae311ede08ef4f08488a",
+          "jsonSha256": "300dc7c9c63943e5df6364f307a72abb836a4bd5e1e397f5eb1592bac153eb4d",
+          "kindCounts": {
+            "abbrev": 8403,
+            "def": 14718,
+            "theorem": 1879
+          }
+        },
+        {
+          "id": "law-061",
+          "file": "decls/law-061.bin",
+          "ordinal": 61,
+          "count": 25000,
+          "paths": 142,
+          "firstOrdinal": 1500001,
+          "lastOrdinal": 1525000,
+          "rawBytes": 1543392,
+          "bytes": 166554,
+          "sha256": "b3935b23fa18cda8a4566ac7e16d44abf78518baba8b404e0a8aafcea2e4be19",
+          "jsonSha256": "4ab46d3b94b9f74db21a33071219acc6416429672dea9235deb879286e1e6325",
+          "kindCounts": {
+            "abbrev": 10387,
+            "def": 13897,
+            "theorem": 716
+          }
+        },
+        {
+          "id": "law-062",
+          "file": "decls/law-062.bin",
+          "ordinal": 62,
+          "count": 25000,
+          "paths": 124,
+          "firstOrdinal": 1525001,
+          "lastOrdinal": 1550000,
+          "rawBytes": 1475728,
+          "bytes": 143695,
+          "sha256": "d4d40bc88345ec5a351c85eb8c91abf15294363fc40d97e78d7b6abfa9964ef5",
+          "jsonSha256": "210dc8a8a6f222aa18d972bd5802f821b1d8db189a9f2e1f0712841508658876",
+          "kindCounts": {
+            "abbrev": 12285,
+            "def": 12345,
+            "theorem": 370
+          }
+        },
+        {
+          "id": "law-063",
+          "file": "decls/law-063.bin",
+          "ordinal": 63,
+          "count": 25000,
+          "paths": 176,
+          "firstOrdinal": 1550001,
+          "lastOrdinal": 1575000,
+          "rawBytes": 1402692,
+          "bytes": 142180,
+          "sha256": "fb3d15a7ebbbf2e7cdffc4a1a4e5d42510b8ce0ca47e425b12d7ae3856420bcb",
+          "jsonSha256": "7a302cf8eda9fdd8d73e7e764576708162e0841a0eee2c5e6178080a47dcd033",
+          "kindCounts": {
+            "abbrev": 12243,
+            "def": 12408,
+            "theorem": 349
+          }
+        },
+        {
+          "id": "law-064",
+          "file": "decls/law-064.bin",
+          "ordinal": 64,
+          "count": 25000,
+          "paths": 214,
+          "firstOrdinal": 1575001,
+          "lastOrdinal": 1600000,
+          "rawBytes": 1370219,
+          "bytes": 141919,
+          "sha256": "c2b7b669a233ffe7a99ae11d9a4384057a72df661ebf7a429b4951a17b76a6dd",
+          "jsonSha256": "b35eb586093f275661d96f660ddf97ae5ffa3e10df4e91414ac030906fd380f7",
+          "kindCounts": {
+            "abbrev": 12163,
+            "def": 12466,
+            "theorem": 371
+          }
+        },
+        {
+          "id": "law-065",
+          "file": "decls/law-065.bin",
+          "ordinal": 65,
+          "count": 25000,
+          "paths": 901,
+          "firstOrdinal": 1600001,
+          "lastOrdinal": 1625000,
+          "rawBytes": 1474199,
+          "bytes": 156989,
+          "sha256": "4bbce0ca1cb74b9f48183a53186912d65d4f9cea52f95eceb124516e69fc2e5f",
+          "jsonSha256": "69e30b90cb438fdc58f96348f38d0cf308c16897971b9b891dc77c5d4656c574",
+          "kindCounts": {
+            "abbrev": 10426,
+            "def": 13361,
+            "theorem": 1213
+          }
+        },
+        {
+          "id": "law-066",
+          "file": "decls/law-066.bin",
+          "ordinal": 66,
+          "count": 25000,
+          "paths": 133,
+          "firstOrdinal": 1625001,
+          "lastOrdinal": 1650000,
+          "rawBytes": 1406425,
+          "bytes": 141688,
+          "sha256": "6866ac3be54938f3ee91c01eaac1c6bd7ce08e7f4e7cc506579a955d929a4245",
+          "jsonSha256": "559d1e6ca0b65e3da09d832aa2838b5b03cc5c57dc64191068b276c106d2fb1f",
+          "kindCounts": {
+            "abbrev": 12284,
+            "def": 12453,
+            "theorem": 263
+          }
+        },
+        {
+          "id": "law-067",
+          "file": "decls/law-067.bin",
+          "ordinal": 67,
+          "count": 25000,
+          "paths": 118,
+          "firstOrdinal": 1650001,
+          "lastOrdinal": 1675000,
+          "rawBytes": 1374492,
+          "bytes": 139661,
+          "sha256": "ad58a3164cf1ba59753a44d0eba584bc1cfe49577afcfe93b1b9b357da91ebce",
+          "jsonSha256": "95ed438f52b4c399dd2ded7ea904edf33bf4de0e27e3066d7edc8ac52400e8d8",
+          "kindCounts": {
+            "abbrev": 12308,
+            "def": 12458,
+            "theorem": 234
+          }
+        },
+        {
+          "id": "law-068",
+          "file": "decls/law-068.bin",
+          "ordinal": 68,
+          "count": 25000,
+          "paths": 4124,
+          "firstOrdinal": 1675001,
+          "lastOrdinal": 1700000,
+          "rawBytes": 1512371,
+          "bytes": 177806,
+          "sha256": "bd899ce1739916b876c01cc1040b8b871586035f19489c4f3b6f676826e18131",
+          "jsonSha256": "590322527128674262006f1254a717f562624a1009945c23ebbb7cce9ffd7373",
+          "kindCounts": {
+            "abbrev": 6462,
+            "def": 15580,
+            "theorem": 2958
+          }
+        },
+        {
+          "id": "law-069",
+          "file": "decls/law-069.bin",
+          "ordinal": 69,
+          "count": 25000,
+          "paths": 175,
+          "firstOrdinal": 1700001,
+          "lastOrdinal": 1725000,
+          "rawBytes": 1429231,
+          "bytes": 141787,
+          "sha256": "9a0bd1c292b1ce80824f0d61503f1e442bf79627a46f80f7c5564bb8dda11345",
+          "jsonSha256": "39a6f8328e558cc429d7a5c2c04a734ad2f1458d8a7b45fb43172b00ca5b70af",
+          "kindCounts": {
+            "abbrev": 12246,
+            "def": 12417,
+            "theorem": 337
+          }
+        },
+        {
+          "id": "law-070",
+          "file": "decls/law-070.bin",
+          "ordinal": 70,
+          "count": 25000,
+          "paths": 233,
+          "firstOrdinal": 1725001,
+          "lastOrdinal": 1750000,
+          "rawBytes": 1424476,
+          "bytes": 143909,
+          "sha256": "3451766075861753bf18deb18cc5d2e8165de034cf01f071580b43037d747394",
+          "jsonSha256": "28af856df2406a35d2eaa4e63854ba027f5e9613e2127a19b0391b3279263eee",
+          "kindCounts": {
+            "abbrev": 12246,
+            "def": 12383,
+            "theorem": 371
+          }
+        },
+        {
+          "id": "law-071",
+          "file": "decls/law-071.bin",
+          "ordinal": 71,
+          "count": 25000,
+          "paths": 261,
+          "firstOrdinal": 1750001,
+          "lastOrdinal": 1775000,
+          "rawBytes": 1396319,
+          "bytes": 143784,
+          "sha256": "5fb88677b8ab9ed600264535754f659b9d99ffae8db712ac4fe11f3d416a2f14",
+          "jsonSha256": "1eae08d979474659e0014b08f702976c4b75ef1c504c302305e8a2cc825cd0a2",
+          "kindCounts": {
+            "abbrev": 12136,
+            "def": 12488,
+            "theorem": 376
+          }
+        },
+        {
+          "id": "law-072",
+          "file": "decls/law-072.bin",
+          "ordinal": 72,
+          "count": 25000,
+          "paths": 237,
+          "firstOrdinal": 1775001,
+          "lastOrdinal": 1800000,
+          "rawBytes": 1388833,
+          "bytes": 143625,
+          "sha256": "78b1e3e750ae27ab2cd861db2e61f8a3b57fd0235d9c82aea5b2036e6da4e698",
+          "jsonSha256": "09216484f2a590238e7b378bd83f0b757b27a4c580a8c6c1acf4459ec82b808e",
+          "kindCounts": {
+            "abbrev": 12202,
+            "def": 12439,
+            "theorem": 359
+          }
+        },
+        {
+          "id": "law-073",
+          "file": "decls/law-073.bin",
+          "ordinal": 73,
+          "count": 25000,
+          "paths": 229,
+          "firstOrdinal": 1800001,
+          "lastOrdinal": 1825000,
+          "rawBytes": 1388577,
+          "bytes": 143271,
+          "sha256": "1ba4e8eb822ec5eb9156767274f038686ec700984dcf279f3f03e8d281206b66",
+          "jsonSha256": "91258d0128b511bd12777eceae0b6ddaeb067661f6d81a72a30e57ed08201d0b",
+          "kindCounts": {
+            "abbrev": 12249,
+            "def": 12415,
+            "theorem": 336
+          }
+        },
+        {
+          "id": "law-074",
+          "file": "decls/law-074.bin",
+          "ordinal": 74,
+          "count": 25000,
+          "paths": 235,
+          "firstOrdinal": 1825001,
+          "lastOrdinal": 1850000,
+          "rawBytes": 1401995,
+          "bytes": 144249,
+          "sha256": "be57a200a71fe89c390498b9f96cdc209a09da9c68f2e217c9398cc047616b6b",
+          "jsonSha256": "f268cbb669f12ba4319213e00c6656e37123e0afabc6e1313869ae119424b8da",
+          "kindCounts": {
+            "abbrev": 12173,
+            "def": 12465,
+            "theorem": 362
+          }
+        },
+        {
+          "id": "law-075",
+          "file": "decls/law-075.bin",
+          "ordinal": 75,
+          "count": 25000,
+          "paths": 3124,
+          "firstOrdinal": 1850001,
+          "lastOrdinal": 1875000,
+          "rawBytes": 1557053,
+          "bytes": 211885,
+          "sha256": "d9c8324e614ce730aa9ba321cb38bf939132ed06ecbb7d96953b68ad8bc91d95",
+          "jsonSha256": "6a1ef7a416b7f2edfb22f5b0de1a605a848ec0666c5acf0961d9d48da5371b72",
+          "kindCounts": {
+            "abbrev": 2599,
+            "def": 17757,
+            "theorem": 4644
+          }
+        },
+        {
+          "id": "law-076",
+          "file": "decls/law-076.bin",
+          "ordinal": 76,
+          "count": 25000,
+          "paths": 141,
+          "firstOrdinal": 1875001,
+          "lastOrdinal": 1900000,
+          "rawBytes": 1475226,
+          "bytes": 148343,
+          "sha256": "2672f0812c10222e0c2ead805f49d22ebee33bc99d142308a159706688528d3d",
+          "jsonSha256": "460daa9b0da2ef4ec76cc9265e887708ca1b8e7640e7775468c6e294cadded8c",
+          "kindCounts": {
+            "abbrev": 11765,
+            "def": 12629,
+            "theorem": 606
+          }
+        },
+        {
+          "id": "law-077",
+          "file": "decls/law-077.bin",
+          "ordinal": 77,
+          "count": 25000,
+          "paths": 123,
+          "firstOrdinal": 1900001,
+          "lastOrdinal": 1925000,
+          "rawBytes": 1465924,
+          "bytes": 141169,
+          "sha256": "b0731492166b5c7eb780ada312df682037024b8e05fd58d131219e1b9e1e5c69",
+          "jsonSha256": "8215cc7e8852c0ae560672bcebab663403fada5374f2b600307175c3d4aa94fe",
+          "kindCounts": {
+            "abbrev": 12104,
+            "def": 12273,
+            "theorem": 623
+          }
+        },
+        {
+          "id": "law-078",
+          "file": "decls/law-078.bin",
+          "ordinal": 78,
+          "count": 25000,
+          "paths": 148,
+          "firstOrdinal": 1925001,
+          "lastOrdinal": 1950000,
+          "rawBytes": 1467645,
+          "bytes": 142709,
+          "sha256": "68cdcb18f0b93904e5cf38e06150268896fed31c7e39ae7220f966d0bdc7ac04",
+          "jsonSha256": "e8d641fcc023218607d17da86043f4c646fd68d7131bf14cfa57e66b287d6553",
+          "kindCounts": {
+            "abbrev": 12177,
+            "def": 12370,
+            "theorem": 453
+          }
+        },
+        {
+          "id": "law-079",
+          "file": "decls/law-079.bin",
+          "ordinal": 79,
+          "count": 25000,
+          "paths": 186,
+          "firstOrdinal": 1950001,
+          "lastOrdinal": 1975000,
+          "rawBytes": 1411587,
+          "bytes": 143783,
+          "sha256": "7b379ec151a6be13facaa8c10ce6b438dd03e64d61322fb60887479fbac8bbef",
+          "jsonSha256": "64483245123f7b2fbc9b747890b7e55dd83fd20a322b7db08503c7f9ffe15759",
+          "kindCounts": {
+            "abbrev": 12182,
+            "def": 12375,
+            "theorem": 443
+          }
+        },
+        {
+          "id": "law-080",
+          "file": "decls/law-080.bin",
+          "ordinal": 80,
+          "count": 25000,
+          "paths": 206,
+          "firstOrdinal": 1975001,
+          "lastOrdinal": 2000000,
+          "rawBytes": 1382560,
+          "bytes": 145361,
+          "sha256": "8e103d2877388b12df65cdb566dbd2b47ee07e45d486649178a46f0592011522",
+          "jsonSha256": "a5635053d40066432d1a83afcda147f52b7408885aca47c9d7a1a46ab4acaaeb",
+          "kindCounts": {
+            "abbrev": 12229,
+            "def": 12384,
+            "theorem": 387
+          }
+        },
+        {
+          "id": "law-081",
+          "file": "decls/law-081.bin",
+          "ordinal": 81,
+          "count": 25000,
+          "paths": 214,
+          "firstOrdinal": 2000001,
+          "lastOrdinal": 2025000,
+          "rawBytes": 1382793,
+          "bytes": 145355,
+          "sha256": "43619d7fff4daa4ca7e8324b751f1ee3ccb8ac418d1945c0154061795c36a35f",
+          "jsonSha256": "230d17f02f324fb4b7e6a92929ca733e44f3903a1bb3d624585152921da915b7",
+          "kindCounts": {
+            "abbrev": 12181,
+            "def": 12438,
+            "theorem": 381
+          }
+        },
+        {
+          "id": "law-082",
+          "file": "decls/law-082.bin",
+          "ordinal": 82,
+          "count": 25000,
+          "paths": 953,
+          "firstOrdinal": 2025001,
+          "lastOrdinal": 2050000,
+          "rawBytes": 1415262,
+          "bytes": 166272,
+          "sha256": "c3d39bd54bb5344260c0462e70580873010eab8ce09d5f8fdef0b3a9469bd278",
+          "jsonSha256": "1d5d46d9f25403b24b8d7e84bac609ce235d4d8c1891ba3dcb31c3434aea009d",
+          "kindCounts": {
+            "abbrev": 9779,
+            "def": 14054,
+            "theorem": 1167
+          }
+        },
+        {
+          "id": "law-083",
+          "file": "decls/law-083.bin",
+          "ordinal": 83,
+          "count": 25000,
+          "paths": 181,
+          "firstOrdinal": 2050001,
+          "lastOrdinal": 2075000,
+          "rawBytes": 1375632,
+          "bytes": 138949,
+          "sha256": "0c2a82340fe13ae25229b591fb298e9018be140e4d6204c49c6a96104011fd57",
+          "jsonSha256": "764f39fa65c8d8a203a530a1cf4dbc334e4fedad8d385e873eaca135d59f55bd",
+          "kindCounts": {
+            "abbrev": 12293,
+            "def": 12385,
+            "theorem": 322
+          }
+        },
+        {
+          "id": "law-084",
+          "file": "decls/law-084.bin",
+          "ordinal": 84,
+          "count": 25000,
+          "paths": 112,
+          "firstOrdinal": 2075001,
+          "lastOrdinal": 2100000,
+          "rawBytes": 1366882,
+          "bytes": 136683,
+          "sha256": "0d34c2b9b9f38f74d35c385ec03732160cd19fe3a873d358bede22943ac65a6f",
+          "jsonSha256": "13923866cf147a683c3cdd8bc60b33dcb8352b85b217b2de78ec3169d416204c",
+          "kindCounts": {
+            "abbrev": 12314,
+            "def": 12437,
+            "theorem": 249
+          }
+        },
+        {
+          "id": "law-085",
+          "file": "decls/law-085.bin",
+          "ordinal": 85,
+          "count": 25000,
+          "paths": 773,
+          "firstOrdinal": 2100001,
+          "lastOrdinal": 2125000,
+          "rawBytes": 1401631,
+          "bytes": 157537,
+          "sha256": "6bed62dbe7e4ed89b83249ac38024f2730f7090abff8e34fbd144a6d8d2e99b1",
+          "jsonSha256": "8f0a519098472e5e19c65f6bd41827c52d4fcbb7d3aa002f9905e02324b83850",
+          "kindCounts": {
+            "abbrev": 9924,
+            "def": 13897,
+            "theorem": 1179
+          }
+        },
+        {
+          "id": "law-086",
+          "file": "decls/law-086.bin",
+          "ordinal": 86,
+          "count": 25000,
+          "paths": 116,
+          "firstOrdinal": 2125001,
+          "lastOrdinal": 2150000,
+          "rawBytes": 1441721,
+          "bytes": 145042,
+          "sha256": "0361398ee680e5b59ddaba8435c5f08cd6d3047463794ff1acca720f4639d025",
+          "jsonSha256": "ca86cc4cb05edd3cbe418379256da699c26e3d318edd7f3946c1aab8fca03028",
+          "kindCounts": {
+            "abbrev": 11941,
+            "def": 12797,
+            "theorem": 262
+          }
+        },
+        {
+          "id": "law-087",
+          "file": "decls/law-087.bin",
+          "ordinal": 87,
+          "count": 25000,
+          "paths": 113,
+          "firstOrdinal": 2150001,
+          "lastOrdinal": 2175000,
+          "rawBytes": 1400064,
+          "bytes": 138831,
+          "sha256": "99e33b3cd04bf1f71a0a6fcc605b1c40a5cba67ea23ac7de252f9998353332ca",
+          "jsonSha256": "ae1a62c8c8717a1c5533b80022a0015bda8f4c3dcec4414f664e09e93cc5730f",
+          "kindCounts": {
+            "abbrev": 12369,
+            "def": 12465,
+            "theorem": 166
+          }
+        },
+        {
+          "id": "law-088",
+          "file": "decls/law-088.bin",
+          "ordinal": 88,
+          "count": 25000,
+          "paths": 117,
+          "firstOrdinal": 2175001,
+          "lastOrdinal": 2200000,
+          "rawBytes": 1361556,
+          "bytes": 137660,
+          "sha256": "7a3e7ba6ab61dbf1826a13f1832cefc2e2a2ce94631c3d355bf04861fb0d43ce",
+          "jsonSha256": "4c959ef483e4bb4b55065615dae7d4f5bfe1bd85e26fda69413f5f9c7abd5132",
+          "kindCounts": {
+            "abbrev": 12388,
+            "def": 12477,
+            "theorem": 135
+          }
+        },
+        {
+          "id": "law-089",
+          "file": "decls/law-089.bin",
+          "ordinal": 89,
+          "count": 25000,
+          "paths": 112,
+          "firstOrdinal": 2200001,
+          "lastOrdinal": 2225000,
+          "rawBytes": 1365084,
+          "bytes": 137189,
+          "sha256": "2295241c48e09b86e3c16ce2083e3f2400b312ecbb53e00b6738cf2021bd6044",
+          "jsonSha256": "6d662217a11742a03275ab1425f50865ae046bbf6bc155e7d5ce0b609b3c70f8",
+          "kindCounts": {
+            "abbrev": 12363,
+            "def": 12485,
+            "theorem": 152
+          }
+        },
+        {
+          "id": "law-090",
+          "file": "decls/law-090.bin",
+          "ordinal": 90,
+          "count": 25000,
+          "paths": 811,
+          "firstOrdinal": 2225001,
+          "lastOrdinal": 2250000,
+          "rawBytes": 1363795,
+          "bytes": 144758,
+          "sha256": "da645f6747ca12678cc08179eb6b6df35b3059d5cfdee6951e6523c8da0ca335",
+          "jsonSha256": "65a606dc288f553ea1e248d3bb948da683c96049698a6b01046c57d73f6d69ef",
+          "kindCounts": {
+            "abbrev": 10511,
+            "def": 13157,
+            "theorem": 1332
+          }
+        },
+        {
+          "id": "law-091",
+          "file": "decls/law-091.bin",
+          "ordinal": 91,
+          "count": 25000,
+          "paths": 116,
+          "firstOrdinal": 2250001,
+          "lastOrdinal": 2275000,
+          "rawBytes": 1353914,
+          "bytes": 142417,
+          "sha256": "ac549ca6ac2a4f50c76e0e104a88ece72f708696c56a8138017960bdd222d5d1",
+          "jsonSha256": "016d62a87abba72dc2342eef91f8147a0f117f1fdd43779c90555686563c3dd3",
+          "kindCounts": {
+            "abbrev": 12150,
+            "def": 12538,
+            "theorem": 312
+          }
+        },
+        {
+          "id": "law-092",
+          "file": "decls/law-092.bin",
+          "ordinal": 92,
+          "count": 25000,
+          "paths": 107,
+          "firstOrdinal": 2275001,
+          "lastOrdinal": 2300000,
+          "rawBytes": 1357462,
+          "bytes": 138921,
+          "sha256": "f51e262e1429f76f830600e2fa04a8af28c8f86af6d262f7d4de44ae71020630",
+          "jsonSha256": "3401bc0b2e108d75fa29ef240973c37f3ce66b515394c9b00d1b0aec2af961d6",
+          "kindCounts": {
+            "abbrev": 12262,
+            "def": 12460,
+            "theorem": 278
+          }
+        },
+        {
+          "id": "law-093",
+          "file": "decls/law-093.bin",
+          "ordinal": 93,
+          "count": 25000,
+          "paths": 109,
+          "firstOrdinal": 2300001,
+          "lastOrdinal": 2325000,
+          "rawBytes": 1420728,
+          "bytes": 139910,
+          "sha256": "2add19bde34d1cce2b3273dcd7003981b74cdbc9732da0c0f5a19e7577795650",
+          "jsonSha256": "17785a261f026e74be97281e4eb249e3eedc2f49888188a671ba592926bb8d65",
+          "kindCounts": {
+            "abbrev": 12329,
+            "def": 12389,
+            "theorem": 282
+          }
+        },
+        {
+          "id": "law-094",
+          "file": "decls/law-094.bin",
+          "ordinal": 94,
+          "count": 25000,
+          "paths": 112,
+          "firstOrdinal": 2325001,
+          "lastOrdinal": 2350000,
+          "rawBytes": 1398782,
+          "bytes": 140238,
+          "sha256": "6e32747011dbee3ef14d0a00c60d07f499f6cc6fe862648f9f58f77a832a9d74",
+          "jsonSha256": "0a48653d7eb92a9c4807f263daca0b6a405746a5450ec7d2a9b0d6f35f82c109",
+          "kindCounts": {
+            "abbrev": 12279,
+            "def": 12432,
+            "theorem": 289
+          }
+        },
+        {
+          "id": "law-095",
+          "file": "decls/law-095.bin",
+          "ordinal": 95,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 2350001,
+          "lastOrdinal": 2375000,
+          "rawBytes": 1370489,
+          "bytes": 140637,
+          "sha256": "a5964d473ea4c3455b362ccda7041e312014a4e30862d9a17f0ef2c95940eb76",
+          "jsonSha256": "fc6f0e03d5a759f3039810c92e4baa0e3455bd6b7447abe66e4e180634e181e4",
+          "kindCounts": {
+            "abbrev": 12345,
+            "def": 12405,
+            "theorem": 250
+          }
+        },
+        {
+          "id": "law-096",
+          "file": "decls/law-096.bin",
+          "ordinal": 96,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 2375001,
+          "lastOrdinal": 2400000,
+          "rawBytes": 1367148,
+          "bytes": 140605,
+          "sha256": "2a12076dece425fa2d86160869aa59dcb3f35633025c0ecbff5d42add58e78b6",
+          "jsonSha256": "1f35fb78ae498100621a29e260a09f48df3c9954d6bd66bb01ae9537bb1d52f3",
+          "kindCounts": {
+            "abbrev": 12326,
+            "def": 12406,
+            "theorem": 268
+          }
+        },
+        {
+          "id": "law-097",
+          "file": "decls/law-097.bin",
+          "ordinal": 97,
+          "count": 25000,
+          "paths": 106,
+          "firstOrdinal": 2400001,
+          "lastOrdinal": 2425000,
+          "rawBytes": 1402085,
+          "bytes": 138030,
+          "sha256": "5b1035d535ec7e54224ad0fe5d784e507469a44f1755c711cc7083cb9523c709",
+          "jsonSha256": "6a902da7a63060e693a19e0fb3e6ce5d4ad77550e7dec150fe950410b008895e",
+          "kindCounts": {
+            "abbrev": 12333,
+            "def": 12437,
+            "theorem": 230
+          }
+        },
+        {
+          "id": "law-098",
+          "file": "decls/law-098.bin",
+          "ordinal": 98,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 2425001,
+          "lastOrdinal": 2450000,
+          "rawBytes": 1458384,
+          "bytes": 137954,
+          "sha256": "f8af976ed35a840c3c70d12eef77697a623eccc90ca34510598568f1c4ec0050",
+          "jsonSha256": "cbabe7dcbab037b6cd02de97a27873d62c1a3692a6a2cc0706f3b71df7cb6b66",
+          "kindCounts": {
+            "abbrev": 12358,
+            "def": 12439,
+            "theorem": 203
+          }
+        },
+        {
+          "id": "law-099",
+          "file": "decls/law-099.bin",
+          "ordinal": 99,
+          "count": 25000,
+          "paths": 105,
+          "firstOrdinal": 2450001,
+          "lastOrdinal": 2475000,
+          "rawBytes": 1459780,
+          "bytes": 137409,
+          "sha256": "45ced2f8836e2a335dc6fdc653eaec80065b7e0a92834596ae089c9356fe00c3",
+          "jsonSha256": "5bf3f5b94ccfc3e1ee75746d75adec387d2448a344a4cbcc240d29ab4c6f9627",
+          "kindCounts": {
+            "abbrev": 12295,
+            "def": 12492,
+            "theorem": 213
+          }
+        },
+        {
+          "id": "law-100",
+          "file": "decls/law-100.bin",
+          "ordinal": 100,
+          "count": 25000,
+          "paths": 451,
+          "firstOrdinal": 2475001,
+          "lastOrdinal": 2500000,
+          "rawBytes": 1362108,
+          "bytes": 142137,
+          "sha256": "0fb5ff2b2c131b13801311cf7923a48dccf5d54d2652822a3c492db614462474",
+          "jsonSha256": "b6a756e9d49301fe91f998bec7decfdf2212c3845e20dd76a17f91596f45ddca",
+          "kindCounts": {
+            "abbrev": 11827,
+            "def": 12586,
+            "theorem": 587
+          }
+        },
+        {
+          "id": "law-101",
+          "file": "decls/law-101.bin",
+          "ordinal": 101,
+          "count": 25000,
+          "paths": 989,
+          "firstOrdinal": 2500001,
+          "lastOrdinal": 2525000,
+          "rawBytes": 1490444,
+          "bytes": 160470,
+          "sha256": "5f3e6c4d43cf2d3db194f8be316a05347a5bcad17ecd5da2219e8fa17da109c5",
+          "jsonSha256": "e397daf68bdd93812c8961f1ec2c9bd38b1033491e4cb56cbecd830bac1043e7",
+          "kindCounts": {
+            "abbrev": 9456,
+            "def": 13633,
+            "theorem": 1911
+          }
+        },
+        {
+          "id": "law-102",
+          "file": "decls/law-102.bin",
+          "ordinal": 102,
+          "count": 25000,
+          "paths": 168,
+          "firstOrdinal": 2525001,
+          "lastOrdinal": 2550000,
+          "rawBytes": 1448919,
+          "bytes": 140709,
+          "sha256": "85f84d37dd2e1723257fced7e9420b493b2a84c8576799a5dc02104da88c8819",
+          "jsonSha256": "d88e7dbb4918864a6be0ac76851a8949b06c51beabe57c5cb30bc7d85a9b4f30",
+          "kindCounts": {
+            "abbrev": 12182,
+            "def": 12331,
+            "theorem": 487
+          }
+        },
+        {
+          "id": "law-103",
+          "file": "decls/law-103.bin",
+          "ordinal": 103,
+          "count": 25000,
+          "paths": 130,
+          "firstOrdinal": 2550001,
+          "lastOrdinal": 2575000,
+          "rawBytes": 1392752,
+          "bytes": 142226,
+          "sha256": "e69ddb0b36a642280680fa04f8678714a5eda863caecffa4471d06554e475a99",
+          "jsonSha256": "3a3f4ed7c796ae4097eaca6fc1068b1f6bdead2330ae014ea76612794c4f113c",
+          "kindCounts": {
+            "abbrev": 12091,
+            "def": 12290,
+            "theorem": 619
+          }
+        },
+        {
+          "id": "law-104",
+          "file": "decls/law-104.bin",
+          "ordinal": 104,
+          "count": 25000,
+          "paths": 125,
+          "firstOrdinal": 2575001,
+          "lastOrdinal": 2600000,
+          "rawBytes": 1386818,
+          "bytes": 141505,
+          "sha256": "ec1b541c5e0c7e9466ce4cb211a23cd1286ee59ac4455ccb85e07ac51a556c09",
+          "jsonSha256": "00f003d90d2f2ef0d2986c66c38162043243564ca15a37695998c649fb3055b4",
+          "kindCounts": {
+            "abbrev": 12173,
+            "def": 12283,
+            "theorem": 544
+          }
+        },
+        {
+          "id": "law-105",
+          "file": "decls/law-105.bin",
+          "ordinal": 105,
+          "count": 25000,
+          "paths": 803,
+          "firstOrdinal": 2600001,
+          "lastOrdinal": 2625000,
+          "rawBytes": 1459588,
+          "bytes": 177277,
+          "sha256": "674eee282f433cc048c55d58eb2bcce7b5e05b019b9312d4ab25c563e4d20165",
+          "jsonSha256": "003246028217be669e634ceb1780b646f89bd58db6b06a2ce7a154678247f8b7",
+          "kindCounts": {
+            "abbrev": 8040,
+            "def": 14979,
+            "theorem": 1981
+          }
+        },
+        {
+          "id": "law-106",
+          "file": "decls/law-106.bin",
+          "ordinal": 106,
+          "count": 25000,
+          "paths": 110,
+          "firstOrdinal": 2625001,
+          "lastOrdinal": 2650000,
+          "rawBytes": 1393291,
+          "bytes": 138774,
+          "sha256": "463b869df9d74e258cc81781dbaa048ed3aceb69f3cdeb3a13d462b9715f7731",
+          "jsonSha256": "bbf469289e3f41fd4aea776a818e31db7e92c1d62be07959e3876bf09906b77d",
+          "kindCounts": {
+            "abbrev": 12247,
+            "def": 12367,
+            "theorem": 386
+          }
+        },
+        {
+          "id": "law-107",
+          "file": "decls/law-107.bin",
+          "ordinal": 107,
+          "count": 25000,
+          "paths": 111,
+          "firstOrdinal": 2650001,
+          "lastOrdinal": 2675000,
+          "rawBytes": 1413302,
+          "bytes": 138683,
+          "sha256": "76ec349715137884672f041f2f7acdb1ac2046e691d7db7b436ad7ed224b8011",
+          "jsonSha256": "0c33aa68bfe76def526b807a700b1a589aa75859d38793fa914924879e0473d4",
+          "kindCounts": {
+            "abbrev": 12327,
+            "def": 12397,
+            "theorem": 276
+          }
+        },
+        {
+          "id": "law-108",
+          "file": "decls/law-108.bin",
+          "ordinal": 108,
+          "count": 25000,
+          "paths": 120,
+          "firstOrdinal": 2675001,
+          "lastOrdinal": 2700000,
+          "rawBytes": 1414688,
+          "bytes": 140217,
+          "sha256": "2f5a747f294f4326f1babba4806b47bc232f797cb9ece763884f5ad8c400a384",
+          "jsonSha256": "dc01d8fd0073d6fb4f2b2863c3436b058909c73a6d982ebb860b0d66c752e72d",
+          "kindCounts": {
+            "abbrev": 12299,
+            "def": 12458,
+            "theorem": 243
+          }
+        },
+        {
+          "id": "law-109",
+          "file": "decls/law-109.bin",
+          "ordinal": 109,
+          "count": 25000,
+          "paths": 490,
+          "firstOrdinal": 2700001,
+          "lastOrdinal": 2725000,
+          "rawBytes": 1427433,
+          "bytes": 155526,
+          "sha256": "5f8307573e06bc47dc90741e3319adbe2fb421500ced670d0ba26868ce16eec2",
+          "jsonSha256": "1856cefe445d8329e8a9161c226e1b10edd723a0e72ec064da53002ba109a2d7",
+          "kindCounts": {
+            "abbrev": 10668,
+            "def": 13359,
+            "theorem": 973
+          }
+        },
+        {
+          "id": "law-110",
+          "file": "decls/law-110.bin",
+          "ordinal": 110,
+          "count": 25000,
+          "paths": 116,
+          "firstOrdinal": 2725001,
+          "lastOrdinal": 2750000,
+          "rawBytes": 1327885,
+          "bytes": 139026,
+          "sha256": "6d3f4d18de550f9f79444123965bd559c52c682a4b2dcf5a0d839d51e2cb032b",
+          "jsonSha256": "5522e52fdc1348ba667c498ffa54fec39a79ca77a2b2197b871f833b2658dbc4",
+          "kindCounts": {
+            "abbrev": 12333,
+            "def": 12387,
+            "theorem": 280
+          }
+        },
+        {
+          "id": "law-111",
+          "file": "decls/law-111.bin",
+          "ordinal": 111,
+          "count": 25000,
+          "paths": 1032,
+          "firstOrdinal": 2750001,
+          "lastOrdinal": 2775000,
+          "rawBytes": 1341377,
+          "bytes": 145123,
+          "sha256": "060c40ee8092c4af7391c16fb20db9b157fdb41ebce4431a17c11e0cd35be87e",
+          "jsonSha256": "9988765adf91173f3cacfadf4378c60befc47e0cc182b4b6e9a7c1e7afa77979",
+          "kindCounts": {
+            "abbrev": 10726,
+            "def": 12998,
+            "theorem": 1276
+          }
+        },
+        {
+          "id": "law-112",
+          "file": "decls/law-112.bin",
+          "ordinal": 112,
+          "count": 25000,
+          "paths": 732,
+          "firstOrdinal": 2775001,
+          "lastOrdinal": 2800000,
+          "rawBytes": 1499610,
+          "bytes": 176822,
+          "sha256": "2ca89c95e9a36e0c0ae3a9bffc77e1cd0eb0cd9716e7e9565640bb3b3d125683",
+          "jsonSha256": "41b301f98a8b06b083ed78bd2ad7ed9591b240b2cafba8be42f72aeef1e70f28",
+          "kindCounts": {
+            "abbrev": 8927,
+            "def": 14732,
+            "theorem": 1341
+          }
+        },
+        {
+          "id": "law-113",
+          "file": "decls/law-113.bin",
+          "ordinal": 113,
+          "count": 25000,
+          "paths": 123,
+          "firstOrdinal": 2800001,
+          "lastOrdinal": 2825000,
+          "rawBytes": 1459105,
+          "bytes": 141681,
+          "sha256": "be3550a4afb964ef483e91ef2632ddc8f1cbd2f5d67925e5d86752fa3b640578",
+          "jsonSha256": "e164ab57dbf0a761af02725acb0247cb7ba220f5d8f7594ac84f672b709ce74e",
+          "kindCounts": {
+            "abbrev": 12159,
+            "def": 12341,
+            "theorem": 500
+          }
+        },
+        {
+          "id": "law-114",
+          "file": "decls/law-114.bin",
+          "ordinal": 114,
+          "count": 25000,
+          "paths": 116,
+          "firstOrdinal": 2825001,
+          "lastOrdinal": 2850000,
+          "rawBytes": 1509728,
+          "bytes": 142233,
+          "sha256": "25b28219c68bd42cf15ff557d4369fa41d4d8bf7da49b878c5241d70faa32d2f",
+          "jsonSha256": "ce29a3944d2a443662994cdf8f5e3efaaa2d447684193b371e42ced2133aa15a",
+          "kindCounts": {
+            "abbrev": 12193,
+            "def": 12339,
+            "theorem": 468
+          }
+        },
+        {
+          "id": "law-115",
+          "file": "decls/law-115.bin",
+          "ordinal": 115,
+          "count": 25000,
+          "paths": 125,
+          "firstOrdinal": 2850001,
+          "lastOrdinal": 2875000,
+          "rawBytes": 1459495,
+          "bytes": 142268,
+          "sha256": "01b56700b48a09231f48e884682a840747a39bec63010e9df916deb9a99c2c56",
+          "jsonSha256": "11a64a1bcc8d7f77483c6776498da8097ff8b187873da6d75c3d9f663a765d8a",
+          "kindCounts": {
+            "abbrev": 12244,
+            "def": 12402,
+            "theorem": 354
+          }
+        },
+        {
+          "id": "law-116",
+          "file": "decls/law-116.bin",
+          "ordinal": 116,
+          "count": 25000,
+          "paths": 135,
+          "firstOrdinal": 2875001,
+          "lastOrdinal": 2900000,
+          "rawBytes": 1419890,
+          "bytes": 141668,
+          "sha256": "11c2048e4a4f01831563a6133f9f7369d94c2efff3d3d1f49185a3c1b910a063",
+          "jsonSha256": "53926cf4fbd883f90c79ca1a989bf576b728d2a8e616490bc92d8fd37f2e825c",
+          "kindCounts": {
+            "abbrev": 12318,
+            "def": 12347,
+            "theorem": 335
+          }
+        },
+        {
+          "id": "law-117",
+          "file": "decls/law-117.bin",
+          "ordinal": 117,
+          "count": 25000,
+          "paths": 118,
+          "firstOrdinal": 2900001,
+          "lastOrdinal": 2925000,
+          "rawBytes": 1392389,
+          "bytes": 140592,
+          "sha256": "5a325f0f8756c810940e88a1d1b03b267ccb16889c46c94cb66223f755e078b0",
+          "jsonSha256": "f07b3ca8296d4b28db0f8746ee58da04a234c2438d7515c325d532b82f062a80",
+          "kindCounts": {
+            "abbrev": 12289,
+            "def": 12476,
+            "theorem": 235
+          }
+        },
+        {
+          "id": "law-118",
+          "file": "decls/law-118.bin",
+          "ordinal": 118,
+          "count": 25000,
+          "paths": 109,
+          "firstOrdinal": 2925001,
+          "lastOrdinal": 2950000,
+          "rawBytes": 1382350,
+          "bytes": 141533,
+          "sha256": "c1288876d79066ba971e5bcd7254d6be29ab25b90aa9d796c470e98dd5fda813",
+          "jsonSha256": "3008a57c7b2e813f45177a5e8893dfa4fc93277e5b7b29f728fe97c88c178c41",
+          "kindCounts": {
+            "abbrev": 12344,
+            "def": 12423,
+            "theorem": 233
+          }
+        },
+        {
+          "id": "law-119",
+          "file": "decls/law-119.bin",
+          "ordinal": 119,
+          "count": 25000,
+          "paths": 117,
+          "firstOrdinal": 2950001,
+          "lastOrdinal": 2975000,
+          "rawBytes": 1380542,
+          "bytes": 140875,
+          "sha256": "3c59098985e13346a5fbe8f2ce7a9ea4d3796f7310057626f1c435d4b549b490",
+          "jsonSha256": "676eb93d7cb15391eb027d67a596ca6264dfbdc9dfb27550f56cfc1870164895",
+          "kindCounts": {
+            "abbrev": 12299,
+            "def": 12434,
+            "theorem": 267
+          }
+        },
+        {
+          "id": "law-120",
+          "file": "decls/law-120.bin",
+          "ordinal": 120,
+          "count": 25000,
+          "paths": 2814,
+          "firstOrdinal": 2975001,
+          "lastOrdinal": 3000000,
+          "rawBytes": 1451129,
+          "bytes": 150375,
+          "sha256": "cf3b209c984581c9590be00b61b69fba56c2570dcb4b4dda0cb944237c45d98b",
+          "jsonSha256": "37c0612078864b63328a2e0d14db2737e7eea2fa9b62e39ce45612e874296882",
+          "kindCounts": {
+            "abbrev": 9879,
+            "def": 13806,
+            "theorem": 1315
+          }
+        },
+        {
+          "id": "law-121",
+          "file": "decls/law-121.bin",
+          "ordinal": 121,
+          "count": 25000,
+          "paths": 3912,
+          "firstOrdinal": 3000001,
+          "lastOrdinal": 3025000,
+          "rawBytes": 1591576,
+          "bytes": 167064,
+          "sha256": "3d3f1eceb8df65e34444a1ff651d0d81559d9f583b3b5b18bf39e6dda9f90e6e",
+          "jsonSha256": "a93502508d0b8d997e75088e3c746982720f70fac0e1d8b61e1b5ac891f8bc5e",
+          "kindCounts": {
+            "abbrev": 7559,
+            "def": 14404,
+            "theorem": 3037
+          }
+        },
+        {
+          "id": "law-122",
+          "file": "decls/law-122.bin",
+          "ordinal": 122,
+          "count": 25000,
+          "paths": 846,
+          "firstOrdinal": 3025001,
+          "lastOrdinal": 3050000,
+          "rawBytes": 1535766,
+          "bytes": 148019,
+          "sha256": "f0a5950d3c5342c7e17656aa9930a0783ceba4c3616f47664475a95032da86b5",
+          "jsonSha256": "90ad37404d6f7a6d449f87a2c843f3739e565f04d70e27c0f5e30c65b41b3a62",
+          "kindCounts": {
+            "abbrev": 11531,
+            "def": 12380,
+            "theorem": 1089
+          }
+        },
+        {
+          "id": "law-123",
+          "file": "decls/law-123.bin",
+          "ordinal": 123,
+          "count": 25000,
+          "paths": 334,
+          "firstOrdinal": 3050001,
+          "lastOrdinal": 3075000,
+          "rawBytes": 1380557,
+          "bytes": 142730,
+          "sha256": "b15219b03413f744e2916c1eb4cd31a2bdc938a13a17d5401d367031aa9b869c",
+          "jsonSha256": "735fdb891303481b2b1b9ac0188fdb6dd536e65cf99a356d1eb4b7f7531087bc",
+          "kindCounts": {
+            "abbrev": 12001,
+            "def": 12341,
+            "theorem": 658
+          }
+        },
+        {
+          "id": "law-124",
+          "file": "decls/law-124.bin",
+          "ordinal": 124,
+          "count": 25000,
+          "paths": 1479,
+          "firstOrdinal": 3075001,
+          "lastOrdinal": 3100000,
+          "rawBytes": 1460813,
+          "bytes": 194890,
+          "sha256": "f8a3b485c3595adf0bee66507b92cf509af9b0e7a89397bd723bad424a903bc2",
+          "jsonSha256": "144c31bf033fa381e099000e9f7b69342dde97b60713b736f738fb9d0e996c46",
+          "kindCounts": {
+            "abbrev": 6763,
+            "def": 16312,
+            "theorem": 1925
+          }
+        },
+        {
+          "id": "law-125",
+          "file": "decls/law-125.bin",
+          "ordinal": 125,
+          "count": 25000,
+          "paths": 194,
+          "firstOrdinal": 3100001,
+          "lastOrdinal": 3125000,
+          "rawBytes": 1431534,
+          "bytes": 143947,
+          "sha256": "75f41b070fc08f2eea974489ef5632e30274737ea0845e6987ea4865d3f7e40f",
+          "jsonSha256": "d7a867ea895b9f68c56d86cf7699d9e33ec048a08dec05d0ef7ce03dd00d0e89",
+          "kindCounts": {
+            "abbrev": 12029,
+            "def": 12412,
+            "theorem": 559
+          }
+        },
+        {
+          "id": "law-126",
+          "file": "decls/law-126.bin",
+          "ordinal": 126,
+          "count": 25000,
+          "paths": 144,
+          "firstOrdinal": 3125001,
+          "lastOrdinal": 3150000,
+          "rawBytes": 1378358,
+          "bytes": 141116,
+          "sha256": "e37b139a4d6443452193ac444897d7530dfd17f5dabcf0acc4bee35d96b089e1",
+          "jsonSha256": "b476ebf453bbde497746096dfe88c570c4e0f3c08a5e0b11cadd14c309b1cfc0",
+          "kindCounts": {
+            "abbrev": 12245,
+            "def": 12354,
+            "theorem": 401
+          }
+        },
+        {
+          "id": "law-127",
+          "file": "decls/law-127.bin",
+          "ordinal": 127,
+          "count": 25000,
+          "paths": 151,
+          "firstOrdinal": 3150001,
+          "lastOrdinal": 3175000,
+          "rawBytes": 1368070,
+          "bytes": 141481,
+          "sha256": "2cffbdd7ce80cdb6889426bcb184e52beec0d8a3a0c61fd7d9fba5c93cb5f8cc",
+          "jsonSha256": "6a09e427180aa426e23e4abbd7c4a4d9ae164d1cbe3d7e4e4d3ee2ff523268f6",
+          "kindCounts": {
+            "abbrev": 12249,
+            "def": 12421,
+            "theorem": 330
+          }
+        },
+        {
+          "id": "law-128",
+          "file": "decls/law-128.bin",
+          "ordinal": 128,
+          "count": 25000,
+          "paths": 703,
+          "firstOrdinal": 3175001,
+          "lastOrdinal": 3200000,
+          "rawBytes": 1427444,
+          "bytes": 150170,
+          "sha256": "f97cf148170e27755881c90275c4e6ffc635bb4fba702f3c604dee790191324e",
+          "jsonSha256": "8e9972a511f8ecb0d4254f4d47d3024e36b85cbd85e19e0dfab5b127c89346d5",
+          "kindCounts": {
+            "abbrev": 11110,
+            "def": 13039,
+            "theorem": 851
+          }
+        },
+        {
+          "id": "law-129",
+          "file": "decls/law-129.bin",
+          "ordinal": 129,
+          "count": 25000,
+          "paths": 129,
+          "firstOrdinal": 3200001,
+          "lastOrdinal": 3225000,
+          "rawBytes": 1444589,
+          "bytes": 140996,
+          "sha256": "12533d9daaa2afb0d963c49ab4e90417c9c8844befe29f676f1f1d787a2106b1",
+          "jsonSha256": "d661f5d71dd80542a911a9acb398e864908e934af321a8a3f99cf2fa667e466f",
+          "kindCounts": {
+            "abbrev": 12247,
+            "def": 12421,
+            "theorem": 332
+          }
+        },
+        {
+          "id": "law-130",
+          "file": "decls/law-130.bin",
+          "ordinal": 130,
+          "count": 25000,
+          "paths": 119,
+          "firstOrdinal": 3225001,
+          "lastOrdinal": 3250000,
+          "rawBytes": 1364039,
+          "bytes": 139345,
+          "sha256": "e64c885163f07393037eba6d8dfa7c5ae8287daaf93eb5937351d0de5f22f4ff",
+          "jsonSha256": "f5ccad2799bf3c5fdb93fcc5de2b74c473e262a61e5a2cf5a81cf6dba6d314f6",
+          "kindCounts": {
+            "abbrev": 12299,
+            "def": 12388,
+            "theorem": 313
+          }
+        },
+        {
+          "id": "law-131",
+          "file": "decls/law-131.bin",
+          "ordinal": 131,
+          "count": 25000,
+          "paths": 1773,
+          "firstOrdinal": 3250001,
+          "lastOrdinal": 3275000,
+          "rawBytes": 1328948,
+          "bytes": 190013,
+          "sha256": "60a98953fc282a4a6c4c890ab2cfd14c3664b46bf4ea16720503cf60ae432558",
+          "jsonSha256": "a07f4b870f43672ad566e5866002f49c0321440a9d06c7ec18d4e35a42ae6415",
+          "kindCounts": {
+            "abbrev": 310,
+            "def": 15942,
+            "theorem": 8748
+          }
+        },
+        {
+          "id": "law-132",
+          "file": "decls/law-132.bin",
+          "ordinal": 132,
+          "count": 25000,
+          "paths": 261,
+          "firstOrdinal": 3275001,
+          "lastOrdinal": 3300000,
+          "rawBytes": 1602753,
+          "bytes": 267407,
+          "sha256": "632c2026ed6b2b64e957a74875d63e45aeb4dde2b741b56a041d595626db2efb",
+          "jsonSha256": "e7596ec9d03be6158b798314e830fc6378b5e268c7a31bab3b44989569d0de68",
+          "kindCounts": {
+            "def": 21697,
+            "theorem": 3303
+          }
+        },
+        {
+          "id": "law-133",
+          "file": "decls/law-133.bin",
+          "ordinal": 133,
+          "count": 25000,
+          "paths": 260,
+          "firstOrdinal": 3300001,
+          "lastOrdinal": 3325000,
+          "rawBytes": 1626092,
+          "bytes": 280700,
+          "sha256": "f9757a146a8e49dbe35a2f368f7eb1040b1d9a23c7797c005dd82dfd3490cf83",
+          "jsonSha256": "e1705d8d1c0776cd818ad013c3a126d51ef459184cbec1dab528c146b9eead23",
+          "kindCounts": {
+            "def": 22336,
+            "theorem": 2664
+          }
+        },
+        {
+          "id": "law-134",
+          "file": "decls/law-134.bin",
+          "ordinal": 134,
+          "count": 25000,
+          "paths": 312,
+          "firstOrdinal": 3325001,
+          "lastOrdinal": 3350000,
+          "rawBytes": 1546151,
+          "bytes": 254326,
+          "sha256": "a218923dc9e840429bbb0df744892984852dc493834122c6dfd2d8ef1c794979",
+          "jsonSha256": "23994d6ce5c26c0eede0222188dbb9d6060069e03b740a202335dccb662b4713",
+          "kindCounts": {
+            "def": 22613,
+            "inductive": 5,
+            "structure": 10,
+            "theorem": 2372
+          }
+        },
+        {
+          "id": "law-135",
+          "file": "decls/law-135.bin",
+          "ordinal": 135,
+          "count": 25000,
+          "paths": 203,
+          "firstOrdinal": 3350001,
+          "lastOrdinal": 3375000,
+          "rawBytes": 1318270,
+          "bytes": 141093,
+          "sha256": "f21a8d7172fde1335cda7d602864911428b47f4095e78b897f4a1eac2ea6ce23",
+          "jsonSha256": "64e6d3362b061a511f410dd996b8aecef2fdd08aef81f0de265c2736be64c526",
+          "kindCounts": {
+            "def": 24235,
+            "theorem": 765
+          }
+        },
+        {
+          "id": "law-136",
+          "file": "decls/law-136.bin",
+          "ordinal": 136,
+          "count": 25000,
+          "paths": 206,
+          "firstOrdinal": 3375001,
+          "lastOrdinal": 3400000,
+          "rawBytes": 1308249,
+          "bytes": 141008,
+          "sha256": "9f6e8cd611c7687e030a3b2d3bd5ee93aeeee762bb8ef8d08e13ebe2bf5232d4",
+          "jsonSha256": "c27ed0eafe6df0cc5c4c4b611cac05eff01b7ff6ff879ee8795d0df3dcc0d2bb",
+          "kindCounts": {
+            "def": 24387,
+            "theorem": 613
+          }
+        },
+        {
+          "id": "law-137",
+          "file": "decls/law-137.bin",
+          "ordinal": 137,
+          "count": 25000,
+          "paths": 207,
+          "firstOrdinal": 3400001,
+          "lastOrdinal": 3425000,
+          "rawBytes": 1311344,
+          "bytes": 140486,
+          "sha256": "68636f33e90a5ecd1396a62243782aaafa338190b45630fcd2f8d835d6944bc1",
+          "jsonSha256": "dcf3f9e935721911f8e3df15bd96bcc0b7f7f448b2e940077a3f880df666e5eb",
+          "kindCounts": {
+            "def": 24355,
+            "theorem": 645
+          }
+        },
+        {
+          "id": "law-138",
+          "file": "decls/law-138.bin",
+          "ordinal": 138,
+          "count": 25000,
+          "paths": 206,
+          "firstOrdinal": 3425001,
+          "lastOrdinal": 3450000,
+          "rawBytes": 1310584,
+          "bytes": 138713,
+          "sha256": "dc8c91e3174b0c437ddc628fac665229f09ff03568cdfcb0cca8f7ba1c36e6ce",
+          "jsonSha256": "8ebdf3ac5b3070c71668ffcdb6c072b6cee8598c8259b03bbb54ce95441c011a",
+          "kindCounts": {
+            "def": 24435,
+            "theorem": 565
+          }
+        },
+        {
+          "id": "law-139",
+          "file": "decls/law-139.bin",
+          "ordinal": 139,
+          "count": 25000,
+          "paths": 204,
+          "firstOrdinal": 3450001,
+          "lastOrdinal": 3475000,
+          "rawBytes": 1323786,
+          "bytes": 140517,
+          "sha256": "6be73585fadcab07cd4a29232bb1e2e59f1a13854e2190dd32960ca45645ac0e",
+          "jsonSha256": "51e66db4c7e5fa5ff9b60348b8a32a4222aa9756dafd82a45441a62467e39c52",
+          "kindCounts": {
+            "def": 24140,
+            "theorem": 860
+          }
+        },
+        {
+          "id": "law-140",
+          "file": "decls/law-140.bin",
+          "ordinal": 140,
+          "count": 25000,
+          "paths": 202,
+          "firstOrdinal": 3475001,
+          "lastOrdinal": 3500000,
+          "rawBytes": 1354480,
+          "bytes": 141010,
+          "sha256": "83ab9c92922968627740c73696f76d12f111b4b641c79f6e1443de06ff39272f",
+          "jsonSha256": "63ac1c57a2a98f6f34a70b083f47a2485681e08ea813d4f1603ca188325ae28b",
+          "kindCounts": {
+            "def": 24229,
+            "theorem": 771
+          }
+        },
+        {
+          "id": "law-141",
+          "file": "decls/law-141.bin",
+          "ordinal": 141,
+          "count": 25000,
+          "paths": 204,
+          "firstOrdinal": 3500001,
+          "lastOrdinal": 3525000,
+          "rawBytes": 1308949,
+          "bytes": 138521,
+          "sha256": "89e531ebedd079453b06ffa1e25cfec4a009326b5fbaf7dc4b5c07cc67899496",
+          "jsonSha256": "c04b539500d4d45e198b183a6ba7844e147ce4c36557c54b890824cab83dd9b8",
+          "kindCounts": {
+            "def": 24372,
+            "theorem": 628
+          }
+        },
+        {
+          "id": "law-142",
+          "file": "decls/law-142.bin",
+          "ordinal": 142,
+          "count": 25000,
+          "paths": 205,
+          "firstOrdinal": 3525001,
+          "lastOrdinal": 3550000,
+          "rawBytes": 1329129,
+          "bytes": 142052,
+          "sha256": "9d7fd69d7c06ad9b04d920788375f515449c8febef98153bfb273335eed1910c",
+          "jsonSha256": "fc6ed3f7fcbdf7890dba681c5d53d5f3b8687bd362331b37feb07eb2d50e4392",
+          "kindCounts": {
+            "def": 24429,
+            "theorem": 571
+          }
+        },
+        {
+          "id": "law-143",
+          "file": "decls/law-143.bin",
+          "ordinal": 143,
+          "count": 25000,
+          "paths": 204,
+          "firstOrdinal": 3550001,
+          "lastOrdinal": 3575000,
+          "rawBytes": 1293478,
+          "bytes": 138406,
+          "sha256": "d64e6d0309c736dfa06859ee3efe5d320d5a33e6e5931ab3643490d62035e2f6",
+          "jsonSha256": "6ad1ed8b298eff9e6f17ac36b3b5553c19060ed9c382b1a595cec7a0e595d219",
+          "kindCounts": {
+            "def": 24325,
+            "theorem": 675
+          }
+        },
+        {
+          "id": "law-144",
+          "file": "decls/law-144.bin",
+          "ordinal": 144,
+          "count": 25000,
+          "paths": 242,
+          "firstOrdinal": 3575001,
+          "lastOrdinal": 3600000,
+          "rawBytes": 1345004,
+          "bytes": 153604,
+          "sha256": "50fcc3c1f1c34b5ca3d71ed53d4615c1437e322243d213d21ee3ffc17bbc0733",
+          "jsonSha256": "2530be769b7b01446ea3c35019919552daa3d72c70651ea309f49603eacce67a",
+          "kindCounts": {
+            "def": 24148,
+            "theorem": 852
+          }
+        },
+        {
+          "id": "law-145",
+          "file": "decls/law-145.bin",
+          "ordinal": 145,
+          "count": 25000,
+          "paths": 216,
+          "firstOrdinal": 3600001,
+          "lastOrdinal": 3625000,
+          "rawBytes": 1322695,
+          "bytes": 146950,
+          "sha256": "343977a3db9476b841f62b53b4b08e6f7be70da66821f9fed679208215843d91",
+          "jsonSha256": "c462b03d811060f9f658a05d2a162dbea953d4d6332e83dae9acad8bfab6755f",
+          "kindCounts": {
+            "def": 24299,
+            "theorem": 701
+          }
+        },
+        {
+          "id": "law-146",
+          "file": "decls/law-146.bin",
+          "ordinal": 146,
+          "count": 25000,
+          "paths": 211,
+          "firstOrdinal": 3625001,
+          "lastOrdinal": 3650000,
+          "rawBytes": 1239773,
+          "bytes": 140384,
+          "sha256": "a45aaaa8c5ee73f031c992781de45b458f81cd089153923784f932f6b35f133f",
+          "jsonSha256": "65936e945fcd45233c3bfd9ea7b93505d79af016260656a41b633dd83cbc5cc6",
+          "kindCounts": {
+            "def": 23948,
+            "theorem": 1052
+          }
+        },
+        {
+          "id": "law-147",
+          "file": "decls/law-147.bin",
+          "ordinal": 147,
+          "count": 25000,
+          "paths": 617,
+          "firstOrdinal": 3650001,
+          "lastOrdinal": 3675000,
+          "rawBytes": 1233431,
+          "bytes": 144663,
+          "sha256": "cb3bb54b63e0d55b7967214056e3853873856c2075d68b0e741a5e776a8f7ed4",
+          "jsonSha256": "e5e1ffd15d7e3cb997f6c3d69d8bdf2392dc75fe60f5df3bbbc55dc36010dcf6",
+          "kindCounts": {
+            "def": 22296,
+            "theorem": 2704
+          }
+        },
+        {
+          "id": "law-148",
+          "file": "decls/law-148.bin",
+          "ordinal": 148,
+          "count": 2434,
+          "paths": 260,
+          "firstOrdinal": 3675001,
+          "lastOrdinal": 3677434,
+          "rawBytes": 113029,
+          "bytes": 15484,
+          "sha256": "bd544cee9a607f4003c4c31f1aadecb728acb1f688ed995b32f5e2ac27d1f866",
+          "jsonSha256": "cdba2e22516a4aad2e9f0ed5cbcc63bba094b28bc30e52c98f074939ed77a2c5",
+          "kindCounts": {
+            "def": 1341,
+            "theorem": 1093
+          }
+        }
+      ]
     }
   ]
 }

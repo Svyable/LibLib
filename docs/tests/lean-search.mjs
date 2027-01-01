@@ -142,7 +142,7 @@ try {
 
     await open('?tab=declarations&repo='+encodeURIComponent(fc.repo));
     await ready(fc.count.toLocaleString('en-US')+' declaration locations');
-    assert.match(await get('#scopeNote').textContent(),/30 \/ 31 exact repository pins/);
+    assert.match(await get('#scopeNote').textContent(),/31 \/ 31 exact repository pins/);
     await get('#q').fill(fcRow[0]);
     await get('#kind').selectOption('theorem');
     await first.filter({hasText:fcRow[0]}).waitFor();
@@ -155,6 +155,23 @@ try {
     await get('#kind').selectOption('theorem');
     await first.filter({hasText:rhRow[0]}).waitFor();
     assert.equal(await first.getAttribute('href'),rhURL);
+    await fits();
+
+    await open('?tab=declarations&repo=lexifina%2Flean-us-law');
+    await ready('3,677,434 declaration locations');
+    assert.equal(await get('#scope option[value="lexifina/lean-us-law"]').count(),1);
+    assert.match(await first.getAttribute('href'),/9f8e368526c7a6db4af7a6f9f699249053ca071f\/Godel\/Kernel\/Meta\.lean#L12$/);
+    await get('#kind').selectOption('theorem');
+    await ready('118,831 declaration locations');
+    await fits();
+    await get('#q').fill('Gödel.mem_procOf');
+    await ready(/^1 declaration/);
+    assert.equal(await first.textContent(),'Godel.mem_procOf');
+    await fits();
+    await open('?tab=declarations&repo=lexifina%2Flean-us-law&page=183872');
+    await ready('3,677,434 declaration locations');
+    assert.equal(await get('#rows a.title').count(),14);
+    assert.equal(await get('#pages').textContent(),'183,872 / 183,872');
     await fits();
 
     if(width===1440){
