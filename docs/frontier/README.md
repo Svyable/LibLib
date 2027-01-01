@@ -2,6 +2,10 @@
 
 [Open the dashboard](https://svyable.github.io/LibLib/frontier/) · [Seven-day changes](https://svyable.github.io/LibLib/frontier/?delta=edits#browse) · [Target rechecks](https://svyable.github.io/LibLib/frontier/?tab=targets&now=gap#browse) · [Chemistry caveats](https://svyable.github.io/LibLib/frontier/?tab=catalogs&audit=yes#browse)
 
+## Pinned statement index
+
+[OpenAI math, families 388–391](openai-math.md) links the December 31 release's comparator statements, configurations and source declarations. It is a separate source snapshot outside the seven-day counts and contributor rankings. Run `node --test scripts/openai-math.test.mjs` to check the link and mismatch controls.
+
 ## What moved?
 
 The scanner selects 22 public science and mathematics repositories. Each default-branch head is compared with a commit from that head's history at or before the seven-day cutoff. The build records both revisions, commit timestamps and the observation time. If there is no earlier commit, the project is a baseline and contributes no additions. A missing archive or catalog is reported as unavailable. The Pages cache key includes the UTC date, GigaLean revision and collector code.
