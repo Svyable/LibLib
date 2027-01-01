@@ -86,3 +86,20 @@ test('bounded corpus coverage, explicit dependency and failure classifications',
   const bad=structuredClone(d);bad.theory[0].dependsOn.push('L999999')
   assert.throws(()=>validateCorpus(bad,d.revision))
 })
+
+test('460 EPAD report belongs only to the checked part-(ii) proof and late bound',()=>{
+  const p=all.find(x=>x.number===460), url='https://erdosproblemaday.com/submission/epfh9h'
+  assert.deepEqual(p.claims.map(c=>c.id),['dyadic','late','proper','uncut'])
+  for(const id of ['proper','late']){
+    const t=p.claims.find(c=>c.id===id).proofs[0]
+    assert.equal(t.origin.rev,'5f7c482b35809d8a544e7e65f3c7f34dd342ee48')
+    for(const axis of ['statement','kernel','review']) assert.deepEqual(get(t,axis).map(r=>r.url),[url])
+    for(const axis of ['editorial','publication']) assert.equal(get(t,axis).length,0)
+  }
+  for(const id of ['dyadic','uncut']){
+    const t=p.claims.find(c=>c.id===id).proofs[0]
+    assert(!facts(t).flatMap(r=>r.records).some(r=>r.url===url))
+  }
+  assert.equal(p.claims.find(c=>c.id==='proper').scope,'counterexample')
+  assert.equal(d.problems.find(t=>t.number===460).status,'open')
+})

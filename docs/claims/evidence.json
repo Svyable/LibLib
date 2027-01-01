@@ -506,7 +506,24 @@
               "line": 145,
               "end": 172,
               "declaration": "FCReference.Erdos460.properSum_frequently_le",
-              "spec": "https://github.com/Svyable/erdos-460/blob/5f7c482b35809d8a544e7e65f3c7f34dd342ee48/FC460Challenge.lean#L64"
+              "spec": "https://github.com/Svyable/erdos-460/blob/5f7c482b35809d8a544e7e65f3c7f34dd342ee48/FC460Challenge.lean#L64",
+              "checks": [
+                {
+                  "axis": "statement",
+                  "note": "The EPAD report explicitly checks the arbitrarily late B > 42 bound under both anchoring conventions at 5f7c482b; it does not check the later ≤ 26 addendum.",
+                  "url": "https://erdosproblemaday.com/submission/epfh9h"
+                },
+                {
+                  "axis": "kernel",
+                  "note": "The same EPAD report records exact Lean 4.36 standard-only checks and fresh whole-import kernel replay at this revision. LibLib did not rerun the proof.",
+                  "url": "https://erdosproblemaday.com/submission/epfh9h"
+                },
+                {
+                  "axis": "review",
+                  "note": "AI-assisted independent technical review reported by EPAD, using Claude Opus 5.5 (Patrick White); no editorial acceptance or mathematical community endorsement inferred.",
+                  "url": "https://erdosproblemaday.com/submission/epfh9h"
+                }
+              ]
             }
           ]
         },
@@ -523,6 +540,23 @@
               "end": 176,
               "declaration": "FCReference.Erdos460.erdos_460_parts_ii_neg",
               "spec": "https://github.com/Svyable/erdos-460/blob/5f7c482b35809d8a544e7e65f3c7f34dd342ee48/FC460Challenge.lean#L68",
+              "checks": [
+                {
+                  "axis": "statement",
+                  "note": "The EPAD reviewer reports comparison against Formal Conjectures main 80e512b4, with seven definitions matched and the exact anchored non-divergence statement checked. The unanchored version was also checked. This is part (ii), not parts (i) or (iii).",
+                  "url": "https://erdosproblemaday.com/submission/epfh9h"
+                },
+                {
+                  "axis": "kernel",
+                  "note": "The EPAD independent report records Lean 4.36, 18,276 build jobs, standard-only axiom checks on five headline declarations and its own bridge, a fresh whole-import kernel replay exiting 0, and rejection of two tampered statements, at Svyable/erdos-460 commit 5f7c482b. LibLib did not repeat this replay.",
+                  "url": "https://erdosproblemaday.com/submission/epfh9h"
+                },
+                {
+                  "axis": "review",
+                  "note": "Public EPAD submission epfh9h records a reviewer-run check using Claude Opus 5.5 (Patrick White), and an independent finite computation through n = 65,536. This is an attributed AI-assisted technical review report, not an editorial decision, human mathematical referee acceptance or a check of the later ≤ 26 addendum, Palomar or Comparator runs.",
+                  "url": "https://erdosproblemaday.com/submission/epfh9h"
+                }
+              ],
               "uses": [
                 {
                   "kind": "call",
