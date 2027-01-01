@@ -11,6 +11,7 @@ import './profile-submissions.test.mjs'
 import './web-index.test.mjs'
 import './profile-research.test.mjs'
 import './profile-identity.test.mjs'
+import './profile-bylines.test.mjs'
 import './impact.test.mjs'
 const person=(id=3)=>({id,login:'Ada',names:['Ada']})
 const p={handle:'different-handle',entity_type:'researcher',avatar_url:'https://avatars.githubusercontent.com/u/3?v=4',

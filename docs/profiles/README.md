@@ -2,6 +2,31 @@
 
 [Explore Svyable](https://svyable.github.io/LibLib/profiles/?id=129682319) · [Find a contributor](https://svyable.github.io/LibLib/profiles/?directory=1) · [Search GigaLean](https://svyable.github.io/LibLib/profiles/?directory=1&view=giga)
 
+## Find contributors by work
+
+Search [formalization bylines](https://svyable.github.io/LibLib/profiles/bylines.html) for a name, module, title, topic or identifier. Select **Works** to list matching records once per source. Open any name for a shareable list of its records and use **Listed with** to filter by another byline. **Export all records** includes the whole selected byline, source identity, revision, roles and evidence links, independent of the visible filters.
+
+| Source | Records with bylines | What the source establishes |
+|---|---:|---|
+| [Lean file headers](lean-credits.md) | 10,977 of 11,382 files | A named author in a pinned file across four Lean projects. FormalChem has no qualifying headers among the 306 files inspected. |
+| [Isabelle AFP](afp-credits.md) | 1,080 of 1,080 entries | An author or contributor role attached to one of 622 AFP IDs. Five IDs appear only as contributors. |
+| [Mizar](mizar-credits.md) | 1,468 of 1,525 file pairs | A publication byline with an exact bibliography key. The other pairs stay unassigned. |
+| [Palomar](../registrations/catalog.mjs) | Changes with the site snapshot | Authors listed on the current registered version of a result. Contact-bearing labels are withheld. Stale releases and the [34-record historical sample](../registrations/registrations.json) are labeled. |
+
+The catalog is read from the existing Pages build. This feature makes no new provider requests. Selecting a byline directly loads only its own source and supporting metadata. An unavailable source or mismatched pin is excluded with a warning. Source data, denominators and dates are visible in [coverage](https://svyable.github.io/LibLib/profiles/bylines.html#coverage).
+
+**Keys and interpretation.** Each AFP ID has its own page. Other keys use an exact displayed label within a single source, with each Lean repository separate. A name may refer to multiple people, a group or a tool. Unicode folding helps search only. Multiple terms must match a single byline and its associated record. Identical spellings across sources stay separate. These counts measure neither distinct people nor unique proofs. File-level authorship does not establish who proved a particular theorem.
+
+For example, [Manuel Eberl](https://svyable.github.io/LibLib/profiles/bylines.html?source=afp&by=eberl) has both roles. The [Algebraic Numbers entry](https://svyable.github.io/LibLib/profiles/bylines.html?source=afp&work=Algebraic_Numbers) distinguishes the three authors from the contributor. Compare [two distinct name spellings](https://svyable.github.io/LibLib/profiles/bylines.html?source=mizar&q=Magdalena+Jastrzebska) found by the same accent-insensitive query.
+
+## Find PR authors by primary repository
+
+Select a tracked primary project in the [account directory](https://svyable.github.io/LibLib/profiles/?directory=1&project=FormalChem%2FFormalChem) to see eligible GitHub accounts with confirmed merges. The Project PRs column opens each account’s all-date receipts for that project. All other measures and ranks still use the original cohort. Select Linked to restrict to profiles with an existing GigaLean association. The GigaLean view has its own scope. An incomplete history can underestimate activity. Missing, conflicting and unknown projects cannot contribute inferred counts.
+
+The directory also accepts the [public aliases](name-aliases.json) validated by the existing identity lookup. Search links on GitHub profiles use those aliases or the account login as queries. A search result does not connect a byline to that account, grant credit or change rank.
+
+Run `node --test scripts/profile-bylines.test.mjs` for the offline checks. The source notes above include replay instructions. The existing profile browser suite exercises deep links, role filters, export, project receipts and missing data at 320, 390 and 1280 px.
+
 ## Contribution evidence
 
 Svyable's profile has five searchable views. Each card opens the source links and states its own observation date. These views overlap. They do not modify ranks, curated credits, GigaLean attribution or the tracked sample.
