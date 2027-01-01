@@ -56,7 +56,7 @@ theorem reached_union (edges : List ReuseEdge) (s t : ArtifactId → Prop)
       Reached edges s a ∨ Reached edges t a := by
   constructor
   · intro hr
-    refine reached_least ?_ ?_ hr
+    refine reached_least (S := fun x => Reached edges s x ∨ Reached edges t x) ?_ ?_ hr
     · intro x h
       exact h.elim (fun hs => Or.inl (Reached.seed hs)) (fun ht => Or.inr (Reached.seed ht))
     · intro e he h
