@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: 0BSD
+name: Refreshed native declaration and claims search replay
+on:
+  push:
+    branches: [ci/native-declaration-headers-refresh-replay]
+permissions:
+  contents: read
+jobs:
+  exact-assets-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin exact source, existing claim regression and unchanged historical data
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test "$(git rev-parse HEAD^)" = 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6'
+          test "$(git rev-parse HEAD^^)" = '9f5900b5d51b1205bb3be3d8f2b09779bbbbcf82'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/native-declaration-headers-refresh-replay.yml'
+          git checkout --detach 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6'
+          n=0
+          while read -r expected path; do
+            test "$(git hash-object --no-filters "$path")" = "$expected"
+            n=$((n+1))
+          done <<'PIN_MANIFEST'
+          02bcaa9485da51e05f2058bb4ac82ae84eed251a docs/recon/lean-native-source-pins.json
+          da1e9cd9e1abd879c3b607a660082170d0f4ac5d docs/search/README.md
+          3af9431cb2786cb854dee7889ae94ea1260c0700 docs/search/app.mjs
+          cbb387d9ae982f9d8bfc4e35cd4fd2947dfa390f docs/search/decls/native-agrilib.bin
+          7414fbd6b4b1542f4ca565665bc044d8208bd268 docs/search/decls/native-cancerlib.bin
+          ea3f54b972dda5516c012f5b1713a086bdb8717d docs/search/decls/native-energylib.bin
+          21b0b4dfaca72f0f8b43c74c308b2af980b137bf docs/search/decls/native-fraudlib.bin
+          cdc6a0d8b8d464a1dea4b4ac1c19da6b7809ac93 docs/search/decls/native-wavelib.bin
+          d339ce8c2fd2f0cd3ba45a4b21e85945eec74940 docs/search/native-declarations.json
+          45b3edef8be9c6df222491345b9269742d2b7c52 docs/search/native.mjs
+          2ead4f4a0ef3804fb6cbe3515a5f9a6f560cc4ed docs/tests/lean-search.mjs
+          633a4d49bfe87cafc84055e68cc376f8f7975801 scripts/lean-search-native.mjs
+          61c7871f1d2df2a9664d3c297e4c0cecb4f76bc7 scripts/lean-search-native.test.mjs
+          eb376060ea018283c1552e8eaf9e088fd1f34c8d scripts/verify-native-source-lines.py
+          92d82fccaf48b7da2bb5e2a2dc387a3138897e62 docs/tests/claims-browser.mjs
+          2827bbfe51b411f1b2586ebf3008bc0f2468a690 scripts/claims.test.mjs
+          PIN_MANIFEST
+          test "$n" -eq 16
+          test -z "$(git diff --name-only '9f5900b5d51b1205bb3be3d8f2b09779bbbbcf82' 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6' -- docs/search/declarations.json)"
+          test "$(git diff --name-only '9f5900b5d51b1205bb3be3d8f2b09779bbbbcf82' 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6' -- docs/search/decls/ | grep -vc '^docs/search/decls/native-' || true)" -eq 0
+      - name: Exact generated data validation and historical/claims regression
+        run: |
+          set -euo pipefail
+          node --check docs/search/app.mjs
+          node scripts/lean-search-native.mjs --check
+          node scripts/lean-search-declarations.mjs --check
+          node --test scripts/lean-search-native.test.mjs scripts/lean-search.test.mjs scripts/lean-search-stream.test.mjs scripts/lean-search-law-production.test.mjs scripts/libraries.test.mjs scripts/claims.test.mjs
+      - name: Install fixed browser harness
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Browser controls for native search, exact legacy search and claim aliases
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/liblib-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for j in $(seq 1 25); do
+            if curl --silent --fail http://127.0.0.1:4173/search/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:4173/search/ >/dev/null
+          node docs/tests/lean-search.mjs
+          node docs/tests/libraries.mjs
+          node docs/tests/claims-browser.mjs
+          git diff --exit-code
+          test "$(git rev-parse HEAD)" = 'bb8e1cebb2a5df1542ea4d9d992cf38b6944c9f6'
