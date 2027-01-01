@@ -8,7 +8,7 @@ const d=JSON.parse(await readFile(new URL("../docs/contribution-graph/pilot.json
 const map=graphMap(d),by=id=>d.edges.find(e=>e.id===id),clone=()=>structuredClone(d);
 test("exact offline regeneration from pinned reuse plus audited observations",async()=>{
  const built=await generate({check:true});assert.deepEqual(built,d);
- assert.equal(d.nodes.length,63);assert.equal(d.edges.length,101);
+ assert.equal(d.nodes.length,67);assert.equal(d.edges.length,103);
 });
 test("owner inventory and five fork comparisons never assert personal math attribution",()=>{
  const fork=d.edges.filter(e=>e.kind==="fork-lineage");
