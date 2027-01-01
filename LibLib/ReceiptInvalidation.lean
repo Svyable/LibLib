@@ -179,9 +179,9 @@ theorem missingKeys_mono {xs ys : List ArtifactId}
   | cons a rest ih =>
     rw [missingKeys, missingKeys]
     by_cases hx : a ∈ xs
-    · rw [if_pos hx, if_pos (sub a hx)]
+    · rw [ite_eq_left hx, ite_eq_left (sub a hx)]
       omega
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       split <;> omega
 
 theorem missingKeys_strict {xs ys : List ArtifactId}
@@ -194,14 +194,14 @@ theorem missingKeys_strict {xs ys : List ArtifactId}
     rw [missingKeys, missingKeys]
     rcases List.mem_cons.mp ha with h | h
     · subst b
-      rw [if_pos hy, if_neg hx]
+      rw [ite_eq_left hy, ite_eq_right hx]
       have := missingKeys_mono sub rest
       omega
     · have ht := ih h
       by_cases hb : b ∈ xs
-      · rw [if_pos (sub b hb), if_pos hb]
+      · rw [ite_eq_left (sub b hb), ite_eq_left hb]
         omega
-      · rw [if_neg hb]
+      · rw [ite_eq_right hb]
         split <;> omega
 
 /-- Every unfinished scan consumes at least one unit of the remaining budget. -/
