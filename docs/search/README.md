@@ -35,7 +35,7 @@ A single file contributes the same regardless of line count. Even 131,665 files 
 
 - **Projects** joins the 7,440 Lean 4 entries in the December 30 GigaLean manifest with the latest [tracked registry](../registry.json). Matching repository names count once, ignoring case. See [columns and source pins](catalog.json). Records with nonstandard revisions link to the repository without inferring a commit. Truncation and cached-source warnings appear on the project panel.
 - **Modules** searches 265,649 distinct repository/path pairs from 18 selected projects on December 30. The displayed module name comes from the path. Examples and tests can occur, and a path alone does not guarantee importability.
-- **Declarations** searches 270,848 distinct project, name, kind, file and line tuples from the December 8 [declaration snapshot](declarations.json). Mathlib has 238,351, Physlib 28,118 and MEL 4,379. These include definitions, instances and axioms. Declaration links use the declaration source commit, which differs from the module source commit. Name and path search does not perform type unification.
+- **Declarations** searches 4,367,585 distinct project, source revision, name, kind, file and line tuples from all 31 repository pins in the December 8 [historical declaration snapshot](declarations.json), matching the provider's 4,367,585 reported parsed source rows. The previous 30 non-law compressed projections and receipts remain byte-identical; the additional law project contributes 3,677,434 locations in 148 verified ordered partitions. Its [complete independent external-sort receipt](../recon/lean-law-disk-45-independent.json) reconciles every input and output tuple. These locations include definitions, abbreviations and axioms, not independently verified proofs. Declaration links use the declaration source commit, which can differ from the module source commit. This is complete coverage of the pinned historical manifest, not the provider's current live index or all Lean declarations. Name and path search does not perform type unification.
 - **Palomar** searches the latest active version of every ID in the last complete public registry traversal. The published catalog is generated from the official CC0 [public API](https://data.palomar-registry.org/api/v1/results) and cursor chain, not scraped web pages. A single consistent revision and release, unique stable IDs, the terminal null cursor, and the exact provider-reported result count are required before publication. The UI reports fetched and attempted times, and preserves the prior complete snapshot as stale if the latest check fails. If none is available, the historical 34-ID sample is labeled explicitly. Exact version links remain distinct from authorship and independent proof verification. Search uses bounded listing summaries (title, listed author names, source repository, theorem names and subjects); provider-abbreviated fields may be incomplete. Use the [full registry](https://palomar-registry.org/) for wider searches and historical versions. [Discovered via Palomar](https://svyable.github.io/LibLib/search/?only=palomar) remains the separate GigaLean discovery label; no ranking changes.
 
 The [tracked filter](https://svyable.github.io/LibLib/search/?only=tracked) shows projects selected for PR history collection. The project panel links both the GigaLean inventory revision and the LibLib registry revision, combining them when they match.
@@ -65,6 +65,18 @@ node scripts/lean-search-build.mjs --replay "$GIGA"
 node scripts/lean-search-declarations.mjs "$GIGA"
 ```
 
+The declaration replay can instead fetch only the selected public metadata
+shards, with bounded responses and exact Git blob checks (no donor checkout
+or execution). Append-only extension preserves existing compressed blobs
+and their receipts when their uncompressed projections still match.
+
+```sh
+node scripts/lean-search-declarations.mjs --fetch "$GIGA"
+node scripts/lean-search-declarations.mjs "$GIGA"
+node scripts/lean-search-declarations.mjs --extend "$GIGA"
+node scripts/lean-search-declarations.mjs --check
+```
+
 A refresh is deliberate. Update the reviewed upstream pins and sample, regenerate breadth and both projections with the matching scripts, run `node scripts/lean-search-quick.mjs --write`, and review changed coverage and examples. For browser tests serve `docs` at `http://127.0.0.1:4173/` and run `node docs/tests/lean-search.mjs` and `node docs/tests/locks.mjs` with Playwright Chromium installed.
 
 Index data © 2026 MIT CBA / Ric Fulop, [MIT license](../recon/gigalean-cohort-LICENSE.md). The projections contain metadata and locations. Linked source files keep their upstream licenses.
@@ -74,3 +86,26 @@ Index data © 2026 MIT CBA / Ric Fulop, [MIT license](../recon/gigalean-cohort-L
 The existing Pages refresh writes `registrations/catalog.json` into the deployment artifact; the historical `registrations.json` provenance pilot is unchanged. The public protocol is [llms.txt](https://palomar-registry.org/llms.txt) and data is [CC0](https://data.palomar-registry.org/LICENSE). No credentials, submissions, author-account mapping or private records are used. Each refresh checks the release head, reuses a digest-validated complete snapshot only when the release and first page match, otherwise follows at most 400 cursor pages (10,000 current IDs), with a seven-minute budget and 12 MiB compact output cap. No partial traversal replaces the last complete snapshot. Provider counts larger than the configured budget are an explicit incomplete refresh; raising the cap requires review. The current ID count is not all historical versions, and the reported source-project count is not an inferred unique GitHub user count.
 
 Reproduce a fresh source retrieval with `node scripts/palomar-catalog.mjs /tmp/palomar-catalog.json --require` (delete any prior output first), then inspect its exact release, digest, counts and omitted source summaries. Run `node --test scripts/palomar-catalog.test.mjs` for offline controls.
+
+## Bounded declaration search
+
+The browser now caches at most 250,000 parsed rows and 32 MiB of decoded payloads. A single shard must meet both budgets. Queries scan one project at a time and show progress; a later query cancels outstanding work. Ordinary early pages retain at most 512 hits per match tier, while deep pages first count each tier and then materialize only selected page windows from intersecting projects. Matching and ordering are unchanged. This bounds retained result objects by the page size for deep pages; JavaScript object overhead is not measured by gzip bytes.
+
+The additional legal project is `lexifina/lean-us-law` at `9f8e368526c7a6db4af7a6f9f699249053ca071f`, 45 source shards (40,552,161 compressed bytes) and 3,677,434 exact distinct provider locations. Its 148 public gzip partitions are bound to the [offline producer receipt](../recon/lean-law-disk-45.json) and the independent external-sort replay. One project is counted once, not once per partition. The [historical offline prototype record](../recon/lean-law-disk-45.md) documents source reproduction and previous unoptimized worker measurements.
+
+Empty and kind-only legal queries use exact verified per-partition counts and materialize only the requested page. Nonempty queries lazily fetch an integrity-checked deterministic normalized trigram Bloom synopsis, bound to the exact raw partition hashes. A partition may be skipped only when a required term has an absent trigram; hash collisions produce extra candidate scans, not false negatives. Short terms and missing, malformed or unindexable synopsis data fall back to exact verified scans. The original substring/date/source order and ranking tiers are unchanged. A missing selected data part is an explicit index error, not zero results. Metadata counts bind the pinned projection; a query need not fetch every unrelated data part at runtime.
+
+Reproduce the existing 30 non-law source projections with the prior generator commands above; `node scripts/lean-search-declarations.mjs --check` additionally verifies all legal partition byte/raw/count receipts and regenerates the synopsis exactly. `node scripts/lean-search-law-production.mjs --check` is the standalone legal asset verification. To reproduce the complete underlying legal source projection from scratch, follow the offline receipt's bounded fetch and disk-backed independent sort instructions. Do not silently refresh the historical denominator to a newer live provider release.
+
+Local optimized worker controls compared exact independent full-corpus query results, including global first and last pages, short/Unicode/path/combined/absent queries, source and partition seams, missing data, bad synopsis fallback and cancellation. Actual network/mobile latency requires the separate browser gate. Broader provider/current-source freshness needs separate dated denominators; native elaborated Lean names and source header locations remain distinct evidence classes.
+
+Measured local Node worker controls (file-backed response bytes, not browser
+network timings): cold legal first page 159,605 bytes / 248 ms; cold exact
+first-name query 984,285 bytes including synopsis / 268 ms; legal last page
+15,484 bytes / 184 ms; warm kind-only query no new reads / 307 ms. A short
+one-character fallback scanned 146 legal theorem-bearing parts, 21,778,187
+bytes / 3,992 ms. Global first page preserved all 4,367,585 hits with 30
+original payloads (6,846,471 bytes / 1,145 ms), and the last page read one
+additional legal partition. These are one observed replay, not guarantees.
+An independent streaming comparator checked all 178 data parts, 1,036
+term-partition candidates and 1,028 safe rejections with zero false negatives.

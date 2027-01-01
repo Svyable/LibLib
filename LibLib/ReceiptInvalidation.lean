@@ -161,4 +161,116 @@ theorem active_iff_stable_scan (xs : List Evidence) (edges : List ReuseEdge)
       HasRequiredEvidence xs a ∧ a ∉ rounds edges obsolete n := by
   rw [Active, rounds_exact_of_stable edges obsolete n stable a]
 
+/-- Count keys in a fixed inventory still absent from the scan. -/
+def missingKeys (xs : List ArtifactId) : List ArtifactId → Nat
+  | [] => 0
+  | a :: rest => (if a ∈ xs then 0 else 1) + missingKeys xs rest
+
+/-- Count distinct callers outside the seed. Repeated observations cost no
+extra rounds, even when they mention different dependencies. -/
+def scanBudget (edges : List ReuseEdge) (xs : List ArtifactId) : Nat :=
+  missingKeys xs (dedup (edges.map ReuseEdge.caller))
+
+theorem missingKeys_mono {xs ys : List ArtifactId}
+    (sub : ∀ a, a ∈ xs → a ∈ ys) (keys : List ArtifactId) :
+    missingKeys ys keys ≤ missingKeys xs keys := by
+  induction keys with
+  | nil => exact Nat.le_refl 0
+  | cons a rest ih =>
+    rw [missingKeys, missingKeys]
+    by_cases hx : a ∈ xs
+    · rw [ite_eq_left hx, ite_eq_left (sub a hx)]
+      omega
+    · rw [ite_eq_right hx]
+      split <;> omega
+
+theorem missingKeys_strict {xs ys : List ArtifactId}
+    (sub : ∀ a, a ∈ xs → a ∈ ys) {a : ArtifactId}
+    (hx : a ∉ xs) (hy : a ∈ ys) {keys : List ArtifactId} (ha : a ∈ keys) :
+    missingKeys ys keys < missingKeys xs keys := by
+  induction keys with
+  | nil => simp at ha
+  | cons b rest ih =>
+    rw [missingKeys, missingKeys]
+    rcases List.mem_cons.mp ha with h | h
+    · subst b
+      rw [ite_eq_left hy, ite_eq_right hx]
+      have := missingKeys_mono sub rest
+      omega
+    · have ht := ih h
+      by_cases hb : b ∈ xs
+      · rw [ite_eq_left (sub b hb), ite_eq_left hb]
+        omega
+      · rw [ite_eq_right hb]
+        split <;> omega
+
+/-- Every unfinished scan consumes at least one unit of the remaining budget. -/
+theorem scanBudget_drop (edges : List ReuseEdge) (xs : List ArtifactId)
+    {a : ArtifactId} (ha : Reached edges (fun x => x ∈ xs) a) (hn : a ∉ xs) :
+    scanBudget edges (advance edges xs) < scanBudget edges xs := by
+  have grow : ∃ b, b ∈ advance edges xs ∧ b ∉ xs := by
+    apply Classical.byContradiction
+    intro h
+    apply hn
+    refine reached_least (S := fun x => x ∈ xs) (fun _ hx => hx) ?_ ha
+    intro e he hc
+    apply Classical.byContradiction
+    intro hm
+    exact h ⟨e.caller, (mem_advance edges xs _).mpr (.inr ⟨e, he, hc, rfl⟩), hm⟩
+  obtain ⟨b, hb, hm⟩ := grow
+  refine missingKeys_strict (fun x hx => (mem_advance edges xs x).mpr (.inl hx)) hm hb ?_
+  rw [mem_dedup, List.mem_map]
+  rcases (mem_advance edges xs b).mp hb with h | ⟨e, he, _, eq⟩
+  · exact False.elim (hm h)
+  · exact ⟨e, he, eq⟩
+
+/-- If even one reachable key is still missing, the elapsed rounds plus
+the outstanding inventory cannot exceed the original inventory. -/
+theorem unfinished_budget (edges : List ReuseEdge) (xs : List ArtifactId)
+    (n : Nat) {a : ArtifactId} (ha : Reached edges (fun x => x ∈ xs) a)
+    (hn : a ∉ rounds edges xs n) :
+    n + scanBudget edges (rounds edges xs n) ≤ scanBudget edges xs := by
+  induction n with
+  | zero => simp [rounds]
+  | succ n ih =>
+    have prev : a ∉ rounds edges xs n :=
+      fun h => hn ((mem_advance edges _ a).mpr (.inl h))
+    have bound := ih prev
+    have drop := scanBudget_drop edges (rounds edges xs n)
+      (reached_mono (fun x hx => seed_mem_rounds edges xs x hx n) ha) prev
+    rw [rounds]
+    omega
+
+/-- Exact coverage without testing convergence, including cyclic graphs. -/
+theorem rounds_exact_of_budget (edges : List ReuseEdge) (xs : List ArtifactId)
+    (n : Nat) (budget : scanBudget edges xs ≤ n) (a : ArtifactId) :
+    a ∈ rounds edges xs n ↔ Reached edges (fun x => x ∈ xs) a := by
+  refine ⟨rounds_sound edges xs n, ?_⟩
+  intro ha
+  apply Classical.byContradiction
+  intro hn
+  have bound := unfinished_budget edges xs n ha hn
+  have drop := scanBudget_drop edges (rounds edges xs n)
+    (reached_mono (fun x hx => seed_mem_rounds edges xs x hx n) ha) hn
+  omega
+
+theorem active_iff_budget_scan (xs : List Evidence) (edges : List ReuseEdge)
+    (obsolete : List ArtifactId) (a : ArtifactId) :
+    Active xs edges (fun x => x ∈ obsolete) a ↔
+      HasRequiredEvidence xs a ∧ a ∉ rounds edges obsolete (scanBudget edges obsolete) := by
+  rw [Active, rounds_exact_of_budget edges obsolete _ (Nat.le_refl _) a]
+
+/-- The distinct-key budget never exceeds the number of raw observations. -/
+theorem scanBudget_le_length (edges : List ReuseEdge) (xs : List ArtifactId) :
+    scanBudget edges xs ≤ edges.length := by
+  unfold scanBudget
+  induction edges with
+  | nil => exact Nat.le_refl 0
+  | cons e es ih =>
+    rw [List.map_cons, dedup, insertUnique, List.length_cons]
+    split
+    · omega
+    · rw [missingKeys]
+      split <;> omega
+
 end LibLib.Invalidation
