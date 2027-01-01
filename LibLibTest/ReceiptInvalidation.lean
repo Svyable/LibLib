@@ -93,4 +93,67 @@ theorem irrigation_exact_revision :
   exact (by decide : anotherRevision ∉ rounds observed [storage] 1)
     ((rounds_exact_of_stable _ _ _ stable anotherRevision).mpr h)
 
+
+/-- Duplicate observations and already stale callers consume no extra rounds. -/
+theorem duplicate_budget :
+    scanBudget (graph ++ graph) [base, base, left] = 2 := by decide
+
+/-- A family of synthetic keys indexed by declaration length. -/
+def vertex (i : Nat) : ArtifactId :=
+  key (String.ofList (List.replicate i 'x')) "old"
+
+theorem vertex_inj {i j : Nat} (h : vertex i = vertex j) : i = j := by
+  have hl := congrArg (fun a : ArtifactId => a.declaration.toList.length) h
+  simpa [vertex, key] using hl
+
+def chain (k : Nat) : List ReuseEdge :=
+  (List.range k).map fun i => ⟨vertex (i + 1), vertex i⟩
+
+/-- Exact wavefront, including scans that continue past the end. -/
+theorem chain_wave (k n i : Nat) :
+    vertex i ∈ rounds (chain k) [vertex 0] n ↔ i ≤ n ∧ i ≤ k := by
+  induction n generalizing i with
+  | zero =>
+    rw [rounds, List.mem_singleton]
+    constructor
+    · intro h
+      have := vertex_inj h
+      omega
+    · intro h
+      have : i = 0 := by omega
+      rw [this]
+  | succ n ih =>
+    rw [rounds, mem_advance, ih]
+    constructor
+    · rintro (h | ⟨e, he, hc, eq⟩)
+      · omega
+      · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp he
+        have hji : j + 1 = i := vertex_inj eq
+        have hlt := List.mem_range.mp hj
+        have hprev := (ih j).mp hc
+        omega
+    · intro h
+      by_cases hi : i ≤ n
+      · exact .inl ⟨hi, h.2⟩
+      · have hi' : i = n + 1 := by omega
+        subst i
+        exact .inr ⟨⟨vertex (n + 1), vertex n⟩,
+          List.mem_map.mpr ⟨n, List.mem_range.mpr (by omega), rfl⟩,
+          (ih n).mpr ⟨Nat.le_refl _, by omega⟩, rfl⟩
+
+/-- Every natural budget occurs and is necessary in the worst case. -/
+theorem chain_sharp (k : Nat) :
+    scanBudget (chain k) [vertex 0] = k ∧
+    Reached (chain k) (fun x => x ∈ [vertex 0]) (vertex k) ∧
+    ∀ n < k, vertex k ∉ rounds (chain k) [vertex 0] n := by
+  have hr := rounds_sound (chain k) [vertex 0] k
+    ((chain_wave k k k).mpr ⟨Nat.le_refl _, Nat.le_refl _⟩)
+  refine ⟨?_, hr, ?_⟩
+  · apply Nat.le_antisymm
+    · simpa [chain] using scanBudget_le_length (chain k) [vertex 0]
+    · exact ((chain_wave k _ k).mp
+        ((rounds_exact_of_budget (chain k) [vertex 0] _ (Nat.le_refl _) (vertex k)).mpr hr)).1
+  · intro n hn hm
+    exact Nat.not_le_of_lt hn ((chain_wave k n k).mp hm).1
+
 end LibLibTest.ReceiptInvalidation
