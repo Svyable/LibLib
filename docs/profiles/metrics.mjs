@@ -21,6 +21,24 @@ export const formal = {
 export function outsideNamespace(login,repo){
   return repo.split('/')[0].toLowerCase()!==login.toLowerCase()
 }
+// Account attribution and catalog membership are independent observations.
+export function externalProjects(a,catalog){
+  if(!catalog)return null
+  const names=new Map(catalog.repos.map(repo=>[repo.toLowerCase(),repo]))
+  const profile=a.giga&&new Set(a.giga.rows.map(([repo])=>repo.toLowerCase()))
+  const projects=new Map()
+  let total=0,matched=0
+  for(const [,repo,,fork] of a.merges){
+    if(fork||!outsideNamespace(a.login,repo))continue
+    const key=repo.toLowerCase(),name=names.get(key)
+    if(!projects.has(key))projects.set(key,{repo,count:0,listed:profile?.has(key)??null,
+      card:name?'https://github.com/ricfulop/mit-cba-gigalean/blob/'+catalog.revision+'/directory/by-repo/'+name.replace('/','__')+'.md':null})
+    projects.get(key).count++
+    total++
+    if(name)matched++
+  }
+  return {total,matched,rows:[...projects.values()].sort((x,y)=>y.count-x.count||x.repo.localeCompare(y.repo))}
+}
 export function directoryRow(a,at){
   const repos=new Set(),days=new Set()
   let month=0,quarter=0,outside=0

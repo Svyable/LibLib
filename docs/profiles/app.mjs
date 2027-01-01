@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 import {profileClaims} from '../claims/links.mjs'
 import {concentration} from './breakdown.mjs'
-import {measures,formal,standings,directoryRow,outsideNamespace} from './metrics.mjs'
+import {measures,formal,standings,directoryRow,outsideNamespace,externalProjects} from './metrics.mjs'
 import {getResearch,research} from './research.mjs'
 import {evidencePanel} from './evidence.mjs'
 import {gigaURL} from './links.mjs'
@@ -244,6 +244,25 @@ function summary(a,d,row){
     head.classList.add('formal')
     stats.append(head,tiles,detail)
   }else stats.append(para('No unambiguous GigaLean match in this snapshot.'))
+  const external=row[10]&&externalProjects(a,d.catalog)
+  if(external?.total){
+    const panel=node('details','','rank-check')
+    panel.id='external-projects'
+    const {total,matched,rows}=external
+    panel.append(node('summary','Outside namespace · '+fmt(matched)+' of '+fmt(total)+' primary PRs in projects listed by GigaLean'),
+      para('LibLib merges through '+date(d.at)+' UTC. Catalog cards match repository names on '+date(d.catalog.at)+'. A card does not establish that its pinned revision includes a PR.'),
+      table(['Project','Primary PRs','GigaLean catalog',...(g?['On profile']:[])],
+        rows.map(({repo,count,card,listed})=>[repo,
+          link(fmt(count)+' →','?id='+a.id+'&tab=activity&repo='+encodeURIComponent(repo)+'#receipts'),
+          card?link('Record ↗',card):'—',...(g?[listed?'Yes':'No']:[])]),[1]),
+      node('small','A dash means no matching catalog card in this sample.'+
+        (g?' Profile entries use the separate '+date(d.gigaAt)+' attribution snapshot.':'')+' These PRs already count toward primary activity.'))
+    stats.append(panel)
+    if(location.hash==='#external-projects'){
+      panel.open=true
+      requestAnimationFrame(()=>panel.scrollIntoView())
+    }
+  }
   return stats
 }
 function rankTable(a,d,row){
