@@ -195,7 +195,12 @@ test('observed proposal catalogs enter native directory without merge, declarati
     const m=r.researchCatalog
     assert.equal(m.manifest.proposedCount,100)
     assert.equal(m.manifest.kernelVerifiedCount,0)
-    assert.equal(m.site,null)
+    if(m.name==='GeoLib')assert.equal(m.site,null)
+    else {
+      assert.equal(m.site,'https://svyable.github.io/'+m.name+'/')
+      assert.ok(r.links.some(([label,url])=>label==='Project site'&&url===m.site))
+      assert.ok(r.links.some(([label,url])=>label==='Pages deployment receipt'&&url===m.siteReceipt.run+'/job/'+m.siteReceipt.job))
+    }
     assert.equal(r.historyStatus,'discovery')
     assert.equal(r.tracked,undefined)
     assert.equal(r.inSearch,undefined)
@@ -212,7 +217,7 @@ test('observed proposal catalogs enter native directory without merge, declarati
   wrongId.entries[1].githubRepositoryId=wrongId.entries[0].githubRepositoryId
   assert.throws(()=>researchCatalogCoverage(wrongId))
   const site=structuredClone(data.researchCatalogs)
-  site.entries[0].site='https://svyable.github.io/MatterLib/'
+  delete site.entries[0].siteReceipt
   assert.throws(()=>researchCatalogCoverage(site))
   const conflict=build({...data,census:{githubPages:[['2027',1,'2027-01-02T12:00:00Z',10,'a'.repeat(64)]],
     rows:[{repo:'Svyable/MatterLib',gh:[999,129682319,false,0]}]}})

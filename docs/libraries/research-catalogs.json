@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2027-01-02T14:10:28Z",
+  "observedAt": "2027-01-02T14:20:15Z",
   "scope": "Public research-catalog discovery only. Catalog entries are proposals, not source declaration, proof, adoption or merge receipts. Separate native proofs are not assessed by this manifest. Null site means deployment was not verified.",
   "entries": [
     {
@@ -11,8 +11,8 @@
       "visibility": "public",
       "archived": false,
       "branch": "main",
-      "head": "6270a348ec217fc876d8bac4f8c4155909c09223",
-      "site": null,
+      "head": "75612710a8d370c228970f00f0cb039f82822c35",
+      "site": "https://svyable.github.io/MatterLib/",
       "domain": "Materials science",
       "description": "Materials structure, defects, transport and energy-material mathematics.",
       "identitySource": "https://api.github.com/repos/Svyable/MatterLib",
@@ -24,6 +24,12 @@
         "proposedCount": 100,
         "kernelVerifiedCount": 0,
         "targetCount": 100
+      },
+      "siteReceipt": {
+        "observedAt": "2027-01-02T14:14:35.6763514Z",
+        "revision": "75612710a8d370c228970f00f0cb039f82822c35",
+        "run": "https://github.com/Svyable/MatterLib/actions/runs/53308975202",
+        "job": 165091659662
       }
     },
     {
@@ -34,8 +40,8 @@
       "visibility": "public",
       "archived": false,
       "branch": "main",
-      "head": "bb8cd90f6bd5314c3d8e1e2dafe7ca214524e595",
-      "site": null,
+      "head": "8b4d0f2767da9ad2f5d6302fa37aefd61edebc4c",
+      "site": "https://svyable.github.io/ThermoLib/",
       "domain": "Thermodynamics",
       "description": "Thermodynamic mechanisms and industrial resource decisions.",
       "identitySource": "https://api.github.com/repos/Svyable/ThermoLib",
@@ -47,6 +53,12 @@
         "proposedCount": 100,
         "kernelVerifiedCount": 0,
         "targetCount": 100
+      },
+      "siteReceipt": {
+        "observedAt": "2027-01-02T14:15:04.9016066Z",
+        "revision": "8b4d0f2767da9ad2f5d6302fa37aefd61edebc4c",
+        "run": "https://github.com/Svyable/ThermoLib/actions/runs/53309030744",
+        "job": 165091835642
       }
     },
     {
@@ -57,8 +69,8 @@
       "visibility": "public",
       "archived": false,
       "branch": "main",
-      "head": "90a0d6edbf1a9f963ad9763a103a31bbda9ea383",
-      "site": null,
+      "head": "6b4bacd4eda25bbcf65654d682aa89a0aa28f098",
+      "site": "https://svyable.github.io/SpectraLib/",
       "domain": "Spectroscopy",
       "description": "Spectral recovery, NMR, inverse measurements and experimental design.",
       "identitySource": "https://api.github.com/repos/Svyable/SpectraLib",
@@ -70,6 +82,12 @@
         "proposedCount": 100,
         "kernelVerifiedCount": 0,
         "targetCount": 100
+      },
+      "siteReceipt": {
+        "observedAt": "2027-01-02T14:15:25.1316857Z",
+        "revision": "6b4bacd4eda25bbcf65654d682aa89a0aa28f098",
+        "run": "https://github.com/Svyable/SpectraLib/actions/runs/53309054877",
+        "job": 165091963681
       }
     },
     {
@@ -103,8 +121,8 @@
       "visibility": "public",
       "archived": false,
       "branch": "main",
-      "head": "040c1d0de8583b3abfd0012f584aaf3b87aa572c",
-      "site": null,
+      "head": "2e235393b24b016ca289520c0491e3785182d4e6",
+      "site": "https://svyable.github.io/WaterLib/",
       "domain": "Water systems",
       "description": "Conservation, mixing, transport and resilient allocation mathematics.",
       "identitySource": "https://api.github.com/repos/Svyable/WaterLib",
@@ -116,6 +134,12 @@
         "proposedCount": 100,
         "kernelVerifiedCount": 0,
         "targetCount": 100
+      },
+      "siteReceipt": {
+        "observedAt": "2027-01-02T14:18:35.8494109Z",
+        "revision": "2e235393b24b016ca289520c0491e3785182d4e6",
+        "run": "https://github.com/Svyable/WaterLib/actions/runs/53309406916",
+        "job": 165093002564
       }
     },
     {
@@ -126,8 +150,8 @@
       "visibility": "public",
       "archived": false,
       "branch": "main",
-      "head": "61f9ad77c1795eca2c9b8851bb1f5758c8524891",
-      "site": null,
+      "head": "a41c8c1dfaf4c81afec36083d79993b2d737b282",
+      "site": "https://svyable.github.io/ClimateLib/",
       "domain": "Climate mathematics",
       "description": "Uncertainty, extremes, measurement and robust planning.",
       "identitySource": "https://api.github.com/repos/Svyable/ClimateLib",
@@ -139,6 +163,12 @@
         "proposedCount": 100,
         "kernelVerifiedCount": 0,
         "targetCount": 100
+      },
+      "siteReceipt": {
+        "observedAt": "2027-01-02T14:18:58.9346706Z",
+        "revision": "a41c8c1dfaf4c81afec36083d79993b2d737b282",
+        "run": "https://github.com/Svyable/ClimateLib/actions/runs/53309435278",
+        "job": 165093107503
       }
     },
     {
@@ -149,8 +179,8 @@
       "visibility": "public",
       "archived": false,
       "branch": "main",
-      "head": "2479a949d0427fb91a13c5a20d073c9c46545e1a",
-      "site": null,
+      "head": "7cecac2e5c8545a495fa434039c8d188fed0b634",
+      "site": "https://svyable.github.io/ComputeLib/",
       "domain": "Numerical computation",
       "description": "Machine-checkable numerical error, solver certificates and optimization.",
       "identitySource": "https://api.github.com/repos/Svyable/ComputeLib",
@@ -162,6 +192,12 @@
         "proposedCount": 100,
         "kernelVerifiedCount": 0,
         "targetCount": 100
+      },
+      "siteReceipt": {
+        "observedAt": "2027-01-02T14:18:16.3926434Z",
+        "revision": "7cecac2e5c8545a495fa434039c8d188fed0b634",
+        "run": "https://github.com/Svyable/ComputeLib/actions/runs/53309371423",
+        "job": 165092889302
       }
     }
   ]

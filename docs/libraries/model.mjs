@@ -145,7 +145,7 @@ export function researchCatalogCoverage(data) {
     if (row.site!==null) {
       const r=row.siteReceipt
       if (typeof row.site!=='string'||row.site!=='https://'+row.repo.split('/')[0].toLowerCase()+'.github.io/'+row.repo.split('/')[1]+'/'||
-          !r||!Number.isFinite(Date.parse(r.observedAt))||!sha(r.revision)||
+          !r||!Number.isFinite(Date.parse(r.observedAt))||!sha(r.revision)||!positive(r.job)||
           typeof r.run!=='string'||!r.run.startsWith('https://github.com/'+row.repo+'/actions/runs/')||
           !/^[1-9]\d*$/.test(r.run.slice(('https://github.com/'+row.repo+'/actions/runs/').length)))
         throw Error('Unverified research catalog site '+row.repo)
@@ -289,7 +289,7 @@ export function build(data) {
     }
     r.topics.push(c.domain,'Lean research catalog')
     r.links.push(['Pinned research catalog',sourceUrl(c.repo,c.head,c.manifestPath)])
-    if(c.site)r.links.push(['Project site',c.site])
+    if(c.site)r.links.push(['Project site',c.site],['Pages deployment receipt',c.siteReceipt.run+'/job/'+c.siteReceipt.job])
   }
 
   const declaration=declarationCoverage(data.gigaCoverage,data.declarationBundle)
