@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: 0BSD
-import {build, coverageSummary, declarationCoverage, legacyCoverage, fileUrl, search, sources, systems} from './model.mjs?v=coverage-legacy-20261231'
+import {build, coverageSummary, declarationCoverage, legacyCoverage, researchCatalogCoverage, fileUrl, search, sources, systems} from './model.mjs?v=research-catalogs-20270102'
 import {fold} from '../search/order.mjs'
 import {isGln,bridgeNote,bridgeHints} from '../search/bridge-links.mjs'
 const $=id=>document.getElementById(id)
@@ -67,6 +67,13 @@ function card({row:r,found}) {
   if (r.survey) notes.push('GitHub survey '+r.survey.at.slice(0,10)+' · repository ID '+r.survey.repositoryId)
   if (r.dependency) notes.push('Historic Reservoir dependency of '+r.dependency.consumer+' · '+r.dependency.head.slice(0,8))
   if (r.legacy) notes.push(r.legacy.identity?'Historical Lean 3 registry · pinned '+r.legacy.identity.leanVersion+' · repository ID '+r.legacy.identity.githubId+' · licence unknown · no current build claim':r.legacy.identityConflict?'Historical Lean 3 registry · identity conflict unresolved':'Historical Lean 3 registry · current version and identity not independently verified')
+  if (r.researchCatalog) {
+    const c=r.researchCatalog,m=c.manifest
+    notes.push('Observed research catalog '+c.observedAt.slice(0,10)+' · repository ID '+c.githubRepositoryId+
+      ' · '+fmt(m.proposedCount)+' proposed targets · '+fmt(m.kernelVerifiedCount)+
+      ' catalog entries marked kernel-verified (not independently certified by this index)'+
+      (c.site?'':' · Pages not verified at this observation'))
+  }
   if (r.declaration) notes.push(fmt(r.declaration.rows)+' reported declaration rows · pinned '+r.declaration.head.slice(0,8)+
     (r.declaration.local===null?' · manifest metadata only':' · '+fmt(r.declaration.local)+' rows in local projection'))
   if (r.at) notes.push('Tree dated '+r.at)
@@ -114,6 +121,7 @@ function coveragePanel(data,rows,manifest) {
     ['Partial histories',c.partial,'partial'],['Unavailable histories',c.unavailable,'unavailable'],
     ['Not recorded',c.notRecorded,'unrecorded']
   ]
+  if (data.researchCatalogs) stats.push(['Research catalogs',c.researchCatalogs,'research-catalogs'])
   if (data.legacy) stats.push(['Historical Lean 3 names',c.legacy,'legacy'],['Pinned Lean 3 identities',c.legacyPinned,'legacy-pinned'])
   for (const [label,n,view] of stats) {
     const tile=el(view?'a':'div',null,'coverage-stat')
@@ -161,6 +169,7 @@ function start(data) {
   const warnings=[]
   if (!data.census) warnings.push('Lean census supplement unavailable')
   try {if (!legacyCoverage(data.legacy)) warnings.push('Historical Lean 3 registry unavailable')} catch {data.legacy=null;warnings.push('Invalid historical Lean 3 registry receipt')}
+  try {if (!researchCatalogCoverage(data.researchCatalogs)) warnings.push('Research catalog supplement unavailable')} catch {data.researchCatalogs=null;warnings.push('Invalid research catalog receipt')}
   try {
     manifest=declarationCoverage(data.gigaCoverage,data.declarationBundle)
     if (!manifest) warnings.push('GigaLean declaration manifest unavailable')
@@ -240,7 +249,7 @@ Promise.all(Object.entries(sources).map(async ([key,url])=>{
     if (!res.ok) throw Error(url)
     return [key,await res.json()]
   } catch (err) {
-    if (['census','gigaCoverage','declarationBundle','legacy'].includes(key)) return [key,null]
+    if (['census','gigaCoverage','declarationBundle','legacy','researchCatalogs'].includes(key)) return [key,null]
     throw err
   }
 })).then(entries=>start(Object.fromEntries(entries))).catch(err=>{

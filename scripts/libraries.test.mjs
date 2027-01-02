@@ -5,7 +5,7 @@ import './libraries-mizar.test.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {test} from 'node:test'
-import {build,coverageSummary,declarationCoverage,legacyCoverage,fileUrl,search,sources,systems} from '../docs/libraries/model.mjs'
+import {build,coverageSummary,declarationCoverage,legacyCoverage,researchCatalogCoverage,fileUrl,search,sources,systems} from '../docs/libraries/model.mjs'
 
 const read=path=>JSON.parse(readFileSync(new URL('../docs/libraries/'+path,import.meta.url)))
 const data=Object.fromEntries(Object.entries(sources).map(([key,path])=>[key,key==='census'?null:read(path)]))
@@ -182,4 +182,41 @@ test('historical Lean 3 registry has distinct evidence, no invented GigaLean or 
   assert.equal(bad.legacy.identity,null)
   assert.equal(bad.legacy.identityConflict,true)
   assert.equal(bad.legacyFiles,undefined)
+})
+
+test('observed proposal catalogs enter native directory without merge, declaration or proof credit',()=>{
+  const c=researchCatalogCoverage(data.researchCatalogs)
+  assert.equal(c.entries.size,7)
+  const matches=query('', 'Lean','research-catalogs')
+  assert.equal(matches.length,7)
+  assert.equal(coverageSummary(rows,null).tracked,data.registry.libraries.length)
+  const without=build({...data,researchCatalogs:null})
+  for (const {row:r} of matches) {
+    const m=r.researchCatalog
+    assert.equal(m.manifest.proposedCount,100)
+    assert.equal(m.manifest.kernelVerifiedCount,0)
+    assert.equal(m.site,'https://svyable.github.io/'+m.name+'/')
+    assert.ok(r.links.some(([label,url])=>label==='Project site'&&url===m.site))
+    assert.ok(r.links.some(([label,url])=>label==='Pages deployment receipt'&&url===m.siteReceipt.run+'/job/'+m.siteReceipt.job))
+    assert.equal(r.historyStatus,'discovery')
+    assert.equal(r.tracked,undefined)
+    assert.equal(r.inSearch,undefined)
+    assert.equal(r.declaration,undefined)
+    assert.equal(r.files.length,0)
+    assert.ok(r.links.some(([label,url])=>label==='Pinned research catalog'&&url==='https://github.com/'+m.repo+'/blob/'+m.head+'/catalog/manifest.json'))
+    assert.equal(query(m.name,'Lean','research-catalogs').length,1)
+  }
+  assert.equal(search(without,{view:'research-catalogs'}).results.length,0)
+  const bad=structuredClone(data.researchCatalogs)
+  bad.entries.push(bad.entries[0])
+  assert.throws(()=>researchCatalogCoverage(bad))
+  const wrongId=structuredClone(data.researchCatalogs)
+  wrongId.entries[1].githubRepositoryId=wrongId.entries[0].githubRepositoryId
+  assert.throws(()=>researchCatalogCoverage(wrongId))
+  const site=structuredClone(data.researchCatalogs)
+  delete site.entries[0].siteReceipt
+  assert.throws(()=>researchCatalogCoverage(site))
+  const conflict=build({...data,census:{githubPages:[['2027',1,'2027-01-02T12:00:00Z',10,'a'.repeat(64)]],
+    rows:[{repo:'Svyable/MatterLib',gh:[999,129682319,false,0]}]}})
+  assert.equal(search(conflict,{q:'MatterLib',view:'research-catalogs'}).results.length,0)
 })
