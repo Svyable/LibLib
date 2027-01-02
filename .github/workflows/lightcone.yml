@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: 0BSD
+name: Lean Lightcone evidence
+on:
+  pull_request:
+    paths:
+      - 'docs/lightcone/**'
+      - 'docs/declarations/lineage*'
+      - 'docs/reuse/**'
+      - 'docs/adoption/**'
+      - 'docs/bridges/**'
+      - 'docs/tests/lightcone.mjs'
+      - 'scripts/lightcone*'
+      - '.github/workflows/lightcone.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/lightcone/**'
+      - 'docs/declarations/lineage*'
+      - 'docs/reuse/**'
+      - 'docs/adoption/**'
+      - 'docs/bridges/**'
+      - 'docs/tests/lightcone.mjs'
+      - 'scripts/lightcone*'
+      - '.github/workflows/lightcone.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/lightcone.test.mjs
+      - name: Verify actual responsive evidence explorer
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --directory docs > "$RUNNER_TEMP/lightcone-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/lightcone/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/lightcone.mjs
