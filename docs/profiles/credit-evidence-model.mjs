@@ -133,12 +133,14 @@ export function buildEvidence(a,raw={}){
  }
  const i=raw.integrations;
  if(i?.schema===1&&i.owner===subject&&Array.isArray(i.records))for(const r of i.records){
-  if(r.status!=='verified'||r.author?.id!==subject||!account(r.author)||!account(r.integrator)||same(r.author.id,r.integrator.id)||!/^\w[\w.-]*\/\w[\w.-]*$/.test(r.repo)||!Number.isSafeInteger(r.number)||!/^\d{4}-\d\d-\d\dT/.test(r.mergedAt)||!(/^[a-f0-9]{40}$/).test(r.merge)||!Array.isArray(r.modules))continue;
+  const manual=r.method==='manual-commit',landed=manual?r.landed:r.merge,at=manual?r.ack?.at:r.mergedAt;
+  if(r.method!==undefined&&!manual||manual&&(!Number.isSafeInteger(r.ack?.id)||r.ack.id<=0||!r.ack.replay))continue;
+  if(r.status!=='verified'||r.author?.id!==subject||!account(r.author)||!account(r.integrator)||same(r.author.id,r.integrator.id)||!/^\w[\w.-]*\/\w[\w.-]*$/.test(r.repo)||!Number.isSafeInteger(r.number)||!/^\d{4}-\d\d-\d\dT/.test(at)||!(/^[a-f0-9]{40}$/).test(landed)||!Array.isArray(r.modules))continue;
   const author=same(a.id,r.author.id),steward=same(a.id,r.integrator.id);if(!author&&!steward)continue;
   const valid=r.modules.every(m=>/^[a-f0-9]{40}$/.test(m.commit)&&/^[\w./-]+\.lean$/.test(m.path)&&!m.path.split('/').includes('..')&&Array.isArray(m.declarations));if(!valid)continue;
   const names=r.modules.flatMap(m=>m.declarations.map(x=>x[0]));
-  const links=[L('Merged consumer PR','https://github.com/'+r.repo+'/pull/'+r.number),L('Exact merge','https://github.com/'+r.repo+'/commit/'+r.merge),...r.modules.map(m=>L(m.path,'https://github.com/'+r.repo+'/blob/'+r.merge+'/'+m.path))];
-  add({...base('integrations','integration:'+prKey(r.repo,r.number),r.repo+' #'+r.number,author?given:received,'Verified source integration · '+names.length+' named headers · source author and integrating PR author remain distinct · last verified '+r.lastVerified,r.mergedAt,author?other(r.integrator):other(r.author),links,r.repo),names,namesScope:'Matched declaration headers, not individual authorship claims'});scope.integrations='Explicitly enrolled verified integration receipt; no automatic discovery';
+  const links=[L(manual?'Closed unmerged source PR':'Merged consumer PR','https://github.com/'+r.repo+'/pull/'+r.number),L(manual?'Exact landed commit':'Exact merge','https://github.com/'+r.repo+'/commit/'+landed),...(manual?[L('Maintainer-reported replay','https://github.com/'+r.repo+'/pull/'+r.number+'#issuecomment-'+r.ack.id)]:[]),...r.modules.map(m=>L(m.path,'https://github.com/'+r.repo+'/blob/'+landed+'/'+m.path))];
+  add({...base('integrations','integration:'+prKey(r.repo,r.number),r.repo+' #'+r.number,author?given:received,'Verified source integration · '+names.length+' named headers · '+(manual?'Closed unmerged PR; source landed manually · maintainer-reported replay, not independent CI':'source author and integrating PR author remain distinct')+' · last verified '+r.lastVerified,at,author?other(r.integrator):other(r.author),links,r.repo),names,namesScope:'Matched declaration headers, not individual authorship claims'});scope.integrations='Explicitly enrolled verified integration receipt; no automatic discovery';
  }
  for(const r of e?.roles||[]){
   if(!r.source||!r.repository)continue;
