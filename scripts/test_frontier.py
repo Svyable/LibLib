@@ -72,5 +72,86 @@ theorem v : True
             self.assertEqual([stats[k] for k in ('added','closed','oldGaps','gaps','entered','exited','omitted')],[1,1,1,1,1,1,1])
             self.assertEqual(len(json.loads((out/stats['records']).read_text())),2)
 
+class PaperCoverage(unittest.TestCase):
+    def row(self, paper_id="paper:fixture", repo="Owner/Repo", **changes):
+        return dict(paper_id=paper_id, repo=repo, primary_domain="test",
+                    sample_path="Source.lean", url="https://github.com/"+str(repo)) | changes
+
+    def packed(self, rows):
+        return b"\n".join(json.dumps(row).encode() if not isinstance(row, bytes) else row for row in rows)
+
+    def test_real_pinned_path_format_quarantine(self):
+        from llgiga import partition_papers
+        # First rejected row observed at GigaLean c23275ea7821, not a fabricated duplicate.
+        folder = "Riemann Zeta/3. Quantum Chaos, Random Matrices and Spectral Physics/27 Odlyzko, 1987/Companions/Goldston-Trudgian-Turnage-Butterbaugh"
+        bad = self.row("paper:"+folder, "smccolm/Lean",
+                       primary_domain="theoretical-physics-quantum-gravity",
+                       sample_path=folder+"/Papers/arxiv_2201_10676/AbelSummation.lean",
+                       url="https://github.com/smccolm/Lean/tree/d69c98c959685be5e63b4c87941e94f4d951819a/"+folder)
+        good = self.row("paper:unaffected")
+        papers, coverage = partition_papers(self.packed([bad,good]))
+        self.assertEqual(papers, [[good[k] for k in ("paper_id","repo","primary_domain","sample_path","url")]])
+        self.assertEqual([coverage[k] for k in ("sourceRows","acceptedRows","quarantinedRows","malformedRows","conflictingRows","identicalDuplicateRows")],[2,1,1,1,0,0])
+        self.assertEqual(coverage["status"],"partial")
+
+    def test_duplicates_conflicts_and_malformed(self):
+        from llgiga import partition_papers
+        equal = self.row("paper:identical")
+        conflicts = [self.row("paper:conflict"),self.row("paper:conflict",sample_path="Different.lean")]
+        invalid_pair = [self.row("paper:mixed"),self.row("paper:mixed",url="https://example.org")]
+        case_pair = [self.row("paper:case"),self.row("paper:case","owner/repo")]
+        unrelated = self.row("paper:other")
+        rows = [equal,equal.copy(),*conflicts,*invalid_pair,*case_pair,
+                self.row("paper:path",sample_path="../escape.lean"),
+                self.row("paper:query",url="https://github.com/Owner/Repo?x=1"),
+                self.row("paper:badrepo",repo=7),b'{"paper_id":"broken"',
+                b'{"paper_id":"first","paper_id":"second"}', unrelated]
+        for source in (rows,list(reversed(rows))):
+            papers, coverage=partition_papers(self.packed(source))
+            self.assertEqual({p[0] for p in papers},{"paper:identical","paper:other"})
+            self.assertEqual([coverage[k] for k in ("sourceRows","acceptedRows","malformedRows","conflictingRows","conflictingAssociations","quarantinedRows","identicalDuplicateRows")],[14,2,5,6,3,11,1])
+        papers, coverage=partition_papers(self.packed([equal,equal.copy()]))
+        self.assertEqual(coverage["status"],"complete")
+        self.assertEqual(coverage["identicalDuplicateRows"],1)
+        self.assertEqual(len(papers),1)
+
+    def test_import_retains_strict_target_and_empty_snapshot_guards(self):
+        import gzip
+        from llgiga import import_giga
+        row=self.row()
+        board=dict(entries=[dict(repo="Owner/Repo",name="target",path="File.lean",line=1,
+            head_sha="a"*40,kind="sorry",domain="math",downstream_corollaries=0,downstream_files=0,type_sig="True")],
+            summary=dict(total_entries=1),generated_at_utc="2027-01-01T00:00:00Z")
+        summary=dict(checked_at_utc="2027-01-01T00:00:00Z")
+        class Output:
+            def __init__(self):
+                self.data={}
+            def mkdir(self,**kw): pass
+            def __truediv__(self,name):
+                class File:
+                    def write_text(_,s,**kw): self.data[name]=json.loads(s)
+                return File()
+        out=Output()
+        def inputs(pin,path,limit):
+            return {"api/summary.json":json.dumps(summary).encode(),"api/leaderboard.json":json.dumps(board).encode(),
+                    "index/papers.jsonl.gz":gzip.compress(self.packed([row,self.row("paper:bad",url="javascript:bad")]))}[path]
+        with patch("llgiga._read",side_effect=inputs):
+            meta=import_giga(out,"a"*40)
+            self.assertEqual(meta["paperCount"],1)
+            self.assertEqual(meta["paperCoverage"]["quarantinedRows"],1)
+            self.assertEqual(len(out.data["targets.json"]),1)
+            board["summary"]["total_entries"]=2
+            with self.assertRaisesRegex(ValueError,"Incomplete"):
+                import_giga(Output(),"a"*40)
+            board["summary"]["total_entries"]=1
+            board["entries"][0]["kind"]="invented"
+            with self.assertRaisesRegex(ValueError,"Invalid GigaLean target"):
+                import_giga(Output(),"a"*40)
+        with patch("llgiga._read",side_effect=lambda pin,path,limit: gzip.compress(self.packed([self.row(url="javascript:bad")])) if path=="index/papers.jsonl.gz" else inputs(pin,path,limit)):
+            board["entries"][0]["kind"]="sorry"
+            with self.assertRaisesRegex(ValueError,"Incomplete"):
+                import_giga(Output(),"a"*40)
+
+
 if __name__=='__main__':
     unittest.main()
