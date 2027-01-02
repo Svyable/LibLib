@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public manual regression observation, not a full file inventory",
+  "repository": "openai/math",
+  "repositoryId": "1407950271",
+  "pr": 12,
+  "publishedAt": "2026-12-31T22:34:18Z",
+  "reportedChangedFiles": 94055,
+  "compareReturnedPaths": 300,
+  "releaseListed": false,
+  "oldHead": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "newHead": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "oldHistory": "13684188e0a38dd9a8992050bc096cd588cbab35",
+  "newHistory": "46b5d8f947bb508dc80f8b37d37bae998912667f",
+  "oldCatalog": "4a17f5a546ac56194236ec1f8c0c47b37da9f375",
+  "newCatalog": "89355037a3d6f344f8492c1ed63ff59bf2e1099c",
+  "manuallyConfirmedChild": {
+    "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/guide/README.md",
+    "newBlob": "d9d57a91a842a9f0279486e94d7a169bac27b0d6",
+    "oldHeadReadStatus": 404,
+    "listedInCompare": false
+  },
+  "proofStatus": "not-assessed",
+  "rankEffect": "none"
+}

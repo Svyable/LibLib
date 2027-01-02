@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-01T23:53:00Z",
+  "scope": "Public discovery only; no proof or rank effect",
+  "sources": [
+    {
+      "id": "1407950271",
+      "name": "openai/math",
+      "branch": "main",
+      "path": "history.md",
+      "head": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+      "blob": "46b5d8f947bb508dc80f8b37d37bae998912667f",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2026-12-31T22:34:17Z",
+      "error": null,
+      "catalogBlob": "89355037a3d6f344f8492c1ed63ff59bf2e1099c"
+    },
+    {
+      "id": "982001159",
+      "name": "google-deepmind/formal-conjectures",
+      "branch": "main",
+      "path": "lake-manifest.json",
+      "head": "8f887c20fab71e8d11e27b45393c615fafe8b678",
+      "blob": "0abd83005cf5132a532f8f8b5b175c9e16d4a01c",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2027-01-01T17:30:00Z",
+      "error": null
+    },
+    {
+      "id": "365697493",
+      "name": "leanprover-community/mathlib4",
+      "branch": "master",
+      "path": "lake-manifest.json",
+      "head": "8247eaa5c35c686a7427c378710e0c7bae85cff6",
+      "blob": "da9b2ae099cfa144be5c13a058b46cffae9e60a7",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2027-01-01T19:47:40Z",
+      "error": null
+    },
+    {
+      "id": "1161314259",
+      "name": "matheconlib/matheconlib",
+      "branch": "main",
+      "path": "lake-manifest.json",
+      "head": "830ae6b911fd687c33b2ab08622a62d09da98cd5",
+      "blob": "47274b816ae86aef78467135b2ccc291721d37e8",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2027-01-01T01:29:17Z",
+      "error": null
+    },
+    {
+      "id": "787574978",
+      "name": "leanprover-community/physlib",
+      "branch": "master",
+      "path": "lake-manifest.json",
+      "head": "40ede53a10312581876a9ae88b357597a551e17a",
+      "blob": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2027-01-01T23:31:06Z",
+      "error": null
+    },
+    {
+      "id": "1490483843",
+      "name": "FormalChem/FormalChem",
+      "branch": "main",
+      "path": "lake-manifest.json",
+      "head": "fccae6351c19d110dd6ebb19529bfe7b84d2c1f5",
+      "blob": "94493cd07248c62b5d5919d3ad9b0cdaf6bb00d7",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2027-01-01T21:52:22Z",
+      "error": null
+    },
+    {
+      "id": "1521115544",
+      "name": "Svyable/erdos-693",
+      "branch": "main",
+      "path": "README.md",
+      "head": "5340ad9689dfd198338a304bc096f900f8ff4e29",
+      "blob": "17a1e93be92300b6586ef4736cd2395593970c1f",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2027-01-01T23:50:08Z",
+      "error": null
+    },
+    {
+      "id": "1521115204",
+      "name": "Svyable/erdos-714",
+      "branch": "main",
+      "path": "README.md",
+      "head": "f18e57f1af074a8bf4543e541a0073a845ac64db",
+      "blob": "8310c5aa27c1eb894e94f062db3108698a2cf093",
+      "status": "observed",
+      "lastAttempt": "2027-01-01T23:51:50Z",
+      "lastChecked": "2027-01-01T23:51:50Z",
+      "lastHeadObserved": "2027-01-01T23:51:50Z",
+      "commitTime": "2027-01-01T23:50:20Z",
+      "error": null
+    }
+  ],
+  "inventory": {
+    "status": "partial",
+    "complete": false,
+    "baselineComplete": false,
+    "lastChecked": null,
+    "lastComplete": null,
+    "error": "Directly checked two public repositories; broad owner list not sampled yet",
+    "repositories": [
+      {
+        "id": "1521115544",
+        "name": "Svyable/erdos-693",
+        "branch": "main",
+        "firstObserved": "2027-01-01T23:51:50Z",
+        "lastObserved": "2027-01-01T23:51:50Z"
+      },
+      {
+        "id": "1521115204",
+        "name": "Svyable/erdos-714",
+        "branch": "main",
+        "firstObserved": "2027-01-01T23:51:50Z",
+        "lastObserved": "2027-01-01T23:51:50Z"
+      }
+    ]
+  },
+  "events": [
+    {
+      "key": "1521115544:public-inventory-discovery:public",
+      "id": "1521115544",
+      "name": "Svyable/erdos-693",
+      "kind": "public-inventory-discovery",
+      "revision": "public",
+      "head": "5340ad9689dfd198338a304bc096f900f8ff4e29",
+      "observedAt": "2027-01-01T23:51:50Z"
+    },
+    {
+      "key": "1521115204:public-inventory-discovery:public",
+      "id": "1521115204",
+      "name": "Svyable/erdos-714",
+      "kind": "public-inventory-discovery",
+      "revision": "public",
+      "head": "f18e57f1af074a8bf4543e541a0073a845ac64db",
+      "observedAt": "2027-01-01T23:51:50Z"
+    }
+  ],
+  "seen": {
+    "1407950271:head-observed:a2bbc6fd79ca59f967fa6599169d1e688ca75185": "2027-01-01T23:51:50Z",
+    "982001159:head-observed:8f887c20fab71e8d11e27b45393c615fafe8b678": "2027-01-01T23:51:50Z",
+    "982001159:manifest-revision:0abd83005cf5132a532f8f8b5b175c9e16d4a01c": "2027-01-01T23:51:50Z",
+    "365697493:head-observed:8247eaa5c35c686a7427c378710e0c7bae85cff6": "2027-01-01T23:51:50Z",
+    "365697493:manifest-revision:da9b2ae099cfa144be5c13a058b46cffae9e60a7": "2027-01-01T23:51:50Z",
+    "1161314259:head-observed:830ae6b911fd687c33b2ab08622a62d09da98cd5": "2027-01-01T23:51:50Z",
+    "1161314259:manifest-revision:47274b816ae86aef78467135b2ccc291721d37e8": "2027-01-01T23:51:50Z",
+    "787574978:head-observed:40ede53a10312581876a9ae88b357597a551e17a": "2027-01-01T23:51:50Z",
+    "787574978:manifest-revision:c796a9b2ee7a8ffc3917e0a1de9b719374a10240": "2027-01-01T23:51:50Z",
+    "1490483843:head-observed:fccae6351c19d110dd6ebb19529bfe7b84d2c1f5": "2027-01-01T23:51:50Z",
+    "1490483843:manifest-revision:94493cd07248c62b5d5919d3ad9b0cdaf6bb00d7": "2027-01-01T23:51:50Z",
+    "1521115544:head-observed:5340ad9689dfd198338a304bc096f900f8ff4e29": "2027-01-01T23:51:50Z",
+    "1521115544:readme-revision:17a1e93be92300b6586ef4736cd2395593970c1f": "2027-01-01T23:51:50Z",
+    "1521115544:public-inventory-discovery:public": "2027-01-01T23:51:50Z",
+    "1521115204:head-observed:f18e57f1af074a8bf4543e541a0073a845ac64db": "2027-01-01T23:51:50Z",
+    "1521115204:readme-revision:8310c5aa27c1eb894e94f062db3108698a2cf093": "2027-01-01T23:51:50Z",
+    "1521115204:public-inventory-discovery:public": "2027-01-01T23:51:50Z",
+    "1407950271:publisher-manifest-change:46b5d8f947bb508dc80f8b37d37bae998912667f/89355037a3d6f344f8492c1ed63ff59bf2e1099c": "2027-01-01T23:51:50Z"
+  },
+  "cache": {}
+}
