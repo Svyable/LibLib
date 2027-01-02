@@ -25,6 +25,13 @@ function load(path){
 }
 const params=new URLSearchParams(location.search),pageSize=15
 let d,byRepo,tab='statements',page=1,version=0,result=[]
+function paperCoverageNote(c){
+  if(!c)return ' Source-row reconciliation is not recorded for this historical snapshot.'
+  const q=c.quarantinedRows,dups=c.identicalDuplicateRows
+  return ' Imported '+fmt(c.acceptedRows)+' of '+fmt(c.sourceRows)+' source rows.'
+    +(q?' Partial paper coverage: '+fmt(q)+' rows quarantined ('+fmt(c.malformedRows)+' malformed links/fields; '+fmt(c.conflictingRows)+' conflicting association rows).':' No quarantined rows.')
+    +(dups?' '+fmt(dups)+' identical duplicate rows collapsed.':'')
+}
 function overview(){
   $('status').textContent='Snapshot · '+date(d.at)+' UTC'
   const sum=k=>d.projects.reduce((s,p)=>s+(p[k]||0),0)
@@ -181,7 +188,7 @@ async function switchTab(next,repo='',first=false){
     statements:['Name, module, project or field','Current declarations include source bodies and open gaps. Select All changes to include removed declarations.'],
     proposals:['Title, path, author or project',fmt(d.proposals.count)+' open PRs with Lean paths across a bounded sample. Up to 20 recent proposals and 100 files per proposal. Pending work is excluded from the revision totals. '+d.proposals.missing.length+' project feeds unavailable.'],
     catalogs:['Catalog title, ID or domain','The upstream projects report these statuses. Read the caveats and source before reusing a result.'],
-    papers:['Paper identifier, project, path or domain',fmt(d.paperCount)+' GigaLean links for '+fmt(d.paperIDs)+' distinct IDs · '+date(d.paperAt)+'. A project link alone does not establish that the paper is fully formalized.'],
+    papers:['Paper identifier, project, path or domain',fmt(d.paperCount)+' GigaLean links for '+fmt(d.paperIDs)+' distinct IDs · '+date(d.paperAt)+'. A project link alone does not establish that the paper is fully formalized.'+paperCoverageNote(d.paperCoverage)],
     targets:['Target name, type signature or domain',fmt(d.targetCount)+' historical GigaLean targets · '+date(d.targetAt)+'. Downstream counts reflect that snapshot. Current labels use the same path and exact scanned name on '+date(d.at)+'. The statement or assumptions may have changed.']
   }[tab]
   document.querySelectorAll('[data-tab]').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===tab?'page':'false'))

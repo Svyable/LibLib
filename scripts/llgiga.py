@@ -36,6 +36,94 @@ def _repo(repo):
     return re.fullmatch(r"[\w-]+/[\w.-]+", repo, re.ASCII) and _safe(repo)
 
 
+def _paper_link(row):
+    """Validate exactly the five fields published in the discovery projection."""
+    if not all(isinstance(s, str) and s for s in row):
+        return False
+    pid, repo, _, path, url = row
+    base = "https://github.com/" + repo
+    return bool(_repo(repo) and _safe(path) and (
+        url == base or (url.startswith(base + "/")
+            and _safe(url[len(base) + 1:])
+            and re.fullmatch(rf"(?:blob|tree)/{_SHA}(?:/[\w.+/-]+)?", url[len(base) + 1:]))))
+
+
+class _DuplicateField(ValueError):
+    pass
+
+
+def _unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise _DuplicateField("Duplicate JSON field")
+        result[key] = value
+    return result
+
+
+def partition_papers(raw):
+    """Quarantine unusable associations; do not pick a winner among conflicts.
+
+    Equality is exact across the five fields actually published, including URL,
+    sample path, domain and original repo spelling. Unused upstream metadata
+    is not projected and does not participate in discovery-link equality.
+    """
+    groups = {}
+    malformed = conflicts = duplicates = conflicting_associations = 0
+    examples = []
+    source_rows = 0
+
+    def note(number, reason):
+        if len(examples) < 20:
+            examples.append({"line": number, "reason": reason})
+
+    fields = ("paper_id", "repo", "primary_domain", "sample_path", "url")
+    for number, line in enumerate(raw.splitlines(), 1):
+        source_rows += 1
+        try:
+            x = json.loads(line, object_pairs_hook=_unique_fields)
+        except (json.JSONDecodeError, UnicodeDecodeError, _DuplicateField):
+            malformed += 1
+            note(number, "invalid-json")
+            continue
+        if not isinstance(x, dict):
+            malformed += 1
+            note(number, "invalid-record")
+            continue
+        row = [x.get(k) for k in fields]
+        pid, repo = row[:2]
+        if not (isinstance(pid, str) and pid and isinstance(repo, str) and _repo(repo)):
+            malformed += 1
+            note(number, "invalid-association-key")
+            continue
+        # Even an invalid link in an otherwise identifiable association can
+        # conflict with a valid link. Group before accepting either one.
+        groups.setdefault((pid, repo.casefold()), []).append((number, row))
+    papers = []
+    for entries in groups.values():
+        first = entries[0][1]
+        if any(row != first for _, row in entries):
+            conflicts += len(entries)
+            conflicting_associations += 1
+            for number, _ in entries:
+                note(number, "conflicting-association")
+        elif not _paper_link(first):
+            malformed += len(entries)
+            for number, _ in entries:
+                note(number, "invalid-link-or-field")
+        else:
+            papers.append(first)
+            duplicates += len(entries) - 1
+    quarantined = malformed + conflicts
+    assert source_rows == len(papers) + quarantined + duplicates
+    coverage = dict(status="partial" if quarantined else "complete",
+                    sourceRows=source_rows, acceptedRows=len(papers),
+                    quarantinedRows=quarantined, malformedRows=malformed,
+                    conflictingRows=conflicts, conflictingAssociations=conflicting_associations,
+                    identicalDuplicateRows=duplicates, quarantineExamples=examples)
+    return papers, coverage
+
+
 def import_giga(out: Path, pin: str) -> dict:
     """Keep one association per paper ID and project. Preserve both source dates."""
     if not re.fullmatch(_SHA, pin):
@@ -48,21 +136,8 @@ def import_giga(out: Path, pin: str) -> dict:
         raw = stream.read(limit + 1)
     if len(raw) > limit:
         raise ValueError("GigaLean paper index too large")
-    papers, targets, seen = [], [], set()
-    for line in raw.splitlines():
-        x = json.loads(line)
-        row = [x[k] for k in ("paper_id", "repo", "primary_domain", "sample_path", "url")]
-        pid, repo, _, path, url = row
-        key = (pid, repo.casefold())
-        base = "https://github.com/" + repo
-        if (not all(isinstance(s, str) and s for s in row) or not _repo(repo)
-                or not _safe(path) or key in seen
-                or (url != base and not (url.startswith(base + "/")
-                    and _safe(url[len(base) + 1:])
-                    and re.fullmatch(rf"(?:blob|tree)/{_SHA}(?:/[\w.+/-]+)?", url[len(base) + 1:])))):
-            raise ValueError(f"Invalid or duplicate GigaLean paper link: {pid}")
-        seen.add(key)
-        papers.append(row)
+    papers, paper_coverage = partition_papers(raw)
+    targets = []
     for x in board["entries"]:
         row = {k: x[k] for k in _TARGET}
         if (not _repo(row["repo"]) or not re.fullmatch(_SHA, row["head_sha"])
@@ -84,4 +159,4 @@ def import_giga(out: Path, pin: str) -> dict:
             json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return dict(paperCount=len(papers), targetCount=len(targets),
                 targetAt=board["generated_at_utc"], paperAt=summary["checked_at_utc"],
-                paperIDs=len({row[0] for row in papers}))
+                paperIDs=len({row[0] for row in papers}), paperCoverage=paper_coverage)

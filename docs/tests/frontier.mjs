@@ -32,6 +32,7 @@ try{
     await p.waitForSelector('#list .caution')
     await fits()
     await tab('papers')
+    if(data.paperCoverage){const c=data.paperCoverage;assert.equal(c.acceptedRows,data.paperCount);assert.equal(c.sourceRows,c.acceptedRows+c.quarantinedRows+c.identicalDuplicateRows);assert.equal(c.quarantinedRows,c.malformedRows+c.conflictingRows);const scope=await p.locator('#scope').textContent();assert(scope.includes('Imported '+c.acceptedRows.toLocaleString('en-US')+' of '+c.sourceRows.toLocaleString('en-US')+' source rows'));assert.equal(scope.includes('Partial paper coverage'),c.quarantinedRows>0)}
     await p.fill('#q','arxiv')
     await p.click('#form button[type=submit]')
     await p.waitForSelector('#list a[href^="https://arxiv.org/abs/"]')
