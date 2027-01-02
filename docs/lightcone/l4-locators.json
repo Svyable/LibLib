@@ -1,0 +1,218 @@
+{
+  "matheconlib/matheconlib|3501c71786d686dc28538a5cde6a891188fec414|MathEconLibExamples.Choice.Debottleneck|MathEconLib.Examples.Choice.SerialExpansion.rate_spec": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "3501c71786d686dc28538a5cde6a891188fec414",
+    "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+    "blob": "fddb8d17802edf01deef34d17571892ac5483453",
+    "line": 51,
+    "kind": "declaration"
+  },
+  "matheconlib/matheconlib|fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3|MathEconLibExamples.Choice.Debottleneck|MathEconLib.Examples.Choice.SerialExpansion.rate_eq_bound_iff": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+    "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+    "blob": "bd77ba93213f4fd60b0a6706d7b5055c296e25b4",
+    "line": 103,
+    "kind": "declaration"
+  },
+  "matheconlib/matheconlib|fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3|MathEconLibExamples.Choice.Debottleneck|MathEconLib.Examples.Choice.SerialExpansion.plan_iff": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+    "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+    "blob": "bd77ba93213f4fd60b0a6706d7b5055c296e25b4",
+    "line": 138,
+    "kind": "declaration"
+  },
+  "matheconlib/matheconlib|fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3|MathEconLibExamples.Choice.Debottleneck|MathEconLibExamples.Choice.Debottleneck.example.L166": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "fc7e4a73a9dd62bdc288428a1b34b4f09dac63d3",
+    "path": "MathEconLibExamples/Choice/Debottleneck.lean",
+    "blob": "bd77ba93213f4fd60b0a6706d7b5055c296e25b4",
+    "line": 166,
+    "kind": "example-site"
+  },
+  "matheconlib/matheconlib|3032f58657327ae05bbe119af24a29f5fc602f74|MathEconLib.Probability.FinDist.ShortfallSlack|MathEconLib.Probability.FinDist.shortfallSlack_le_iff": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+    "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+    "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+    "line": 148,
+    "kind": "declaration"
+  },
+  "matheconlib/matheconlib|3032f58657327ae05bbe119af24a29f5fc602f74|MathEconLib.Probability.FinDist.LorenzOrder|MathEconLib.Probability.FinDist.shortfallSlack_le_iff_bottomMass_le_add": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+    "path": "MathEconLib/Probability/FinDist/LorenzOrder.lean",
+    "blob": "1384a138d821ae4a944f440b5d01165680853c95",
+    "line": 40,
+    "kind": "declaration"
+  },
+  "matheconlib/matheconlib|3032f58657327ae05bbe119af24a29f5fc602f74|MathEconLib.Probability.FinDist.ShortfallSlack|MathEconLib.Probability.FinDist.shortfallSlack_eq_zero_iff": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+    "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+    "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+    "line": 176,
+    "kind": "declaration"
+  },
+  "matheconlib/matheconlib|3032f58657327ae05bbe119af24a29f5fc602f74|MathEconLib.Probability.FinDist.LorenzOrder|MathEconLib.Probability.FinDist.increasingConcaveLE_iff_bottomMass_le": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+    "path": "MathEconLib/Probability/FinDist/LorenzOrder.lean",
+    "blob": "1384a138d821ae4a944f440b5d01165680853c95",
+    "line": 61,
+    "kind": "declaration"
+  },
+  "matheconlib/matheconlib|3032f58657327ae05bbe119af24a29f5fc602f74|MathEconLib.Probability.FinDist.ShortfallSlack|MathEconLib.Probability.FinDist.shortfallSlack_nonneg": {
+    "repo": "matheconlib/matheconlib",
+    "revision": "3032f58657327ae05bbe119af24a29f5fc602f74",
+    "path": "MathEconLib/Probability/FinDist/ShortfallSlack.lean",
+    "blob": "1b61eff2e8109ea59a232eff114659c3d507577d",
+    "line": 166,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|0f5f47890a8937f9b56b07113b4f90d239920feb|MathFinLib.Probability.Analysis.ConvexDecayKernel|MathFinLib.ConvexDecay.exists_weights_isMinOn_iff": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "0f5f47890a8937f9b56b07113b4f90d239920feb",
+    "path": "MathFinLib/Probability/Analysis/ConvexDecayKernel.lean",
+    "blob": "08c9091334a393fcc1abb0f554aec54ee32952ad",
+    "line": 602,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|f58a21f3984daf93dd559b18bb5fddda3b937816|integration.CorrelatedNoise|WaveLib.FIR.exists_levelTaps_iff": {
+    "repo": "Svyable/WaveLib",
+    "revision": "f58a21f3984daf93dd559b18bb5fddda3b937816",
+    "path": "integration/CorrelatedNoise.lean",
+    "blob": "a1a8bb9285a87c013fd8b2c39d8a2429d5ccb66a",
+    "line": 81,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|0f5f47890a8937f9b56b07113b4f90d239920feb|MathFinLib.Probability.Analysis.ConvexDecayKernel|MathFinLib.ConvexDecay.isMinOn_quadForm_iff_eq_smul": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "0f5f47890a8937f9b56b07113b4f90d239920feb",
+    "path": "MathFinLib/Probability/Analysis/ConvexDecayKernel.lean",
+    "blob": "08c9091334a393fcc1abb0f554aec54ee32952ad",
+    "line": 559,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|f58a21f3984daf93dd559b18bb5fddda3b937816|integration.CorrelatedNoise|WaveLib.FIR.three_taps_iff": {
+    "repo": "Svyable/WaveLib",
+    "revision": "f58a21f3984daf93dd559b18bb5fddda3b937816",
+    "path": "integration/CorrelatedNoise.lean",
+    "blob": "a1a8bb9285a87c013fd8b2c39d8a2429d5ccb66a",
+    "line": 113,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c|WaveLib.Sampling.Unwrap|WaveLib.Sampling.abs_unwrap_sub_le": {
+    "repo": "Svyable/WaveLib",
+    "revision": "5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c",
+    "path": "WaveLib/Sampling/Unwrap.lean",
+    "blob": "be6c773f144a15bbb70974ff2f8ed3361b06daec",
+    "line": 91,
+    "kind": "declaration"
+  },
+  "svyable/energylib|1c35896ba1499b21c7221faaeb7f87cc7dc6d335|Bridges.PhasorAngle|EnergyLib.PhasorAngle.tracksFlowWithin_unwrap": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "1c35896ba1499b21c7221faaeb7f87cc7dc6d335",
+    "path": "Bridges/PhasorAngle.lean",
+    "blob": "82035cb436cd08ec9eb7fd75a7e37df60dff09f5",
+    "line": 52,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c|WaveLib.Sampling.Unwrap|WaveLib.Sampling.min_le_error": {
+    "repo": "Svyable/WaveLib",
+    "revision": "5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c",
+    "path": "WaveLib/Sampling/Unwrap.lean",
+    "blob": "be6c773f144a15bbb70974ff2f8ed3361b06daec",
+    "line": 129,
+    "kind": "declaration"
+  },
+  "svyable/energylib|1c35896ba1499b21c7221faaeb7f87cc7dc6d335|Bridges.PhasorAngle|EnergyLib.PhasorAngle.min_le_flowError": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "1c35896ba1499b21c7221faaeb7f87cc7dc6d335",
+    "path": "Bridges/PhasorAngle.lean",
+    "blob": "82035cb436cd08ec9eb7fd75a7e37df60dff09f5",
+    "line": 93,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c|WaveLib.Sampling.Unwrap|WaveLib.Sampling.exists_bounded_error_iff": {
+    "repo": "Svyable/WaveLib",
+    "revision": "5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c",
+    "path": "WaveLib/Sampling/Unwrap.lean",
+    "blob": "be6c773f144a15bbb70974ff2f8ed3361b06daec",
+    "line": 276,
+    "kind": "declaration"
+  },
+  "svyable/energylib|1c35896ba1499b21c7221faaeb7f87cc7dc6d335|Bridges.PhasorAngle|EnergyLib.PhasorAngle.exists_bounded_flowError_iff": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "1c35896ba1499b21c7221faaeb7f87cc7dc6d335",
+    "path": "Bridges/PhasorAngle.lean",
+    "blob": "82035cb436cd08ec9eb7fd75a7e37df60dff09f5",
+    "line": 123,
+    "kind": "declaration"
+  },
+  "svyable/energylib|a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f|EnergyLib.Planning.PriceCertificate|EnergyLib.PriceCertificate.share_le_priceBound": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f",
+    "path": "EnergyLib/Planning/PriceCertificate.lean",
+    "blob": "1939cf0bedce98f67952420e52b30a8541e7caa6",
+    "line": 66,
+    "kind": "declaration"
+  },
+  "svyable/agrilib|cc120e08b663eb69ea187556c5da6eb1644146ac|Bridges.WholeFields|AgriLib.WholeFields.margin_le_shadowBound": {
+    "repo": "Svyable/AgriLib",
+    "revision": "cc120e08b663eb69ea187556c5da6eb1644146ac",
+    "path": "Bridges/WholeFields.lean",
+    "blob": "27081fc10bddba783c78abecd6ea027652f9ac7f",
+    "line": 67,
+    "kind": "declaration"
+  },
+  "svyable/energylib|a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f|EnergyLib.Planning.PriceCertificate|EnergyLib.PriceCertificate.exists_certificate": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f",
+    "path": "EnergyLib/Planning/PriceCertificate.lean",
+    "blob": "1939cf0bedce98f67952420e52b30a8541e7caa6",
+    "line": 383,
+    "kind": "declaration"
+  },
+  "svyable/agrilib|cc120e08b663eb69ea187556c5da6eb1644146ac|Bridges.WholeFields|AgriLib.WholeFields.exists_whole_plan": {
+    "repo": "Svyable/AgriLib",
+    "revision": "cc120e08b663eb69ea187556c5da6eb1644146ac",
+    "path": "Bridges/WholeFields.lean",
+    "blob": "27081fc10bddba783c78abecd6ea027652f9ac7f",
+    "line": 76,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|e0fc1fca74cb1f741b042fc65a442ba465b1b6af|MathFinLib.Probability.Analysis.FlatDecayKernel|MathFinLib.FlatDecay.exists_neg_weight_isMinOn_iff": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "e0fc1fca74cb1f741b042fc65a442ba465b1b6af",
+    "path": "MathFinLib/Probability/Analysis/FlatDecayKernel.lean",
+    "blob": "32d593f80f3b2cac925447fb3ff67c7ca2f9ddce",
+    "line": 729,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|4da0c74f38284ed379a38285bec0981f46471575|integration.SmoothNoise|WaveLib.SmoothNoise.exists_times_best_average_neg": {
+    "repo": "Svyable/WaveLib",
+    "revision": "4da0c74f38284ed379a38285bec0981f46471575",
+    "path": "integration/SmoothNoise.lean",
+    "blob": "65d74c69c84c3ca026d01a21a6b12aadb8fade62",
+    "line": 71,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|e0fc1fca74cb1f741b042fc65a442ba465b1b6af|MathFinLib.Probability.Analysis.FlatDecayKernel|MathFinLib.FlatDecay.posDefKernel_gaussian": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "e0fc1fca74cb1f741b042fc65a442ba465b1b6af",
+    "path": "MathFinLib/Probability/Analysis/FlatDecayKernel.lean",
+    "blob": "32d593f80f3b2cac925447fb3ff67c7ca2f9ddce",
+    "line": 783,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|4da0c74f38284ed379a38285bec0981f46471575|integration.SmoothNoise|WaveLib.SmoothNoise.exists_times_gaussian_neg": {
+    "repo": "Svyable/WaveLib",
+    "revision": "4da0c74f38284ed379a38285bec0981f46471575",
+    "path": "integration/SmoothNoise.lean",
+    "blob": "65d74c69c84c3ca026d01a21a6b12aadb8fade62",
+    "line": 104,
+    "kind": "declaration"
+  }
+}
