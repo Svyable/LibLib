@@ -1,147 +1,1799 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2027-01-01T23:53:00Z",
+  "observedAt": "2027-01-02T07:04:18.621Z",
   "scope": "Public discovery only; no proof or rank effect",
   "sources": [
     {
-      "id": "1407950271",
-      "name": "openai/math",
+      "id": "1490483843",
+      "name": "FormalChem/FormalChem",
       "branch": "main",
-      "path": "history.md",
-      "head": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
-      "blob": "46b5d8f947bb508dc80f8b37d37bae998912667f",
+      "fork": false,
+      "path": "lake-manifest.json",
+      "head": "fccae6351c19d110dd6ebb19529bfe7b84d2c1f5",
+      "blob": "94493cd07248c62b5d5919d3ad9b0cdaf6bb00d7",
       "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2026-12-31T22:34:17Z",
-      "error": null,
-      "catalogBlob": "89355037a3d6f344f8492c1ed63ff59bf2e1099c"
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
+      "error": null
     },
     {
       "id": "982001159",
       "name": "google-deepmind/formal-conjectures",
       "branch": "main",
+      "fork": false,
       "path": "lake-manifest.json",
       "head": "8f887c20fab71e8d11e27b45393c615fafe8b678",
       "blob": "0abd83005cf5132a532f8f8b5b175c9e16d4a01c",
       "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2027-01-01T17:30:00Z",
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
       "error": null
     },
     {
       "id": "365697493",
       "name": "leanprover-community/mathlib4",
       "branch": "master",
+      "fork": false,
       "path": "lake-manifest.json",
-      "head": "8247eaa5c35c686a7427c378710e0c7bae85cff6",
+      "head": "d398ba78e05ff0a74c79e701c563e6d7759ec818",
       "blob": "da9b2ae099cfa144be5c13a058b46cffae9e60a7",
       "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2027-01-01T19:47:40Z",
-      "error": null
-    },
-    {
-      "id": "1161314259",
-      "name": "matheconlib/matheconlib",
-      "branch": "main",
-      "path": "lake-manifest.json",
-      "head": "830ae6b911fd687c33b2ab08622a62d09da98cd5",
-      "blob": "47274b816ae86aef78467135b2ccc291721d37e8",
-      "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2027-01-01T01:29:17Z",
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
       "error": null
     },
     {
       "id": "787574978",
       "name": "leanprover-community/physlib",
       "branch": "master",
+      "fork": false,
       "path": "lake-manifest.json",
       "head": "40ede53a10312581876a9ae88b357597a551e17a",
       "blob": "c796a9b2ee7a8ffc3917e0a1de9b719374a10240",
       "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2027-01-01T23:31:06Z",
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
       "error": null
     },
     {
-      "id": "1490483843",
-      "name": "FormalChem/FormalChem",
+      "id": "1161314259",
+      "name": "matheconlib/matheconlib",
       "branch": "main",
+      "fork": false,
       "path": "lake-manifest.json",
-      "head": "fccae6351c19d110dd6ebb19529bfe7b84d2c1f5",
-      "blob": "94493cd07248c62b5d5919d3ad9b0cdaf6bb00d7",
+      "head": "b7a7d7bbbad5b99d7890707b775e84f018a4750b",
+      "blob": "47274b816ae86aef78467135b2ccc291721d37e8",
       "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2027-01-01T21:52:22Z",
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
+      "error": null
+    },
+    {
+      "id": "1407950271",
+      "name": "openai/math",
+      "branch": "main",
+      "fork": false,
+      "path": "history.md",
+      "head": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+      "blob": "46b5d8f947bb508dc80f8b37d37bae998912667f",
+      "catalogBlob": "89355037a3d6f344f8492c1ed63ff59bf2e1099c",
+      "status": "observed",
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
       "error": null
     },
     {
       "id": "1521115544",
       "name": "Svyable/erdos-693",
       "branch": "main",
+      "fork": false,
       "path": "README.md",
       "head": "5340ad9689dfd198338a304bc096f900f8ff4e29",
       "blob": "17a1e93be92300b6586ef4736cd2395593970c1f",
       "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2027-01-01T23:50:08Z",
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
       "error": null
     },
     {
       "id": "1521115204",
       "name": "Svyable/erdos-714",
       "branch": "main",
+      "fork": false,
       "path": "README.md",
       "head": "f18e57f1af074a8bf4543e541a0073a845ac64db",
       "blob": "8310c5aa27c1eb894e94f062db3108698a2cf093",
       "status": "observed",
-      "lastAttempt": "2027-01-01T23:51:50Z",
-      "lastChecked": "2027-01-01T23:51:50Z",
-      "lastHeadObserved": "2027-01-01T23:51:50Z",
-      "commitTime": "2027-01-01T23:50:20Z",
+      "lastAttempt": "2027-01-02T07:04:18.621Z",
+      "lastChecked": "2027-01-02T07:04:18.621Z",
+      "lastHeadObserved": "2027-01-02T07:04:18.621Z",
       "error": null
     }
   ],
   "inventory": {
-    "status": "partial",
-    "complete": false,
-    "baselineComplete": false,
-    "lastChecked": null,
-    "lastComplete": null,
-    "error": "Directly checked two public repositories; broad owner list not sampled yet",
+    "status": "observed",
+    "complete": true,
+    "baselineComplete": true,
+    "lastChecked": "2027-01-02T07:04:18.621Z",
+    "lastComplete": "2027-01-02T07:04:18.621Z",
+    "error": null,
     "repositories": [
       {
-        "id": "1521115544",
-        "name": "Svyable/erdos-693",
+        "id": "1024607386",
+        "name": "Svyable/quantiacstoolbox",
         "branch": "main",
-        "firstObserved": "2027-01-01T23:51:50Z",
-        "lastObserved": "2027-01-01T23:51:50Z"
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1024607671",
+        "name": "Svyable/Quantiac-Stateful-machine-learning-neural-network-strategy",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1024608029",
+        "name": "Svyable/q22-spx-platform-guide",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1024608094",
+        "name": "Svyable/Quantiac-documentation",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1024608174",
+        "name": "Svyable/q22-strategy-stateful_strategy_optimization",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1024608241",
+        "name": "Svyable/q22-quick-start",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1024608300",
+        "name": "Svyable/q22-Stateful-Long-Short-strategy",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1062628869",
+        "name": "Svyable/eze-xapi-weaver",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1120293911",
+        "name": "Svyable/Q23_QUANT_SYSTEM",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1120581582",
+        "name": "Svyable/docs",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1132392476",
+        "name": "Svyable/erdosproblems",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1138669434",
+        "name": "Svyable/erdos7",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1163327817",
+        "name": "Svyable/maith",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1186687733",
+        "name": "Svyable/SAIR",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1188714101",
+        "name": "Svyable/q24-agentic",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1210988115",
+        "name": "Svyable/unsolved-math-lab",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1217607819",
+        "name": "Svyable/Codex-Macro-Placement-2026-Contest",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1237122631",
+        "name": "Svyable/Macro-Placement-2026-Contest",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1286625119",
+        "name": "Svyable/Q23_QUANT_SYSTEM_2",
+        "branch": "2026-01-06-wsql",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1286630422",
+        "name": "Svyable/Svyable_Strategies",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1319664756",
+        "name": "Svyable/wasted-inkling-small",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1322013661",
+        "name": "Svyable/CHATGPTSKILLS",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1328001638",
+        "name": "Svyable/deepseek-v4-flash-wasted",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1328437980",
+        "name": "Svyable/disproof",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1343002662",
+        "name": "Svyable/bookself",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1343051183",
+        "name": "Svyable/desk",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1343176928",
+        "name": "Svyable/shelf",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1343196122",
+        "name": "Svyable/press",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1346694955",
+        "name": "Svyable/unsolved-math",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1347250014",
+        "name": "Svyable/quantum-energy",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1347650928",
+        "name": "Svyable/agent-business",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1347790294",
+        "name": "Svyable/space-economy",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1347820803",
+        "name": "Svyable/open-ipo",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1347833671",
+        "name": "Svyable/oil-signal",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1347976059",
+        "name": "Svyable/human-kind",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1348899944",
+        "name": "Svyable/nonprofit-research",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1350046477",
+        "name": "Svyable/agent-play",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1360439931",
+        "name": "Svyable/quantiacs-q25",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1360565458",
+        "name": "Svyable/proofbot",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1360581773",
+        "name": "Svyable/frontier-lab",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1363514009",
+        "name": "Svyable/super-materials",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1368950753",
+        "name": "Svyable/stocks",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1375471429",
+        "name": "Svyable/agents",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1376172624",
+        "name": "Svyable/free-energy",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1378572902",
+        "name": "Svyable/ninja-rollover-tracker",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1379774178",
+        "name": "Svyable/zeroday",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1380759389",
+        "name": "Svyable/LPPA",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1380785983",
+        "name": "Svyable/kaggle",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1382432440",
+        "name": "Svyable/GEMS-CONTEST",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1383480660",
+        "name": "Svyable/jev-options-harness",
+        "branch": "master",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1384433719",
+        "name": "Svyable/ACTA",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1386505292",
+        "name": "Svyable/herdr-plugin-cmux-remix",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1394134623",
+        "name": "Svyable/ARCPrize2026",
+        "branch": "claude/elegant-gates-pkiuxp",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1396353577",
+        "name": "Svyable/zarr-pyramid-audit",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1398368241",
+        "name": "Svyable/scrollq",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1401012788",
+        "name": "Svyable/hart-canyon-storyboard-stills-tmp",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1404598346",
+        "name": "Svyable/401k",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1408785586",
+        "name": "Svyable/Opps",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1410327870",
+        "name": "Svyable/muse-bets",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1410620900",
+        "name": "Svyable/agent-for-hire",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1413582520",
+        "name": "Svyable/realtime",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1418845578",
+        "name": "Svyable/problems-solved",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1432917243",
+        "name": "Svyable/alpha-forge",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1440122605",
+        "name": "Svyable/Trading-Oracle",
+        "branch": "claude/quant-trading-stack-3c9q5v",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1440280215",
+        "name": "Svyable/100",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1448997621",
+        "name": "Svyable/poisoners",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1457245545",
+        "name": "Svyable/make-them",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1459431177",
+        "name": "Svyable/Wonders",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1460673900",
+        "name": "Svyable/sven-means",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1460761932",
+        "name": "Svyable/svenbot",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1460865732",
+        "name": "Svyable/Cartulary",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1462026449",
+        "name": "Svyable/magnetosphere",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1462093264",
+        "name": "Svyable/PM",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1462132073",
+        "name": "Svyable/agentic-negotiation-protocol",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1463609160",
+        "name": "Svyable/spacetech",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1470663381",
+        "name": "Svyable/ecogarden",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1470859858",
+        "name": "Svyable/hopf",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1471020280",
+        "name": "Svyable/leadazide",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1471985237",
+        "name": "Svyable/pythagorean-waffle",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1474845062",
+        "name": "Svyable/postprint",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1474950624",
+        "name": "Svyable/formal-conjectures",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1475766912",
+        "name": "Svyable/zerostack",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1475889972",
+        "name": "Svyable/erdos-1218-palomar",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1476246344",
+        "name": "Svyable/opengenes",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1476247885",
+        "name": "Svyable/4Y-M",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1476925407",
+        "name": "Svyable/rsafer",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1477011294",
+        "name": "Svyable/chat-command",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1477282312",
+        "name": "Svyable/matheconlib",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1477317055",
+        "name": "Svyable/h5n1",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1481395674",
+        "name": "Svyable/frontier-pace",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1484054153",
+        "name": "Svyable/proof-graph",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1484287994",
+        "name": "Svyable/erdos-514",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1484293899",
+        "name": "Svyable/erdos-460",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1484314978",
+        "name": "Svyable/eponym",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1485081706",
+        "name": "Svyable/erdos-1168",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1485238208",
+        "name": "Svyable/repo1",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1485818709",
+        "name": "Svyable/erdos-1115",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1487805540",
+        "name": "Svyable/skills",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1487902501",
+        "name": "Svyable/geek-to-me",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488007812",
+        "name": "Svyable/erdos-770",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488007912",
+        "name": "Svyable/erdos-985",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488008061",
+        "name": "Svyable/erdos-462",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488035143",
+        "name": "Svyable/erdos-35",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488035265",
+        "name": "Svyable/erdos-30",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488035370",
+        "name": "Svyable/erdos-1047",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488035475",
+        "name": "Svyable/erdos-1046",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488035591",
+        "name": "Svyable/erdos-675",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488035700",
+        "name": "Svyable/erdos-291",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488094620",
+        "name": "Svyable/erdos-1103",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488094779",
+        "name": "Svyable/erdos-114",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488094946",
+        "name": "Svyable/skolem-mahler-lech",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488144722",
+        "name": "Svyable/econmath.dev",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488216772",
+        "name": "Svyable/formal-papers-2026",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488530811",
+        "name": "Svyable/erdos-514-palomar",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488532600",
+        "name": "Svyable/erdos-855",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488533624",
+        "name": "Svyable/erdos-517",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488784166",
+        "name": "Svyable/goldbach-short-intervals",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488784451",
+        "name": "Svyable/erdos-881-k12",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1488829631",
+        "name": "Svyable/erdos-820",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1489180666",
+        "name": "Svyable/erdos-514-ii-palomar",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1489241887",
+        "name": "Svyable/explicit-formula-core",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1489251130",
+        "name": "Svyable/hypercompute",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1489961447",
+        "name": "Svyable/erdos-tier0-abc",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1489962469",
+        "name": "Svyable/baker-theorem",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1490062373",
+        "name": "Svyable/stepanov-d2",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1490806778",
+        "name": "Svyable/erdos-936",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1490806842",
+        "name": "Svyable/erdos-158",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1490806916",
+        "name": "Svyable/erdos-60",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1490851547",
+        "name": "Svyable/collatz",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1491801790",
+        "name": "Svyable/erdos-12",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1491809263",
+        "name": "Svyable/formal-conjectures-proofs",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1492663677",
+        "name": "Svyable/rotkiewicz-palomar",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493331679",
+        "name": "Svyable/erdos-607",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493331739",
+        "name": "Svyable/erdos-27",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493331805",
+        "name": "Svyable/erdos-54",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493331862",
+        "name": "Svyable/erdos-55",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493331922",
+        "name": "Svyable/erdos-182",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493341724",
+        "name": "Svyable/geek2me",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493342938",
+        "name": "Svyable/pages-mirror-system",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493360595",
+        "name": "Svyable/g2m",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493444720",
+        "name": "Svyable/erdos-1148",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493496982",
+        "name": "Svyable/erdos-650",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493497039",
+        "name": "Svyable/erdos-1005",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493498646",
+        "name": "Svyable/erdos-123",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493539095",
+        "name": "Svyable/erdos-351",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493539173",
+        "name": "Svyable/erdos-629",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493540480",
+        "name": "Svyable/erdos-270",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493540541",
+        "name": "Svyable/erdos-214",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493540620",
+        "name": "Svyable/erdos-46",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493554350",
+        "name": "Svyable/erdos-1218-gch-palomar",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493640241",
+        "name": "Svyable/erdos-939",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493642205",
+        "name": "Svyable/erdos-902",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493654714",
+        "name": "Svyable/erdos-652",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493655145",
+        "name": "Svyable/erdos-661",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1493656994",
+        "name": "Svyable/erdos-669",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494148572",
+        "name": "Svyable/erdos-628-alpha3-residual",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494258551",
+        "name": "Svyable/proof-hash",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494258719",
+        "name": "Svyable/oracle-budget",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494258836",
+        "name": "Svyable/quantum-circuit-lean",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494265280",
+        "name": "Svyable/univalent-transport",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494265295",
+        "name": "Svyable/tqft-functor",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494265442",
+        "name": "Svyable/neural-symmetry",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494265512",
+        "name": "Svyable/alignment-constraint",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494411170",
+        "name": "Svyable/500",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494415205",
+        "name": "Svyable/christmas-novel-presents",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1494451638",
+        "name": "Svyable/scoreboard",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495059767",
+        "name": "Svyable/empty-arc",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495059891",
+        "name": "Svyable/moment-obstruction",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495060005",
+        "name": "Svyable/mub-sextuple",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495060109",
+        "name": "Svyable/zaremba-fold",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495060857",
+        "name": "Svyable/erdos-782",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495060883",
+        "name": "Svyable/green-b3",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495061019",
+        "name": "Svyable/paired-hall",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495061136",
+        "name": "Svyable/erdos-156",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495453376",
+        "name": "Svyable/proofpot",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1495596983",
+        "name": "Svyable/55",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1498689431",
+        "name": "Svyable/Svyable",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1504006944",
+        "name": "Svyable/fieldscope",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1511831811",
+        "name": "Svyable/physlib",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1512018755",
+        "name": "Svyable/formal-quantum-computation",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1512104471",
+        "name": "Svyable/mathlib4",
+        "branch": "master",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1513171807",
+        "name": "Svyable/lightcone",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1514203880",
+        "name": "Svyable/FormalChem",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1515254343",
+        "name": "Svyable/snowball",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1515426424",
+        "name": "Svyable/AgriLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1515428003",
+        "name": "Svyable/WaveLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1515429388",
+        "name": "Svyable/EnergyLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1515729354",
+        "name": "Svyable/LibLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1515737043",
+        "name": "Svyable/TokenLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1515792712",
+        "name": "Svyable/FraudLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1518137360",
+        "name": "Svyable/30",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1520241301",
+        "name": "Svyable/chemical-commons",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1520250227",
+        "name": "Svyable/CancerLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1520613197",
+        "name": "Svyable/mathfinlib",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521085724",
+        "name": "Svyable/biocore-lean",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
       },
       {
         "id": "1521115204",
         "name": "Svyable/erdos-714",
         "branch": "main",
+        "fork": false,
         "firstObserved": "2027-01-01T23:51:50Z",
-        "lastObserved": "2027-01-01T23:51:50Z"
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521115544",
+        "name": "Svyable/erdos-693",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-01T23:51:50Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521149131",
+        "name": "Svyable/fqchem",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521151143",
+        "name": "Svyable/MatterLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521151781",
+        "name": "Svyable/ThermoLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521152236",
+        "name": "Svyable/SpectraLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521152497",
+        "name": "Svyable/GeoLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521152633",
+        "name": "Svyable/WaterLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521152772",
+        "name": "Svyable/ClimateLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521152962",
+        "name": "Svyable/ComputeLib",
+        "branch": "main",
+        "fork": false,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
+      },
+      {
+        "id": "1521350253",
+        "name": "Svyable/Rule30PrizeKit",
+        "branch": "main",
+        "fork": true,
+        "firstObserved": "2027-01-02T07:04:18.621Z",
+        "lastObserved": "2027-01-02T07:04:18.621Z"
       }
     ]
   },
   "events": [
+    {
+      "key": "365697493:head-observed:d398ba78e05ff0a74c79e701c563e6d7759ec818",
+      "id": "365697493",
+      "name": "leanprover-community/mathlib4",
+      "kind": "head-observed",
+      "revision": "d398ba78e05ff0a74c79e701c563e6d7759ec818",
+      "head": "d398ba78e05ff0a74c79e701c563e6d7759ec818",
+      "observedAt": "2027-01-02T07:04:18.621Z"
+    },
+    {
+      "key": "1161314259:head-observed:b7a7d7bbbad5b99d7890707b775e84f018a4750b",
+      "id": "1161314259",
+      "name": "matheconlib/matheconlib",
+      "kind": "head-observed",
+      "revision": "b7a7d7bbbad5b99d7890707b775e84f018a4750b",
+      "head": "b7a7d7bbbad5b99d7890707b775e84f018a4750b",
+      "observedAt": "2027-01-02T07:04:18.621Z"
+    },
     {
       "key": "1521115544:public-inventory-discovery:public",
       "id": "1521115544",
@@ -179,7 +1831,1400 @@
     "1521115204:head-observed:f18e57f1af074a8bf4543e541a0073a845ac64db": "2027-01-01T23:51:50Z",
     "1521115204:readme-revision:8310c5aa27c1eb894e94f062db3108698a2cf093": "2027-01-01T23:51:50Z",
     "1521115204:public-inventory-discovery:public": "2027-01-01T23:51:50Z",
-    "1407950271:publisher-manifest-change:46b5d8f947bb508dc80f8b37d37bae998912667f/89355037a3d6f344f8492c1ed63ff59bf2e1099c": "2027-01-01T23:51:50Z"
+    "1407950271:publisher-manifest-change:46b5d8f947bb508dc80f8b37d37bae998912667f/89355037a3d6f344f8492c1ed63ff59bf2e1099c": "2027-01-01T23:51:50Z",
+    "365697493:head-observed:d398ba78e05ff0a74c79e701c563e6d7759ec818": "2027-01-02T07:04:18.621Z",
+    "1161314259:head-observed:b7a7d7bbbad5b99d7890707b775e84f018a4750b": "2027-01-02T07:04:18.621Z"
   },
-  "cache": {}
+  "cache": {
+    "/users/Svyable/repos?type=owner&sort=updated&direction=desc&per_page=100&page=1": {
+      "etag": "W/\"af48d49b3a69b13d0439deb1491e4faa1a7c0b68f32a1a575d20713a6642f7d8\"",
+      "value": [
+        {
+          "id": "1521350253",
+          "name": "Svyable/Rule30PrizeKit",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1521152962",
+          "name": "Svyable/ComputeLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521115544",
+          "name": "Svyable/erdos-693",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521152633",
+          "name": "Svyable/WaterLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521152772",
+          "name": "Svyable/ClimateLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521152236",
+          "name": "Svyable/SpectraLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521152497",
+          "name": "Svyable/GeoLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521151143",
+          "name": "Svyable/MatterLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521151781",
+          "name": "Svyable/ThermoLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521149131",
+          "name": "Svyable/fqchem",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1521115204",
+          "name": "Svyable/erdos-714",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1521085724",
+          "name": "Svyable/biocore-lean",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1459431177",
+          "name": "Svyable/Wonders",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1520613197",
+          "name": "Svyable/mathfinlib",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1520241301",
+          "name": "Svyable/chemical-commons",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1515429388",
+          "name": "Svyable/EnergyLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1520250227",
+          "name": "Svyable/CancerLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1498689431",
+          "name": "Svyable/Svyable",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488532600",
+          "name": "Svyable/erdos-855",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488533624",
+          "name": "Svyable/erdos-517",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1485081706",
+          "name": "Svyable/erdos-1168",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1485818709",
+          "name": "Svyable/erdos-1115",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1518137360",
+          "name": "Svyable/30",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1513171807",
+          "name": "Svyable/lightcone",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1515254343",
+          "name": "Svyable/snowball",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1515428003",
+          "name": "Svyable/WaveLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1515426424",
+          "name": "Svyable/AgriLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1515737043",
+          "name": "Svyable/TokenLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1515729354",
+          "name": "Svyable/LibLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1515792712",
+          "name": "Svyable/FraudLib",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1514203880",
+          "name": "Svyable/FormalChem",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1210988115",
+          "name": "Svyable/unsolved-math-lab",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494411170",
+          "name": "Svyable/500",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1512104471",
+          "name": "Svyable/mathlib4",
+          "branch": "master",
+          "fork": true
+        },
+        {
+          "id": "1512018755",
+          "name": "Svyable/formal-quantum-computation",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1511831811",
+          "name": "Svyable/physlib",
+          "branch": "master",
+          "fork": true
+        },
+        {
+          "id": "1484293899",
+          "name": "Svyable/erdos-460",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494451638",
+          "name": "Svyable/scoreboard",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1477282312",
+          "name": "Svyable/matheconlib",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1495596983",
+          "name": "Svyable/55",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493496982",
+          "name": "Svyable/erdos-650",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1484287994",
+          "name": "Svyable/erdos-514",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1504006944",
+          "name": "Svyable/fieldscope",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493360595",
+          "name": "Svyable/g2m",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1491801790",
+          "name": "Svyable/erdos-12",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495453376",
+          "name": "Svyable/proofpot",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1474845062",
+          "name": "Svyable/postprint",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495061136",
+          "name": "Svyable/erdos-156",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495060883",
+          "name": "Svyable/green-b3",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495061019",
+          "name": "Svyable/paired-hall",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495060857",
+          "name": "Svyable/erdos-782",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495060109",
+          "name": "Svyable/zaremba-fold",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495060005",
+          "name": "Svyable/mub-sextuple",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495059891",
+          "name": "Svyable/moment-obstruction",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1495059767",
+          "name": "Svyable/empty-arc",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494415205",
+          "name": "Svyable/christmas-novel-presents",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494265512",
+          "name": "Svyable/alignment-constraint",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494265442",
+          "name": "Svyable/neural-symmetry",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494265280",
+          "name": "Svyable/univalent-transport",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494265295",
+          "name": "Svyable/tqft-functor",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494258836",
+          "name": "Svyable/quantum-circuit-lean",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494258719",
+          "name": "Svyable/oracle-budget",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494258551",
+          "name": "Svyable/proof-hash",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1494148572",
+          "name": "Svyable/erdos-628-alpha3-residual",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1491809263",
+          "name": "Svyable/formal-conjectures-proofs",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493656994",
+          "name": "Svyable/erdos-669",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493655145",
+          "name": "Svyable/erdos-661",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493654714",
+          "name": "Svyable/erdos-652",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493642205",
+          "name": "Svyable/erdos-902",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493640241",
+          "name": "Svyable/erdos-939",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493540620",
+          "name": "Svyable/erdos-46",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493540480",
+          "name": "Svyable/erdos-270",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493539173",
+          "name": "Svyable/erdos-629",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493540541",
+          "name": "Svyable/erdos-214",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493497039",
+          "name": "Svyable/erdos-1005",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493554350",
+          "name": "Svyable/erdos-1218-gch-palomar",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493539095",
+          "name": "Svyable/erdos-351",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493498646",
+          "name": "Svyable/erdos-123",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493331922",
+          "name": "Svyable/erdos-182",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493331862",
+          "name": "Svyable/erdos-55",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493331805",
+          "name": "Svyable/erdos-54",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493331739",
+          "name": "Svyable/erdos-27",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493331679",
+          "name": "Svyable/erdos-607",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493444720",
+          "name": "Svyable/erdos-1148",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493341724",
+          "name": "Svyable/geek2me",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1493342938",
+          "name": "Svyable/pages-mirror-system",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1492663677",
+          "name": "Svyable/rotkiewicz-palomar",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1489180666",
+          "name": "Svyable/erdos-514-ii-palomar",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488035265",
+          "name": "Svyable/erdos-30",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1487902501",
+          "name": "Svyable/geek-to-me",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1490851547",
+          "name": "Svyable/collatz",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1490806916",
+          "name": "Svyable/erdos-60",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1490806842",
+          "name": "Svyable/erdos-158",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1490806778",
+          "name": "Svyable/erdos-936",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1489962469",
+          "name": "Svyable/baker-theorem",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1490062373",
+          "name": "Svyable/stepanov-d2",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1489961447",
+          "name": "Svyable/erdos-tier0-abc",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1489251130",
+          "name": "Svyable/hypercompute",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1489241887",
+          "name": "Svyable/explicit-formula-core",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488530811",
+          "name": "Svyable/erdos-514-palomar",
+          "branch": "main",
+          "fork": false
+        }
+      ],
+      "next": true
+    },
+    "/users/Svyable/repos?type=owner&sort=updated&direction=desc&per_page=100&page=2": {
+      "etag": "W/\"76394cf3d9dcda2ac616a371954d231a4360a35c659a811998a7a821c0a404b3\"",
+      "value": [
+        {
+          "id": "1488829631",
+          "name": "Svyable/erdos-820",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488784451",
+          "name": "Svyable/erdos-881-k12",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488784166",
+          "name": "Svyable/goldbach-short-intervals",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1484314978",
+          "name": "Svyable/eponym",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1474950624",
+          "name": "Svyable/formal-conjectures",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1488216772",
+          "name": "Svyable/formal-papers-2026",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1488144722",
+          "name": "Svyable/econmath.dev",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488094946",
+          "name": "Svyable/skolem-mahler-lech",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488094779",
+          "name": "Svyable/erdos-114",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488094620",
+          "name": "Svyable/erdos-1103",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488035700",
+          "name": "Svyable/erdos-291",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488035591",
+          "name": "Svyable/erdos-675",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488035475",
+          "name": "Svyable/erdos-1046",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488035370",
+          "name": "Svyable/erdos-1047",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488035143",
+          "name": "Svyable/erdos-35",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488007812",
+          "name": "Svyable/erdos-770",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488008061",
+          "name": "Svyable/erdos-462",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1488007912",
+          "name": "Svyable/erdos-985",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1487805540",
+          "name": "Svyable/skills",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1375471429",
+          "name": "Svyable/agents",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1360565458",
+          "name": "Svyable/proofbot",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1485238208",
+          "name": "Svyable/repo1",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1475889972",
+          "name": "Svyable/erdos-1218-palomar",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1484054153",
+          "name": "Svyable/proof-graph",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1481395674",
+          "name": "Svyable/frontier-pace",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1476925407",
+          "name": "Svyable/rsafer",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1477317055",
+          "name": "Svyable/h5n1",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1477011294",
+          "name": "Svyable/chat-command",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1476247885",
+          "name": "Svyable/4Y-M",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1476246344",
+          "name": "Svyable/opengenes",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1475766912",
+          "name": "Svyable/zerostack",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1471985237",
+          "name": "Svyable/pythagorean-waffle",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1471020280",
+          "name": "Svyable/leadazide",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1470859858",
+          "name": "Svyable/hopf",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1470663381",
+          "name": "Svyable/ecogarden",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1462026449",
+          "name": "Svyable/magnetosphere",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1463609160",
+          "name": "Svyable/spacetech",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1462132073",
+          "name": "Svyable/agentic-negotiation-protocol",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1462093264",
+          "name": "Svyable/PM",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1460865732",
+          "name": "Svyable/Cartulary",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1460761932",
+          "name": "Svyable/svenbot",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1460673900",
+          "name": "Svyable/sven-means",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1457245545",
+          "name": "Svyable/make-them",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1408785586",
+          "name": "Svyable/Opps",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1382432440",
+          "name": "Svyable/GEMS-CONTEST",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1410327870",
+          "name": "Svyable/muse-bets",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1368950753",
+          "name": "Svyable/stocks",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1440280215",
+          "name": "Svyable/100",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1448997621",
+          "name": "Svyable/poisoners",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1398368241",
+          "name": "Svyable/scrollq",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1396353577",
+          "name": "Svyable/zarr-pyramid-audit",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1347976059",
+          "name": "Svyable/human-kind",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1440122605",
+          "name": "Svyable/Trading-Oracle",
+          "branch": "claude/quant-trading-stack-3c9q5v",
+          "fork": false
+        },
+        {
+          "id": "1343176928",
+          "name": "Svyable/shelf",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1432917243",
+          "name": "Svyable/alpha-forge",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1163327817",
+          "name": "Svyable/maith",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1343051183",
+          "name": "Svyable/desk",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1418845578",
+          "name": "Svyable/problems-solved",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1413582520",
+          "name": "Svyable/realtime",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1360581773",
+          "name": "Svyable/frontier-lab",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1410620900",
+          "name": "Svyable/agent-for-hire",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1380759389",
+          "name": "Svyable/LPPA",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1404598346",
+          "name": "Svyable/401k",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1360439931",
+          "name": "Svyable/quantiacs-q25",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1346694955",
+          "name": "Svyable/unsolved-math",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1343002662",
+          "name": "Svyable/bookself",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1380785983",
+          "name": "Svyable/kaggle",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1401012788",
+          "name": "Svyable/hart-canyon-storyboard-stills-tmp",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1394134623",
+          "name": "Svyable/ARCPrize2026",
+          "branch": "claude/elegant-gates-pkiuxp",
+          "fork": false
+        },
+        {
+          "id": "1386505292",
+          "name": "Svyable/herdr-plugin-cmux-remix",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1363514009",
+          "name": "Svyable/super-materials",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1384433719",
+          "name": "Svyable/ACTA",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1383480660",
+          "name": "Svyable/jev-options-harness",
+          "branch": "master",
+          "fork": false
+        },
+        {
+          "id": "1378572902",
+          "name": "Svyable/ninja-rollover-tracker",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1379774178",
+          "name": "Svyable/zeroday",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1376172624",
+          "name": "Svyable/free-energy",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1286625119",
+          "name": "Svyable/Q23_QUANT_SYSTEM_2",
+          "branch": "2026-01-06-wsql",
+          "fork": false
+        },
+        {
+          "id": "1286630422",
+          "name": "Svyable/Svyable_Strategies",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1347833671",
+          "name": "Svyable/oil-signal",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1347790294",
+          "name": "Svyable/space-economy",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1347250014",
+          "name": "Svyable/quantum-energy",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1347650928",
+          "name": "Svyable/agent-business",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1350046477",
+          "name": "Svyable/agent-play",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1347820803",
+          "name": "Svyable/open-ipo",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1348899944",
+          "name": "Svyable/nonprofit-research",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1328001638",
+          "name": "Svyable/deepseek-v4-flash-wasted",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1319664756",
+          "name": "Svyable/wasted-inkling-small",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1343196122",
+          "name": "Svyable/press",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1328437980",
+          "name": "Svyable/disproof",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1322013661",
+          "name": "Svyable/CHATGPTSKILLS",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1186687733",
+          "name": "Svyable/SAIR",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1237122631",
+          "name": "Svyable/Macro-Placement-2026-Contest",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1217607819",
+          "name": "Svyable/Codex-Macro-Placement-2026-Contest",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1188714101",
+          "name": "Svyable/q24-agentic",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1138669434",
+          "name": "Svyable/erdos7",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1132392476",
+          "name": "Svyable/erdosproblems",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1120293911",
+          "name": "Svyable/Q23_QUANT_SYSTEM",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1120581582",
+          "name": "Svyable/docs",
+          "branch": "main",
+          "fork": true
+        },
+        {
+          "id": "1062628869",
+          "name": "Svyable/eze-xapi-weaver",
+          "branch": "main",
+          "fork": false
+        },
+        {
+          "id": "1024608300",
+          "name": "Svyable/q22-Stateful-Long-Short-strategy",
+          "branch": "master",
+          "fork": true
+        }
+      ],
+      "next": true
+    },
+    "/users/Svyable/repos?type=owner&sort=updated&direction=desc&per_page=100&page=3": {
+      "etag": "W/\"e92107a13e6be0448f394aff0f1568d85c327b6bcd16021645314b7641d8c68b\"",
+      "value": [
+        {
+          "id": "1024608241",
+          "name": "Svyable/q22-quick-start",
+          "branch": "master",
+          "fork": true
+        },
+        {
+          "id": "1024608174",
+          "name": "Svyable/q22-strategy-stateful_strategy_optimization",
+          "branch": "master",
+          "fork": true
+        },
+        {
+          "id": "1024608094",
+          "name": "Svyable/Quantiac-documentation",
+          "branch": "master",
+          "fork": true
+        },
+        {
+          "id": "1024608029",
+          "name": "Svyable/q22-spx-platform-guide",
+          "branch": "master",
+          "fork": true
+        },
+        {
+          "id": "1024607671",
+          "name": "Svyable/Quantiac-Stateful-machine-learning-neural-network-strategy",
+          "branch": "master",
+          "fork": true
+        },
+        {
+          "id": "1024607386",
+          "name": "Svyable/quantiacstoolbox",
+          "branch": "main",
+          "fork": true
+        }
+      ],
+      "next": false
+    },
+    "/repos/openai/math": {
+      "etag": "W/\"8fa0f2f5de9d5dda3b29ad812675c63e44bef38cfc20b7aff53aa6e0c2705985\"",
+      "value": {
+        "id": "1407950271",
+        "name": "openai/math",
+        "branch": "main",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/openai/math/git/ref/heads/main": {
+      "etag": "W/\"2176d5d39e9a629050aadefbead03b26d6e75b941846f1890eb713ee884b3071\"",
+      "value": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+      "next": false
+    },
+    "/repos/google-deepmind/formal-conjectures": {
+      "etag": "W/\"fac889a6342df67e98159eaedb65cd415fe83455f2ddade630e8e6ca44959cb8\"",
+      "value": {
+        "id": "982001159",
+        "name": "google-deepmind/formal-conjectures",
+        "branch": "main",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/google-deepmind/formal-conjectures/git/ref/heads/main": {
+      "etag": "W/\"521bbf7da62c854a7f926bcee38194e23a2bd826385b041e6f54aa194aeea8ee\"",
+      "value": "8f887c20fab71e8d11e27b45393c615fafe8b678",
+      "next": false
+    },
+    "/repos/leanprover-community/mathlib4": {
+      "etag": "W/\"a83bce35b9361ec1e6444f18f05bc81e6c5d157b3663f34905baa3fe658927c8\"",
+      "value": {
+        "id": "365697493",
+        "name": "leanprover-community/mathlib4",
+        "branch": "master",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/leanprover-community/mathlib4/git/ref/heads/master": {
+      "etag": "W/\"c55150e1b625f1e4468d698f096c69ebdaef1c5b9449f23ad5629956ad3d3ba1\"",
+      "value": "d398ba78e05ff0a74c79e701c563e6d7759ec818",
+      "next": false
+    },
+    "/repos/leanprover-community/mathlib4/contents/lake-manifest.json?ref=d398ba78e05ff0a74c79e701c563e6d7759ec818": {
+      "etag": "\"da9b2ae099cfa144be5c13a058b46cffae9e60a7\"",
+      "value": "da9b2ae099cfa144be5c13a058b46cffae9e60a7",
+      "next": false
+    },
+    "/repos/matheconlib/matheconlib": {
+      "etag": "W/\"8bae1ac45e28c7e803a95dc9f07573a1e0fab9bf116111d492d59a1f52938594\"",
+      "value": {
+        "id": "1161314259",
+        "name": "matheconlib/matheconlib",
+        "branch": "main",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/matheconlib/matheconlib/git/ref/heads/main": {
+      "etag": "W/\"5cd499c2f1a304d031a7a43ee78dc7b70f22310f84332ae5e0e9a8db81f0d485\"",
+      "value": "b7a7d7bbbad5b99d7890707b775e84f018a4750b",
+      "next": false
+    },
+    "/repos/matheconlib/matheconlib/contents/lake-manifest.json?ref=b7a7d7bbbad5b99d7890707b775e84f018a4750b": {
+      "etag": "\"47274b816ae86aef78467135b2ccc291721d37e8\"",
+      "value": "47274b816ae86aef78467135b2ccc291721d37e8",
+      "next": false
+    },
+    "/repos/leanprover-community/physlib": {
+      "etag": "W/\"8b3f52deb0b79e6d180a57bf4deda32bc3479acfc5e59c923410582751ffb05b\"",
+      "value": {
+        "id": "787574978",
+        "name": "leanprover-community/physlib",
+        "branch": "master",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/leanprover-community/physlib/git/ref/heads/master": {
+      "etag": "W/\"d345f83d66362350bb03a0aa159218e57dd16483e67c946a503a538676ca8741\"",
+      "value": "40ede53a10312581876a9ae88b357597a551e17a",
+      "next": false
+    },
+    "/repos/FormalChem/FormalChem": {
+      "etag": "W/\"52eae8e0eb84fccc2db5c410ea6a94343de23e5fc4bed62f19d4048c2f7f948c\"",
+      "value": {
+        "id": "1490483843",
+        "name": "FormalChem/FormalChem",
+        "branch": "main",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/FormalChem/FormalChem/git/ref/heads/main": {
+      "etag": "W/\"720561d9ecbc6c629413236b3acc4c3886845deab6e61409af3a9c073b19ea95\"",
+      "value": "fccae6351c19d110dd6ebb19529bfe7b84d2c1f5",
+      "next": false
+    },
+    "/repos/Svyable/erdos-693": {
+      "etag": "W/\"54b185ae3345c2779b76e376c8786c361c5a2d90e6525036f12401bcb29324f8\"",
+      "value": {
+        "id": "1521115544",
+        "name": "Svyable/erdos-693",
+        "branch": "main",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/Svyable/erdos-693/git/ref/heads/main": {
+      "etag": "W/\"317c2adeb320db670275f4e05754addea8190d206ff8e9ab548870361a06a4db\"",
+      "value": "5340ad9689dfd198338a304bc096f900f8ff4e29",
+      "next": false
+    },
+    "/repos/Svyable/erdos-714": {
+      "etag": "W/\"1a8a97c030893b24af972669ac583e9e19d278e46ba8337e048d045fb1324a71\"",
+      "value": {
+        "id": "1521115204",
+        "name": "Svyable/erdos-714",
+        "branch": "main",
+        "fork": false
+      },
+      "next": false
+    },
+    "/repos/Svyable/erdos-714/git/ref/heads/main": {
+      "etag": "W/\"a79982a8dfb64bee9c78a3e32ac90e00cba942a3f2923ab6296df4ad47653566\"",
+      "value": "f18e57f1af074a8bf4543e541a0073a845ac64db",
+      "next": false
+    }
+  },
+  "poll": {
+    "kind": "github-rest",
+    "attemptedAt": "2027-01-02T07:04:18.621Z",
+    "requests": 21,
+    "blocked": null
+  }
 }
