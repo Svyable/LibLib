@@ -14,9 +14,11 @@ pilot](../reuse/pilot.json), [removal report](../reuse/removal.json),
 [MIT GLₙ published bridge metadata](../bridges/gln.json).
 No proof contents or third-party search response corpus is recopied.
 The small [L4 source locator extension](l4-locators.json) was inspected
-at the exact declared Git revisions: all 27 distinct endpoints are
+at the exact declared Git revisions: all 60 distinct endpoints are
 pinned to observed file blobs and source lines, including one anonymous
 example site that is not falsely attributed a Lean declaration name.
+A module inside a Lake package that is not at the repository root has
+that folder in `packageRoot`; the path must still match its module name.
 
 The neutral projector uses exact (repository, revision, path,
 declaration or explicitly labelled anonymous source site) identities.
@@ -30,10 +32,10 @@ individual outcomes, source author assertions or downstream adoption.
 The MIT published artifacts retain their original base revision and
 content digest, not a fabricated Git blob in the original GLₙ tree.
 
-Initial selected corpus: 59 exact proof-use relationships and 73
-published bridge-family associations, 142 distinct connected artifacts.
+Selected corpus: 76 exact proof-use relationships and 73
+published bridge-family associations, 175 distinct connected artifacts.
 There are 9 original-proof and 3 adapted-example withdrawal records in
-the canonical pilot, 15 active L4 receipts (one exactly overlapping a
+the canonical pilot, 32 active L4 receipts (one exactly overlapping a
 pilot edge), and 0 recorded L5 adoptions. These are overlapping evidence
 counts, not a sum of new theorems. Four editorial lineage links are
 deliberately excluded. A failed original-removal checksum leaves the

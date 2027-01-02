@@ -72,7 +72,7 @@ export function buildLightcone({lineage,pilot,removal=null,adoption,gln,locators
  }
  function artifactNode(a,actor){
   const [r,v,m,s]=artifactKey(a),k=[r.toLowerCase(),v,m,s].join('|'),loc=locators[k];
-  need(loc&&loc.repo.toLowerCase()===r.toLowerCase()&&loc.revision===v&&loc.path===m.replaceAll('.','/')+'.lean'&&sha(loc.blob)&&Number.isSafeInteger(loc.line)&&loc.line>0,'Missing immutable L4 source locator');
+  need(loc&&loc.repo.toLowerCase()===r.toLowerCase()&&loc.revision===v&&loc.path===(loc.packageRoot?loc.packageRoot+'/':'')+m.replaceAll('.','/')+'.lean'&&sha(loc.blob)&&Number.isSafeInteger(loc.line)&&loc.line>0,'Missing immutable L4 source locator');
   return node({...loc,repo:r,symbol:s,kind:loc.kind==='example-site'?'source-site':'declaration',actor,source:githubPath(r,v,loc.path,loc.line)});
  }
  for(const r of receiptReport.l4Receipts){

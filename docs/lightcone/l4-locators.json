@@ -214,5 +214,275 @@
     "blob": "65d74c69c84c3ca026d01a21a6b12aadb8fade62",
     "line": 104,
     "kind": "declaration"
+  },
+  "svyable/wavelib|4f76547419ddbeccc868c52bebcdf4c5e1f53b04|WaveLib.Sampling.SlipRate|WaveLib.Sampling.bestError_mem_Icc": {
+    "repo": "Svyable/WaveLib",
+    "revision": "4f76547419ddbeccc868c52bebcdf4c5e1f53b04",
+    "path": "WaveLib/Sampling/SlipRate.lean",
+    "blob": "3730f2225115e61063c998a5d62b353f0e9de112",
+    "line": 287,
+    "kind": "declaration"
+  },
+  "svyable/energylib|4b651a507b5b992be491202cd303475025bd1dc2|Bridges.MeterRollover|EnergyLib.MeterRollover.energyError_mem_Icc": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "4b651a507b5b992be491202cd303475025bd1dc2",
+    "path": "Bridges/MeterRollover.lean",
+    "blob": "18928b807e782c9b89985a88ba1e4af60be58bc8",
+    "line": 153,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|bd0c5ea36f604e2037ab2f380c70d8eaacb44e8a|WaveLib.Sampling.UnwrapNetwork|WaveLib.Sampling.exists_recover_readAt_iff": {
+    "repo": "Svyable/WaveLib",
+    "revision": "bd0c5ea36f604e2037ab2f380c70d8eaacb44e8a",
+    "path": "WaveLib/Sampling/UnwrapNetwork.lean",
+    "blob": "a36ab49dda4e1758982aea7d78fee9111d54607a",
+    "line": 351,
+    "kind": "declaration"
+  },
+  "svyable/energylib|2e73379cbc6f05f324b239000342ffa15b09fd80|Bridges.PhasorPlacement|EnergyLib.PhasorPlacement.exists_angles_iff": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "2e73379cbc6f05f324b239000342ffa15b09fd80",
+    "path": "Bridges/PhasorPlacement.lean",
+    "blob": "26c9b7246aa4997f57cb8dab7c1ad39e4d643bdd",
+    "line": 57,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|bd0c5ea36f604e2037ab2f380c70d8eaacb44e8a|WaveLib.Sampling.UnwrapNetwork|WaveLib.Sampling.stepDist_const": {
+    "repo": "Svyable/WaveLib",
+    "revision": "bd0c5ea36f604e2037ab2f380c70d8eaacb44e8a",
+    "path": "WaveLib/Sampling/UnwrapNetwork.lean",
+    "blob": "a36ab49dda4e1758982aea7d78fee9111d54607a",
+    "line": 300,
+    "kind": "declaration"
+  },
+  "svyable/energylib|2e73379cbc6f05f324b239000342ffa15b09fd80|Bridges.PhasorPlacement|EnergyLib.PhasorPlacement.hops_iff": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "2e73379cbc6f05f324b239000342ffa15b09fd80",
+    "path": "Bridges/PhasorPlacement.lean",
+    "blob": "26c9b7246aa4997f57cb8dab7c1ad39e4d643bdd",
+    "line": 63,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff|MathFinLib.Markets.Execution.MarketImpactGame|MathFinLib.Propagator.isNashEquilibrium_iff": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff",
+    "path": "MathFinLib/Markets/Execution/MarketImpactGame.lean",
+    "blob": "808a4b0698c13e115a01fb641e1ec6b53600fffe",
+    "line": 206,
+    "kind": "declaration"
+  },
+  "svyable/agrilib|f81dbf04162232f4b23233c4152eccbe86993c49|Bridges.SharedWell|AgriLib.SharedWell.isStablePlan_iff": {
+    "repo": "Svyable/AgriLib",
+    "revision": "f81dbf04162232f4b23233c4152eccbe86993c49",
+    "path": "Bridges/SharedWell.lean",
+    "blob": "370f5c575d40e825e697ae79359157a0c2320a65",
+    "line": 83,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff|MathFinLib.Markets.Execution.CriticalTransactionCostNonconvex|MathFinLib.Propagator.equilibriumFractions_pos_of_slow": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff",
+    "path": "MathFinLib/Markets/Execution/CriticalTransactionCostNonconvex.lean",
+    "blob": "1f185ff7845d7279c1b164eb6b34976b46e4220c",
+    "line": 78,
+    "kind": "declaration"
+  },
+  "svyable/agrilib|f81dbf04162232f4b23233c4152eccbe86993c49|Bridges.SharedWell|AgriLib.SharedWell.pos_of_friction": {
+    "repo": "Svyable/AgriLib",
+    "revision": "f81dbf04162232f4b23233c4152eccbe86993c49",
+    "path": "Bridges/SharedWell.lean",
+    "blob": "370f5c575d40e825e697ae79359157a0c2320a65",
+    "line": 109,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff|MathFinLib.Probability.Analysis.FlatDecayKernel|MathFinLib.FlatDecay.hasNegativeEntry_of_lt": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff",
+    "path": "MathFinLib/Probability/Analysis/FlatDecayKernel.lean",
+    "blob": "8ea203cd2937e565dc6b01f24185f5f44e9329aa",
+    "line": 464,
+    "kind": "declaration"
+  },
+  "svyable/agrilib|f81dbf04162232f4b23233c4152eccbe86993c49|Bridges.SharedWell|AgriLib.SharedWell.exists_neg_of_friction_lt": {
+    "repo": "Svyable/AgriLib",
+    "revision": "f81dbf04162232f4b23233c4152eccbe86993c49",
+    "path": "Bridges/SharedWell.lean",
+    "blob": "370f5c575d40e825e697ae79359157a0c2320a65",
+    "line": 124,
+    "kind": "declaration"
+  },
+  "svyable/cancerlib|4455f05a91b1949d81fe1949bc9fd32f9a62e621|CancerLib.Trials.TwoStageDesigns|CancerLib.Trials.meanScore_le_equal": {
+    "repo": "Svyable/CancerLib",
+    "revision": "4455f05a91b1949d81fe1949bc9fd32f9a62e621",
+    "path": "mathlib/CancerLib/Trials/TwoStageDesigns.lean",
+    "blob": "ea619339c9968b0e2a4e21e960aa3d608bb6a5dd",
+    "line": 50,
+    "kind": "declaration",
+    "packageRoot": "mathlib"
+  },
+  "svyable/energylib|6ecde3a87690b0934c453ad8c671033a9e7be281|Bridges.FleetOutage|EnergyLib.FleetOutage.lossOfLoad_le_equal": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "6ecde3a87690b0934c453ad8c671033a9e7be281",
+    "path": "Bridges/FleetOutage.lean",
+    "blob": "e644224b679e9a6d98710613e41cbd61de6a1fce",
+    "line": 114,
+    "kind": "declaration"
+  },
+  "svyable/cancerlib|4455f05a91b1949d81fe1949bc9fd32f9a62e621|CancerLib.Trials.TwoStageWorstCase|CancerLib.Trials.measureReal_successes": {
+    "repo": "Svyable/CancerLib",
+    "revision": "4455f05a91b1949d81fe1949bc9fd32f9a62e621",
+    "path": "mathlib/CancerLib/Trials/TwoStageWorstCase.lean",
+    "blob": "6c1d02c48f8ad6ec616d23d9562bdce0cce3a1db",
+    "line": 34,
+    "kind": "declaration",
+    "packageRoot": "mathlib"
+  },
+  "svyable/energylib|6ecde3a87690b0934c453ad8c671033a9e7be281|Bridges.FleetOutage|EnergyLib.FleetOutage.measureReal_shortage": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "6ecde3a87690b0934c453ad8c671033a9e7be281",
+    "path": "Bridges/FleetOutage.lean",
+    "blob": "e644224b679e9a6d98710613e41cbd61de6a1fce",
+    "line": 60,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|ca825f68bc30f3d121b3f7f1cf8eb2a6ff0dd8d6|WaveLib.Sampling.NetworkError|WaveLib.Sampling.isLeast_networkError": {
+    "repo": "Svyable/WaveLib",
+    "revision": "ca825f68bc30f3d121b3f7f1cf8eb2a6ff0dd8d6",
+    "path": "WaveLib/Sampling/NetworkError.lean",
+    "blob": "7423c8cc1ee878623b3cb079ddb50116a9805199",
+    "line": 224,
+    "kind": "declaration"
+  },
+  "svyable/energylib|746afaefc38fa1ac5cb26ccc4af1bfe417e8d1c6|Bridges.PlacementError|EnergyLib.PhasorPlacement.isLeast_pairError": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "746afaefc38fa1ac5cb26ccc4af1bfe417e8d1c6",
+    "path": "Bridges/PlacementError.lean",
+    "blob": "605cdec1b79bb918c6c58a539e482272eec13508",
+    "line": 61,
+    "kind": "declaration"
+  },
+  "svyable/mathfinlib|387a5eed5f72efff8391a23e355cafa119f0833a|MathFinLib.Probability.Laws.AveragedLoss|MathFinLib.lossMean_le_gradeMean": {
+    "repo": "Svyable/mathfinlib",
+    "revision": "387a5eed5f72efff8391a23e355cafa119f0833a",
+    "path": "MathFinLib/Probability/Laws/AveragedLoss.lean",
+    "blob": "d25c2e2703dc21bea88eab7b2724582e06630db5",
+    "line": 288,
+    "kind": "declaration"
+  },
+  "svyable/energylib|0c09c1d0224befe7837297a1dd074719c91f98aa|Bridges.OutageClasses|EnergyLib.OutageClasses.meanUnserved_le_classAverage": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "0c09c1d0224befe7837297a1dd074719c91f98aa",
+    "path": "Bridges/OutageClasses.lean",
+    "blob": "2c2d4b2c5311c2681d58e20c5208b08dd87a598f",
+    "line": 79,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|a317ae177348bb714ddcb95ff476f9047585fbc0|WaveLib.Sampling.FaultyLinks|WaveLib.Sampling.exists_recoversBlind_of_routes": {
+    "repo": "Svyable/WaveLib",
+    "revision": "a317ae177348bb714ddcb95ff476f9047585fbc0",
+    "path": "WaveLib/Sampling/FaultyLinks.lean",
+    "blob": "453be4a1a1688eb7adbe90a8366d5896ede26994",
+    "line": 213,
+    "kind": "declaration"
+  },
+  "svyable/agrilib|c8f8b39c03ee9f513db276b6c0924feda2edcbca|Bridges.SurveyedLift|AgriLib.SurveyedLift.exists_lift_of_three_routes": {
+    "repo": "Svyable/AgriLib",
+    "revision": "c8f8b39c03ee9f513db276b6c0924feda2edcbca",
+    "path": "Bridges/SurveyedLift.lean",
+    "blob": "5c4ca32398547a3eac04881c864fb9b2161a9df1",
+    "line": 103,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|a317ae177348bb714ddcb95ff476f9047585fbc0|WaveLib.Sampling.FaultyLinks|WaveLib.Sampling.exists_recoversBlind_top_iff": {
+    "repo": "Svyable/WaveLib",
+    "revision": "a317ae177348bb714ddcb95ff476f9047585fbc0",
+    "path": "WaveLib/Sampling/FaultyLinks.lean",
+    "blob": "453be4a1a1688eb7adbe90a8366d5896ede26994",
+    "line": 299,
+    "kind": "declaration"
+  },
+  "svyable/agrilib|c8f8b39c03ee9f513db276b6c0924feda2edcbca|Bridges.SurveyedLift|AgriLib.SurveyedLift.isLeast_energyError": {
+    "repo": "Svyable/AgriLib",
+    "revision": "c8f8b39c03ee9f513db276b6c0924feda2edcbca",
+    "path": "Bridges/SurveyedLift.lean",
+    "blob": "5c4ca32398547a3eac04881c864fb9b2161a9df1",
+    "line": 113,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|76dd6d9e6018e595215b8728fc25c76d7235b002|WaveLib.Recovery.WeightedSum|WaveLib.Recovery.exists_recovers_iff_pairs": {
+    "repo": "Svyable/WaveLib",
+    "revision": "76dd6d9e6018e595215b8728fc25c76d7235b002",
+    "path": "WaveLib/Recovery/WeightedSum.lean",
+    "blob": "8287ee5616bcaa2ec49c9c1a693eecf52e322247",
+    "line": 229,
+    "kind": "declaration"
+  },
+  "svyable/cancerlib|27c15c3110d3ea39030a26e281b0736e798adf21|Bridges.GrowthScans|CancerLib.GrowthScans.isLeast_of_extreme": {
+    "repo": "Svyable/CancerLib",
+    "revision": "27c15c3110d3ea39030a26e281b0736e798adf21",
+    "path": "mathlib/Bridges/GrowthScans.lean",
+    "blob": "ffde5bed1804b1ac82d54a26724cffd4f6b83921",
+    "line": 71,
+    "kind": "declaration",
+    "packageRoot": "mathlib"
+  },
+  "svyable/wavelib|76dd6d9e6018e595215b8728fc25c76d7235b002|WaveLib.Recovery.WeightedSum|WaveLib.Recovery.exists_few_readings_card": {
+    "repo": "Svyable/WaveLib",
+    "revision": "76dd6d9e6018e595215b8728fc25c76d7235b002",
+    "path": "WaveLib/Recovery/WeightedSum.lean",
+    "blob": "8287ee5616bcaa2ec49c9c1a693eecf52e322247",
+    "line": 503,
+    "kind": "declaration"
+  },
+  "svyable/cancerlib|27c15c3110d3ea39030a26e281b0736e798adf21|Bridges.GrowthScans|CancerLib.GrowthScans.exists_two_scans": {
+    "repo": "Svyable/CancerLib",
+    "revision": "27c15c3110d3ea39030a26e281b0736e798adf21",
+    "path": "mathlib/Bridges/GrowthScans.lean",
+    "blob": "ffde5bed1804b1ac82d54a26724cffd4f6b83921",
+    "line": 143,
+    "kind": "declaration",
+    "packageRoot": "mathlib"
+  },
+  "svyable/energylib|51da270c40ca00b2a8c29ed366847fb9086f7c89|Bridges.FlowMeters|EnergyLib.FlowMeters.exists_few_meters": {
+    "repo": "Svyable/EnergyLib",
+    "revision": "51da270c40ca00b2a8c29ed366847fb9086f7c89",
+    "path": "Bridges/FlowMeters.lean",
+    "blob": "dc4619e523554ff74accfa3493eba449a2722fb8",
+    "line": 83,
+    "kind": "declaration"
+  },
+  "svyable/wavelib|7298e37e0463131d4f7b8f6472e0bb40119eee1f|WaveLib.Recovery.BadReadings|WaveLib.Recovery.exists_recoversDespite_iff_pairs": {
+    "repo": "Svyable/WaveLib",
+    "revision": "7298e37e0463131d4f7b8f6472e0bb40119eee1f",
+    "path": "WaveLib/Recovery/BadReadings.lean",
+    "blob": "9b4a3b45c2d15b514f162fa25b6281ed5a9fb829",
+    "line": 70,
+    "kind": "declaration"
+  },
+  "svyable/cancerlib|333bb13914423a4916e98965c3bdc47214a347cb|Bridges.BadScan|CancerLib.BadScan.isLeast_growthError": {
+    "repo": "Svyable/CancerLib",
+    "revision": "333bb13914423a4916e98965c3bdc47214a347cb",
+    "path": "mathlib/Bridges/BadScan.lean",
+    "blob": "5836aabd928811c7b4f5aea3dc900256c1771f4f",
+    "line": 54,
+    "kind": "declaration",
+    "packageRoot": "mathlib"
+  },
+  "svyable/wavelib|7298e37e0463131d4f7b8f6472e0bb40119eee1f|WaveLib.Recovery.BadReadings|WaveLib.Recovery.abs_const_sub_le": {
+    "repo": "Svyable/WaveLib",
+    "revision": "7298e37e0463131d4f7b8f6472e0bb40119eee1f",
+    "path": "WaveLib/Recovery/BadReadings.lean",
+    "blob": "9b4a3b45c2d15b514f162fa25b6281ed5a9fb829",
+    "line": 165,
+    "kind": "declaration"
+  },
+  "svyable/cancerlib|333bb13914423a4916e98965c3bdc47214a347cb|Bridges.BadScan|CancerLib.BadScan.no_weighted_sum": {
+    "repo": "Svyable/CancerLib",
+    "revision": "333bb13914423a4916e98965c3bdc47214a347cb",
+    "path": "mathlib/Bridges/BadScan.lean",
+    "blob": "5836aabd928811c7b4f5aea3dc900256c1771f4f",
+    "line": 154,
+    "kind": "declaration",
+    "packageRoot": "mathlib"
   }
 }

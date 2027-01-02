@@ -8,10 +8,10 @@ try{
   const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base+'/lightcone/');
-  await p.waitForFunction(()=>document.querySelector('#edgeCount').textContent==='59'&&!document.querySelector('#workspace').hidden);
+  await p.waitForFunction(()=>document.querySelector('#edgeCount').textContent==='76'&&!document.querySelector('#workspace').hidden);
   assert.equal(await p.locator('#bridgeCount').textContent(),'73');
   assert.equal(await p.locator('#originalCount').textContent(),'9');
-  assert.equal(await p.locator('#l4Count').textContent(),'15');
+  assert.equal(await p.locator('#l4Count').textContent(),'32');
   assert.equal(await p.locator('#l5Count').textContent(),'0');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await p.locator('#q').fill('rate_spec');

@@ -6,11 +6,11 @@ const pilot = JSON.parse(readFileSync(new URL("../reuse/pilot.json", import.meta
 const ext = JSON.parse(readFileSync(new URL("./receipts.json", import.meta.url)));
 const html = renderBoard(pilot, ext);
 for (const t of [
-  "<strong>15</strong><span>Reuse receipts · L4 dependency verified",
+  "<strong>32</strong><span>Reuse receipts · L4 dependency verified",
   "<strong>0</strong><span>Independently adopted · L5",
   "<strong>12</strong><span>Declaration edges referenced · L1",
   "<strong>3</strong><span>Edges in the independently replayed client · L3",
-  "12 distinct declaration edges", "3 distinct declaration edges", "15 receipts",
+  "12 distinct declaration edges", "3 distinct declaration edges", "32 receipts",
   "client granularity, not per-edge",
   "The receipt board", "Unknown identifier", "standard §4",
   "MathEconLib.Examples.Choice.SerialExpansion.rate_spec",
@@ -25,6 +25,14 @@ for (const t of [
   "AgriLib.WholeFields.exists_whole_plan",
   "MathFinLib.FlatDecay.exists_neg_weight_isMinOn_iff",
   "WaveLib.SmoothNoise.exists_times_best_average_neg",
+  "EnergyLib.MeterRollover.energyError_mem_Icc",
+  "EnergyLib.PhasorPlacement.exists_angles_iff",
+  "AgriLib.SharedWell.isStablePlan_iff",
+  "EnergyLib.FleetOutage.lossOfLoad_le_equal",
+  "EnergyLib.OutageClasses.meanUnserved_le_classAverage",
+  "AgriLib.SurveyedLift.exists_lift_of_three_routes",
+  "CancerLib.GrowthScans.exists_two_scans",
+  "CancerLib.BadScan.no_weighted_sum",
   "experiment: pending",
   "Not receipts", "named-hypothesis",
   "bocowgill", "129682319"

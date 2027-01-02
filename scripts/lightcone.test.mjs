@@ -10,9 +10,9 @@ const removal=await readPinnedRemoval(raw('reuse/pilot.json'),raw('reuse/removal
 const input={lineage,pilot:read('reuse/pilot.json'),removal,adoption:read('adoption/receipts.json'),gln:read('bridges/gln.json'),locators:read('lightcone/l4-locators.json')};
 const graph=buildLightcone(input);
 test('exact cohort counts; one overlapping receipt deduplicated by exact endpoint identity',()=>{
- assert.deepEqual(graph.stats,{proofRelationships:59,bridgeAssociations:73,nodes:142,edges:132,original:9,adapted:3,l4:15,l5:0,bridgeStatements:52,unlinkedEditorial:4});
+ assert.deepEqual(graph.stats,{proofRelationships:76,bridgeAssociations:73,nodes:175,edges:149,original:9,adapted:3,l4:32,l5:0,bridgeStatements:52,unlinkedEditorial:4});
  assert.equal(new Set(graph.edges.map(e=>e.key)).size,graph.edges.length);
- assert.equal(graph.edges.filter(e=>e.evidence.includes('receipt')).length,15);
+ assert.equal(graph.edges.filter(e=>e.evidence.includes('receipt')).length,32);
  assert.equal(graph.edges.filter(e=>e.evidence.includes('receipt')&&e.evidence.includes('original')).length,1);
 });
 test('original vs adapted and linked source locations; no draft or source edge earns L5',()=>{
@@ -40,13 +40,16 @@ test('focus cones are bounded and donor/consumer direction is preserved',()=>{
  assert.equal(view.outgoingTotal,2);assert.equal(view.outgoing.length,1);assert.equal(view.incomingTotal,0);
  assert.ok(rows.every(e=>e.from===donor.key));
  assert.equal(select(graph,{q:'never_a_real_theorem_xyz'}).length,0);
- assert.equal(select(graph,{repo:'Svyable/WaveLib',evidence:'receipt'}).length,7);
+ assert.equal(select(graph,{repo:'Svyable/WaveLib',evidence:'receipt'}).length,18);
 });
 test('explicit locator mismatch is rejected and stale removal degrades rather than fabricating originals',()=>{
  const loc=structuredClone(input.locators);loc[Object.keys(loc)[0]].revision='0'.repeat(40);
  assert.throws(()=>buildLightcone({...input,locators:loc}),/locator/);
+ const nested=Object.keys(input.locators).find(k=>input.locators[k].packageRoot);
+ const root=structuredClone(input.locators);delete root[nested].packageRoot;
+ assert.throws(()=>buildLightcone({...input,locators:root}),/locator/);
  const stale=buildLightcone({...input,removal:null});
  assert.equal(stale.stats.original,0);assert.equal(stale.stats.adapted,0);
  assert.equal(select(stale,{evidence:'original'}).length,0);
- assert.equal(stale.stats.l4,15);
+ assert.equal(stale.stats.l4,32);
 });

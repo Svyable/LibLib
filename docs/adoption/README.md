@@ -21,10 +21,10 @@ not by being noticed.
 
 State at the 2027-01-01 update, computed from the files below:
 **L1 = 12 distinct declaration edges, L2 = 12, L3 = 3 edges inside
-the one independently replayed client, L4 = 15 receipts, L5 = 0
+the one independently replayed client, L4 = 32 receipts, L5 = 0
 recorded.** L3 is recorded at client granularity in the pilot, not
 per-edge. The L4 tier was empty at launch because the controlled
-donor-removal experiment had never been run; six experiments have
+donor-removal experiment had never been run; sixteen experiments have
 now run. Experiment #1 (2027-01-01) issued three
 receipts on the #1487 `rate_spec` × #2003 chain — `rate_spec` →
 `rate_eq_bound_iff`, `rate_spec` → `plan_iff`, and
@@ -64,6 +64,43 @@ starts to decay flat, no transaction cost stops a best schedule from
 trading back and forth; likewise, no amount of independent error stops
 the best average of smooth noise from subtracting a reading. These are
 SELF receipts, run in WaveLib's `smooth-noise.yml`.
+Experiments #7 to #16 (2027-01-01 and 02) issued seventeen. Three run from WaveLib into
+EnergyLib. `bestError_mem_Icc` → `energyError_mem_Icc`: the exact rate at
+which wrapped readings lose turns gives the energy lost when a meter
+register rolls over too often (`meter-rollover.yml`).
+`exists_recover_readAt_iff` → `exists_angles_iff` and `stepDist_const` →
+`hops_iff`: unwrapping across a network decides how far apart phasor
+units may be, and `isLeast_networkError` → `isLeast_pairError` gives the
+exact error when they are too far apart (`phasor-placement.yml`). The next runs from MathFinLib
+into AgriLib: `isNashEquilibrium_iff` → `isStablePlan_iff`,
+`equilibriumFractions_pos_of_slow` → `pos_of_friction` and
+`hasNegativeEntry_of_lt` → `exists_neg_of_friction_lt`. The trading cost
+that keeps rival sellers from buying is the pumping friction that keeps
+farms on a shared well from putting water back (`shared-well.yml`).
+The next runs from CancerLib into EnergyLib: `meanScore_le_equal` →
+`lossOfLoad_le_equal` and `measureReal_successes` →
+`measureReal_shortage`. The check that equal response chances are the
+worst case for a two-stage trial also decides whether class averages
+bound the blackout risk of a fleet (`fleet-outage.yml`). The next runs
+from MathFinLib into EnergyLib: `lossMean_le_gradeMean` →
+`meanUnserved_le_classAverage`. Giving every loan of a rating grade its
+average default rate is giving every unit of a class its average outage
+rate (`outage-classes.yml`). The next runs from WaveLib into AgriLib:
+`exists_recoversBlind_of_routes` → `exists_lift_of_three_routes` and
+`exists_recoversBlind_top_iff` → `isLeast_energyError`. A network read
+through some bad links, unknown which, is a levelling survey with some
+blunders (`surveyed-lift.yml`). The last three run from WaveLib into
+CancerLib and EnergyLib. `exists_recovers_iff_pairs` →
+`isLeast_of_extreme` and `exists_few_readings_card` →
+`exists_two_scans`: the best possible error of a measurement gives the
+best growth rate that a series of scans can guarantee
+(`growth-scans.yml`). `exists_few_readings_card` → `exists_few_meters`:
+fewer meters than buses carry the guarantee for a line flow
+(`flow-meters.yml`). `exists_recoversDespite_iff_pairs` →
+`isLeast_growthError` and `abs_const_sub_le` → `no_weighted_sum`: readings
+that may be badly wrong are scans that may be worthless
+(`bad-scan.yml`).
+All seventeen are SELF receipts with an unrelated-withdrawal control.
 L5 is recorded as zero under an open reading of the
 standard: several receipts are cross-author (Bo Cowgill's #2003
 incorporating Sven's `rate_spec`; his #1929 incorporating the #1704
@@ -149,7 +186,7 @@ The page's profile panel implements the standard's §4 exactly: **each
 metric is computed only from active (unretracted) L4 receipts**, with
 its basis stated, and never summed into a composite score. Since the
 first experiments, the six slots read: verified downstream
-declarations **14** (the distinct caller keys on the fifteen receipts —
+declarations **31** (the distinct caller keys on the thirty-two receipts —
 for the donor `rate_spec` itself, its two verified downstream
 declarations are `rate_eq_bound_iff` and `plan_iff`; the #1704
 shortfall-slack declarations of Jingyuan Li and Sven Benson add the
@@ -157,23 +194,32 @@ two Lorenz-order characterization theorems of #1929, and
 `rate_eq_bound_iff` adds the budget-eight applications, and the
 convex-decay and flat-decay donors add two WaveLib theorems each, and
 the phase-unwrapping donors add three EnergyLib theorems, and the
-price-certificate donors add two AgriLib theorems); distinct
-independent adopters **1** (bocowgill; ten receipts are SELF
+price-certificate donors add two AgriLib theorems, and the slip-rate and
+network donors add four EnergyLib theorems, and the trading-game donors
+add three AgriLib theorems, and the trial donors add two EnergyLib
+theorems, the loan-grade donor adds one EnergyLib theorem,
+the bad-link donors add two AgriLib theorems, and the measurement donors
+add four CancerLib theorems and one EnergyLib theorem); distinct
+independent adopters **1** (bocowgill; twenty-seven receipts are SELF
 receipts — Bo's own applications consuming Bo's characterization, and
-the four MathFinLib → WaveLib, three WaveLib → EnergyLib and two
-EnergyLib → AgriLib edges
+the four MathFinLib → WaveLib, eight WaveLib → EnergyLib, two
+EnergyLib → AgriLib, three MathFinLib → AgriLib, two
+CancerLib → EnergyLib, one MathFinLib → EnergyLib, two
+WaveLib → AgriLib and four WaveLib → CancerLib edges
 inside Sven's account — reported separately and never counted as an adoption); distinct
-downstream libraries **4** (fork recipients excluded; six receipts
-are intra-library, in matheconlib, four reach WaveLib, three reach
-EnergyLib and two reach AgriLib); longest verified
+downstream libraries **5** (fork recipients excluded; six receipts
+are intra-library, in matheconlib, four reach WaveLib, eleven reach
+EnergyLib, seven reach AgriLib and four reach CancerLib); longest verified
 dependency chain **2** (§4.4 counts edges: `rate_spec` →
 `rate_eq_bound_iff` → the applications; the chain spans three
 declarations, and the standard §7 candidate chain's third edge — the
 #1440 → #1487 foundation link — has not been removal-tested);
-cross-disciplinary transfers **9** (the nine cross-library L4 receipts,
-but only three transfers between fields: mathematical finance → signal
-processing, signal processing → energy systems and energy systems →
-agriculture);
+cross-disciplinary transfers **26** (the twenty-six cross-library L4 receipts,
+but only eight transfers between fields: mathematical finance → signal
+processing, signal processing → energy systems, energy systems →
+agriculture, mathematical finance → agriculture, cancer research → energy
+systems, mathematical finance → energy systems, signal processing →
+agriculture and signal processing → cancer research);
 reuse surviving upstream revisions **0** (0 survival checks run).
 The pilot's L1–L3 observations — 12 declarations referenced, 12
 checked, 3 inside the replayed client; 1 independent adopter
@@ -206,5 +252,5 @@ AI assistance disclosed; all pins were verified against the repository
 at observation time (2026-12-31). The first six L4 receipts were
 landed 2027-01-01 from the two removal experiments' records; their
 pins and digests were re-verified against the pinned sources at
-landing time. The nine cross-library receipts were added 2027-01-01
+landing time. The twenty-six cross-library receipts were added 2027-01-01
 from public CI runs, with Claude's assistance.
