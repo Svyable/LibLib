@@ -55,7 +55,8 @@ test('Owner scan counts byte-identical files across different Git formats once',
 })
 
 import {validateManifest,refreshIntegrations} from './profile-integrations.mjs'
-const integration=read('integrations.json')
+const integrated=read('integrations.json')
+const integration={...integrated,records:integrated.records.filter(r=>r.method===undefined)}
 const event=integration.records[0]
 const now='2026-12-31T02:00:00Z'
 function api(url){
@@ -124,12 +125,16 @@ test('An edited pin cannot inherit the previous verified timestamp',async()=>{
 
 test('Profile Integrations tab offers exact source and original disposition without recasting PR authorship',()=>{
   function el(...children){return {children,style:{},append(...xs){children.push(...xs)}}}
-  const view=research({...person,merges:[]},{integrations:integration},{
+  const view=research({...person,merges:[]},{integrations:integrated},{
     node:el,box:el,para:el,line:el,link:el,kpi:el,control:el,paginate:el,fmt:String,date:String
   })
   const t=JSON.stringify(view.tiles),p=JSON.stringify(view.views.Integrations())
   assert(t.includes('?id=129682319&tab=integrations#content'))
-  assert(t.includes('30 source theorem headers'))
+  assert(t.includes('30 source theorem headers via merged PRs'))
+  assert(t.includes('12 via manual commits'))
+  assert(p.includes('Closed unmerged PR · source landed manually'))
+  assert(p.includes('8306735773'))
+  assert(p.includes('5 headlines and 60 constants'))
   assert(p.includes('PR author @hukq16'))
   assert(p.includes('source commit author @Svyable'))
   assert(p.includes('2026-12-31 01:33:31 UTC'))

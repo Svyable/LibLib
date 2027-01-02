@@ -160,9 +160,10 @@ export function research(a,data,{node,box,para,line,link,kpi,control,paginate,fm
   }
   if(i){
     const verified=i.records.filter(r=>r.status==='verified'||r.status==='stale')
-    const headers=verified.reduce((n,r)=>n+r.modules.reduce((s,m)=>s+m.declarations.length,0),0)
+    const headers=rows=>rows.reduce((n,r)=>n+r.modules.reduce((s,m)=>s+m.declarations.length,0),0)
+    const ordinary=verified.filter(r=>r.method!=='manual-commit'),manual=verified.filter(r=>r.method==='manual-commit')
     const stale=i.records.some(r=>r.status!=='verified')
-    tile('Integrations',verified.length||null,'Maintainer integrations',fmt(headers)+' source theorem headers'+(stale?' · check incomplete':''),()=>{
+    tile('Integrations',verified.length||null,'Maintainer integrations',fmt(headers(ordinary))+' source theorem headers via merged PRs'+(manual.length?' · '+fmt(headers(manual))+' via manual commits':'')+(stale?' · check incomplete':''),()=>{
       const p=box('panel research',node('h2','Maintainer integrations'),para('A maintainer integrated authored source via an ordinary merged PR or a documented manual commit. Separate evidence, never extra primary merge points.'),
         box('entry-links',link('Method',docs+'integrations.md'),link('JSON','integrations.json')))
       for(const r of i.records){
