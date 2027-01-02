@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "kind": "observed-proof-runtime-gates",
+  "observedAt": "2027-01-02T14:45:00Z",
+  "scope": "Three selected self-owned pilots; observed merged-head workflow evidence only. No completion of all Snowball release requirements, independent adoption or scoring.",
+  "method": {
+    "repo": "Svyable/snowball",
+    "head": "283ae12ade0b8931132cceb52f628598a37de99c",
+    "path": "references/proof-backed-release.md",
+    "blob": "e18ca8de04bc030cc2a850204715d6b6e5477ea8",
+    "run": 53311223834,
+    "job": 165098602950,
+    "scope": "Structural validator and adversarial controls passed; pending fixture earns no passed gates."
+  },
+  "records": [
+    {
+      "id": "wave-recovery",
+      "title": "Fourier recovery mask",
+      "repo": "Svyable/WaveLib",
+      "head": "cfd0dbcf464408173f3f99765c1eaf66c2c61013",
+      "claim": "For exact bounded independent complex Fourier bins, compare queried radius min(A,E) vs unqueried A and minimal squared-loss numerator among allowed masks.",
+      "limits": "Ten selected nonempty vectors of at most three bins; no correlated spectra, physical sensor validation, arbitrary browser equivalence or general adaptive policies.",
+      "oracle": {
+        "mode": "core-executable-reference",
+        "namedAudits": 0,
+        "fresh": false
+      },
+      "checks": [
+        {
+          "label": "fixtures",
+          "count": 10
+        },
+        {
+          "label": "exact allowed-mask comparisons",
+          "count": 33
+        }
+      ],
+      "proofs": [
+        {
+          "head": "80dc9b7df443a43521aa71d8134ba05f02357bc0",
+          "run": 52695644697,
+          "job": 163082666225,
+          "names": [
+            "WaveLib.Spectrum.Recovery.fixed_iff",
+            "WaveLib.Spectrum.Recovery.threshold_optimal",
+            "WaveLib.Spectrum.Recovery.optimal_iff"
+          ],
+          "scope": "Historical native proof receipt; not re-elaborated by release-only core executable."
+        }
+      ],
+      "mutation": "Removing measured-radius clipping in a disposable model was caught at inactive-cap.",
+      "files": [
+        {
+          "path": "WaveLib/Seed/SpectralRecovery.lean",
+          "blob": "bfaadc4377473dd7001915879233c890466b31b6",
+          "role": "native proof"
+        },
+        {
+          "path": "WaveLib/Seed/AdaptiveRecovery.lean",
+          "blob": "cc8186e3a60a84d7f3a3ee6e2b75907a3006ac36",
+          "role": "native proof"
+        },
+        {
+          "path": "tests/RecoveryReleaseOracle.lean.in",
+          "blob": "3491c7e433fdb2a2c837d47e47e20537d21b1a82",
+          "role": "core executable"
+        },
+        {
+          "path": "docs/recovery/model.mjs",
+          "blob": "4a0b99d27a03c69c66d7e59285c751467cecd975",
+          "role": "product runtime"
+        },
+        {
+          "path": "scripts/check-recovery-release.mjs",
+          "blob": "6bc932502c972a479c9a3d85088c9d22b2369f94",
+          "role": "comparison"
+        },
+        {
+          "path": "docs/verification/recovery-release-v1.json",
+          "blob": "189dd6e637656afaffbed88a0c70d77bc0ecd678",
+          "role": "contract and cases"
+        }
+      ],
+      "site": "https://svyable.github.io/WaveLib/recovery/",
+      "receipts": [
+        {
+          "stage": "oracle-and-runtime",
+          "run": 53311431587,
+          "job": 165099253395,
+          "at": "2027-01-02T14:35:39.946Z"
+        },
+        {
+          "stage": "pages-deployment",
+          "run": 53311431587,
+          "job": 165099500709,
+          "at": "2027-01-02T14:36:30.689Z"
+        }
+      ],
+      "ordering": "Same workflow: oracle succeeded before site build and deployment.",
+      "browser": "not-observed",
+      "productionBytes": "not-observed",
+      "adoption": "not-claimed",
+      "completeRelease": false
+    },
+    {
+      "id": "commons-graph",
+      "title": "Chemical Commons graph identity",
+      "repo": "Svyable/chemical-commons",
+      "head": "c754b4e020ff38bec88b2d2029d2d9383cd2b3da",
+      "claim": "Selected bounded viewer-tree class and relabeling checks against full vertex-permutation adjacency; existing molecular records checked for formula, connectivity and bounded color/adjacency observations.",
+      "limits": "Simple connected graphs; tree fixtures n=1…6, degree≤4. Molecular reference graphs n=2…64 with H/C/N/O. No molecular identity beyond recorded adjacency/formula, bond order, stereochemistry, organoleptic or physical/clinical validation.",
+      "oracle": {
+        "mode": "core-audited-controls",
+        "namedAudits": 4,
+        "fresh": true,
+        "names": [
+          "CommonsOracle.hasEdge_symm",
+          "CommonsOracle.relabeled_path",
+          "CommonsOracle.distinguished_color_path",
+          "CommonsOracle.duplicate_rejected"
+        ]
+      },
+      "checks": [
+        {
+          "label": "reference rows",
+          "count": 201
+        },
+        {
+          "label": "existing tree classes",
+          "count": 13
+        },
+        {
+          "label": "existing molecule graphs",
+          "count": 82
+        },
+        {
+          "label": "Python canonical checks",
+          "count": 31
+        }
+      ],
+      "proofs": [],
+      "mutation": "Label-sensitive tree key was caught at atlas-3-0 relabeling.",
+      "files": [
+        {
+          "path": "checks/GraphOracle.lean",
+          "blob": "9066cd94a1581a07ab67f37381221b1905147299",
+          "role": "core oracle"
+        },
+        {
+          "path": "docs/model.mjs",
+          "blob": "2c3e641a0c4812df36fca02951826e2f370562da",
+          "role": "product runtime"
+        },
+        {
+          "path": "docs/molecular-model.mjs",
+          "blob": "5888a603c911a2f8c2edc243eb4c1eeeddda92a9",
+          "role": "product runtime"
+        },
+        {
+          "path": "chemical-space/generate_quartic_trees.py",
+          "blob": "dedc213c91596b4d6e02b2f18a4b089d556e62cb",
+          "role": "reference implementation"
+        },
+        {
+          "path": "checks/graph-oracle.test.mjs",
+          "blob": "241148994235cc0c74c616439bc5e07d936b5f3c",
+          "role": "comparison"
+        },
+        {
+          "path": "checks/graph-oracle-cases.json",
+          "blob": "ee20354a7bd94e534bb585655ebd83d9328f9187",
+          "role": "cases"
+        },
+        {
+          "path": "checks/graph-oracle-evidence.json",
+          "blob": "c64cb2a90e74cec2a1d67afd08bed0667e61f626",
+          "role": "contract"
+        }
+      ],
+      "site": "https://svyable.github.io/chemical-commons/",
+      "receipts": [
+        {
+          "stage": "oracle-and-runtime",
+          "run": 53311440065,
+          "job": 165099279968,
+          "at": "2027-01-02T14:37:36.879Z"
+        },
+        {
+          "stage": "pages-deployment",
+          "run": 53311438177,
+          "job": 165099327574,
+          "at": "2027-01-02T14:35:41.346Z"
+        },
+        {
+          "stage": "registry-metadata",
+          "run": 53311440038,
+          "job": 165099279655,
+          "at": "2027-01-02T14:35:35Z"
+        }
+      ],
+      "ordering": "Separate same-head workflows: deployment completed before the oracle comparison; no enforced release gate inferred.",
+      "browser": "not-observed",
+      "productionBytes": "not-observed",
+      "adoption": "not-claimed",
+      "completeRelease": false
+    },
+    {
+      "id": "energy-storage",
+      "title": "Storage capacity floor",
+      "repo": "Svyable/EnergyLib",
+      "head": "445f555968867574a7b6066d8d5a47665165c93c",
+      "claim": "Integer hundredths transcription of specified two renewable capacity constraints and plant-size condition. Independent enumeration compares actual inline runtime arithmetic and three preset handlers with least feasible battery and illustrative cost.",
+      "limits": "126 discrete slider values (x=75…200 hundredths), battery search 0…400. DOM mock, not real-browser tests. Native real theorem is pinned separately, no AC grid or energy field validation.",
+      "oracle": {
+        "mode": "core-audited-controls",
+        "namedAudits": 8,
+        "fresh": true,
+        "names": [
+          "StorageFloorOracle.Feasible",
+          "StorageFloorOracle.leastModel",
+          "StorageFloorOracle.feasible_iff",
+          "StorageFloorOracle.least_feasible",
+          "StorageFloorOracle.firstCapacity",
+          "StorageFloorOracle.tableChecked",
+          "StorageFloorOracle.table_checked",
+          "main"
+        ]
+      },
+      "checks": [
+        {
+          "label": "exact runtime rows",
+          "count": 126
+        },
+        {
+          "label": "presets",
+          "count": 3
+        },
+        {
+          "label": "feasible suboptimal mutations rejected",
+          "count": 126
+        }
+      ],
+      "proofs": [
+        {
+          "head": "a4f38e0bf522aac9fa40eeb740fb190ffbf92c90",
+          "run": 53299419710,
+          "job": 165061639889,
+          "names": [
+            "EnergyLib.Storage.twilight_iff",
+            "EnergyLib.Storage.twilight_unique"
+          ],
+          "scope": "Historical native proof gate, not a Mathlib replay in this core arithmetic gate."
+        }
+      ],
+      "mutation": "Adding one hundredth of battery remains feasible but suboptimal; all 126 mutant rows rejected.",
+      "files": [
+        {
+          "path": "EnergyLib/Storage/RenewableExample.lean",
+          "blob": "d6badb8456596bc83bfa9dc00f1cca2256fbca8a",
+          "role": "native proof"
+        },
+        {
+          "path": "tests/oracles/storage-floor/StorageFloorOracle.lean",
+          "blob": "d0a750fc856779541149463b6357dc49e75293f0",
+          "role": "core oracle"
+        },
+        {
+          "path": "docs/storage-floor/index.html",
+          "blob": "3f3a23d41dc1ca75334192b225018ae05997d838",
+          "role": "product runtime"
+        },
+        {
+          "path": "tests/oracles/storage-floor/compare.cjs",
+          "blob": "48a6af26f7f259d510ac4723beae5b12911196f1",
+          "role": "comparison"
+        },
+        {
+          "path": "tests/oracles/storage-floor/statement-lock.json",
+          "blob": "0c205cc708ced74c7ede05489f1d6062af6c2fdf",
+          "role": "contract"
+        },
+        {
+          "path": "tests/oracles/storage-floor/evidence.json",
+          "blob": "22d649693a7f5470b13e243e10add79eea62f03a",
+          "role": "evidence"
+        }
+      ],
+      "site": "https://svyable.github.io/EnergyLib/storage-floor/",
+      "receipts": [
+        {
+          "stage": "oracle-and-runtime",
+          "run": 53312250181,
+          "job": 165101833548,
+          "at": "2027-01-02T14:44:54.472Z"
+        },
+        {
+          "stage": "pages-deployment",
+          "run": 53312250157,
+          "job": 165101964467,
+          "at": "2027-01-02T14:43:03.573Z"
+        }
+      ],
+      "ordering": "Separate same-head workflows: deployment completed before the oracle comparison; no enforced release gate inferred.",
+      "browser": "not-observed",
+      "productionBytes": "not-observed",
+      "adoption": "not-claimed",
+      "completeRelease": false
+    }
+  ]
+}
