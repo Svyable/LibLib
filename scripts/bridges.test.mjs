@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {validate,select,summary,folder} from '../docs/bridges/model.mjs'
 import './bridge-links.test.mjs'
+import '../docs/bridges/atc/model.test.mjs'
 
 const body=readFileSync(new URL('../docs/bridges/gln.json',import.meta.url))
 const data=validate(JSON.parse(body))
