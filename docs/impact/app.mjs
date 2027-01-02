@@ -29,8 +29,8 @@ async function start(){
   const raw=params.get('id');if(raw!==null&&raw!==String(subject))throw Error('This bounded impact pilot covers Svyable only; other contributor coverage is unknown.');
   const data=validate(await read('adoptions.json'));
   const [reviews,profile,reuse,integrations,profileIndex]=await Promise.all(['../profiles/reviews.json','../profiles/svyable.json','../reuse/pilot.json','../profiles/integrations.json','../profiles/index.json'].map(p=>read(p).catch(()=>null)));
-  let re=[],me=null,rv=null,int=null,reviewScope='only the three recorded adoption reviews; review snapshot unavailable';
-  try{re=reviewEvents(data,reviews);if(reviews)reviewScope='review sample '+reviews.inspected+' of '+reviews.discovered+' discovered PRs inspected, observed '+fmt(reviews.observedAt)+'; '+re.length+' distinct review events after joining adoption receipts'}catch{re=reviewEvents(data,null);reviewScope='review sample invalid; only the three recorded adoption reviews'}
+  let re=[],me=null,rv=null,int=null,reviewScope='only the '+data.cases.length+' recorded adoption reviews; review snapshot unavailable';
+  try{re=reviewEvents(data,reviews);if(reviews)reviewScope='review sample '+reviews.inspected+' of '+reviews.discovered+' discovered PRs inspected, observed '+fmt(reviews.observedAt)+'; '+re.length+' distinct review events after joining adoption receipts'}catch{re=reviewEvents(data,null);reviewScope='review sample invalid; only the '+data.cases.length+' recorded adoption reviews'}
   try{me=mergeEvents(profile)}catch{}
   try{rv=reuseSummary(reuse)}catch{}
   try{int=integrationSummary(integrations)}catch{}
