@@ -1,14 +1,16 @@
 import {isStale} from './model.mjs';
+import {validateSnapshot} from './validate.mjs';
 const $=id=>document.getElementById(id), slug=/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, sha=/^[a-f0-9]{40}$/;
-const valid=x=>x?.schemaVersion===1&&Number.isFinite(Date.parse(x.observedAt))&&Array.isArray(x.sources)&&Array.isArray(x.events)&&Array.isArray(x.inventory?.repositories);
+const valid=x=>{try{validateSnapshot(x);return true}catch{return false}};
 const validSource=r=>slug.test(r?.name??'')&&(!r.head||sha.test(r.head))&&(!r.blob||sha.test(r.blob));
 function element(tag,text,cls){const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;return e;}
 function link(text,url){const a=element('a',text);a.href=url;return a;}
 const root='https://github.com/';
-function render(s,origin){
+function render(s,origin,live=false){
  const now=new Date().toISOString(), stale=isStale(s.observedAt,now);
  $('freshness').textContent=(stale?'Stale snapshot · ':'Last observation · ')+s.observedAt;
- $('origin').textContent=origin+' · 15-minute polling planned; schedules can be delayed. Source revisions, not verified proofs.';
+ const pollState=live&&s.poll?.kind==='github-rest'?(stale?'Last scheduled poll is stale':s.poll.blocked?'Public API poll recorded with errors':'Public API poll recorded'):'No live poll receipt observed';
+ $('origin').textContent=origin+' · '+pollState+' · target interval 15 minutes; schedules can be delayed. Source revisions, not verified proofs.';
  $('inventory').textContent='Public Svyable inventory: '+s.inventory.repositories.length+' observed records · '+(s.inventory.complete?'page traversal complete (not an atomic census)':'incomplete')+(s.inventory.error?' · '+s.inventory.error:'');
  $('sources').replaceChildren();$('events').replaceChildren();
  for(const r of s.sources.filter(validSource)){
@@ -35,7 +37,7 @@ try{
  const fallback=await read('./snapshot.json');
  // Only this public branch; no browser credential, no third-party code.
  let live=null;try{live=await read('https://raw.githubusercontent.com/Svyable/LibLib/radar-observations/docs/radar/live.json')}catch{}
- if(live&&Date.parse(live.observedAt)>=Date.parse(fallback.observedAt)&&Date.parse(live.observedAt)<=Date.now())render(live,'Public radar data branch');
+ if(live&&Date.parse(live.observedAt)>=Date.parse(fallback.observedAt)&&Date.parse(live.observedAt)<=Date.now())render(live,'Public radar data branch',true);
  else render(fallback,'Frozen fallback (live observation unavailable or older)');
 }catch{
  $('freshness').textContent='Observation data unavailable';

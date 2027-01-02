@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: 0BSD
+name: Release radar (public source observations)
+on:
+  pull_request:
+    paths: &paths
+      - 'docs/radar/**'
+      - 'docs/index.html'
+      - 'docs/tests/release-radar-browser.mjs'
+      - 'scripts/release-radar*.mjs'
+      - '.github/workflows/release-radar.yml'
+  push:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-radar-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source tests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test scripts/release-radar*.test.mjs
+          node --check scripts/release-radar.mjs
+          node --check scripts/release-radar-publish.mjs
+          node --check docs/radar/app.mjs
+      - name: Responsive static browser checks
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/release-radar-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/radar/ >/dev/null; then break; fi; sleep 1; done
+          node docs/tests/release-radar-browser.mjs
+  poll:
+    if: github.repository == 'Svyable/LibLib' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: radar-observations
+          path: radar-data
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Observe public API, no repository execution
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test -f radar-data/docs/radar/live.json
+          mkdir "$RUNNER_TEMP/radar-candidate"
+          git -C radar-data rev-parse HEAD > "$RUNNER_TEMP/radar-candidate/base.txt"
+          node --test scripts/release-radar*.test.mjs
+          node scripts/release-radar.mjs --prior radar-data/docs/radar/live.json --out "$RUNNER_TEMP/radar-candidate/live.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-radar-candidate
+          path: ${{ runner.temp }}/radar-candidate/
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: poll
+    if: github.repository == 'Svyable/LibLib' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.poll.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: radar-observations
+          path: radar-data
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-radar-candidate
+          path: ${{ runner.temp }}/radar-candidate
+      - name: Validate and publish only radar data
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          base="$(cat "$RUNNER_TEMP/radar-candidate/base.txt")"
+          test "$(git -C radar-data rev-parse HEAD)" = "$base"
+          test "$(git -C radar-data ls-remote origin refs/heads/radar-observations | cut -f1)" = "$base"
+          node scripts/release-radar-publish.mjs radar-data "$RUNNER_TEMP/radar-candidate/live.json" "$RUNNER_TEMP/radar-candidate/base.txt"
+          if git -C radar-data diff --cached --quiet; then exit 0; fi
+          git -C radar-data -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Observed public release radar update'
+          git -C radar-data push origin HEAD:refs/heads/radar-observations

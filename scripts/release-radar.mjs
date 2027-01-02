@@ -3,6 +3,7 @@
 // Writes only the requested local artifact. No push, workflow dispatch, repository code or scoring.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
+import {validateSnapshot} from '../docs/radar/validate.mjs';
 import {pollRadar} from '../docs/radar/model.mjs';
 
 const args=process.argv.slice(2);
@@ -11,8 +12,7 @@ if(args.length!==4 || !args.includes('--prior') || !args.includes('--out') || !p
   throw Error('Use --prior existing.json --out new.json (distinct paths)');
 if(!process.env.GITHUB_TOKEN) throw Error('Authenticated read-only GitHub token required for 15-minute request budget');
 const prior=JSON.parse(await readFile(priorPath,'utf8'));
-if(prior.schemaVersion!==1 || !Array.isArray(prior.sources) || !Array.isArray(prior.inventory?.repositories))
-  throw Error('Invalid prior schema');
+validateSnapshot(prior);
 const cache={...(prior.cache??{})};
 let budget=35, blocked=null;
 async function read(endpoint,project) {
@@ -50,6 +50,8 @@ const currentPaths=new Set(snapshot.sources.filter(r=>r.head&&r.path)
   .map(r=>'/repos/'+r.name+'/contents/'+r.path+'?ref='+r.head));
 for(const r of snapshot.sources)if(r.catalogBlob&&r.head)currentPaths.add('/repos/'+r.name+'/contents/CONTENTS.md?ref='+r.head);
 snapshot.cache=Object.fromEntries(Object.entries(cache).filter(([k])=>!k.includes('/contents/')||currentPaths.has(k)));
+snapshot.poll={kind:'github-rest',attemptedAt:snapshot.observedAt,requests:35-Math.max(0,budget),blocked};
+validateSnapshot(snapshot);
 await mkdir(dirname(outPath),{recursive:true});
 await writeFile(outPath,JSON.stringify(snapshot,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({observedAt:snapshot.observedAt,requests:35-Math.max(0,budget),

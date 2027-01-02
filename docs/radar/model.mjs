@@ -118,6 +118,6 @@ export async function pollRadar(prior,read,now,{maxPages=3}={}) {
   for(const r of candidates.filter(x=>!watch.some(([n])=>n.toLowerCase()===x.name.toLowerCase())).slice(0,2))
     await observe(r.name,'README.md',r);
   next.sources=[...sources.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  next.events=[...events,...next.events].slice(0,256);
+  next.events=[...events,...next.events].slice(0,512);
   return next;
 }
