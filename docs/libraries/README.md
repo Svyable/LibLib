@@ -111,10 +111,9 @@ targets in their catalog manifests at the observed revisions. The catalog
 status does not count any theorem outside the catalog (including ComputeLib's
 separate Plato's cave formalizations), nor establish completed proof,
 independent adoption, merge history, or authorship. No registry records,
-rank calculations, receipt data or declaration counts change. Six sites are linked after actual successful GitHub Pages deployment
+rank calculations, receipt data or declaration counts change. All seven sites are linked after actual successful GitHub Pages deployment
 job receipts for their exact current revisions (MatterLib, ThermoLib,
-SpectraLib, ComputeLib, WaterLib and ClimateLib). GeoLib remains site-unknown
-while its native proof gate is active. Its pinned manifest and source tree
-remain available. Each site receipt records deployment revision, successful
+SpectraLib, ComputeLib, WaterLib, ClimateLib and GeoLib).
+Each pinned manifest and source tree remains available separately. Each site receipt records deployment revision, successful
 run/job and observed completion time; no site is inferred from a repository name. Numeric identity conflicts with known census/registry records
 are not silently merged.

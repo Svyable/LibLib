@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2027-01-02T14:20:15Z",
+  "observedAt": "2027-01-02T14:24:48Z",
   "scope": "Public research-catalog discovery only. Catalog entries are proposals, not source declaration, proof, adoption or merge receipts. Separate native proofs are not assessed by this manifest. Null site means deployment was not verified.",
   "entries": [
     {
@@ -98,8 +98,8 @@
       "visibility": "public",
       "archived": false,
       "branch": "main",
-      "head": "aba29c1ad82f2c7f3501f7dc2326a5bceff47f07",
-      "site": null,
+      "head": "457d8f22e93b71881629b2dc6b58236de0021e1c",
+      "site": "https://svyable.github.io/GeoLib/",
       "domain": "Geophysics",
       "description": "Spatial inverse problems, geophysical sensing and uncertainty.",
       "identitySource": "https://api.github.com/repos/Svyable/GeoLib",
@@ -111,6 +111,12 @@
         "proposedCount": 100,
         "kernelVerifiedCount": 0,
         "targetCount": 100
+      },
+      "siteReceipt": {
+        "observedAt": "2027-01-02T14:24:19.6960042Z",
+        "revision": "457d8f22e93b71881629b2dc6b58236de0021e1c",
+        "run": "https://github.com/Svyable/GeoLib/actions/runs/53310085844",
+        "job": 165095114352
       }
     },
     {

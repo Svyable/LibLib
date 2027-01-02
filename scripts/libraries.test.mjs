@@ -195,12 +195,9 @@ test('observed proposal catalogs enter native directory without merge, declarati
     const m=r.researchCatalog
     assert.equal(m.manifest.proposedCount,100)
     assert.equal(m.manifest.kernelVerifiedCount,0)
-    if(m.name==='GeoLib')assert.equal(m.site,null)
-    else {
-      assert.equal(m.site,'https://svyable.github.io/'+m.name+'/')
-      assert.ok(r.links.some(([label,url])=>label==='Project site'&&url===m.site))
-      assert.ok(r.links.some(([label,url])=>label==='Pages deployment receipt'&&url===m.siteReceipt.run+'/job/'+m.siteReceipt.job))
-    }
+    assert.equal(m.site,'https://svyable.github.io/'+m.name+'/')
+    assert.ok(r.links.some(([label,url])=>label==='Project site'&&url===m.site))
+    assert.ok(r.links.some(([label,url])=>label==='Pages deployment receipt'&&url===m.siteReceipt.run+'/job/'+m.siteReceipt.job))
     assert.equal(r.historyStatus,'discovery')
     assert.equal(r.tracked,undefined)
     assert.equal(r.inSearch,undefined)
