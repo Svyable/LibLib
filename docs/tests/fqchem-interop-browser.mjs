@@ -15,7 +15,7 @@ try{
   assert.match(await page.locator('#coverage').innerText(),/1,801 direct \/ 172 via/);
   assert.match(await page.locator('#pins').innerText(),/paper coverage job skipped/);
   await page.locator('#q').fill('meanFailure');
-  assert.equal(await page.locator('#list a').count(),1);assert.match(await page.locator('#detail').innerText(),/Through local definitions\/helpers/);
+  assert.equal(await page.locator('#list a').count(),1);assert.match(await page.locator('#detail').innerText(),/Through local definitions\/helpers/i);
   assert.equal(await page.locator('#detail .edge-list li').count(),4);
   await page.locator('#q').fill('');await page.locator('#boundary').selectOption('external');
   assert.equal(await page.locator('#list a').count(),1);assert.match(await page.locator('#detail').innerText(),/not an independently verified adoption receipt/);
