@@ -759,7 +759,7 @@
     },
     "caller": {
      "declaration": "AgriLib.WholeFields.margin_le_shadowBound",
-     "dependencyDigest": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+     "dependencyDigest": "458d2797851338b74f8b20b73ab2de190ce39fed7724b60ef7283fd94fd9e11c",
      "library": {
       "authority": "github.com",
       "owner": "Svyable",
@@ -820,7 +820,7 @@
     },
     "caller": {
      "declaration": "AgriLib.WholeFields.exists_whole_plan",
-     "dependencyDigest": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+     "dependencyDigest": "458d2797851338b74f8b20b73ab2de190ce39fed7724b60ef7283fd94fd9e11c",
      "library": {
       "authority": "github.com",
       "owner": "Svyable",
@@ -975,6 +975,1043 @@
     },
     "withoutDonor": {
      "evidence": "Step 'Withdraw each donor declaration, then restore it': only posDefKernel_gaussian was renamed in a scratch copy, whose module still compiled; the unchanged adapter exited 1 on the unknown name posDefKernel_gaussian: https://github.com/Svyable/WaveLib/actions/runs/53199731351",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.bestError_mem_Icc",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.SlipRate",
+     "revision": "4f76547419ddbeccc868c52bebcdf4c5e1f53b04",
+     "signatureDigest": "aa630e20c840d77e692e040a2439dfb40ba6a67678237bc41583c646d939a7bc",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.MeterRollover.energyError_mem_Icc",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.MeterRollover",
+     "revision": "4b651a507b5b992be491202cd303475025bd1dc2",
+     "signatureDigest": "bf283273eacd4c45ca8d863830f516a817080c16b470a40ecd71e34c8cecd3ef",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "slip-rate-to-energy-loss-rate",
+   "issuer": "EnergyLib meter-rollover workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the WaveLib modules it imports were compiled from their pinned blobs in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Truncated rotations are classical; nearest-step unwrapping goes back to Itoh (1982) and Fanuel and Tyagi (arXiv:2009.04850).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53215024650",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53215024650",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53215024650",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only bestError_mem_Icc was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name bestError_mem_Icc: https://github.com/Svyable/EnergyLib/actions/runs/53215024650",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.exists_recover_readAt_iff",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.UnwrapNetwork",
+     "revision": "bd0c5ea36f604e2037ab2f380c70d8eaacb44e8a",
+     "signatureDigest": "d4fdc7b95b91b655d0abdccc44f0e00a9cdd253b8b756553dd1172c6ec36375f",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.PhasorPlacement.exists_angles_iff",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.PhasorPlacement",
+     "revision": "2e73379cbc6f05f324b239000342ffa15b09fd80",
+     "signatureDigest": "dc62c15d1f0f764c2270e7ce78471d9c7f9071454854ebc1f92c1a148e39f43f",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "network-recovery-to-phasor-placement",
+   "issuer": "EnergyLib phasor-placement workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the WaveLib modules it imports were compiled from their pinned blobs in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Joining wrapped readings along reliable links goes back to Ching, Rosenfeld and Braun (1992) and Chen and Zebker (2000).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_recover_readAt_iff was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_recover_readAt_iff: https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.stepDist_const",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.UnwrapNetwork",
+     "revision": "bd0c5ea36f604e2037ab2f380c70d8eaacb44e8a",
+     "signatureDigest": "25ffb88750b9cb28658fd043d88555e96ac562f46912483b3d7ec791b93ed782",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.PhasorPlacement.hops_iff",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.PhasorPlacement",
+     "revision": "2e73379cbc6f05f324b239000342ffa15b09fd80",
+     "signatureDigest": "0376af67bac246d0b5a195943623d488c8ac94a8231ca5bf952204e61228ccf2",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "equal-step-distance-to-lines-per-step",
+   "issuer": "EnergyLib phasor-placement workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the WaveLib modules it imports were compiled from their pinned blobs in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Joining wrapped readings along reliable links goes back to Ching, Rosenfeld and Braun (1992) and Chen and Zebker (2000).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only stepDist_const was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name stepDist_const: https://github.com/Svyable/EnergyLib/actions/runs/53226328576",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: mathfinlib (mathematical finance) and AgriLib (agriculture), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "mathematical finance",
+   "edge": {
+    "callee": {
+     "declaration": "MathFinLib.Propagator.isNashEquilibrium_iff",
+     "dependencyDigest": "2bedabf3c8ca4e982c395ec868e6ac227ec375fa09f71fbc87a7df0b9fc0c45c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "mathfinlib"
+     },
+     "moduleName": "MathFinLib.Markets.Execution.MarketImpactGame",
+     "revision": "84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff",
+     "signatureDigest": "e060ca3caccc3117787b5dd8cee9d518b956357e2894af029e622b79eb730ca8",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "AgriLib.SharedWell.isStablePlan_iff",
+     "dependencyDigest": "458d2797851338b74f8b20b73ab2de190ce39fed7724b60ef7283fd94fd9e11c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "AgriLib"
+     },
+     "moduleName": "Bridges.SharedWell",
+     "revision": "f81dbf04162232f4b23233c4152eccbe86993c49",
+     "signatureDigest": "c24dea567c1e57109378a67e50ab706e08ef4178be065fbcbbf278729c80b91d",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "trading-equilibrium-to-stable-pumping-plan",
+   "issuer": "AgriLib shared-well workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a mathematical finance library to an agriculture library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit, together with the one AgriLib module it imports; AgriLib pins the same toolchain and Mathlib revision and its default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. The equilibrium formula is due to Schied and Zhang.",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "agriculture",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only isNashEquilibrium_iff was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name isNashEquilibrium_iff: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: mathfinlib (mathematical finance) and AgriLib (agriculture), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "mathematical finance",
+   "edge": {
+    "callee": {
+     "declaration": "MathFinLib.Propagator.equilibriumFractions_pos_of_slow",
+     "dependencyDigest": "2bedabf3c8ca4e982c395ec868e6ac227ec375fa09f71fbc87a7df0b9fc0c45c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "mathfinlib"
+     },
+     "moduleName": "MathFinLib.Markets.Execution.CriticalTransactionCostNonconvex",
+     "revision": "84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff",
+     "signatureDigest": "79e2755beb62a31d739c5506a5571e3e33163f237e2aa0decdf3f357b14a2cae",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "AgriLib.SharedWell.pos_of_friction",
+     "dependencyDigest": "458d2797851338b74f8b20b73ab2de190ce39fed7724b60ef7283fd94fd9e11c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "AgriLib"
+     },
+     "moduleName": "Bridges.SharedWell",
+     "revision": "f81dbf04162232f4b23233c4152eccbe86993c49",
+     "signatureDigest": "261419abd1f495bd17116e7e56a0eed34243643dfd749dbf52756f59dfd6c5df",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "sufficient-trading-cost-to-sufficient-friction",
+   "issuer": "AgriLib shared-well workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a mathematical finance library to an agriculture library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit, together with the one AgriLib module it imports; AgriLib pins the same toolchain and Mathlib revision and its default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. For convex decay the sufficient cost is due to Deep and Rachev (arXiv:2612.01403); the value was conjectured by Luo and Schied (arXiv:1807.03813).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "agriculture",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only equilibriumFractions_pos_of_slow was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name equilibriumFractions_pos_of_slow: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: mathfinlib (mathematical finance) and AgriLib (agriculture), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "mathematical finance",
+   "edge": {
+    "callee": {
+     "declaration": "MathFinLib.FlatDecay.hasNegativeEntry_of_lt",
+     "dependencyDigest": "2bedabf3c8ca4e982c395ec868e6ac227ec375fa09f71fbc87a7df0b9fc0c45c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "mathfinlib"
+     },
+     "moduleName": "MathFinLib.Probability.Analysis.FlatDecayKernel",
+     "revision": "84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff",
+     "signatureDigest": "5ded1b4a18a180afe20ad91e70c2ea85c04ff947ddc7f95bfff146fcb725b3a7",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "AgriLib.SharedWell.exists_neg_of_friction_lt",
+     "dependencyDigest": "458d2797851338b74f8b20b73ab2de190ce39fed7724b60ef7283fd94fd9e11c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "AgriLib"
+     },
+     "moduleName": "Bridges.SharedWell",
+     "revision": "f81dbf04162232f4b23233c4152eccbe86993c49",
+     "signatureDigest": "8a7d1d49039217497f7bb45709f2e0e14065041f31b7f436b666eb66ccefad53",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "insufficient-trading-cost-to-insufficient-friction",
+   "issuer": "AgriLib shared-well workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a mathematical finance library to an agriculture library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit, together with the one AgriLib module it imports; AgriLib pins the same toolchain and Mathlib revision and its default dependency graph is unchanged. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. The sharp cost for convex decay is due to Deep and Rachev (arXiv:2612.01403).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "agriculture",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only hasNegativeEntry_of_lt was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name hasNegativeEntry_of_lt: https://github.com/Svyable/AgriLib/actions/runs/53218147895",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: CancerLib (mathematics for cancer-resistance research) and EnergyLib (energy systems), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "cancer research",
+   "edge": {
+    "callee": {
+     "declaration": "CancerLib.Trials.meanScore_le_equal",
+     "dependencyDigest": "a5e197a9877b18ccbd1470f2c25a471051f51336d87ba9e542b8d0eaff931771",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "CancerLib"
+     },
+     "moduleName": "CancerLib.Trials.TwoStageDesigns",
+     "revision": "4455f05a91b1949d81fe1949bc9fd32f9a62e621",
+     "signatureDigest": "77674358d56b73df540c46d2a29c30a5fae9394979ae0301c66c0dcb2ac6db00",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.FleetOutage.lossOfLoad_le_equal",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.FleetOutage",
+     "revision": "6ecde3a87690b0934c453ad8c671033a9e7be281",
+     "signatureDigest": "53a410e291cbe5a0a7467ea00e90d2e924c3b53538bad89cbac4c42c8cd178b2",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "trial-worst-case-to-outage-worst-case",
+   "issuer": "EnergyLib fleet-outage workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a cancer research library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the CancerLib modules it imports were compiled from their pinned blobs in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. The donor is CancerLib's Mathlib tier, a Lake package of its own, whose lean-toolchain and lake-manifest.json give its digest; EnergyLib commits no manifest, so its digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. The worst case for independent trials with unequal chances goes back to Hoeffding (1956) and Gleser (1975).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only meanScore_le_equal was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name meanScore_le_equal: https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: CancerLib (mathematics for cancer-resistance research) and EnergyLib (energy systems), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "cancer research",
+   "edge": {
+    "callee": {
+     "declaration": "CancerLib.Trials.measureReal_successes",
+     "dependencyDigest": "a5e197a9877b18ccbd1470f2c25a471051f51336d87ba9e542b8d0eaff931771",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "CancerLib"
+     },
+     "moduleName": "CancerLib.Trials.TwoStageWorstCase",
+     "revision": "4455f05a91b1949d81fe1949bc9fd32f9a62e621",
+     "signatureDigest": "c3358adc446f26ba4991a7972c536f5b4108c58618f73c6c75da2af427347b43",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.FleetOutage.measureReal_shortage",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.FleetOutage",
+     "revision": "6ecde3a87690b0934c453ad8c671033a9e7be281",
+     "signatureDigest": "d24a11d1e8fcf434866162b3ff7965c4b654f759d75a2f8fb161532cb8d82767",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "independent-responses-to-independent-outages",
+   "issuer": "EnergyLib fleet-outage workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a cancer research library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the CancerLib modules it imports were compiled from their pinned blobs in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. The donor is CancerLib's Mathlib tier, a Lake package of its own, whose lean-toolchain and lake-manifest.json give its digest; EnergyLib commits no manifest, so its digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. The worst case for independent trials with unequal chances goes back to Hoeffding (1956) and Gleser (1975).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only measureReal_successes was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name measureReal_successes: https://github.com/Svyable/EnergyLib/actions/runs/53230772894",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.isLeast_networkError",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.NetworkError",
+     "revision": "ca825f68bc30f3d121b3f7f1cf8eb2a6ff0dd8d6",
+     "signatureDigest": "82485956845110ce779c6051bc9501d878cdd0876807b3969a17428a98dcc710",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.PhasorPlacement.isLeast_pairError",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.PlacementError",
+     "revision": "746afaefc38fa1ac5cb26ccc4af1bfe417e8d1c6",
+     "signatureDigest": "35a8cd6236271abf9ad16b7ae1e25ff2e7e67ed1f9bd2313f53e7d054ecb3769",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "network-error-to-placement-error",
+   "issuer": "EnergyLib phasor-placement workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the WaveLib modules it imports were compiled from their pinned blobs in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Shortest paths with maps as weights go back to Knuth (1977).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53230764145",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53230764145",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53230764145",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only isLeast_networkError was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name isLeast_networkError: https://github.com/Svyable/EnergyLib/actions/runs/53230764145",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: mathfinlib (mathematical finance) and EnergyLib (energy systems), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "mathematical finance",
+   "edge": {
+    "callee": {
+     "declaration": "MathFinLib.lossMean_le_gradeMean",
+     "dependencyDigest": "2bedabf3c8ca4e982c395ec868e6ac227ec375fa09f71fbc87a7df0b9fc0c45c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "mathfinlib"
+     },
+     "moduleName": "MathFinLib.Probability.Laws.AveragedLoss",
+     "revision": "387a5eed5f72efff8391a23e355cafa119f0833a",
+     "signatureDigest": "b92b4dde09ffb7ea5021dc624a7b54252e1f5bfc2d0838fa9aa0ed7d995ce839",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.OutageClasses.meanUnserved_le_classAverage",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.OutageClasses",
+     "revision": "0c09c1d0224befe7837297a1dd074719c91f98aa",
+     "signatureDigest": "9580c7e63a6dba5f6605f2b6fe70c1058e55ee6e76954c669ca214fcb3c598b4",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "loan-grade-average-to-outage-class-average",
+   "issuer": "EnergyLib outage-classes workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a mathematical finance library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit, together with the EnergyLib module it imports; EnergyLib pins the same Mathlib revision and its default dependency graph is unchanged. EnergyLib commits no manifest, so its digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. For one class of equal units this is a theorem of Hoeffding (1956).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53234326236",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53234326236",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53234326236",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only lossMean_le_gradeMean was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name lossMean_le_gradeMean: https://github.com/Svyable/EnergyLib/actions/runs/53234326236",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (signal processing) and AgriLib (agriculture), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.exists_recoversBlind_of_routes",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.FaultyLinks",
+     "revision": "a317ae177348bb714ddcb95ff476f9047585fbc0",
+     "signatureDigest": "491f85fc98a7fea0aa8500b786c451041daa77055cdf27e6a4d24cdea3ef426c",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "AgriLib.SurveyedLift.exists_lift_of_three_routes",
+     "dependencyDigest": "458d2797851338b74f8b20b73ab2de190ce39fed7724b60ef7283fd94fd9e11c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "AgriLib"
+     },
+     "moduleName": "Bridges.SurveyedLift",
+     "revision": "c8f8b39c03ee9f513db276b6c0924feda2edcbca",
+     "signatureDigest": "de95eaa2e06dad2b104509d76f919dfbb4444531c6edac5aaeebc089a29d06e3",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "separate-routes-to-separate-survey-lines",
+   "issuer": "AgriLib surveyed-lift workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an agriculture library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the WaveLib modules it imports were compiled from their pinned blobs in AgriLib's environment, which has the same toolchain and Mathlib revision; AgriLib's default dependency graph is unchanged. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Recovery when readings may be corrupted goes back to Candès and Tao (2005) and Fawzi, Tabuada and Diggavi (2014); outlier tests on levelling networks go back to Baarda (1968).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "agriculture",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_recoversBlind_of_routes was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_recoversBlind_of_routes: https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (signal processing) and AgriLib (agriculture), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Sampling.exists_recoversBlind_top_iff",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Sampling.FaultyLinks",
+     "revision": "a317ae177348bb714ddcb95ff476f9047585fbc0",
+     "signatureDigest": "437427871467a619ea9b580b2f34759a9f3311c1e58fe8118d1c81974c33a4ea",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "AgriLib.SurveyedLift.isLeast_energyError",
+     "dependencyDigest": "458d2797851338b74f8b20b73ab2de190ce39fed7724b60ef7283fd94fd9e11c",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "AgriLib"
+     },
+     "moduleName": "Bridges.SurveyedLift",
+     "revision": "c8f8b39c03ee9f513db276b6c0924feda2edcbca",
+     "signatureDigest": "ca21c4e016d3c84286d789700c452652c16d58b142dd54887304679293aa09b4",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "bad-links-to-survey-blunders",
+   "issuer": "AgriLib surveyed-lift workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an agriculture library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the WaveLib modules it imports were compiled from their pinned blobs in AgriLib's environment, which has the same toolchain and Mathlib revision; AgriLib's default dependency graph is unchanged. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Recovery when readings may be corrupted goes back to Candès and Tao (2005) and Fawzi, Tabuada and Diggavi (2014); outlier tests on levelling networks go back to Baarda (1968).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "agriculture",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_recoversBlind_top_iff was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_recoversBlind_top_iff: https://github.com/Svyable/AgriLib/actions/runs/53235185813",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (signal processing) and CancerLib (mathematics for cancer-resistance research), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Recovery.exists_recovers_iff_pairs",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Recovery.WeightedSum",
+     "revision": "76dd6d9e6018e595215b8728fc25c76d7235b002",
+     "signatureDigest": "9012303e5acf682030f50aa7fc99ee00fc5640eb3eee29717a15c8cb73bc5232",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "CancerLib.GrowthScans.isLeast_of_extreme",
+     "dependencyDigest": "a5e197a9877b18ccbd1470f2c25a471051f51336d87ba9e542b8d0eaff931771",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "CancerLib"
+     },
+     "moduleName": "Bridges.GrowthScans",
+     "revision": "27c15c3110d3ea39030a26e281b0736e798adf21",
+     "signatureDigest": "eb884f6120b43a61b55ec65833823e730608dbac208b49a0bc8acec855a66c79",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "best-measurement-error-to-best-growth-error",
+   "issuer": "CancerLib growth-scans workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an cancer research library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit; CancerLib's Mathlib tier pins the same toolchain and Mathlib revision and its default dependency graph is unchanged. WaveLib commits no lake-manifest.json, so its digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. That a weighted sum is as good as any procedure is classical: Smolyak (1965), Micchelli and Rivlin (1977) and Sukharev (1986).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "cancer research",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_recovers_iff_pairs was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_recovers_iff_pairs: https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (signal processing) and CancerLib (mathematics for cancer-resistance research), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Recovery.exists_few_readings_card",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Recovery.WeightedSum",
+     "revision": "76dd6d9e6018e595215b8728fc25c76d7235b002",
+     "signatureDigest": "4d0f4679f3a7e09a195e079eef7204b96556c51855931c2046ca21e08fabe9bd",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "CancerLib.GrowthScans.exists_two_scans",
+     "dependencyDigest": "a5e197a9877b18ccbd1470f2c25a471051f51336d87ba9e542b8d0eaff931771",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "CancerLib"
+     },
+     "moduleName": "Bridges.GrowthScans",
+     "revision": "27c15c3110d3ea39030a26e281b0736e798adf21",
+     "signatureDigest": "c81c19cba740a953c7d2a418eedfc3b9bae0cc451b29beebd4ed51e3f359ee0f",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "few-readings-to-two-scans",
+   "issuer": "CancerLib growth-scans workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an cancer research library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit; CancerLib's Mathlib tier pins the same toolchain and Mathlib revision and its default dependency graph is unchanged. WaveLib commits no lake-manifest.json, so its digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. That a weighted sum is as good as any procedure is classical: Smolyak (1965), Micchelli and Rivlin (1977) and Sukharev (1986).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "cancer research",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_few_readings_card was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_few_readings_card: https://github.com/Svyable/CancerLib/actions/runs/53238154451",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (discrete digital signal processing) and EnergyLib (energy systems), read 2027-01-01",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Recovery.exists_few_readings_card",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Recovery.WeightedSum",
+     "revision": "76dd6d9e6018e595215b8728fc25c76d7235b002",
+     "signatureDigest": "4d0f4679f3a7e09a195e079eef7204b96556c51855931c2046ca21e08fabe9bd",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "EnergyLib.FlowMeters.exists_few_meters",
+     "dependencyDigest": "cfc392311e8768e36e16a66ff51f85d3ca73c3fc22b427f46329e6a3cf450b89",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "EnergyLib"
+     },
+     "moduleName": "Bridges.FlowMeters",
+     "revision": "51da270c40ca00b2a8c29ed366847fb9086f7c89",
+     "signatureDigest": "b7a23e5043be5cd980ae82fb6d1d0b92adc11af0e360013771718b47fd74d4c0",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "few-readings-to-few-meters",
+   "issuer": "EnergyLib flow-meters workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an energy systems library. SELF: one account owns both repositories, so this is not an independent adoption. The donor module and the WaveLib modules it imports were compiled from their pinned blobs in EnergyLib's environment, which has the same toolchain and Mathlib revision; EnergyLib's default dependency graph is unchanged. Neither repository commits a lake-manifest.json, so both dependency digests are the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. That a weighted sum is as good as any procedure is classical: Smolyak (1965), Micchelli and Rivlin (1977) and Sukharev (1986).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "energy systems",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/EnergyLib/actions/runs/53238159468",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/EnergyLib/actions/runs/53238159468",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Build, audit, withdraw the donor and replay', first compile, warnings fatal: https://github.com/Svyable/EnergyLib/actions/runs/53238159468",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_few_readings_card was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_few_readings_card: https://github.com/Svyable/EnergyLib/actions/runs/53238159468",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (signal processing) and CancerLib (mathematics for cancer-resistance research), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Recovery.exists_recoversDespite_iff_pairs",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Recovery.BadReadings",
+     "revision": "7298e37e0463131d4f7b8f6472e0bb40119eee1f",
+     "signatureDigest": "c942a512f4d88a3392ce401ce9eb3b1415029285fdf4912e2cd65b4e2902dc11",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "CancerLib.BadScan.isLeast_growthError",
+     "dependencyDigest": "a5e197a9877b18ccbd1470f2c25a471051f51336d87ba9e542b8d0eaff931771",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "CancerLib"
+     },
+     "moduleName": "Bridges.BadScan",
+     "revision": "333bb13914423a4916e98965c3bdc47214a347cb",
+     "signatureDigest": "1be2a5d031381a3195dc474acc57c34feee50d487139fa14694fc48cb0e2c204",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "bad-readings-to-bad-scans",
+   "issuer": "CancerLib bad-scan workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an cancer research library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit; CancerLib's Mathlib tier pins the same toolchain and Mathlib revision and its default dependency graph is unchanged. WaveLib commits no lake-manifest.json, so its digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Recovery when readings may be corrupted goes back to Candès and Tao (2005) and Fawzi, Tabuada and Diggavi (2014).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "cancer research",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/CancerLib/actions/runs/53241423505",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/CancerLib/actions/runs/53241423505",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/CancerLib/actions/runs/53241423505",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only exists_recoversDespite_iff_pairs was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name exists_recoversDespite_iff_pairs: https://github.com/Svyable/CancerLib/actions/runs/53241423505",
+     "result": "fail"
+    }
+   },
+   "status": "active"
+  },
+  {
+   "domainSource": "Repository descriptions: WaveLib (signal processing) and CancerLib (mathematics for cancer-resistance research), read 2027-01-02",
+   "donorAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "donorDomain": "signal processing",
+   "edge": {
+    "callee": {
+     "declaration": "WaveLib.Recovery.abs_const_sub_le",
+     "dependencyDigest": "0b480e19538c30aaecc15db4fd3e5449eb2202832a29ae4fca6ae96ae2dcbf52",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "WaveLib"
+     },
+     "moduleName": "WaveLib.Recovery.BadReadings",
+     "revision": "7298e37e0463131d4f7b8f6472e0bb40119eee1f",
+     "signatureDigest": "0de6462ea477420db67ddff793f9835db06ef2e223b0221361509b388ec20ffe",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "caller": {
+     "declaration": "CancerLib.BadScan.no_weighted_sum",
+     "dependencyDigest": "a5e197a9877b18ccbd1470f2c25a471051f51336d87ba9e542b8d0eaff931771",
+     "library": {
+      "authority": "github.com",
+      "owner": "Svyable",
+      "repository": "CancerLib"
+     },
+     "moduleName": "Bridges.BadScan",
+     "revision": "333bb13914423a4916e98965c3bdc47214a347cb",
+     "signatureDigest": "273e4c448ec36d6cd16e99730b7186ac2a2b92a40c1597588979d9e353d729a3",
+     "toolchain": "leanprover/lean4:v4.36.0"
+    }
+   },
+   "id": "no-weighted-sum-to-no-fitted-line",
+   "issuer": "CancerLib bad-scan workflow, run for Sven by Claude",
+   "note": "Cross-library edge, from a signal processing library to an cancer research library. SELF: one account owns both repositories, so this is not an independent adoption. The bridge was compiled in the donor's environment, at its pinned commit; CancerLib's Mathlib tier pins the same toolchain and Mathlib revision and its default dependency graph is unchanged. WaveLib commits no lake-manifest.json, so its digest is the SHA-256 of lean-toolchain and lakefile.toml, which pins Mathlib to a full commit. Control: with an unrelated donor theorem withdrawn, the unchanged caller still passed. Recovery when readings may be corrupted goes back to Candès and Tao (2005) and Fawzi, Tabuada and Diggavi (2014).",
+   "recipientAccount": {
+    "id": "129682319",
+    "login": "Svyable"
+   },
+   "recipientDomain": "cancer research",
+   "recipientForkOfDonor": false,
+   "reference": "https://github.com/Svyable/CancerLib/actions/runs/53241423505",
+   "removal": {
+    "restored": {
+     "evidence": "Same step: donor restored to its pinned Git blob, donor and bridge recompiled, bridge SHA-256 unchanged: https://github.com/Svyable/CancerLib/actions/runs/53241423505",
+     "result": "pass"
+    },
+    "withDonor": {
+     "evidence": "Step 'Withdraw the donor, break statements, audit and replay', first compile, warnings fatal: https://github.com/Svyable/CancerLib/actions/runs/53241423505",
+     "result": "pass"
+    },
+    "withoutDonor": {
+     "evidence": "Same step: only abs_const_sub_le was renamed in a scratch copy, whose module still compiled; the unchanged bridge failed on the unknown name abs_const_sub_le: https://github.com/Svyable/CancerLib/actions/runs/53241423505",
      "result": "fail"
     }
    },
