@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FQChem atlas interop · LibLib</title><meta name="description" content="Explore a pinned sample of quantum chemistry theorem relationships, literature mappings and unfinished formalizations.">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../finder/style.css"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script></head><body>
+<header><a href="../../"><img src="../../mark.svg" width="32" alt="">LibLib</a><nav><a href="../">GLₙ bridges</a><a href="https://fqchem.matterlab.ca/">Original FQChem atlas ↗</a><a href="snapshot.json">Evidence JSON</a></nav></header>
+<main>
+<section class="intro"><div><div class="label">Theorem atlas interop · discovery only</div><h1>From paper to proof graph</h1><p>FQChem, by Luis Mantilla Calderón and collaborators, separates paper correspondence from the Lean declarations that use one another. Explore a small, pinned sample of its graph in LibLib.</p><p id="scope" role="status">Loading the source-bound sample…</p></div>
+<div class="report"><div class="label">Donor corpus · two environments</div><div id="matrix"></div><p id="coverage"></p><p>Counts describe the donor’s published index, not new proofs by LibLib.</p></div></section>
+<p id="error" role="alert" hidden></p>
+<section id="explore" hidden><h2>Inspect the sample</h2><form id="filters" role="search"><label>Find a theorem or paper<input id="q" type="search" placeholder="Try Bell, Born, Ritz"></label><label>Literature relation<select id="relation"><option value="">All relations</option></select></label><label>Dependency boundary<select id="boundary"><option value="">All nodes</option><option value="external">External prerequisite</option><option value="local">Local theorem</option></select></label></form>
+<p id="context" aria-live="polite"></p><div class="workspace"><div id="list"></div><article id="detail" aria-live="polite"></article></div></section>
+<section id="open" hidden><h2>Unfinished formalizations</h2><p>Red targets are literature propositions or already-published mathematics whose Lean treatment is incomplete. No dependency arrow or proof credit is fabricated for these entries.</p><div id="targets"></div></section>
+<section id="method"><h2>Evidence is not interchangeable</h2><ul>
+<li><strong>Direct</strong>: the donor’s extracted elaborated statement or proof contains a constant reference. <strong>Through helpers</strong>: the extractor traverses local definitions or compiler-generated helpers. It stops at the first named theorem; a module import alone is not an edge.</li>
+<li><strong>Paper mapping</strong>: original result, specialization, derived consequence or supporting lemma. A citation-only record, when present, awaits comparison. This is the donor’s editorial mapping, not independent referee review.</li>
+<li><strong>Verification</strong>: the donor’s exact workflow reported successful builds, axiom audits and graph extraction in two environments. LibLib has not independently compiled or replayed these proofs. No independent downstream adoption or ranking credit is assigned here.</li></ul>
+<p id="pins"></p><p><a href="README.md">Reproduction and attribution</a> · <a href="APACHE-2.0.txt">Donor license</a></p></section></main></body></html>
