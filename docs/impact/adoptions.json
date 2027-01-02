@@ -4,8 +4,8 @@
     "id": 129682319,
     "login": "Svyable"
   },
-  "observedAt": "2026-12-31T22:17:35Z",
-  "scope": "Three manually source-inspected independent-author review adoptions. This is positive-evidence coverage, not an exhaustive census, conversion rate, citation count, or ranking. Review-source dates and consumer commit dates are distinct; acknowledgment date is an observation when an explicit time is not established.",
+  "observedAt": "2027-01-02T12:10:15Z",
+  "scope": "Four manually source-inspected independent-author review-adoption consumer PRs. One consumer can contain multiple reviewed changes; count each consumer PR and its merge once. This is positive-evidence coverage, not an exhaustive census, conversion rate, citation count, or ranking. Review-source dates and consumer commit dates are distinct; acknowledgment date is an observation when an explicit time is not established.",
   "cases": [
     {
       "id": "kent-tokyo/chematic#2674",
@@ -148,6 +148,56 @@
       "merge": null,
       "state": "open",
       "description": "Independent author adopts the whole-space minimum score-level characterization, generalizing to infinite spaces. Author reports local checks; hosted CI action required, not claimed passed."
+    },
+    {
+      "id": "kent-tokyo/chematic#2698",
+      "repo": "kent-tokyo/chematic",
+      "from": 2698,
+      "to": 2698,
+      "actor": {
+        "id": 36805997,
+        "login": "kent-tokyo"
+      },
+      "commitActor": {
+        "id": 81847,
+        "login": "claude"
+      },
+      "review": {
+        "id": 6589591854,
+        "actor": {
+          "id": 129682319,
+          "login": "Svyable"
+        },
+        "at": "2027-01-02T10:46:32Z",
+        "head": "dc7f0e42d139c5bd906ebb26e0418f298198d41b",
+        "url": "https://github.com/kent-tokyo/chematic/pull/2698#pullrequestreview-6589591854"
+      },
+      "ack": {
+        "at": "2027-01-02T11:10:36Z",
+        "basis": "author-comment",
+        "url": "https://github.com/kent-tokyo/chematic/pull/2698#issuecomment-8305460857"
+      },
+      "adoption": {
+        "head": "9f7263c0b1fe790ca29ff465f5d8c9815cc531dd",
+        "at": "2027-01-02T11:07:31Z",
+        "basis": "commit-committer-time",
+        "openedAt": "2027-01-02T09:56:41Z",
+        "source": "https://github.com/kent-tokyo/chematic/blob/9f7263c0b1fe790ca29ff465f5d8c9815cc531dd/crates/chematic-mol/tests/ccd_stereo_modes.rs#L226-L246",
+        "blob": "e9aca490451959164a0f454ef4cb18b38b0df8ce",
+        "symbol": "rigid_motions_keep_labels_and_mirrors_flip_only_centres",
+        "url": "https://github.com/kent-tokyo/chematic/pull/2698"
+      },
+      "ci": {
+        "url": "https://github.com/kent-tokyo/chematic/actions/runs/53289097354",
+        "status": "success"
+      },
+      "merge": {
+        "sha": "3e707eeb4515b12be3ca1bda70a37a513916c288",
+        "at": "2027-01-02T11:49:21Z",
+        "url": "https://github.com/kent-tokyo/chematic/commit/3e707eeb4515b12be3ca1bda70a37a513916c288"
+      },
+      "state": "merged",
+      "description": "Independent Chematic maintainer acknowledged and implemented rotation/translation and mirror-image stereochemistry regression. Exact consumer head and merge preserve the same Rust test blob. Native hosted CI passed; no independent toolkit replay or Lean claim. The same consumer PR also contains a separately acknowledged component-charge regression responding to review #2697; count this consumer and its merge only once. See the method note for the separate review/source correspondence."
     }
   ]
 }

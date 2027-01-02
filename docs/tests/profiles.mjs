@@ -203,12 +203,13 @@ try{
       const root=p.locator('#credit-observatory');await root.waitFor({state:'visible'});
       const badge=k=>root.locator('#ce-metrics [data-lane="'+k+'"] strong');
       if(id===129682319){
-        await root.locator('#ce-metrics [data-lane="adopted"]').getByText('3',{exact:true}).waitFor();
+        await root.locator('#ce-metrics [data-lane="adopted"]').getByText('4',{exact:true}).waitFor();
         assert.equal(await badge('allocated').textContent(),'5');assert.equal(await badge('reuseOut').textContent(),'12');assert.equal(await badge('audits').textContent(),'3');
         assert.equal(await root.getByRole('link',{name:'Impact time series',exact:true}).count(),1);
-        await root.locator('#ce-metrics [data-lane="adopted"]').getByText('1 actual consumer merges in sample',{exact:true}).waitFor();
+        await root.locator('#ce-metrics [data-lane="adopted"]').getByText('2 actual consumer merges in sample',{exact:true}).waitFor();
         await root.locator('[data-lane="adopted"]').first().click();
         assert.equal(await root.locator('.ce-record a[href="https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456"]').count(),1);
+        assert.equal(await root.locator('.ce-record a[href="https://github.com/kent-tokyo/chematic/commit/3e707eeb4515b12be3ca1bda70a37a513916c288"]').count(),1);
         await root.locator('#ce-person').selectOption('98733450');assert.equal(await root.locator('.ce-record').count(),2);
         await root.locator('#ce-query').fill('bounded pareto');assert.equal(await root.locator('.ce-record').count(),1);assert.match(await root.locator('.ce-record').innerText(),/action required/);
         await root.locator('#ce-clear').click();await root.locator('#ce-lane').selectOption('audits');await root.locator('#ce-query').fill('continuous_action');assert.equal(await root.locator('.ce-record').count(),1);

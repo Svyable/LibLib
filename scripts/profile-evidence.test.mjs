@@ -71,10 +71,11 @@ const liveProfile=(id,login)=>{
 test('separate exact allocations, review events, adoption, reuse, audit and role records',()=>{
  const a=liveProfile(sv,'Svyable'),m=buildEvidence(a,raw);
  assert.equal(m.counts.allocated,5);assert.equal(m.allocatedShare,5000);
- assert.equal(m.counts.submitted+m.counts.approval,128);assert.equal(m.counts.adopted,3);assert.equal(m.adoptionLanded,1);
- const landed=filterEvidence(m,{lane:'adopted'}).filter(r=>r.merged);assert.equal(landed.length,1);
- assert.equal(landed[0].key,'adoption:kent-tokyo/chematic#2674');
- assert(landed[0].links.some(l=>l.label==='Merge commit'&&l.url==='https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456'));
+ assert.equal(m.counts.submitted+m.counts.approval,129);assert.equal(m.counts.adopted,4);assert.equal(m.adoptionLanded,2);
+ const landed=filterEvidence(m,{lane:'adopted'}).filter(r=>r.merged);assert.equal(landed.length,2);
+ const first=landed.find(x=>x.key==='adoption:kent-tokyo/chematic#2674'),second=landed.find(x=>x.key==='adoption:kent-tokyo/chematic#2698');
+ assert(second.links.some(l=>l.label==='Merge commit'&&l.url==='https://github.com/kent-tokyo/chematic/commit/3e707eeb4515b12be3ca1bda70a37a513916c288'));
+ assert(first.links.some(l=>l.label==='Merge commit'&&l.url==='https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456'));
  assert.equal(m.counts.reuseOut,12);assert.equal(m.counts.reuseIn,null);
  assert.equal(m.counts.audits,3);assert.equal(m.counts.roles,3);assert.equal(m.counts.integrations,1);
  const audit=filterEvidence(m,{lane:'audits',query:'continuous_action'})[0];assert.equal(audit.names.length,23);assert.match(audit.detail,/Source theorem count unknown/);
