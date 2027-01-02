@@ -9,6 +9,9 @@ export async function runImpactTests(browser,base){
     await p.getByRole('link',{name:'Impact pilot',exact:true}).click();
     await p.waitForURL(/\/impact\/\?id=129682319/);await p.locator('#impact').waitFor({state:'visible'});
     assert.equal(await p.locator('.case').count(),4);
+    assert.match(await p.locator('#metrics').textContent(),/Merged-PR integrations/);
+    assert.match(await p.locator('#metrics').textContent(),/Manual-commit integrations/);
+    assert.match(await p.locator('#metrics').textContent(),/12 source theorem headers · not ordinary PR merges/);
     const c=p.locator('[data-case="kent-tokyo/chematic#2674"]');
     assert.match(await c.textContent(),/2026-12-31 21:52:27 UTC/);assert.equal(await c.locator('.stage a').nth(3).getAttribute('href'),'https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456');assert.match(await c.textContent(),/commit actor: @claude/);
     assert.equal(await c.locator('.stage a').nth(0).getAttribute('href'),'https://github.com/kent-tokyo/chematic/pull/2668#pullrequestreview-6574216937');

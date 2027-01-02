@@ -40,8 +40,11 @@ test('bounded UTC intervals, separate event types and repository filtering',()=>
  assert.throws(()=>mergeEvents({id:1,merges:[]}));assert.throws(()=>mergeEvents({id:129682319,merges:[['invalid','x/y',1,0]]}));
 });
 test('reuse and integration separate source snapshots, not additive impact points',()=>{
- const r=reuseSummary(reuse),i=integrationSummary(integrations);assert.equal(r.clients,5);assert.equal(r.uses,12);assert.equal(i.landings,1);assert.equal(i.declarations,30);
+ const r=reuseSummary(reuse),i=integrationSummary(integrations);assert.equal(r.clients,5);assert.equal(r.uses,12);assert.equal(i.landings,1);assert.equal(i.declarations,30);assert.equal(i.manualLandings,1);assert.equal(i.manualDeclarations,12);
  const copy=structuredClone(reuse);copy.groups.push(copy.groups[0]);assert.deepEqual(reuseSummary(copy),r);
  assert.equal(reuseSummary(reuse,'kent-tokyo/chematic').clients,0);
  assert.equal(integrationSummary(integrations,'kent-tokyo/chematic').landings,0);
+ const kit=integrationSummary(integrations,'WolframInstitute/Rule30PrizeKit');assert.deepEqual(kit,{landings:0,declarations:0,manualLandings:1,manualDeclarations:12});
+ const malformed=structuredClone(integrations);malformed.records[1].merge=malformed.records[1].landed;assert.throws(()=>integrationSummary(malformed),/Invalid integration/);
+ const doubled=structuredClone(integrations);doubled.records.push(doubled.records[1]);assert.deepEqual(integrationSummary(doubled),i);
 });

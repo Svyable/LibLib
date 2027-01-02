@@ -172,6 +172,98 @@
       "lastVerified": "2026-12-31T01:33:31Z",
       "lastAttempt": "2026-12-31T01:33:31Z",
       "status": "verified"
+    },
+    {
+      "id": "wolframinstitute/rule30prizekit#987",
+      "repo": "WolframInstitute/Rule30PrizeKit",
+      "number": 987,
+      "method": "manual-commit",
+      "author": {
+        "id": 129682319,
+        "login": "Svyable"
+      },
+      "integrator": {
+        "id": 1057888,
+        "login": "sw1sh"
+      },
+      "sourceRepo": "Svyable/Rule30PrizeKit",
+      "head": "8965a443182a9c1909e22e9560863a806f9aa126",
+      "landed": "da720fd87cdb04ca23116911b8d3b0a7d4c9006e",
+      "upstream": "a2dbf4de8763f33893f8f1b187066a7d8913ae29",
+      "ack": {
+        "id": 8306735773,
+        "at": "2027-01-02T12:23:27Z",
+        "replay": {
+          "modules": 928,
+          "headlines": 5,
+          "constants": 60,
+          "axioms": [
+            "Classical.choice",
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      },
+      "modules": [
+        {
+          "path": "lean/Ruliology/CellularAutomata/Rule30MixedDensity.lean",
+          "commit": "da720fd87cdb04ca23116911b8d3b0a7d4c9006e",
+          "blob": "ca6dc1c9ca808696ddbec48942b79d0d656ec1c2",
+          "declarations": [
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.full_partial",
+              85
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.half_partial",
+              90
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.lower_endpoint",
+              96
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.upper_endpoint",
+              110
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.prefix_bounds",
+              119
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.sharp_upper",
+              142
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.free_prefix",
+              153
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.free_bounds",
+              163
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.free_endpoints",
+              173
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.free_sharp_upper",
+              183
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.not_half",
+              192
+            ],
+            [
+              "Ruliology.CellularAutomata.Rule30MixedDensity.free_not_half",
+              201
+            ]
+          ]
+        }
+      ],
+      "lastVerified": "2027-01-02T12:33:49Z",
+      "lastAttempt": "2027-01-02T12:33:49Z",
+      "status": "verified"
     }
   ]
 }

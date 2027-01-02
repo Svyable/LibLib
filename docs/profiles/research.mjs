@@ -160,10 +160,11 @@ export function research(a,data,{node,box,para,line,link,kpi,control,paginate,fm
   }
   if(i){
     const verified=i.records.filter(r=>r.status==='verified'||r.status==='stale')
-    const headers=verified.reduce((n,r)=>n+r.modules.reduce((s,m)=>s+m.declarations.length,0),0)
+    const headers=rows=>rows.reduce((n,r)=>n+r.modules.reduce((s,m)=>s+m.declarations.length,0),0)
+    const ordinary=verified.filter(r=>r.method!=='manual-commit'),manual=verified.filter(r=>r.method==='manual-commit')
     const stale=i.records.some(r=>r.status!=='verified')
-    tile('Integrations',verified.length||null,'Maintainer integrations',fmt(headers)+' source theorem headers'+(stale?' · check incomplete':''),()=>{
-      const p=box('panel research',node('h2','Maintainer integrations'),para('A maintainer merged a contribution with another PR author while preserving these authored source commits. Separate evidence, never extra primary merge points.'),
+    tile('Integrations',verified.length||null,'Maintainer integrations',fmt(headers(ordinary))+' source theorem headers via merged PRs'+(manual.length?' · '+fmt(headers(manual))+' via manual commits':'')+(stale?' · check incomplete':''),()=>{
+      const p=box('panel research',node('h2','Maintainer integrations'),para('A maintainer integrated authored source via an ordinary merged PR or a documented manual commit. Separate evidence, never extra primary merge points.'),
         box('entry-links',link('Method',docs+'integrations.md'),link('JSON','integrations.json')))
       for(const r of i.records){
         if(r.status==='unavailable'){
@@ -171,18 +172,22 @@ export function research(a,data,{node,box,para,line,link,kpi,control,paginate,fm
           continue
         }
         const count=r.modules.reduce((n,m)=>n+m.declarations.length,0)
-        p.append(row(node('b',short(r.repo)+' · '+fmt(count)+' theorem headers'),para('PR author @'+r.integrator.login+' · source commit author @'+r.author.login+' · merged '+date(r.mergedAt)+' · last verified '+r.lastVerified.replace('T',' ').replace('Z',' UTC')+(r.status==='stale'?' · stale (latest check incomplete)':'')),
-          pr(r.repo,r.number),info('Exact merge',github+r.repo+'/commit/'+r.merge),
-          ...r.runs.map((run,n)=>info('Exact-head CI '+(n+1),github+r.repo+'/actions/runs/'+run))))
+        const manual=r.method==='manual-commit', landed=manual?r.landed:r.merge
+        const ack=manual?github+r.repo+'/pull/'+r.number+'#issuecomment-'+r.ack.id:null
+        const role=manual?'Closed unmerged PR · source landed manually · acknowledged by @'+r.integrator.login+' '+date(r.ack.at):'PR author @'+r.integrator.login+' · merged '+date(r.mergedAt)
+        p.append(row(node('b',short(r.repo)+' · '+fmt(count)+' theorem headers'),para(role+' · source commit author @'+r.author.login+' · last verified '+r.lastVerified.replace('T',' ').replace('Z',' UTC')+(r.status==='stale'?' · stale (latest check incomplete)':'')),
+          pr(r.repo,r.number),info(manual?'Exact landed commit':'Exact merge',github+r.repo+'/commit/'+landed),
+          ...(manual?[info('Maintainer-reported replay',ack),info('Observed upstream',github+r.repo+'/commit/'+r.upstream)]:r.runs.map((run,n)=>info('Exact-head CI '+(n+1),github+r.repo+'/actions/runs/'+run)))))
+        if(manual)p.append(para('Maintainer reports '+fmt(r.ack.replay.modules)+' modules replayed, '+fmt(r.ack.replay.headlines)+' headlines and '+fmt(r.ack.replay.constants)+' constants for this module; axioms '+r.ack.replay.axioms.join(', ')+'. Not independently replayed here.'))
         for(const m of r.modules){
           const detail=node('details')
           detail.append(node('summary',m.path.split('/').at(-1)+' · '+fmt(m.declarations.length)+' headers'),
-            box('entry-links',info('Authored commit',github+r.repo+'/commit/'+m.commit),info('Identical landed source',pathURL(r.repo,r.merge,m.path)),
-            info('Original #'+m.original+' closed unmerged',github+r.repo+'/pull/'+m.original)))
+            box('entry-links',info('Authored commit',github+r.repo+'/commit/'+m.commit),info('Identical landed source',pathURL(r.repo,landed,m.path)),
+            manual?info('Original source revision',pathURL(r.sourceRepo,r.head,m.path)):info('Original #'+m.original+' closed unmerged',github+r.repo+'/pull/'+m.original)))
           for(const [name,line] of m.declarations){
             const title=para(name)
             title.style.overflowWrap='anywhere'
-            detail.append(title,box('entry-links',info('Source L'+line,pathURL(r.repo,r.merge,m.path,line))))
+            detail.append(title,box('entry-links',info('Source L'+line,pathURL(r.repo,landed,m.path,line))))
           }
           p.append(detail)
         }

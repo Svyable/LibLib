@@ -84,11 +84,16 @@ export function reuseSummary(d,filter=''){
 }
 export function integrationSummary(d,filter=''){
   if(d?.schema!==1||d.owner!==subject||!Array.isArray(d.records))fail('Integration unavailable');
-  const ids=new Set(),declarations=new Set();
+  const ids=new Set(),declarations=new Set(),manualIds=new Set(),manualDeclarations=new Set();
   for(const r of d.records){
     if(r.status!=='verified'||r.author?.id!==subject||r.integrator?.id===subject||filter&&r.repo!==filter)continue;
-    if(!sha.test(r.merge)||!utc(r.mergedAt)||!repo.test(r.repo)||!positive(r.number))fail('Invalid integration');
-    ids.add(r.repo.toLowerCase()+'#'+r.number);
-    for(const m of r.modules)for(const [name] of m.declarations)declarations.add(r.repo+'#'+r.number+':'+name);
-  }return {landings:ids.size,declarations:declarations.size};
+    const manual=r.method==='manual-commit';
+    if(!repo.test(r.repo)||!positive(r.number)||r.method!==undefined&&!manual||!Array.isArray(r.modules)||!r.modules.length||
+       (manual?(!sha.test(r.landed)||!utc(r.ack?.at)||!positive(r.ack?.id)||'merge' in r||'mergedAt' in r):(!sha.test(r.merge)||!utc(r.mergedAt))))fail('Invalid integration');
+    const key=r.repo.toLowerCase()+'#'+r.number;
+    const records=manual?manualIds:ids,headers=manual?manualDeclarations:declarations;
+    if((manual?ids:manualIds).has(key))fail('Conflicting integration method');
+    records.add(key);
+    for(const m of r.modules)for(const [name] of m.declarations)headers.add(key+':'+name);
+  }return {landings:ids.size,declarations:declarations.size,manualLandings:manualIds.size,manualDeclarations:manualDeclarations.size};
 }

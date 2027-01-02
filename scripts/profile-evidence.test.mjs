@@ -77,7 +77,7 @@ test('separate exact allocations, review events, adoption, reuse, audit and role
  assert(second.links.some(l=>l.label==='Merge commit'&&l.url==='https://github.com/kent-tokyo/chematic/commit/3e707eeb4515b12be3ca1bda70a37a513916c288'));
  assert(first.links.some(l=>l.label==='Merge commit'&&l.url==='https://github.com/kent-tokyo/chematic/commit/59e9718a53f6e4acaa7737adbb5d4ff2d2214456'));
  assert.equal(m.counts.reuseOut,12);assert.equal(m.counts.reuseIn,null);
- assert.equal(m.counts.audits,3);assert.equal(m.counts.roles,3);assert.equal(m.counts.integrations,1);
+ assert.equal(m.counts.audits,3);assert.equal(m.counts.roles,3);assert.equal(m.counts.integrations,2);
  const audit=filterEvidence(m,{lane:'audits',query:'continuous_action'})[0];assert.equal(audit.names.length,23);assert.match(audit.detail,/Source theorem count unknown/);
  assert(audit.links.some(l=>l.url.endsWith('/EnergyLib/Reliability/WarningCapital.lean')));
  assert.equal(filterEvidence(m,{lane:'adopted',counterpart:'98733450'}).length,2);
@@ -98,3 +98,47 @@ test('duplicate source snapshots cannot inflate reuse or review counts; malforme
  const d=buildEvidence(a,v);assert.equal(d.counts.reuseOut,orig.counts.reuseOut);assert.equal(d.counts.submitted+d.counts.approval,orig.counts.submitted+orig.counts.approval);
  v.adoptions.cases[0].actor.id=sv;assert.equal(buildEvidence(a,v).counts.adopted,null);
 });
+
+import {validateManifest,verifyIntegration,refreshIntegrations} from './profile-integrations.mjs'
+test('manual integration keeps closed-unmerged receipt distinct from ordinary merges and replay',async()=>{
+ const manifest=validateManifest(raw.integrations),r=manifest.records.find(x=>x.method==='manual-commit')
+ const ordinary=manifest.records.find(x=>!x.method)
+ assert.equal(ordinary.number,194);assert.equal(r.number,987)
+ assert.equal(r.modules[0].declarations.length,12);assert.equal(r.ack.replay.headlines,5)
+ const root='https://api.github.com/repos/'+r.repo,path=r.modules[0].path
+ const urls=new Map([
+   [root+'/pulls/'+r.number,{user:r.author,head:{sha:r.head,repo:{full_name:r.sourceRepo}},state:'closed',merged:false,merged_at:null}],
+   [root+'/commits/'+r.landed,{sha:r.landed,author:r.author}],
+   [root+'/compare/'+r.landed+'...'+r.upstream,{status:'ahead',behind_by:0,merge_base_commit:{sha:r.landed}}],
+   [root+'/issues/comments/'+r.ack.id,{id:r.ack.id,user:r.integrator,issue_url:root+'/issues/'+r.number,created_at:r.ack.at,body:'Merged as da720fd8 (kit main a2dbf4de), unchanged from 8965a443. 928 modules; 5 headlines and 60 constants. Classical.choice, propext, Quot.sound.'}],
+   [root+'/contents/'+path+'?ref='+r.landed,{sha:r.modules[0].blob}],
+   [root+'/contents/'+path+'?ref='+r.upstream,{sha:r.modules[0].blob}],
+   ['https://api.github.com/repos/'+r.sourceRepo+'/contents/'+path+'?ref='+r.head,{sha:r.modules[0].blob}]
+ ])
+ const get=async u=>{assert(urls.has(u),'Unexpected network request '+u);return urls.get(u)}
+ await verifyIntegration(r,get)
+ for(const [url,patch] of [
+   [root+'/pulls/'+r.number,{merged:true}],
+   [root+'/commits/'+r.landed,{author:r.integrator}],
+   [root+'/compare/'+r.landed+'...'+r.upstream,{behind_by:1}],
+   [root+'/issues/comments/'+r.ack.id,{user:r.author}],
+   [root+'/issues/comments/'+r.ack.id,{issue_url:root+'/issues/1'}],
+   [root+'/issues/comments/'+r.ack.id,{body:'Merged.'}],
+   [root+'/contents/'+path+'?ref='+r.upstream,{sha:'0'.repeat(40)}]
+ ]){
+   const bad=async u=>u===url?{...urls.get(u),...patch}:get(u)
+   await assert.rejects(()=>verifyIntegration(r,bad))
+ }
+ const stale=await refreshIntegrations({schema:1,owner:sv,records:[r]},null,async()=>{throw Error('offline')},'2027-01-03T00:00:00Z')
+ assert.equal(stale.records[0].status,'stale')
+ const changed=structuredClone(r);changed.upstream='1'.repeat(40);delete changed.lastVerified;delete changed.lastAttempt;delete changed.status
+ const unavailable=await refreshIntegrations({schema:1,owner:sv,records:[changed]},{schema:1,owner:sv,records:[r]},async()=>{throw Error('offline')},'2027-01-03T00:00:00Z')
+ assert.equal(unavailable.records[0].status,'unavailable')
+ assert.throws(()=>validateManifest({...manifest,records:[ordinary,{...r,merge:r.landed}]}),/manual integration/)
+ assert.throws(()=>validateManifest({...manifest,records:[ordinary,r,r]}),/duplicate/)
+ const profile=liveProfile(sv,'Svyable'),model=buildEvidence(profile,raw),row=filterEvidence(model,{lane:'integrations',query:'rule30'})[0]
+ assert.match(row.detail,/Closed unmerged PR; source landed manually/)
+ assert(row.links.some(l=>l.label==='Maintainer-reported replay'))
+ assert(!row.links.some(l=>l.label==='Exact merge'||l.label==='Merged consumer PR'))
+ assert.equal(model.adoptionLanded,2);assert.equal(model.allocatedShare,5000)
+})
