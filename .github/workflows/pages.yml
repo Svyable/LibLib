@@ -78,7 +78,7 @@ jobs:
           python3 checks/pruning_cases.py
           node --check docs/galaxy.js
           node docs/registrations/validate.mjs
-          node --test scripts/claims.test.mjs
+          node --test scripts/claims.test.mjs scripts/proof-runtime-evidence.test.mjs
           node --test scripts/palomar-catalog.test.mjs
           python3 scripts/validate-lean-cohort.py
           python3 scripts/validate-lean-source-batch2.py
@@ -140,6 +140,7 @@ jobs:
           node docs/tests/coverage-browser.mjs
           node docs/tests/claims-browser.mjs
           node docs/tests/libraries.mjs
+          node docs/tests/proof-runtime-releases.mjs
           node docs/tests/galaxy.mjs
           if [ -f "$RUNNER_TEMP/palomar-catalog.json" ]; then PALOMAR_TEST_CATALOG="$RUNNER_TEMP/palomar-catalog.json" node docs/tests/palomar-catalog.mjs; fi
           node docs/tests/credit.mjs
