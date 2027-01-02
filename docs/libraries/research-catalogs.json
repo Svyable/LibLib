@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-02T14:10:28Z",
+  "scope": "Public research-catalog discovery only. Catalog entries are proposals, not source declaration, proof, adoption or merge receipts. Separate native proofs are not assessed by this manifest. Null site means deployment was not verified.",
+  "entries": [
+    {
+      "repo": "Svyable/MatterLib",
+      "name": "MatterLib",
+      "githubRepositoryId": "1521151143",
+      "ownerId": 129682319,
+      "visibility": "public",
+      "archived": false,
+      "branch": "main",
+      "head": "6270a348ec217fc876d8bac4f8c4155909c09223",
+      "site": null,
+      "domain": "Materials science",
+      "description": "Materials structure, defects, transport and energy-material mathematics.",
+      "identitySource": "https://api.github.com/repos/Svyable/MatterLib",
+      "manifestPath": "catalog/manifest.json",
+      "manifestBlob": "4167b0f0858adaa848051de0102d96b7ca53dcf2",
+      "manifest": {
+        "elementCount": 10,
+        "moleculeCount": 100,
+        "proposedCount": 100,
+        "kernelVerifiedCount": 0,
+        "targetCount": 100
+      }
+    },
+    {
+      "repo": "Svyable/ThermoLib",
+      "name": "ThermoLib",
+      "githubRepositoryId": "1521151781",
+      "ownerId": 129682319,
+      "visibility": "public",
+      "archived": false,
+      "branch": "main",
+      "head": "bb8cd90f6bd5314c3d8e1e2dafe7ca214524e595",
+      "site": null,
+      "domain": "Thermodynamics",
+      "description": "Thermodynamic mechanisms and industrial resource decisions.",
+      "identitySource": "https://api.github.com/repos/Svyable/ThermoLib",
+      "manifestPath": "catalog/manifest.json",
+      "manifestBlob": "9da850499a5f18ebe13a97995a6474e46181b149",
+      "manifest": {
+        "elementCount": 12,
+        "moleculeCount": 100,
+        "proposedCount": 100,
+        "kernelVerifiedCount": 0,
+        "targetCount": 100
+      }
+    },
+    {
+      "repo": "Svyable/SpectraLib",
+      "name": "SpectraLib",
+      "githubRepositoryId": "1521152236",
+      "ownerId": 129682319,
+      "visibility": "public",
+      "archived": false,
+      "branch": "main",
+      "head": "90a0d6edbf1a9f963ad9763a103a31bbda9ea383",
+      "site": null,
+      "domain": "Spectroscopy",
+      "description": "Spectral recovery, NMR, inverse measurements and experimental design.",
+      "identitySource": "https://api.github.com/repos/Svyable/SpectraLib",
+      "manifestPath": "catalog/manifest.json",
+      "manifestBlob": "5394c6c52828d1abdc0c750702a1ceba40d8690f",
+      "manifest": {
+        "elementCount": 13,
+        "moleculeCount": 100,
+        "proposedCount": 100,
+        "kernelVerifiedCount": 0,
+        "targetCount": 100
+      }
+    },
+    {
+      "repo": "Svyable/GeoLib",
+      "name": "GeoLib",
+      "githubRepositoryId": "1521152497",
+      "ownerId": 129682319,
+      "visibility": "public",
+      "archived": false,
+      "branch": "main",
+      "head": "aba29c1ad82f2c7f3501f7dc2326a5bceff47f07",
+      "site": null,
+      "domain": "Geophysics",
+      "description": "Spatial inverse problems, geophysical sensing and uncertainty.",
+      "identitySource": "https://api.github.com/repos/Svyable/GeoLib",
+      "manifestPath": "catalog/manifest.json",
+      "manifestBlob": "27a794f33067392172b8c65efa2ab567382293d5",
+      "manifest": {
+        "elementCount": 12,
+        "moleculeCount": 100,
+        "proposedCount": 100,
+        "kernelVerifiedCount": 0,
+        "targetCount": 100
+      }
+    },
+    {
+      "repo": "Svyable/WaterLib",
+      "name": "WaterLib",
+      "githubRepositoryId": "1521152633",
+      "ownerId": 129682319,
+      "visibility": "public",
+      "archived": false,
+      "branch": "main",
+      "head": "040c1d0de8583b3abfd0012f584aaf3b87aa572c",
+      "site": null,
+      "domain": "Water systems",
+      "description": "Conservation, mixing, transport and resilient allocation mathematics.",
+      "identitySource": "https://api.github.com/repos/Svyable/WaterLib",
+      "manifestPath": "catalog/manifest.json",
+      "manifestBlob": "410f9884f177537d317c83abfe50de28f04a6158",
+      "manifest": {
+        "elementCount": 13,
+        "moleculeCount": 100,
+        "proposedCount": 100,
+        "kernelVerifiedCount": 0,
+        "targetCount": 100
+      }
+    },
+    {
+      "repo": "Svyable/ClimateLib",
+      "name": "ClimateLib",
+      "githubRepositoryId": "1521152772",
+      "ownerId": 129682319,
+      "visibility": "public",
+      "archived": false,
+      "branch": "main",
+      "head": "61f9ad77c1795eca2c9b8851bb1f5758c8524891",
+      "site": null,
+      "domain": "Climate mathematics",
+      "description": "Uncertainty, extremes, measurement and robust planning.",
+      "identitySource": "https://api.github.com/repos/Svyable/ClimateLib",
+      "manifestPath": "catalog/manifest.json",
+      "manifestBlob": "b91d5ecf1355799541aafdb19d5734d7154e51d0",
+      "manifest": {
+        "elementCount": 12,
+        "moleculeCount": 100,
+        "proposedCount": 100,
+        "kernelVerifiedCount": 0,
+        "targetCount": 100
+      }
+    },
+    {
+      "repo": "Svyable/ComputeLib",
+      "name": "ComputeLib",
+      "githubRepositoryId": "1521152962",
+      "ownerId": 129682319,
+      "visibility": "public",
+      "archived": false,
+      "branch": "main",
+      "head": "2479a949d0427fb91a13c5a20d073c9c46545e1a",
+      "site": null,
+      "domain": "Numerical computation",
+      "description": "Machine-checkable numerical error, solver certificates and optimization.",
+      "identitySource": "https://api.github.com/repos/Svyable/ComputeLib",
+      "manifestPath": "catalog/manifest.json",
+      "manifestBlob": "8afefc8a073a1d721bbb287e0d44d7bbba6240d8",
+      "manifest": {
+        "elementCount": 12,
+        "moleculeCount": 100,
+        "proposedCount": 100,
+        "kernelVerifiedCount": 0,
+        "targetCount": 100
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import {validDeclarationProject,validDeclarationProjects} from '../search/partit
 export const systems = ['Lean','Isabelle','Rocq','Agda','Mizar','HOL Light','HOL4','Metamath','ACL2']
 export const sources = {
   projects:'../search/projects.json', registry:'../registry.json', census:'../census/index.json',
-  gigaCoverage:'gigalean-coverage.json', declarationBundle:'../search/declarations.json', legacy:'../census/legacy.json',
+  gigaCoverage:'gigalean-coverage.json', declarationBundle:'../search/declarations.json', legacy:'../census/legacy.json', researchCatalogs:'research-catalogs.json',
   agda:'../recon/agda-cohort.json', rocq:'rocq.json', afp:'afp.json', theories:'afp-files.json',
   mizar:'mizar.json', agdaPaths:'paths-agda.json', rocqPaths:'paths-rocq.json',
   acl2Paths:'paths-acl2.json', otherPaths:'paths-other.json'
@@ -122,6 +122,40 @@ export function legacyCoverage(legacy) {
   return {source:s,entries}
 }
 
+// A proposal catalog is an observed repository/document, not a proof or PR receipt.
+export function researchCatalogCoverage(data) {
+  if (!data) return null
+  if (data.schemaVersion!==1||!Number.isFinite(Date.parse(data.observedAt))||
+      typeof data.scope!=='string'||!Array.isArray(data.entries))
+    throw Error('Invalid research catalog receipt')
+  const entries=new Map(),ids=new Set()
+  for (const row of data.entries) {
+    const m=row.manifest
+    if (!githubSlug(row.repo)||entries.has(row.repo.toLowerCase())||
+        !positive(Number(row.githubRepositoryId))||String(Number(row.githubRepositoryId))!==row.githubRepositoryId||
+        ids.has(row.githubRepositoryId)||!positive(row.ownerId)||row.visibility!=='public'||row.archived!==false||
+        typeof row.branch!=='string'||!row.branch||!sha(row.head)||!sha(row.manifestBlob)||
+        row.manifestPath!=='catalog/manifest.json'||row.identitySource!=='https://api.github.com/repos/'+row.repo||
+        typeof row.name!=='string'||!row.name||typeof row.domain!=='string'||!row.domain||
+        typeof row.description!=='string'||!row.description||
+        !m||!natural(m.elementCount)||!natural(m.moleculeCount)||!natural(m.proposedCount)||
+        !natural(m.kernelVerifiedCount)||!natural(m.targetCount)||
+        m.proposedCount+m.kernelVerifiedCount>m.moleculeCount||m.moleculeCount>m.targetCount)
+      throw Error('Invalid research catalog observation '+row.repo)
+    if (row.site!==null) {
+      const r=row.siteReceipt
+      if (typeof row.site!=='string'||row.site!=='https://'+row.repo.split('/')[0].toLowerCase()+'.github.io/'+row.repo.split('/')[1]+'/'||
+          !r||!Number.isFinite(Date.parse(r.observedAt))||!sha(r.revision)||
+          typeof r.run!=='string'||!r.run.startsWith('https://github.com/'+row.repo+'/actions/runs/')||
+          !/^[1-9]\d*$/.test(r.run.slice(('https://github.com/'+row.repo+'/actions/runs/').length)))
+        throw Error('Unverified research catalog site '+row.repo)
+    }
+    ids.add(row.githubRepositoryId)
+    entries.set(row.repo.toLowerCase(),row)
+  }
+  return {at:data.observedAt,entries}
+}
+
 export function coverageSummary(rows,census) {
   const lean=rows.filter(r=>r.system==='Lean')
   const count=state=>lean.filter(r=>r.historyStatus===state).length
@@ -133,6 +167,7 @@ export function coverageSummary(rows,census) {
     surveyOnly:lean.filter(r=>r.discoveryOnlySource==='survey').length,
     dependencyOnly:lean.filter(r=>r.discoveryOnlySource==='dependency').length,
     surveyAndDependency:lean.filter(r=>r.discoveryOnlySource==='survey+dependency').length,
+    researchCatalogs:lean.filter(r=>r.researchCatalog).length,
     legacy:lean.filter(r=>r.legacy).length,legacyPinned:lean.filter(r=>r.legacy?.identity).length}
 }
 
@@ -231,6 +266,32 @@ export function build(data) {
     }
   }
 
+  // Catalog observations are joined by name and checked against known numeric
+  // identity evidence. They never set tracked, inSearch, files or declaration data.
+  const catalogs=researchCatalogCoverage(data.researchCatalogs)
+  const knownIds=new Map(data.registry.libraries.filter(x=>x.githubRepositoryId)
+    .map(x=>[String(x.githubRepositoryId),x.repo.toLowerCase()]))
+  for (const r of rows) if(r.survey) knownIds.set(String(r.survey.repositoryId),r.repo.toLowerCase())
+  for (const c of catalogs?.entries.values()||[]) {
+    const key=c.repo.toLowerCase(),existing=repos.get('Lean/'+key)
+    const knownName=knownIds.get(c.githubRepositoryId)
+    const registered=data.registry.libraries.find(x=>x.repo.toLowerCase()===key)
+    if (knownName&&knownName!==key||
+        existing?.survey&&String(existing.survey.repositoryId)!==c.githubRepositoryId||
+        registered?.githubRepositoryId&&String(registered.githubRepositoryId)!==c.githubRepositoryId) continue
+    const r=repository('Lean',c.repo)
+    r.researchCatalog={...c,observedAt:catalogs.at}
+    if (!r.tracked&&!r.inventory&&!r.files.length) r.kind='Research catalog'
+    r.head??=c.head
+    if (!r.tracked) {
+      r.name=c.name
+      r.description??=c.description
+    }
+    r.topics.push(c.domain,'Lean research catalog')
+    r.links.push(['Pinned research catalog',sourceUrl(c.repo,c.head,c.manifestPath)])
+    if(c.site)r.links.push(['Project site',c.site])
+  }
+
   const declaration=declarationCoverage(data.gigaCoverage,data.declarationBundle)
   for (const row of declaration?.map.values()||[]) {
     const r=repository('Lean',row.repo)
@@ -312,6 +373,7 @@ const filters={
   survey:r=>r.historyStatus==='discovery'&&r.survey,
   dependency:r=>r.historyStatus==='discovery'&&r.dependency,
   declarations:r=>!!r.declaration,
+  'research-catalogs':r=>!!r.researchCatalog,
   legacy:r=>!!r.legacy,
   'legacy-pinned':r=>!!r.legacy?.identity
 }

@@ -98,3 +98,22 @@ node --test scripts/finder.test.mjs
 Omit `--fetch` to replay from an existing cache. The [extractor](../../scripts/libraries-trees.py) checks the commit ID and reads regular blobs from the full recursive Git tree. It excludes symlinks and submodules. Each output row contains the system, slug, commit, commit timestamp and a map of directories to basenames. Suffixes include Agda and literate Agda forms, Rocq `.v`, Isabelle `.thy`, HOL4 `Script.sml`, HOL Light `.ml` and `.hl`, Metamath `.mm` and ACL2 `books/**/*.lisp`. These paths can include examples, tests, tools and generated material. No compilation or proof audit is implied.
 
 The [AFP](afp.md), [Rocq](rocq.md) and [Mizar](mizar.md) snapshots have independent replay instructions. Linked works retain their upstream licenses. The [Lean inventory attribution](../recon/gigalean-cohort-LICENSE.md) applies to GigaLean data.
+
+## Observed research catalogs (2027-01-02)
+
+[Search the seven research programs](https://svyable.github.io/LibLib/libraries/?view=research-catalogs)
+using the existing cross-system directory's dedicated discovery filter. The
+[observation receipt](research-catalogs.json) records public GitHub numeric
+repository identities, exact default-branch revisions, and exact manifest
+blobs for MatterLib, ThermoLib, SpectraLib, GeoLib, WaterLib, ClimateLib and
+ComputeLib. These are seven separate research programs with 100 proposed
+targets in their catalog manifests at the observed revisions. The catalog
+status does not count any theorem outside the catalog (including ComputeLib's
+separate Plato's cave formalizations), nor establish completed proof,
+independent adoption, merge history, or authorship. No registry records,
+rank calculations, receipt data or declaration counts change. A Pages link
+is absent until a live deployment has an exact observed receipt; the pinned
+manifest and source tree remain available in the meantime. Later observations
+may add a project site only with its actual deployment revision/run and
+observed date. Numeric identity conflicts with known census/registry records
+are not silently merged.
